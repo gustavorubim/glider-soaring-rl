@@ -4,13 +4,17 @@ A pipeline for downloading, analyzing, and visualizing soaring flights from WeGl
 
 ## Features
 
-- **Flight Download**: Fetch flights from WeGlide API with IGC file parsing
-- **Florida Filtering**: Automatically filter flights that occur within Florida airspace
+- **Airport-Based Download**: Fetch flights directly from specific Florida airports (Seminole Lake, Zephyrhills)
 - **Thermal Detection**: Rule-based algorithm to detect thermalling segments
 - **Circle Fitting**: Estimate thermal center and radius using Pratt's algebraic method
 - **SQLite Storage**: Store flights, fixes, and thermals for analysis
-- **JSON Export**: Export flight data for visualization
-- **Interactive Viewer**: Three.js-based visualization with top-down and altitude profile views
+- **JSON Export**: Export flight data with thermals and scored route for visualization
+- **Interactive Viewer**: Three.js-based visualization with:
+  - Pan and zoom (drag and scroll wheel)
+  - Thermal circles with center point and radius
+  - Scored route overlay (matches WeGlide display)
+  - Altitude profile view
+  - Time scrubber animation
 
 ## Installation
 
@@ -35,12 +39,18 @@ uv pip install -e .
 ### 1. Download and Process Flights
 
 ```bash
-# Download up to 200 recent flights, filter for Florida, detect thermals
-uv run python data.py download --max-flights 200
+# Download flights from Florida airports (recommended)
+uv run python data.py download --airports seminole zephyrhills
 
-# Or run without arguments for default behavior
-uv run python data.py
+# This fetches all flights from Seminole Lake and Zephyrhills airports
+# Much more efficient than global download with Florida filtering
 ```
+
+**Available airports:**
+- `seminole` - Seminole Lake Gliderport (ID: 178587)
+- `zephyrhills` - Zephyrhills (ID: 183052)
+
+You can also search for any airport by name or use the WeGlide airport ID directly.
 
 ### 2. Export Data for Visualization
 
@@ -91,9 +101,28 @@ soaring-dl/
 uv run python data.py download [OPTIONS]
 
 Options:
-  --max-flights INT   Maximum flights to fetch (default: 200)
-  --db PATH           SQLite database path (default: fl_weglide.sqlite)
-  --no-fixes          Don't store all GPS fixes (reduces DB size)
+  --airports NAME [NAME ...]   Filter by airports (e.g., seminole zephyrhills)
+  --max-flights INT            Maximum flights to fetch (default: 200)
+  --db PATH                    SQLite database path (default: fl_weglide.sqlite)
+  --no-fixes                   Don't store all GPS fixes (reduces DB size)
+```
+
+**Examples:**
+```bash
+# Download from specific airports (recommended for Florida)
+uv run python data.py download --airports seminole zephyrhills
+
+# Download from a single airport
+uv run python data.py download --airports seminole
+
+# Search for an airport by name
+uv run python data.py download --airports "Seminole Lake"
+
+# Use WeGlide airport ID directly
+uv run python data.py download --airports 178587
+
+# Global download with Florida bounding box filter (less efficient)
+uv run python data.py download --max-flights 500
 ```
 
 ### Export Command
@@ -167,24 +196,37 @@ The thermal detector uses a rule-based approach:
 
 The viewer provides:
 
-- **Top-down Map View**: Flight track with thermal segments highlighted
+- **Interactive Map View**:
+  - Flight track with thermal segments highlighted in orange
+  - Pan by dragging, zoom with scroll wheel
+  - Double-click to reset view
+- **Thermal Circles**:
+  - Green circles showing detected thermal centers and radii
+  - Center point and radius line for each thermal
+  - Circles sized to encompass all thermal points
+- **Scored Route**:
+  - Pink overlay showing the WeGlide-scored route
+  - Matches the route displayed on WeGlide website
 - **Altitude Profile**: Time vs altitude with climb/sink coloring
-- **Thermal Circles**: Visualize detected thermal centers and radii
 - **Time Scrubber**: Animate through the flight
 - **Thermal List**: Click to highlight individual thermals
 
 ## Configuration
 
-### Environment Variables
+### Florida Airports
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| WEGLIDE_API_URL | https://api.weglide.org | WeGlide API endpoint |
-| WEGLIDE_API_KEY | (none) | API key for authenticated requests |
+The following airports are built-in shortcuts:
+
+| Name | Airport ID | Location |
+|------|------------|----------|
+| `seminole` | 178587 | Seminole Lake Gliderport |
+| `zephyrhills` | 183052 | Zephyrhills |
+
+You can add more airports by searching for them by name or using their WeGlide airport ID.
 
 ### Florida Bounding Box
 
-The default Florida filter uses:
+When using global download (without `--airports`), flights are filtered using:
 - Latitude: 24.3° to 31.2° N
 - Longitude: -87.7° to -79.7° W
 
