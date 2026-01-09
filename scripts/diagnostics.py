@@ -112,6 +112,19 @@ def main():
         help="Video frames per second",
     )
     parser.add_argument(
+        "--video-frames",
+        type=int,
+        default=300,
+        help="Maximum frames to render (subsamples if needed)",
+    )
+    parser.add_argument(
+        "--video-format",
+        type=str,
+        default="mp4",
+        choices=["gif", "mp4", "avi"],
+        help="Video output format (mp4 recommended with OpenCV)",
+    )
+    parser.add_argument(
         "--summary-only",
         action="store_true",
         help="Only generate summary image, not full video",
@@ -271,8 +284,12 @@ def main():
 
             # Generate full video if not summary-only
             if not args.summary_only:
-                print("Rendering video (this may take a while)...")
-                renderer.render("flight.mp4")
+                video_filename = f"flight.{args.video_format}"
+                print(f"Rendering {args.video_format.upper()} video...")
+                renderer.render(
+                    video_filename,
+                    max_frames=args.video_frames,
+                )
 
             print("Video generation complete!")
 

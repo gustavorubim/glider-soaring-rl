@@ -18,6 +18,7 @@ soaring_rl/envs/soaring_env.py
 soaring_rl/envs/task.py
 soaring_rl/envs/thermal_model.py
 soaring_rl/envs/wind_model.py
+soaring_rl/envs/wrappers.py
 soaring_rl/evaluation/__init__.py
 soaring_rl/evaluation/diagnostics.py
 soaring_rl/evaluation/video.py
@@ -34,4 +35,7 @@ soaring_rl/rl/ppo_trainer.py
 soaring_rl/rl/rewards.py
 soaring_rl/utils/__init__.py
 soaring_rl/utils/geometry.py
+tests/test_env.py
+tests/test_normalization.py
+tests/test_preprocessing.py
 viz/server.py

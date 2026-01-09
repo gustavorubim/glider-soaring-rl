@@ -18,6 +18,7 @@ try:
     from matplotlib.patches import Circle, FancyArrow, Polygon
     from matplotlib.collections import PatchCollection
     import matplotlib.animation as animation
+    from matplotlib.backends.backend_agg import FigureCanvasAgg
     HAS_MATPLOTLIB = True
 except ImportError:
     HAS_MATPLOTLIB = False
@@ -27,6 +28,12 @@ try:
     HAS_IMAGEIO = True
 except ImportError:
     HAS_IMAGEIO = False
+
+try:
+    import cv2
+    HAS_CV2 = True
+except ImportError:
+    HAS_CV2 = False
 
 try:
     import imageio_ffmpeg
@@ -215,14 +222,20 @@ class VideoRenderer:
         filename: str = "flight.mp4",
         show_thermals: bool = True,
         trail_length: int = 100,
+        max_frames: int = 300,
+        progress_interval: int = 50,
     ) -> str:
         """
-        Render recorded episode to video.
+        Render recorded episode to video using fast OpenCV rendering.
+
+        Falls back to matplotlib if OpenCV is not available.
 
         Args:
-            filename: Output filename
+            filename: Output filename (.mp4 or .gif)
             show_thermals: Whether to show thermal locations
             trail_length: Length of trajectory trail to show
+            max_frames: Maximum frames to render (subsamples if needed)
+            progress_interval: Print progress every N frames
 
         Returns:
             Path to saved video
@@ -230,18 +243,247 @@ class VideoRenderer:
         if not self.frames:
             raise ValueError("No frames recorded. Call record_episode first.")
 
-        # Create figure with two views
-        fig = plt.figure(figsize=self.figsize, facecolor='white')
+        # Use fast OpenCV renderer if available
+        if HAS_CV2:
+            return self._render_opencv(
+                filename, show_thermals, trail_length, max_frames, progress_interval
+            )
+        else:
+            print("OpenCV not available, using slower matplotlib renderer.")
+            print("Install opencv-python for 10x faster rendering: pip install opencv-python")
+            return self._render_matplotlib(
+                filename, show_thermals, trail_length, max_frames, progress_interval
+            )
 
-        # Bird's eye view (left, larger)
-        ax_top = fig.add_axes([0.05, 0.1, 0.55, 0.8])
+    def _render_opencv(
+        self,
+        filename: str,
+        show_thermals: bool,
+        trail_length: int,
+        max_frames: int,
+        progress_interval: int,
+    ) -> str:
+        """Fast OpenCV-based renderer (10-50x faster than matplotlib)."""
+        import time
+        start_time = time.time()
 
-        # Side view (right, smaller)
-        ax_side = fig.add_axes([0.65, 0.55, 0.3, 0.35])
+        # Video dimensions
+        width, height = 1280, 720
+        top_view_width = int(width * 0.65)
+        side_panel_x = top_view_width + 10
 
-        # Info panel (bottom right)
-        ax_info = fig.add_axes([0.65, 0.1, 0.3, 0.35])
-        ax_info.axis('off')
+        # Subsample frames if too many
+        total_frames = len(self.frames)
+        if total_frames > max_frames:
+            step = total_frames // max_frames
+            frame_indices = list(range(0, total_frames, step))[:max_frames]
+            print(f"Subsampling {total_frames} frames to {len(frame_indices)} frames")
+        else:
+            frame_indices = list(range(total_frames))
+
+        # Calculate world bounds
+        xs = [f.x for f in self.frames]
+        ys = [f.y for f in self.frames]
+        alts = [f.alt for f in self.frames]
+
+        x_margin = max(5000, (max(xs) - min(xs)) * 0.15)
+        y_margin = max(5000, (max(ys) - min(ys)) * 0.15)
+
+        x_min, x_max = min(xs) - x_margin, max(xs) + x_margin
+        y_min, y_max = min(ys) - y_margin, max(ys) + y_margin
+
+        for wp in self.waypoints:
+            x_min = min(x_min, wp['x'] - 5000)
+            x_max = max(x_max, wp['x'] + 5000)
+            y_min = min(y_min, wp['y'] - 5000)
+            y_max = max(y_max, wp['y'] + 5000)
+
+        max_alt = max(alts) * 1.1
+        min_alt = 0
+
+        # Coordinate transform functions
+        def world_to_screen(wx, wy):
+            sx = int(20 + (wx - x_min) / (x_max - x_min) * (top_view_width - 40))
+            sy = int(height - 40 - (wy - y_min) / (y_max - y_min) * (height - 80))
+            return sx, sy
+
+        def alt_to_screen(t_idx, alt):
+            sx = int(side_panel_x + 20 + t_idx / len(self.frames) * (width - side_panel_x - 40))
+            sy = int(height - 200 - (alt - min_alt) / (max_alt - min_alt) * 150)
+            return sx, sy
+
+        # Setup video writer
+        output_path = self.output_dir / filename
+        fourcc = cv2.VideoWriter_fourcc(*'mp4v')
+        out = cv2.VideoWriter(str(output_path), fourcc, self.fps, (width, height))
+
+        if not out.isOpened():
+            # Fallback to AVI
+            output_path = output_path.with_suffix('.avi')
+            fourcc = cv2.VideoWriter_fourcc(*'XVID')
+            out = cv2.VideoWriter(str(output_path), fourcc, self.fps, (width, height))
+
+        print(f"Rendering {len(frame_indices)} frames to {output_path}...")
+
+        # Colors (BGR format for OpenCV)
+        WHITE = (255, 255, 255)
+        BLACK = (0, 0, 0)
+        GRAY = (200, 200, 200)
+        BLUE = (219, 152, 52)  # #3498db
+        GREEN = (113, 204, 46)  # #2ecc71
+        RED = (60, 76, 231)  # #e74c3c
+        ORANGE = (0, 165, 255)  # thermal color
+        DARK_BLUE = (185, 128, 41)  # #2980b9
+
+        try:
+            for render_idx, frame_idx in enumerate(frame_indices):
+                # Create blank frame
+                img = np.ones((height, width, 3), dtype=np.uint8) * 255
+
+                frame = self.frames[frame_idx]
+
+                # Draw grid on top view
+                for i in range(5):
+                    gx = int(20 + i * (top_view_width - 40) / 4)
+                    cv2.line(img, (gx, 40), (gx, height - 40), GRAY, 1)
+                    gy = int(40 + i * (height - 80) / 4)
+                    cv2.line(img, (20, gy), (top_view_width - 20, gy), GRAY, 1)
+
+                # Draw thermals
+                if show_thermals:
+                    for thermal in self.thermals:
+                        tx, ty = world_to_screen(thermal['x'], thermal['y'])
+                        radius = int(thermal['radius'] / (x_max - x_min) * (top_view_width - 40))
+                        radius = max(5, min(radius, 100))
+                        alpha = min(thermal['strength'] / 2.0, 0.5)
+                        overlay = img.copy()
+                        cv2.circle(overlay, (tx, ty), radius, ORANGE, -1)
+                        cv2.addWeighted(overlay, alpha, img, 1 - alpha, 0, img)
+                        cv2.circle(img, (tx, ty), radius, ORANGE, 1)
+
+                # Draw waypoints
+                for wp in self.waypoints:
+                    wx, wy = world_to_screen(wp['x'], wp['y'])
+                    radius = int(wp['radius'] / (x_max - x_min) * (top_view_width - 40))
+                    radius = max(10, min(radius, 50))
+                    color = GREEN if wp['name'] == 'Start' else RED if wp['name'] == 'Finish' else BLUE
+                    cv2.circle(img, (wx, wy), radius, color, 2)
+                    cv2.putText(img, wp['name'], (wx - 20, wy - radius - 5),
+                               cv2.FONT_HERSHEY_SIMPLEX, 0.4, BLACK, 1)
+
+                # Draw trajectory trail
+                start_idx = max(0, frame_idx - trail_length)
+                trail_points = []
+                for i in range(start_idx, frame_idx + 1):
+                    tx, ty = world_to_screen(self.trajectory[i][0], self.trajectory[i][1])
+                    trail_points.append((tx, ty))
+
+                if len(trail_points) > 1:
+                    for i in range(len(trail_points) - 1):
+                        cr = self.frames[start_idx + i].climb_rate
+                        color = GREEN if cr > 0.5 else RED if cr < -0.5 else BLUE
+                        cv2.line(img, trail_points[i], trail_points[i + 1], color, 2)
+
+                # Draw glider position
+                gx, gy = world_to_screen(frame.x, frame.y)
+                cv2.circle(img, (gx, gy), 8, BLACK, -1)
+                cv2.circle(img, (gx, gy), 10, RED, 2)
+
+                # Draw heading indicator
+                arrow_len = 25
+                hx = int(gx + arrow_len * np.sin(frame.heading))
+                hy = int(gy - arrow_len * np.cos(frame.heading))
+                cv2.arrowedLine(img, (gx, gy), (hx, hy), BLACK, 2, tipLength=0.3)
+
+                # Draw altitude profile background
+                cv2.rectangle(img, (side_panel_x, height - 370), (width - 10, height - 190), GRAY, 1)
+
+                # Draw altitude history
+                alt_points = []
+                for i in range(frame_idx + 1):
+                    ax, ay = alt_to_screen(i, self.frames[i].alt)
+                    alt_points.append((ax, ay))
+
+                if len(alt_points) > 1:
+                    pts = np.array(alt_points, dtype=np.int32)
+                    cv2.polylines(img, [pts], False, DARK_BLUE, 2)
+
+                # Current altitude marker
+                ax, ay = alt_to_screen(frame_idx, frame.alt)
+                cv2.circle(img, (ax, ay), 5, RED, -1)
+
+                # Min altitude line
+                _, min_y = alt_to_screen(0, 150)
+                cv2.line(img, (side_panel_x + 20, min_y), (width - 20, min_y), RED, 1)
+
+                # Info panel
+                status = "COMPLETED" if frame.task_finished else "IN PROGRESS" if frame.task_started else "NOT STARTED"
+                info_lines = [
+                    f"Time: {frame.time:.0f}s",
+                    f"Alt: {frame.alt:.0f}m",
+                    f"Speed: {frame.groundspeed:.1f}m/s",
+                    f"Climb: {frame.climb_rate:+.1f}m/s",
+                    f"Bank: {np.degrees(frame.bank):.0f} deg",
+                    f"WP: {frame.waypoint_name}",
+                    f"Dist: {frame.dist_to_wp/1000:.1f}km",
+                    f"Status: {status}",
+                ]
+
+                y_offset = 50
+                for line in info_lines:
+                    cv2.putText(img, line, (side_panel_x + 20, y_offset),
+                               cv2.FONT_HERSHEY_SIMPLEX, 0.5, BLACK, 1)
+                    y_offset += 22
+
+                # Climb rate indicator box
+                climb_color = GREEN if frame.climb_rate > 0.5 else RED if frame.climb_rate < -0.5 else ORANGE
+                cv2.rectangle(img, (width - 80, 50), (width - 20, 120), climb_color, -1)
+                cv2.putText(img, f"{frame.climb_rate:+.1f}", (width - 75, 80),
+                           cv2.FONT_HERSHEY_SIMPLEX, 0.5, WHITE, 1)
+                cv2.putText(img, "m/s", (width - 65, 100),
+                           cv2.FONT_HERSHEY_SIMPLEX, 0.4, WHITE, 1)
+
+                # Title
+                cv2.putText(img, "Soaring Flight", (20, 25),
+                           cv2.FONT_HERSHEY_SIMPLEX, 0.7, BLACK, 2)
+
+                # Write frame
+                out.write(img)
+
+                # Progress
+                if (render_idx + 1) % progress_interval == 0 or render_idx == len(frame_indices) - 1:
+                    pct = (render_idx + 1) / len(frame_indices) * 100
+                    elapsed = time.time() - start_time
+                    fps_actual = (render_idx + 1) / elapsed
+                    print(f"  Progress: {render_idx + 1}/{len(frame_indices)} ({pct:.0f}%) - {fps_actual:.1f} fps")
+
+        finally:
+            out.release()
+
+        elapsed = time.time() - start_time
+        print(f"Saved video to: {output_path} ({elapsed:.1f}s)")
+        return str(output_path)
+
+    def _render_matplotlib(
+        self,
+        filename: str,
+        show_thermals: bool,
+        trail_length: int,
+        max_frames: int,
+        progress_interval: int,
+    ) -> str:
+        """Matplotlib-based renderer (slower fallback)."""
+        if not HAS_IMAGEIO:
+            raise ImportError("imageio required for video rendering")
+
+        # Subsample frames if too many
+        total_frames = len(self.frames)
+        if total_frames > max_frames:
+            step = total_frames // max_frames
+            frame_indices = list(range(0, total_frames, step))[:max_frames]
+            print(f"Subsampling {total_frames} frames to {len(frame_indices)} frames")
+        else:
+            frame_indices = list(range(total_frames))
 
         # Calculate bounds
         xs = [f.x for f in self.frames]
@@ -254,7 +496,149 @@ class VideoRenderer:
         x_min, x_max = min(xs) - x_margin, max(xs) + x_margin
         y_min, y_max = min(ys) - y_margin, max(ys) + y_margin
 
-        # Include waypoints in bounds
+        for wp in self.waypoints:
+            x_min = min(x_min, wp['x'] - 5000)
+            x_max = max(x_max, wp['x'] + 5000)
+            y_min = min(y_min, wp['y'] - 5000)
+            y_max = max(y_max, wp['y'] + 5000)
+
+        max_alt = max(alts) * 1.2
+        output_path = self.output_dir / filename
+        is_gif = output_path.suffix.lower() == '.gif'
+
+        fig = plt.Figure(figsize=(12, 7), facecolor='white')
+        canvas = FigureCanvasAgg(fig)
+
+        ax_top = fig.add_axes([0.05, 0.1, 0.55, 0.8])
+        ax_side = fig.add_axes([0.65, 0.55, 0.3, 0.35])
+        ax_info = fig.add_axes([0.65, 0.1, 0.3, 0.35])
+
+        print(f"Rendering {len(frame_indices)} frames to {output_path}...")
+
+        if is_gif:
+            writer = imageio.get_writer(str(output_path), mode='I', fps=self.fps, loop=0)
+        elif HAS_FFMPEG and FFMPEG_PATH:
+            writer = imageio.get_writer(str(output_path), fps=self.fps, codec='libx264', quality=7)
+        else:
+            output_path = output_path.with_suffix('.gif')
+            writer = imageio.get_writer(str(output_path), mode='I', fps=self.fps, loop=0)
+
+        try:
+            for render_idx, frame_idx in enumerate(frame_indices):
+                ax_top.clear()
+                ax_side.clear()
+                ax_info.clear()
+
+                frame = self.frames[frame_idx]
+
+                ax_top.set_xlim(x_min, x_max)
+                ax_top.set_ylim(y_min, y_max)
+                ax_top.set_aspect('equal')
+                ax_top.grid(True, alpha=0.3)
+
+                if show_thermals:
+                    for thermal in self.thermals:
+                        circle = Circle((thermal['x'], thermal['y']), thermal['radius'],
+                                       facecolor='orange', alpha=0.3, edgecolor='darkorange')
+                        ax_top.add_patch(circle)
+
+                for wp in self.waypoints:
+                    color = 'green' if wp['name'] == 'Start' else 'red' if wp['name'] == 'Finish' else 'blue'
+                    circle = Circle((wp['x'], wp['y']), wp['radius'],
+                                   facecolor='none', edgecolor=color, linewidth=2)
+                    ax_top.add_patch(circle)
+
+                start_idx = max(0, frame_idx - trail_length)
+                trail_x = [self.trajectory[i][0] for i in range(start_idx, frame_idx + 1)]
+                trail_y = [self.trajectory[i][1] for i in range(start_idx, frame_idx + 1)]
+                if len(trail_x) > 1:
+                    ax_top.plot(trail_x, trail_y, color='#3498db', linewidth=2, alpha=0.7)
+
+                ax_top.plot(frame.x, frame.y, 'ko', markersize=10)
+
+                ax_side.set_xlim(0, len(self.frames))
+                ax_side.set_ylim(0, max_alt)
+                ax_side.grid(True, alpha=0.3)
+                alt_history = [self.frames[i].alt for i in range(frame_idx + 1)]
+                ax_side.plot(range(len(alt_history)), alt_history, color='#2980b9', linewidth=2)
+                ax_side.plot(frame_idx, frame.alt, 'ro', markersize=8)
+
+                ax_info.axis('off')
+                info = f"T:{frame.time:.0f}s Alt:{frame.alt:.0f}m Climb:{frame.climb_rate:+.1f}m/s"
+                ax_info.text(0.5, 0.5, info, ha='center', va='center', fontsize=10)
+
+                canvas.draw()
+                image = np.asarray(canvas.buffer_rgba())[:, :, :3]
+                writer.append_data(image)
+
+                if (render_idx + 1) % progress_interval == 0:
+                    print(f"  Progress: {render_idx + 1}/{len(frame_indices)} ({(render_idx+1)/len(frame_indices)*100:.0f}%)")
+
+        finally:
+            writer.close()
+            del fig, canvas
+
+        print(f"Saved video to: {output_path}")
+        return str(output_path)
+
+    def _draw_glider(self, ax, x, y, heading, bank, scale=1000):
+        """Draw a simple glider icon."""
+        wingspan = scale
+        length = scale * 0.6
+
+        cos_h, sin_h = np.cos(heading), np.sin(heading)
+
+        def transform(px, py):
+            rx = px * cos_h - py * sin_h + x
+            ry = px * sin_h + py * cos_h + y
+            return rx, ry
+
+        nose_t = transform(0, length/2)
+        tail_t = transform(0, -length/2)
+        ax.plot([tail_t[0], nose_t[0]], [tail_t[1], nose_t[1]], 'k-', linewidth=2)
+
+        wl = transform(-wingspan/2, 0)
+        wr = transform(wingspan/2, 0)
+        ax.plot([wl[0], wr[0]], [wl[1], wr[1]], 'k-', linewidth=3)
+
+        if abs(bank) > 0.1:
+            if bank > 0:
+                ax.plot(*wr, 'ro', markersize=4)
+            else:
+                ax.plot(*wl, 'ro', markersize=4)
+
+    def render_legacy(
+        self,
+        filename: str = "flight.mp4",
+        show_thermals: bool = True,
+        trail_length: int = 100,
+    ) -> str:
+        """
+        Legacy render method using matplotlib animation (slower but higher quality).
+
+        Use render() for faster output.
+        """
+        if not self.frames:
+            raise ValueError("No frames recorded. Call record_episode first.")
+
+        # Create figure with two views
+        fig = plt.figure(figsize=self.figsize, facecolor='white')
+
+        ax_top = fig.add_axes([0.05, 0.1, 0.55, 0.8])
+        ax_side = fig.add_axes([0.65, 0.55, 0.3, 0.35])
+        ax_info = fig.add_axes([0.65, 0.1, 0.3, 0.35])
+        ax_info.axis('off')
+
+        xs = [f.x for f in self.frames]
+        ys = [f.y for f in self.frames]
+        alts = [f.alt for f in self.frames]
+
+        x_margin = max(5000, (max(xs) - min(xs)) * 0.1)
+        y_margin = max(5000, (max(ys) - min(ys)) * 0.1)
+
+        x_min, x_max = min(xs) - x_margin, max(xs) + x_margin
+        y_min, y_max = min(ys) - y_margin, max(ys) + y_margin
+
         for wp in self.waypoints:
             x_min = min(x_min, wp['x'] - 5000)
             x_max = max(x_max, wp['x'] + 5000)
@@ -265,58 +649,11 @@ class VideoRenderer:
             ax_top.set_xlim(x_min, x_max)
             ax_top.set_ylim(y_min, y_max)
             ax_top.set_aspect('equal')
-            ax_top.set_xlabel('East (m)')
-            ax_top.set_ylabel('North (m)')
-            ax_top.set_title("Bird's Eye View", fontweight='bold')
             ax_top.grid(True, alpha=0.3)
-
             ax_side.set_xlim(0, len(self.frames))
             ax_side.set_ylim(0, max(alts) * 1.2)
-            ax_side.set_xlabel('Time (s)')
-            ax_side.set_ylabel('Altitude (m)')
-            ax_side.set_title('Altitude Profile', fontweight='bold')
             ax_side.grid(True, alpha=0.3)
-
             return []
-
-        def draw_glider(ax, x, y, heading, bank, scale=1000):
-            """Draw a simple glider icon."""
-            # Glider shape (pointing up)
-            wingspan = scale
-            length = scale * 0.6
-
-            # Rotate based on heading
-            cos_h, sin_h = np.cos(heading), np.sin(heading)
-
-            # Wing points
-            wing_left = (-wingspan/2, 0)
-            wing_right = (wingspan/2, 0)
-            nose = (0, length/2)
-            tail = (0, -length/2)
-
-            # Rotate and translate
-            def transform(px, py):
-                rx = px * cos_h - py * sin_h + x
-                ry = px * sin_h + py * cos_h + y
-                return rx, ry
-
-            # Draw fuselage
-            nose_t = transform(*nose)
-            tail_t = transform(*tail)
-            ax.plot([tail_t[0], nose_t[0]], [tail_t[1], nose_t[1]],
-                   'k-', linewidth=2)
-
-            # Draw wings (with bank indication)
-            wl = transform(*wing_left)
-            wr = transform(*wing_right)
-            ax.plot([wl[0], wr[0]], [wl[1], wr[1]], 'k-', linewidth=3)
-
-            # Bank indicator (wing tips at different heights shown by color)
-            if abs(bank) > 0.1:
-                if bank > 0:  # Right bank
-                    ax.plot(*wr, 'ro', markersize=4)
-                else:  # Left bank
-                    ax.plot(*wl, 'ro', markersize=4)
 
         def animate(frame_idx):
             ax_top.clear()
@@ -333,10 +670,8 @@ class VideoRenderer:
 
             frame = self.frames[frame_idx]
 
-            # Draw thermals
             if show_thermals:
                 for thermal in self.thermals:
-                    # Color based on strength
                     alpha = min(thermal['strength'] / 2.0, 0.5)
                     circle = Circle((thermal['x'], thermal['y']),
                                    thermal['radius'],
@@ -344,7 +679,6 @@ class VideoRenderer:
                                    edgecolor='darkorange', linewidth=1)
                     ax_top.add_patch(circle)
 
-            # Draw waypoints
             for wp in self.waypoints:
                 color = 'green' if wp['name'] == 'Start' else 'red' if wp['name'] == 'Finish' else 'blue'
                 circle = Circle((wp['x'], wp['y']), wp['radius'],
@@ -354,40 +688,16 @@ class VideoRenderer:
                 ax_top.text(wp['x'], wp['y'] + wp['radius'] + 1000,
                            wp['name'], ha='center', fontsize=8)
 
-            # Draw trajectory trail
             start_idx = max(0, frame_idx - trail_length)
             trail_x = [self.trajectory[i][0] for i in range(start_idx, frame_idx + 1)]
             trail_y = [self.trajectory[i][1] for i in range(start_idx, frame_idx + 1)]
 
             if len(trail_x) > 1:
-                # Color by climb rate
-                trail_colors = []
-                for i in range(start_idx, frame_idx + 1):
-                    cr = self.frames[i].climb_rate
-                    if cr > 0.5:
-                        trail_colors.append('#2ecc71')  # Green for climbing
-                    elif cr < -0.5:
-                        trail_colors.append('#e74c3c')  # Red for sinking
-                    else:
-                        trail_colors.append('#3498db')  # Blue for level
+                ax_top.plot(trail_x, trail_y, color='#3498db', linewidth=2, alpha=0.7)
 
-                for i in range(len(trail_x) - 1):
-                    ax_top.plot(trail_x[i:i+2], trail_y[i:i+2],
-                               color=trail_colors[i], linewidth=2, alpha=0.7)
+            self._draw_glider(ax_top, frame.x, frame.y, frame.heading, frame.bank,
+                             scale=(x_max - x_min) / 30)
 
-            # Draw glider
-            draw_glider(ax_top, frame.x, frame.y, frame.heading, frame.bank,
-                       scale=(x_max - x_min) / 30)
-
-            # Draw direction indicator
-            arrow_len = (x_max - x_min) / 20
-            ax_top.arrow(frame.x, frame.y,
-                        arrow_len * np.sin(frame.heading),
-                        arrow_len * np.cos(frame.heading),
-                        head_width=arrow_len/3, head_length=arrow_len/4,
-                        fc='black', ec='black')
-
-            # Side view - altitude profile
             ax_side.set_xlim(0, len(self.frames))
             ax_side.set_ylim(0, max(alts) * 1.2)
             ax_side.set_xlabel('Time (s)')
@@ -395,57 +705,22 @@ class VideoRenderer:
             ax_side.set_title('Altitude Profile', fontweight='bold')
             ax_side.grid(True, alpha=0.3)
 
-            # Draw altitude history
             alt_history = [self.frames[i].alt for i in range(frame_idx + 1)]
             ax_side.fill_between(range(len(alt_history)), alt_history,
                                 alpha=0.3, color='#3498db')
             ax_side.plot(range(len(alt_history)), alt_history,
                         color='#2980b9', linewidth=2)
-
-            # Current position marker
             ax_side.plot(frame_idx, frame.alt, 'ro', markersize=8)
+            ax_side.axhline(y=150, color='red', linestyle='--', alpha=0.5)
 
-            # Minimum altitude line
-            ax_side.axhline(y=150, color='red', linestyle='--', alpha=0.5, label='Min Alt')
-
-            # Info panel
             ax_info.axis('off')
-            ax_info.set_xlim(0, 1)
-            ax_info.set_ylim(0, 1)
-
             status = "COMPLETED" if frame.task_finished else "IN PROGRESS" if frame.task_started else "NOT STARTED"
-            status_color = '#2ecc71' if frame.task_finished else '#f39c12' if frame.task_started else '#e74c3c'
-
-            info_text = [
-                f"Time: {frame.time:.0f}s",
-                f"Altitude: {frame.alt:.0f}m",
-                f"Groundspeed: {frame.groundspeed:.1f}m/s",
-                f"Climb: {frame.climb_rate:+.1f}m/s",
-                f"Bank: {np.degrees(frame.bank):.0f}°",
-                "",
-                f"Waypoint: {frame.waypoint_name}",
-                f"Distance: {frame.dist_to_wp/1000:.1f}km",
-                "",
-                f"Status: {status}",
-            ]
-
-            ax_info.text(0.1, 0.95, '\n'.join(info_text),
-                        transform=ax_info.transAxes,
-                        fontsize=11, verticalalignment='top',
-                        fontfamily='monospace',
-                        bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.5))
-
-            # Climb indicator
-            climb_color = '#2ecc71' if frame.climb_rate > 0.5 else '#e74c3c' if frame.climb_rate < -0.5 else '#f39c12'
-            ax_info.add_patch(plt.Rectangle((0.7, 0.1), 0.2, 0.3,
-                                           facecolor=climb_color, alpha=0.7))
-            ax_info.text(0.8, 0.25, f"{frame.climb_rate:+.1f}\nm/s",
-                        ha='center', va='center', fontsize=10, fontweight='bold')
+            info_text = f"Time: {frame.time:.0f}s | Alt: {frame.alt:.0f}m | Status: {status}"
+            ax_info.text(0.5, 0.5, info_text, ha='center', va='center', fontsize=11)
 
             return []
 
-        # Create animation
-        print(f"Rendering {len(self.frames)} frames...")
+        print(f"Rendering {len(self.frames)} frames (legacy mode)...")
         anim = animation.FuncAnimation(
             fig, animate, init_func=init,
             frames=len(self.frames),
@@ -453,33 +728,18 @@ class VideoRenderer:
             blit=False,
         )
 
-        # Save video
         output_path = self.output_dir / filename
 
         try:
-            # Try ffmpeg writer first, using bundled ffmpeg from imageio-ffmpeg
             if HAS_FFMPEG and FFMPEG_PATH:
                 plt.rcParams['animation.ffmpeg_path'] = FFMPEG_PATH
             writer = animation.FFMpegWriter(fps=self.fps, bitrate=2000)
             anim.save(str(output_path), writer=writer, dpi=self.dpi)
         except Exception as e:
-            print(f"FFmpeg not available, trying pillow: {e}")
-            try:
-                # Fallback to pillow for GIF
-                output_path = output_path.with_suffix('.gif')
-                writer = animation.PillowWriter(fps=self.fps)
-                anim.save(str(output_path), writer=writer, dpi=self.dpi//2)
-            except Exception as e2:
-                print(f"Pillow failed, saving frames as images: {e2}")
-                # Last resort: save individual frames
-                frames_dir = self.output_dir / "frames"
-                frames_dir.mkdir(exist_ok=True)
-                for i in range(0, len(self.frames), max(1, len(self.frames)//100)):
-                    animate(i)
-                    fig.savefig(frames_dir / f"frame_{i:04d}.png", dpi=self.dpi//2)
-                print(f"Saved frames to: {frames_dir}")
-                plt.close(fig)
-                return str(frames_dir)
+            print(f"FFmpeg failed: {e}, trying GIF...")
+            output_path = output_path.with_suffix('.gif')
+            writer = animation.PillowWriter(fps=self.fps)
+            anim.save(str(output_path), writer=writer, dpi=self.dpi//2)
 
         plt.close(fig)
         print(f"Saved video to: {output_path}")

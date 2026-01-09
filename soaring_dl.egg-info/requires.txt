@@ -12,6 +12,7 @@ rich>=14.2.0
 matplotlib>=3.10.8
 imageio>=2.37.2
 imageio-ffmpeg>=0.6.0
+opencv-python>=4.8
 
 [dev]
 pytest>=7.0
