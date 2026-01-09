@@ -1,0 +1,6 @@
+{
+  "total_timesteps": 5000,
+  "bc_checkpoint": "checkpoints\\bc\\best_model.pt",
+  "hidden_size": 256,
+  "num_layers": 2
+}

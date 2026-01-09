@@ -1,0 +1,492 @@
+"""
+PPO trainer with imitation learning initialization.
+
+Uses Stable-Baselines3 PPO with custom LSTM policy,
+initialized from behavioral cloning checkpoint.
+"""
+
+import json
+from pathlib import Path
+from typing import Any, Dict, Optional, Tuple, Type, Union
+
+import numpy as np
+import torch
+import torch.nn as nn
+from gymnasium import spaces
+
+from stable_baselines3 import PPO
+from stable_baselines3.common.policies import ActorCriticPolicy
+from stable_baselines3.common.torch_layers import BaseFeaturesExtractor
+from stable_baselines3.common.callbacks import BaseCallback, EvalCallback
+from stable_baselines3.common.vec_env import DummyVecEnv, SubprocVecEnv, VecEnv
+
+from ..models.lstm_policy import LSTMPolicy
+from ..envs import SoaringEnv, CurriculumSoaringEnv
+
+
+class LSTMFeaturesExtractor(BaseFeaturesExtractor):
+    """
+    LSTM-based feature extractor for SB3.
+
+    Wraps our pretrained LSTM encoder for use with PPO.
+    """
+
+    def __init__(
+        self,
+        observation_space: spaces.Box,
+        hidden_size: int = 256,
+        num_layers: int = 2,
+        features_dim: int = 256,
+    ):
+        super().__init__(observation_space, features_dim)
+
+        self.hidden_size = hidden_size
+        self.num_layers = num_layers
+
+        input_dim = observation_space.shape[0]
+
+        # Encoder (same architecture as BC model)
+        self.encoder = nn.Sequential(
+            nn.Linear(input_dim, 128),
+            nn.LayerNorm(128),
+            nn.ReLU(),
+            nn.Dropout(0.1),
+        )
+
+        # LSTM
+        self.lstm = nn.LSTM(
+            input_size=128,
+            hidden_size=hidden_size,
+            num_layers=num_layers,
+            batch_first=True,
+            dropout=0.1 if num_layers > 1 else 0.0,
+        )
+
+        # Hidden state
+        self._hidden = None
+
+    def forward(self, observations: torch.Tensor) -> torch.Tensor:
+        # observations shape: [batch, obs_dim]
+        batch_size = observations.shape[0]
+
+        # Encode
+        encoded = self.encoder(observations)
+
+        # Add sequence dimension for LSTM
+        encoded = encoded.unsqueeze(1)  # [batch, 1, 128]
+
+        # Initialize hidden state if needed
+        if self._hidden is None or self._hidden[0].shape[1] != batch_size:
+            self._hidden = self._init_hidden(batch_size, observations.device)
+
+        # LSTM forward
+        lstm_out, self._hidden = self.lstm(encoded, self._hidden)
+
+        # Detach hidden state to prevent backprop through time across episodes
+        self._hidden = (self._hidden[0].detach(), self._hidden[1].detach())
+
+        # Return last output
+        return lstm_out.squeeze(1)  # [batch, hidden_size]
+
+    def _init_hidden(
+        self,
+        batch_size: int,
+        device: torch.device,
+    ) -> Tuple[torch.Tensor, torch.Tensor]:
+        """Initialize LSTM hidden state."""
+        h0 = torch.zeros(self.num_layers, batch_size, self.hidden_size, device=device)
+        c0 = torch.zeros(self.num_layers, batch_size, self.hidden_size, device=device)
+        return (h0, c0)
+
+    def reset_hidden(self):
+        """Reset hidden state (call at episode boundaries)."""
+        self._hidden = None
+
+
+class SoaringPolicy(ActorCriticPolicy):
+    """
+    Custom actor-critic policy for soaring.
+
+    Uses LSTM feature extractor with separate actor/critic heads.
+    """
+
+    def __init__(
+        self,
+        observation_space: spaces.Space,
+        action_space: spaces.Space,
+        lr_schedule,
+        hidden_size: int = 256,
+        num_layers: int = 2,
+        **kwargs,
+    ):
+        self.hidden_size = hidden_size
+        self.num_layers = num_layers
+
+        super().__init__(
+            observation_space,
+            action_space,
+            lr_schedule,
+            features_extractor_class=LSTMFeaturesExtractor,
+            features_extractor_kwargs={
+                'hidden_size': hidden_size,
+                'num_layers': num_layers,
+                'features_dim': hidden_size,
+            },
+            **kwargs,
+        )
+
+    def reset_hidden_states(self):
+        """Reset LSTM hidden states."""
+        if hasattr(self.features_extractor, 'reset_hidden'):
+            self.features_extractor.reset_hidden()
+
+
+class PPOTrainer:
+    """
+    PPO trainer with imitation learning initialization.
+
+    Features:
+    - Load pretrained BC weights into actor network
+    - Curriculum learning support
+    - Automatic checkpointing and logging
+
+    Usage:
+        trainer = PPOTrainer(
+            env=SoaringEnv(),
+            bc_checkpoint='checkpoints/bc/best_model.pt',
+        )
+        trainer.train(total_timesteps=1_000_000)
+    """
+
+    def __init__(
+        self,
+        env: Union[SoaringEnv, VecEnv],
+        bc_checkpoint: Optional[str] = None,
+        hidden_size: int = 256,
+        num_layers: int = 2,
+        learning_rate: float = 3e-5,
+        n_steps: int = 2048,
+        batch_size: int = 256,
+        n_epochs: int = 10,
+        gamma: float = 0.995,
+        clip_range: float = 0.1,
+        ent_coef: float = 0.005,
+        vf_coef: float = 0.5,
+        max_grad_norm: float = 0.5,
+        n_envs: int = 8,
+        device: str = "auto",
+        tensorboard_log: str = "tensorboard_logs/ppo",
+        checkpoint_dir: str = "checkpoints/ppo",
+        seed: Optional[int] = None,
+    ):
+        """
+        Initialize PPO trainer.
+
+        Args:
+            env: Training environment (will be vectorized if not already)
+            bc_checkpoint: Path to BC model checkpoint for initialization
+            hidden_size: LSTM hidden size
+            num_layers: Number of LSTM layers
+            learning_rate: Learning rate (lower for fine-tuning)
+            n_steps: Steps per environment per update
+            batch_size: Minibatch size
+            n_epochs: Number of epochs per update
+            gamma: Discount factor
+            clip_range: PPO clip range
+            ent_coef: Entropy coefficient
+            vf_coef: Value function coefficient
+            max_grad_norm: Maximum gradient norm
+            n_envs: Number of parallel environments
+            device: Device for training
+            tensorboard_log: TensorBoard log directory
+            checkpoint_dir: Checkpoint save directory
+            seed: Random seed
+        """
+        self.hidden_size = hidden_size
+        self.num_layers = num_layers
+        self.bc_checkpoint = bc_checkpoint
+        self.checkpoint_dir = Path(checkpoint_dir)
+        self.checkpoint_dir.mkdir(parents=True, exist_ok=True)
+
+        # Create vectorized environment
+        if isinstance(env, VecEnv):
+            self.env = env
+        else:
+            self.env = self._make_vec_env(env, n_envs, seed)
+
+        # Create PPO model with custom policy
+        self.model = PPO(
+            policy=SoaringPolicy,
+            env=self.env,
+            learning_rate=learning_rate,
+            n_steps=n_steps,
+            batch_size=batch_size,
+            n_epochs=n_epochs,
+            gamma=gamma,
+            clip_range=clip_range,
+            ent_coef=ent_coef,
+            vf_coef=vf_coef,
+            max_grad_norm=max_grad_norm,
+            tensorboard_log=tensorboard_log,
+            device=device,
+            seed=seed,
+            verbose=1,
+            policy_kwargs={
+                'hidden_size': hidden_size,
+                'num_layers': num_layers,
+            },
+        )
+
+        # Load BC weights if provided
+        if bc_checkpoint:
+            self._load_bc_weights(bc_checkpoint)
+
+    def _make_vec_env(
+        self,
+        env: SoaringEnv,
+        n_envs: int,
+        seed: Optional[int],
+    ) -> VecEnv:
+        """Create vectorized environment."""
+        def make_env(rank: int):
+            def _init():
+                e = SoaringEnv(
+                    task_distance_km=env.task_distance_km,
+                    thermal_density=env.thermal_density,
+                    wind_speed=env.wind_speed,
+                    dt=env.dt,
+                )
+                e.reset(seed=seed + rank if seed else None)
+                return e
+            return _init
+
+        if n_envs == 1:
+            return DummyVecEnv([make_env(0)])
+        else:
+            return SubprocVecEnv([make_env(i) for i in range(n_envs)])
+
+    def _load_bc_weights(self, checkpoint_path: str):
+        """
+        Load BC checkpoint weights into PPO actor network.
+
+        Maps BC model weights to the corresponding layers in the
+        PPO policy's feature extractor and action network.
+        """
+        print(f"Loading BC weights from: {checkpoint_path}")
+
+        # Load BC model
+        bc_model = LSTMPolicy.load(checkpoint_path, map_location=self.model.device)
+        bc_state = bc_model.state_dict()
+
+        # Get PPO policy state dict
+        ppo_policy = self.model.policy
+        ppo_state = ppo_policy.state_dict()
+
+        # Map BC weights to PPO feature extractor
+        weight_mapping = {
+            # Encoder
+            'encoder.0.weight': 'features_extractor.encoder.0.weight',
+            'encoder.0.bias': 'features_extractor.encoder.0.bias',
+            'encoder.1.weight': 'features_extractor.encoder.1.weight',
+            'encoder.1.bias': 'features_extractor.encoder.1.bias',
+            # LSTM
+            'lstm.weight_ih_l0': 'features_extractor.lstm.weight_ih_l0',
+            'lstm.weight_hh_l0': 'features_extractor.lstm.weight_hh_l0',
+            'lstm.bias_ih_l0': 'features_extractor.lstm.bias_ih_l0',
+            'lstm.bias_hh_l0': 'features_extractor.lstm.bias_hh_l0',
+            'lstm.weight_ih_l1': 'features_extractor.lstm.weight_ih_l1',
+            'lstm.weight_hh_l1': 'features_extractor.lstm.weight_hh_l1',
+            'lstm.bias_ih_l1': 'features_extractor.lstm.bias_ih_l1',
+            'lstm.bias_hh_l1': 'features_extractor.lstm.bias_hh_l1',
+        }
+
+        loaded_count = 0
+        for bc_key, ppo_key in weight_mapping.items():
+            if bc_key in bc_state and ppo_key in ppo_state:
+                if bc_state[bc_key].shape == ppo_state[ppo_key].shape:
+                    ppo_state[ppo_key] = bc_state[bc_key]
+                    loaded_count += 1
+                else:
+                    print(f"  Shape mismatch for {bc_key}: "
+                          f"{bc_state[bc_key].shape} vs {ppo_state[ppo_key].shape}")
+
+        # Load updated state dict
+        ppo_policy.load_state_dict(ppo_state)
+        print(f"  Loaded {loaded_count}/{len(weight_mapping)} weight tensors")
+
+    def train(
+        self,
+        total_timesteps: int = 1_000_000,
+        eval_freq: int = 10_000,
+        n_eval_episodes: int = 10,
+        save_freq: int = 50_000,
+        log_interval: int = 1,
+        reset_num_timesteps: bool = True,
+        progress_bar: bool = True,
+    ) -> Dict[str, Any]:
+        """
+        Train PPO model.
+
+        Args:
+            total_timesteps: Total training timesteps
+            eval_freq: Evaluation frequency
+            n_eval_episodes: Number of evaluation episodes
+            save_freq: Checkpoint save frequency
+            log_interval: Logging interval
+            reset_num_timesteps: Reset timestep counter
+            progress_bar: Show progress bar
+
+        Returns:
+            Training statistics
+        """
+        # Create evaluation environment
+        eval_env = DummyVecEnv([lambda: SoaringEnv(
+            task_distance_km=self.env.get_attr('task_distance_km')[0],
+            thermal_density=self.env.get_attr('thermal_density')[0],
+            wind_speed=self.env.get_attr('wind_speed')[0],
+        )])
+
+        # Callbacks
+        callbacks = [
+            EvalCallback(
+                eval_env,
+                best_model_save_path=str(self.checkpoint_dir),
+                log_path=str(self.checkpoint_dir / "eval_logs"),
+                eval_freq=eval_freq,
+                n_eval_episodes=n_eval_episodes,
+                deterministic=True,
+            ),
+            CheckpointCallback(
+                save_freq=save_freq,
+                save_path=str(self.checkpoint_dir),
+                name_prefix="ppo_soaring",
+            ),
+        ]
+
+        # Train
+        print(f"\nStarting PPO training for {total_timesteps:,} timesteps...")
+        print(f"  Device: {self.model.device}")
+        print(f"  Environments: {self.env.num_envs}")
+        print(f"  Checkpoint dir: {self.checkpoint_dir}")
+
+        self.model.learn(
+            total_timesteps=total_timesteps,
+            callback=callbacks,
+            log_interval=log_interval,
+            reset_num_timesteps=reset_num_timesteps,
+            progress_bar=progress_bar,
+        )
+
+        # Save final model
+        final_path = self.checkpoint_dir / "final_model"
+        self.model.save(str(final_path))
+        print(f"\nSaved final model to: {final_path}")
+
+        # Save training info
+        info = {
+            'total_timesteps': total_timesteps,
+            'bc_checkpoint': self.bc_checkpoint,
+            'hidden_size': self.hidden_size,
+            'num_layers': self.num_layers,
+        }
+        with open(self.checkpoint_dir / "training_info.json", 'w') as f:
+            json.dump(info, f, indent=2)
+
+        return info
+
+    def evaluate(
+        self,
+        n_episodes: int = 100,
+        deterministic: bool = True,
+    ) -> Dict[str, float]:
+        """
+        Evaluate trained model.
+
+        Args:
+            n_episodes: Number of evaluation episodes
+            deterministic: Use deterministic actions
+
+        Returns:
+            Evaluation metrics
+        """
+        eval_env = SoaringEnv(
+            task_distance_km=50.0,
+            thermal_density=0.3,
+            wind_speed=5.0,
+        )
+
+        episode_rewards = []
+        episode_lengths = []
+        task_completions = 0
+        total_distances = []
+
+        for ep in range(n_episodes):
+            obs, info = eval_env.reset()
+            done = False
+            episode_reward = 0
+            episode_length = 0
+
+            while not done:
+                action, _ = self.model.predict(obs, deterministic=deterministic)
+                obs, reward, terminated, truncated, info = eval_env.step(action)
+                done = terminated or truncated
+                episode_reward += reward
+                episode_length += 1
+
+            episode_rewards.append(episode_reward)
+            episode_lengths.append(episode_length)
+
+            if info.get('task_finished', False):
+                task_completions += 1
+
+            remaining = info.get('remaining_distance', 0)
+            total_dist = eval_env.task.total_distance
+            progress = (total_dist - remaining) / total_dist
+            total_distances.append(progress)
+
+        metrics = {
+            'mean_reward': np.mean(episode_rewards),
+            'std_reward': np.std(episode_rewards),
+            'mean_length': np.mean(episode_lengths),
+            'completion_rate': task_completions / n_episodes,
+            'mean_progress': np.mean(total_distances),
+        }
+
+        print("\nEvaluation Results:")
+        print(f"  Mean reward: {metrics['mean_reward']:.2f} ± {metrics['std_reward']:.2f}")
+        print(f"  Mean length: {metrics['mean_length']:.0f} steps")
+        print(f"  Completion rate: {metrics['completion_rate']*100:.1f}%")
+        print(f"  Mean progress: {metrics['mean_progress']*100:.1f}%")
+
+        return metrics
+
+    def load(self, path: str):
+        """Load model from checkpoint."""
+        self.model = PPO.load(path, env=self.env)
+        print(f"Loaded model from: {path}")
+
+    def save(self, path: str):
+        """Save model to checkpoint."""
+        self.model.save(path)
+        print(f"Saved model to: {path}")
+
+
+class CheckpointCallback(BaseCallback):
+    """Callback for saving checkpoints during training."""
+
+    def __init__(
+        self,
+        save_freq: int,
+        save_path: str,
+        name_prefix: str = "model",
+    ):
+        super().__init__()
+        self.save_freq = save_freq
+        self.save_path = Path(save_path)
+        self.name_prefix = name_prefix
+
+    def _on_step(self) -> bool:
+        if self.n_calls % self.save_freq == 0:
+            path = self.save_path / f"{self.name_prefix}_{self.num_timesteps}_steps"
+            self.model.save(str(path))
+        return True
