@@ -348,6 +348,7 @@ class PPOTrainer:
 
         # Callbacks
         callbacks = [
+            RewardLoggingCallback(log_freq=2000),
             EvalCallback(
                 eval_env,
                 best_model_save_path=str(self.checkpoint_dir),
@@ -490,3 +491,61 @@ class CheckpointCallback(BaseCallback):
             path = self.save_path / f"{self.name_prefix}_{self.num_timesteps}_steps"
             self.model.save(str(path))
         return True
+
+
+class RewardLoggingCallback(BaseCallback):
+    """Callback for logging rewards during training."""
+
+    def __init__(self, log_freq: int = 1000, verbose: int = 1):
+        super().__init__(verbose)
+        self.log_freq = log_freq
+        self.episode_rewards = []
+        self.episode_lengths = []
+        self.current_rewards = None
+        self.current_lengths = None
+
+    def _on_training_start(self):
+        """Initialize tracking arrays for each environment."""
+        n_envs = self.training_env.num_envs
+        self.current_rewards = np.zeros(n_envs)
+        self.current_lengths = np.zeros(n_envs)
+
+    def _on_step(self) -> bool:
+        # Accumulate rewards
+        if self.current_rewards is not None:
+            self.current_rewards += self.locals['rewards']
+            self.current_lengths += 1
+
+            # Check for episode endings
+            dones = self.locals['dones']
+            for i, done in enumerate(dones):
+                if done:
+                    self.episode_rewards.append(self.current_rewards[i])
+                    self.episode_lengths.append(self.current_lengths[i])
+                    self.current_rewards[i] = 0
+                    self.current_lengths[i] = 0
+
+        # Log every log_freq steps
+        if self.num_timesteps % self.log_freq == 0 and len(self.episode_rewards) > 0:
+            recent_rewards = self.episode_rewards[-100:]  # Last 100 episodes
+            recent_lengths = self.episode_lengths[-100:]
+
+            mean_reward = np.mean(recent_rewards)
+            std_reward = np.std(recent_rewards)
+            mean_length = np.mean(recent_lengths)
+
+            print(f"  Timestep {self.num_timesteps:,} | "
+                  f"Episodes: {len(self.episode_rewards)} | "
+                  f"Reward: {mean_reward:.1f} ± {std_reward:.1f} | "
+                  f"Length: {mean_length:.0f}")
+
+        return True
+
+    def _on_training_end(self):
+        """Print final statistics."""
+        if len(self.episode_rewards) > 0:
+            print(f"\nTraining Summary:")
+            print(f"  Total episodes: {len(self.episode_rewards)}")
+            print(f"  Mean reward: {np.mean(self.episode_rewards):.2f}")
+            print(f"  Max reward: {np.max(self.episode_rewards):.2f}")
+            print(f"  Mean length: {np.mean(self.episode_lengths):.0f}")

@@ -28,6 +28,14 @@ try:
 except ImportError:
     HAS_IMAGEIO = False
 
+try:
+    import imageio_ffmpeg
+    FFMPEG_PATH = imageio_ffmpeg.get_ffmpeg_exe()
+    HAS_FFMPEG = True
+except ImportError:
+    FFMPEG_PATH = None
+    HAS_FFMPEG = False
+
 
 @dataclass
 class FrameData:
@@ -438,7 +446,9 @@ class VideoRenderer:
         output_path = self.output_dir / filename
 
         try:
-            # Try ffmpeg writer first
+            # Try ffmpeg writer first, using bundled ffmpeg from imageio-ffmpeg
+            if HAS_FFMPEG and FFMPEG_PATH:
+                plt.rcParams['animation.ffmpeg_path'] = FFMPEG_PATH
             writer = animation.FFMpegWriter(fps=self.fps, bitrate=2000)
             anim.save(str(output_path), writer=writer, dpi=self.dpi)
         except Exception as e:
