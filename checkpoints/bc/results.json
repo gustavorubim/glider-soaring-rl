@@ -7,7 +7,7 @@
     "hidden_size": 256,
     "num_layers": 2,
     "dropout": 0.1,
-    "epochs": 15,
+    "epochs": 100,
     "batch_size": 64,
     "lr": 0.0001,
     "weight_decay": 1e-05,
@@ -27,15 +27,15 @@
     "val": 52,
     "test": 53
   },
-  "best_val_loss": 0.0003144901843414742,
+  "best_val_loss": 0.00012936130138663612,
   "test_metrics": {
-    "action_mse": 9.775930811883882e-05,
-    "bank_mse": 4.819018431589939e-05,
-    "pitch_mse": 0.00014732845011167228,
-    "action_mae": 0.005779052618891001,
-    "bank_mae": 0.004314419813454151,
-    "pitch_mae": 0.00724368542432785,
-    "action_correlation": 0.9994119722910286,
-    "smoothness": 0.9908314347267151
+    "action_mse": 1.8650045603862964e-05,
+    "bank_mse": 1.319459352089325e-05,
+    "pitch_mse": 2.4105500415316783e-05,
+    "action_mae": 0.00280132913030684,
+    "bank_mae": 0.0023161559365689754,
+    "pitch_mae": 0.003286501858383417,
+    "action_correlation": 0.9998966966655577,
+    "smoothness": 0.9905405044555664
   }
 }
