@@ -21,7 +21,7 @@ class ProcessedFlight:
     # Time (1D)
     t: np.ndarray  # [N] seconds from start
 
-    # State features (12D total)
+    # Derived features (state array uses a 10D subset)
     x: np.ndarray  # [N] local x position (meters, East)
     y: np.ndarray  # [N] local y position (meters, North)
     alt: np.ndarray  # [N] altitude (meters)
@@ -32,6 +32,7 @@ class ProcessedFlight:
     pitch: np.ndarray  # [N] pitch proxy (radians)
     roll_rate: np.ndarray  # [N] rate of bank change (rad/s)
     pitch_rate: np.ndarray  # [N] rate of pitch change (rad/s)
+    yaw_rate: np.ndarray  # [N] turn rate (rad/s)
     heading: np.ndarray  # [N] heading (radians)
     groundspeed: np.ndarray  # [N] ground speed (m/s)
 
@@ -52,21 +53,19 @@ class ProcessedFlight:
 
     def get_state_array(self) -> np.ndarray:
         """
-        Get full state as [N, 12] array.
+        Get full state as [N, 10] array.
 
         State dimensions:
         0-1: x, y (position)
         2: alt (altitude)
         3-5: vx, vy, vz (velocity)
-        6-7: bank, pitch (attitude)
-        8-9: roll_rate, pitch_rate (rates)
-        10-11: heading, groundspeed (navigation)
+        6-7: roll_rate, yaw_rate (rates)
+        8-9: heading, groundspeed (navigation)
         """
         return np.stack([
             self.x, self.y, self.alt,
             self.vx, self.vy, self.vz,
-            self.bank, self.pitch,
-            self.roll_rate, self.pitch_rate,
+            self.roll_rate, self.yaw_rate,
             self.heading, self.groundspeed
         ], axis=-1).astype(np.float32)
 
@@ -171,10 +170,12 @@ class FeatureEngineering:
         # Compute rates
         roll_rate = np.gradient(bank, t)
         pitch_rate = np.gradient(pitch, t)
+        yaw_rate = np.radians(turn_rate)
 
         # Apply smoothing to rates
         roll_rate = self._smooth(roll_rate)
         pitch_rate = self._smooth(pitch_rate)
+        yaw_rate = self._smooth(yaw_rate)
 
         # Compute action labels (normalized to [-1, 1])
         action_bank = bank / np.radians(self.MAX_BANK_DEG)
@@ -196,6 +197,7 @@ class FeatureEngineering:
             pitch=pitch.astype(np.float32),
             roll_rate=roll_rate.astype(np.float32),
             pitch_rate=pitch_rate.astype(np.float32),
+            yaw_rate=yaw_rate.astype(np.float32),
             heading=heading.astype(np.float32),
             groundspeed=groundspeed.astype(np.float32),
             action_bank=action_bank.astype(np.float32),

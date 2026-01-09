@@ -305,7 +305,7 @@ soaring-dl/
 ├── soaring_rl/                # RL training package
 │   ├── data/                  # Data loading & preprocessing
 │   │   ├── loader.py          # FlightDataLoader
-│   │   ├── preprocessing.py   # Feature engineering (12D state)
+│   │   ├── preprocessing.py   # Feature engineering (10D state)
 │   │   ├── dataset.py         # PyTorch dataset (sliding windows)
 │   │   └── splits.py          # Train/val/test splits
 │   │
@@ -477,7 +477,7 @@ The viewer provides:
 The RL pipeline uses imitation learning (behavioral cloning) as initialization for PPO:
 
 1. **Data**: 348 Florida flights with ~3,000 GPS fixes each
-2. **State Space (12D)**: position, velocity, attitude, rates, navigation
+2. **State Space (10D)**: position, velocity, rates, heading, groundspeed
 3. **Action Space (2D)**: bank angle (±60°), pitch/speed control
 4. **Model**: LSTM with 256 hidden units, 2 layers
 

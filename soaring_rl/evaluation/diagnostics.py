@@ -271,7 +271,7 @@ class DiagnosticsPlotter:
 
         # Draw blocks
         blocks = [
-            (1, 8, 2, 1.2, 'Input\n12D State', '#ecf0f1'),
+            (1, 8, 2, 1.2, 'Input\n10D State', '#ecf0f1'),
             (1, 6, 2, 1.2, 'Encoder\n128D', '#3498db'),
             (1, 4, 2, 1.2, f'LSTM\n{args.get("hidden_size", 256)}D', '#9b59b6'),
             (1, 2, 2, 1.2, 'Decoder\n128D', '#3498db'),

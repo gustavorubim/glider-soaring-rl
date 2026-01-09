@@ -86,6 +86,17 @@ def main():
         default="videos",
         help="Output directory for videos",
     )
+    parser.add_argument(
+        "--normalizer",
+        type=str,
+        default="checkpoints/bc/normalizer.npz",
+        help="Path to IL normalizer for observation scaling",
+    )
+    parser.add_argument(
+        "--no-normalizer",
+        action="store_true",
+        help="Disable observation normalization for video",
+    )
 
     # Video options
     parser.add_argument(
@@ -218,24 +229,27 @@ def main():
                         self.model = model
                         self._hidden = None
 
-                    def predict(self, obs, deterministic=True):
+                    def predict(self, obs, state=None, episode_start=None, deterministic=True):
                         with torch.no_grad():
                             if isinstance(obs, np.ndarray):
                                 obs = torch.FloatTensor(obs).unsqueeze(0).unsqueeze(0)
                             action, self._hidden = self.model(obs, self._hidden)
-                            return action.squeeze().numpy(), None
+                            return action.squeeze().numpy(), self._hidden
 
                 model = BCWrapper(bc_model)
                 print("Loaded BC model")
 
             # Create environment
-            from soaring_rl.envs import SoaringEnv
+            from soaring_rl.envs import SoaringEnv, NormalizedObservationWrapper, load_normalizer
 
             env = SoaringEnv(
                 task_distance_km=args.task_distance,
                 thermal_density=args.thermal_density,
                 wind_speed=5.0,
             )
+            if not args.no_normalizer and Path(args.normalizer).exists():
+                normalizer = load_normalizer(args.normalizer)
+                env = NormalizedObservationWrapper(env, normalizer)
 
             # Record and render
             renderer = VideoRenderer(

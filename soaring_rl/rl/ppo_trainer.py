@@ -1,144 +1,52 @@
 """
 PPO trainer with imitation learning initialization.
 
-Uses Stable-Baselines3 PPO with custom LSTM policy,
+Uses sb3-contrib RecurrentPPO with LSTM policy,
 initialized from behavioral cloning checkpoint.
 """
 
 import json
 from pathlib import Path
-from typing import Any, Dict, Optional, Tuple, Type, Union
+from typing import Any, Dict, Optional, Union
 
 import numpy as np
 import torch
 import torch.nn as nn
 from gymnasium import spaces
 
-from stable_baselines3 import PPO
-from stable_baselines3.common.policies import ActorCriticPolicy
+from sb3_contrib import RecurrentPPO
+from sb3_contrib.common.recurrent.policies import RecurrentActorCriticPolicy
 from stable_baselines3.common.torch_layers import BaseFeaturesExtractor
 from stable_baselines3.common.callbacks import BaseCallback, EvalCallback
 from stable_baselines3.common.vec_env import DummyVecEnv, SubprocVecEnv, VecEnv
 
 from ..models.lstm_policy import LSTMPolicy
-from ..envs import SoaringEnv, CurriculumSoaringEnv
+from ..envs import SoaringEnv, CurriculumSoaringEnv, NormalizedObservationWrapper, load_normalizer
 
 
-class LSTMFeaturesExtractor(BaseFeaturesExtractor):
+class EncoderExtractor(BaseFeaturesExtractor):
     """
-    LSTM-based feature extractor for SB3.
-
-    Wraps our pretrained LSTM encoder for use with PPO.
+    Encoder-only feature extractor that matches BC encoder.
     """
 
     def __init__(
         self,
         observation_space: spaces.Box,
-        hidden_size: int = 256,
-        num_layers: int = 2,
-        features_dim: int = 256,
+        features_dim: int = 128,
+        dropout: float = 0.1,
     ):
         super().__init__(observation_space, features_dim)
 
-        self.hidden_size = hidden_size
-        self.num_layers = num_layers
-
         input_dim = observation_space.shape[0]
-
-        # Encoder (same architecture as BC model)
         self.encoder = nn.Sequential(
-            nn.Linear(input_dim, 128),
-            nn.LayerNorm(128),
+            nn.Linear(input_dim, features_dim),
+            nn.LayerNorm(features_dim),
             nn.ReLU(),
-            nn.Dropout(0.1),
+            nn.Dropout(dropout),
         )
-
-        # LSTM
-        self.lstm = nn.LSTM(
-            input_size=128,
-            hidden_size=hidden_size,
-            num_layers=num_layers,
-            batch_first=True,
-            dropout=0.1 if num_layers > 1 else 0.0,
-        )
-
-        # Hidden state
-        self._hidden = None
 
     def forward(self, observations: torch.Tensor) -> torch.Tensor:
-        # observations shape: [batch, obs_dim]
-        batch_size = observations.shape[0]
-
-        # Encode
-        encoded = self.encoder(observations)
-
-        # Add sequence dimension for LSTM
-        encoded = encoded.unsqueeze(1)  # [batch, 1, 128]
-
-        # Initialize hidden state if needed
-        if self._hidden is None or self._hidden[0].shape[1] != batch_size:
-            self._hidden = self._init_hidden(batch_size, observations.device)
-
-        # LSTM forward
-        lstm_out, self._hidden = self.lstm(encoded, self._hidden)
-
-        # Detach hidden state to prevent backprop through time across episodes
-        self._hidden = (self._hidden[0].detach(), self._hidden[1].detach())
-
-        # Return last output
-        return lstm_out.squeeze(1)  # [batch, hidden_size]
-
-    def _init_hidden(
-        self,
-        batch_size: int,
-        device: torch.device,
-    ) -> Tuple[torch.Tensor, torch.Tensor]:
-        """Initialize LSTM hidden state."""
-        h0 = torch.zeros(self.num_layers, batch_size, self.hidden_size, device=device)
-        c0 = torch.zeros(self.num_layers, batch_size, self.hidden_size, device=device)
-        return (h0, c0)
-
-    def reset_hidden(self):
-        """Reset hidden state (call at episode boundaries)."""
-        self._hidden = None
-
-
-class SoaringPolicy(ActorCriticPolicy):
-    """
-    Custom actor-critic policy for soaring.
-
-    Uses LSTM feature extractor with separate actor/critic heads.
-    """
-
-    def __init__(
-        self,
-        observation_space: spaces.Space,
-        action_space: spaces.Space,
-        lr_schedule,
-        hidden_size: int = 256,
-        num_layers: int = 2,
-        **kwargs,
-    ):
-        self.hidden_size = hidden_size
-        self.num_layers = num_layers
-
-        super().__init__(
-            observation_space,
-            action_space,
-            lr_schedule,
-            features_extractor_class=LSTMFeaturesExtractor,
-            features_extractor_kwargs={
-                'hidden_size': hidden_size,
-                'num_layers': num_layers,
-                'features_dim': hidden_size,
-            },
-            **kwargs,
-        )
-
-    def reset_hidden_states(self):
-        """Reset LSTM hidden states."""
-        if hasattr(self.features_extractor, 'reset_hidden'):
-            self.features_extractor.reset_hidden()
+        return self.encoder(observations)
 
 
 class PPOTrainer:
@@ -164,6 +72,8 @@ class PPOTrainer:
         bc_checkpoint: Optional[str] = None,
         hidden_size: int = 256,
         num_layers: int = 2,
+        encoder_dim: int = 128,
+        encoder_dropout: float = 0.1,
         learning_rate: float = 3e-5,
         n_steps: int = 2048,
         batch_size: int = 256,
@@ -177,6 +87,7 @@ class PPOTrainer:
         device: str = "auto",
         tensorboard_log: str = "tensorboard_logs/ppo",
         checkpoint_dir: str = "checkpoints/ppo",
+        normalizer_path: Optional[str] = None,
         seed: Optional[int] = None,
     ):
         """
@@ -187,6 +98,8 @@ class PPOTrainer:
             bc_checkpoint: Path to BC model checkpoint for initialization
             hidden_size: LSTM hidden size
             num_layers: Number of LSTM layers
+            encoder_dim: Encoder output size (matches BC encoder)
+            encoder_dropout: Dropout probability for encoder/LSTM
             learning_rate: Learning rate (lower for fine-tuning)
             n_steps: Steps per environment per update
             batch_size: Minibatch size
@@ -200,11 +113,16 @@ class PPOTrainer:
             device: Device for training
             tensorboard_log: TensorBoard log directory
             checkpoint_dir: Checkpoint save directory
+            normalizer_path: Path to IL normalizer (.npz) for observation scaling
             seed: Random seed
         """
         self.hidden_size = hidden_size
         self.num_layers = num_layers
+        self.encoder_dim = encoder_dim
+        self.encoder_dropout = encoder_dropout
         self.bc_checkpoint = bc_checkpoint
+        self.normalizer_path = normalizer_path
+        self.normalizer = load_normalizer(normalizer_path) if normalizer_path else None
         self.checkpoint_dir = Path(checkpoint_dir)
         self.checkpoint_dir.mkdir(parents=True, exist_ok=True)
 
@@ -214,9 +132,9 @@ class PPOTrainer:
         else:
             self.env = self._make_vec_env(env, n_envs, seed)
 
-        # Create PPO model with custom policy
-        self.model = PPO(
-            policy=SoaringPolicy,
+        # Create recurrent PPO model
+        self.model = RecurrentPPO(
+            policy=RecurrentActorCriticPolicy,
             env=self.env,
             learning_rate=learning_rate,
             n_steps=n_steps,
@@ -232,8 +150,17 @@ class PPOTrainer:
             seed=seed,
             verbose=1,
             policy_kwargs={
-                'hidden_size': hidden_size,
-                'num_layers': num_layers,
+                "features_extractor_class": EncoderExtractor,
+                "features_extractor_kwargs": {
+                    "features_dim": encoder_dim,
+                    "dropout": encoder_dropout,
+                },
+                "activation_fn": nn.ReLU,
+                "lstm_hidden_size": hidden_size,
+                "n_lstm_layers": num_layers,
+                "shared_lstm": True,
+                "enable_critic_lstm": False,
+                "lstm_kwargs": {"dropout": encoder_dropout},
             },
         )
 
@@ -257,6 +184,8 @@ class PPOTrainer:
                     dt=env.dt,
                 )
                 e.reset(seed=seed + rank if seed else None)
+                if self.normalizer is not None:
+                    e = NormalizedObservationWrapper(e, self.normalizer)
                 return e
             return _init
 
@@ -267,10 +196,9 @@ class PPOTrainer:
 
     def _load_bc_weights(self, checkpoint_path: str):
         """
-        Load BC checkpoint weights into PPO actor network.
+        Load BC checkpoint weights into PPO policy encoder/LSTM.
 
-        Maps BC model weights to the corresponding layers in the
-        PPO policy's feature extractor and action network.
+        Maps BC encoder and LSTM weights into the recurrent policy.
         """
         print(f"Loading BC weights from: {checkpoint_path}")
 
@@ -282,23 +210,29 @@ class PPOTrainer:
         ppo_policy = self.model.policy
         ppo_state = ppo_policy.state_dict()
 
-        # Map BC weights to PPO feature extractor
+        # Encoder mapping
         weight_mapping = {
-            # Encoder
             'encoder.0.weight': 'features_extractor.encoder.0.weight',
             'encoder.0.bias': 'features_extractor.encoder.0.bias',
             'encoder.1.weight': 'features_extractor.encoder.1.weight',
             'encoder.1.bias': 'features_extractor.encoder.1.bias',
-            # LSTM
-            'lstm.weight_ih_l0': 'features_extractor.lstm.weight_ih_l0',
-            'lstm.weight_hh_l0': 'features_extractor.lstm.weight_hh_l0',
-            'lstm.bias_ih_l0': 'features_extractor.lstm.bias_ih_l0',
-            'lstm.bias_hh_l0': 'features_extractor.lstm.bias_hh_l0',
-            'lstm.weight_ih_l1': 'features_extractor.lstm.weight_ih_l1',
-            'lstm.weight_hh_l1': 'features_extractor.lstm.weight_hh_l1',
-            'lstm.bias_ih_l1': 'features_extractor.lstm.bias_ih_l1',
-            'lstm.bias_hh_l1': 'features_extractor.lstm.bias_hh_l1',
         }
+
+        # Detect LSTM prefix in policy state dict
+        lstm_prefix = None
+        for candidate in ("lstm", "lstm_actor"):
+            if any(k.startswith(candidate + ".") for k in ppo_state.keys()):
+                lstm_prefix = candidate
+                break
+
+        if lstm_prefix:
+            for layer in range(self.num_layers):
+                for suffix in ("weight_ih_l", "weight_hh_l", "bias_ih_l", "bias_hh_l"):
+                    bc_key = f"lstm.{suffix}{layer}"
+                    ppo_key = f"{lstm_prefix}.{suffix}{layer}"
+                    weight_mapping[bc_key] = ppo_key
+        else:
+            print("  Warning: No LSTM weights found in PPO policy; skipping LSTM init.")
 
         loaded_count = 0
         for bc_key, ppo_key in weight_mapping.items():
@@ -340,11 +274,17 @@ class PPOTrainer:
             Training statistics
         """
         # Create evaluation environment
-        eval_env = DummyVecEnv([lambda: SoaringEnv(
-            task_distance_km=self.env.get_attr('task_distance_km')[0],
-            thermal_density=self.env.get_attr('thermal_density')[0],
-            wind_speed=self.env.get_attr('wind_speed')[0],
-        )])
+        def _make_eval_env():
+            e = SoaringEnv(
+                task_distance_km=self.env.get_attr('task_distance_km')[0],
+                thermal_density=self.env.get_attr('thermal_density')[0],
+                wind_speed=self.env.get_attr('wind_speed')[0],
+            )
+            if self.normalizer is not None:
+                e = NormalizedObservationWrapper(e, self.normalizer)
+            return e
+
+        eval_env = DummyVecEnv([_make_eval_env])
 
         # Callbacks
         callbacks = [
@@ -389,6 +329,8 @@ class PPOTrainer:
             'bc_checkpoint': self.bc_checkpoint,
             'hidden_size': self.hidden_size,
             'num_layers': self.num_layers,
+            'encoder_dim': self.encoder_dim,
+            'normalizer_path': self.normalizer_path,
         }
         with open(self.checkpoint_dir / "training_info.json", 'w') as f:
             json.dump(info, f, indent=2)
@@ -415,6 +357,8 @@ class PPOTrainer:
             thermal_density=0.3,
             wind_speed=5.0,
         )
+        if self.normalizer is not None:
+            eval_env = NormalizedObservationWrapper(eval_env, self.normalizer)
 
         episode_rewards = []
         episode_lengths = []
@@ -426,13 +370,21 @@ class PPOTrainer:
             done = False
             episode_reward = 0
             episode_length = 0
+            state = None
+            episode_start = np.ones((1,), dtype=bool)
 
             while not done:
-                action, _ = self.model.predict(obs, deterministic=deterministic)
+                action, state = self.model.predict(
+                    obs,
+                    state=state,
+                    episode_start=episode_start,
+                    deterministic=deterministic,
+                )
                 obs, reward, terminated, truncated, info = eval_env.step(action)
                 done = terminated or truncated
                 episode_reward += reward
                 episode_length += 1
+                episode_start = np.array([done], dtype=bool)
 
             episode_rewards.append(episode_reward)
             episode_lengths.append(episode_length)
@@ -463,7 +415,7 @@ class PPOTrainer:
 
     def load(self, path: str):
         """Load model from checkpoint."""
-        self.model = PPO.load(path, env=self.env)
+        self.model = RecurrentPPO.load(path, env=self.env)
         print(f"Loaded model from: {path}")
 
     def save(self, path: str):

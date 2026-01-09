@@ -30,7 +30,7 @@ class LSTMPolicy(BasePolicy):
 
     def __init__(
         self,
-        state_dim: int = 12,
+        state_dim: int = 10,
         action_dim: int = 2,
         hidden_size: int = 256,
         num_layers: int = 2,
@@ -41,7 +41,7 @@ class LSTMPolicy(BasePolicy):
         Initialize LSTM policy.
 
         Args:
-            state_dim: Dimension of state/observation (default 12)
+            state_dim: Dimension of state/observation (default 10)
             action_dim: Dimension of action space (default 2: bank, pitch)
             hidden_size: LSTM hidden size (default 256)
             num_layers: Number of LSTM layers (default 2)
@@ -201,7 +201,7 @@ class LSTMPolicyWithValue(LSTMPolicy):
 
     def __init__(
         self,
-        state_dim: int = 12,
+        state_dim: int = 10,
         action_dim: int = 2,
         hidden_size: int = 256,
         num_layers: int = 2,

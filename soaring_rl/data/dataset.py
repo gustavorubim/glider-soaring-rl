@@ -36,8 +36,8 @@ class SoaringSequenceDataset(Dataset):
         states, actions, mask = dataset[0]
     """
 
-    # State feature dimensions (12D)
-    STATE_DIM = 12
+    # State feature dimensions (10D)
+    STATE_DIM = 10
     # Action dimensions (2D: bank, pitch)
     ACTION_DIM = 2
 
@@ -110,7 +110,7 @@ class SoaringSequenceDataset(Dataset):
 
         Returns:
             Tuple of (states, actions, thermal_mask):
-            - states: [seq_len, 12] normalized state features
+            - states: [seq_len, 10] normalized state features
             - actions: [seq_len, 2] action labels
             - thermal_mask: [seq_len] binary thermal indicator
         """
@@ -165,8 +165,8 @@ class SoaringSequenceDataset(Dataset):
         states[:, 3] = vx * cos_t - vy * sin_t
         states[:, 4] = vx * sin_t + vy * cos_t
 
-        # Rotate heading (column 10)
-        states[:, 10] = states[:, 10] + theta
+        # Rotate heading (column 8) and wrap to [-pi, pi]
+        states[:, 8] = ((states[:, 8] + theta + np.pi) % (2 * np.pi)) - np.pi
 
         # Add small noise (skip position to maintain consistency)
         noise_std = 0.01
@@ -240,7 +240,7 @@ class SoaringFullFlightDataset(Dataset):
 
         Returns:
             Tuple of (states, actions, thermal_mask, length):
-            - states: [max_len, 12] padded state features
+            - states: [max_len, 10] padded state features
             - actions: [max_len, 2] padded action labels
             - thermal_mask: [max_len] padded thermal indicator
             - length: Actual sequence length (before padding)
