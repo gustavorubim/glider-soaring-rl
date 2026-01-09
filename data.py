@@ -202,6 +202,7 @@ def detect_thermals(
     min_turn_deg: float = 360,
     min_turnrate_deg_s: float = 3.0,
     min_dir_cons: float = 0.75,
+    min_climb_mps: float = 0.2,
 ) -> list:
     """
     Detect thermalling segments in a flight track.
@@ -216,6 +217,7 @@ def detect_thermals(
         min_turn_deg: Minimum accumulated turn in degrees
         min_turnrate_deg_s: Minimum mean turn rate in deg/s
         min_dir_cons: Minimum direction consistency (0-1)
+        min_climb_mps: Minimum mean climb rate within window (m/s)
 
     Returns:
         List of Thermal objects
@@ -249,7 +251,13 @@ def detect_thermals(
         mask = np.abs(tr) > 1e-6
         dirc = float(abs(np.mean(np.sign(tr[mask])))) if np.any(mask) else 0.0
 
-        if abs(acc_turn) >= min_turn_deg and mean_abs >= min_turnrate_deg_s and dirc >= min_dir_cons:
+        mean_climb = float(np.mean(climb[sl]))
+        if (
+            abs(acc_turn) >= min_turn_deg
+            and mean_abs >= min_turnrate_deg_s
+            and dirc >= min_dir_cons
+            and mean_climb >= min_climb_mps
+        ):
             is_th[sl] = True
             dir_sign[sl] = 1 if acc_turn > 0 else -1
 
@@ -972,6 +980,11 @@ def download_and_process(max_flights: int = 200, since_days: int = 30,
             con.close()
             return
         print(f"Fetched {len(flights)} flights from WeGlide")
+
+    if not flights:
+        print("No flights fetched; nothing to process.")
+        con.close()
+        return
 
     # Determine number of workers (limit to avoid overwhelming the API)
     max_workers = min(8, len(flights))

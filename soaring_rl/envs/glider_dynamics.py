@@ -65,7 +65,7 @@ class GliderState:
         return math.sqrt(self.vx ** 2 + self.vy ** 2 + self.vz ** 2)
 
     def to_array(self) -> np.ndarray:
-        """Convert to observation array [12D]."""
+        """Convert to full state array [12D]."""
         return np.array([
             self.x, self.y, self.alt,
             self.vx, self.vy, self.vz,

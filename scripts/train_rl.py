@@ -148,6 +148,17 @@ def main():
         help="TensorBoard log directory",
     )
     parser.add_argument(
+        "--normalizer",
+        type=str,
+        default="checkpoints/bc/normalizer.npz",
+        help="Path to IL normalizer for observation scaling",
+    )
+    parser.add_argument(
+        "--no-normalizer",
+        action="store_true",
+        help="Disable observation normalization",
+    )
+    parser.add_argument(
         "--device",
         type=str,
         default="auto",
@@ -222,6 +233,16 @@ def main():
     print(f"  Thermal density: {env.thermal_density}")
     print(f"  Wind speed: {env.wind_speed} m/s")
 
+    # Normalizer (use IL stats if available)
+    normalizer_path = None
+    if not args.no_normalizer:
+        norm_path = Path(args.normalizer)
+        if norm_path.exists():
+            normalizer_path = str(norm_path)
+            print(f"\nUsing normalizer: {normalizer_path}")
+        else:
+            print(f"\nWarning: normalizer not found: {norm_path} (running unnormalized)")
+
     # Create trainer
     print(f"\nCreating PPO trainer...")
     trainer = PPOTrainer(
@@ -240,6 +261,7 @@ def main():
         device=device,
         tensorboard_log=args.tensorboard_log,
         checkpoint_dir=args.checkpoint_dir,
+        normalizer_path=normalizer_path,
         seed=args.seed,
     )
 

@@ -24,8 +24,8 @@ class SoaringEnv(gym.Env):
     """
     Cross-country soaring environment.
 
-    Observation space (12D):
-        [x, y, alt, vx, vy, vz, bank, pitch, roll_rate, pitch_rate, dist_to_wp, bearing_to_wp]
+    Observation space (10D):
+        [x, y, alt, vx, vy, vz, roll_rate, yaw_rate, heading, groundspeed]
 
     Action space (2D continuous):
         [bank_cmd, pitch_cmd] in [-1, 1] range
@@ -82,21 +82,19 @@ class SoaringEnv(gym.Env):
         # Initialize RNG
         self._np_random = np.random.default_rng(seed)
 
-        # Observation space: 12D state
+        # Observation space: 10D state
         self.observation_space = spaces.Box(
             low=np.array([
                 -200000, -200000, 0,  # x, y, alt
                 -100, -100, -50,  # vx, vy, vz
-                -1.1, -0.3,  # bank, pitch (radians)
-                -1.0, -0.5,  # roll_rate, pitch_rate
-                0, -np.pi,  # dist_to_wp, bearing_to_wp
+                -1.0, -1.0,  # roll_rate, yaw_rate
+                -np.pi, 0,  # heading, groundspeed
             ], dtype=np.float32),
             high=np.array([
                 200000, 200000, 5000,  # x, y, alt
                 100, 100, 50,  # vx, vy, vz
-                1.1, 0.3,  # bank, pitch
-                1.0, 0.5,  # roll_rate, pitch_rate
-                200000, np.pi,  # dist_to_wp, bearing_to_wp
+                1.0, 1.0,  # roll_rate, yaw_rate
+                np.pi, 100,  # heading, groundspeed
             ], dtype=np.float32),
             dtype=np.float32,
         )
@@ -307,7 +305,7 @@ class SoaringEnv(gym.Env):
 
     def _get_observation(self) -> np.ndarray:
         """Get current observation."""
-        nav_info = self.task.get_nav_info(self.state.x, self.state.y)
+        heading = ((self.state.heading + np.pi) % (2 * np.pi)) - np.pi
 
         obs = np.array([
             self.state.x,
@@ -316,12 +314,10 @@ class SoaringEnv(gym.Env):
             self.state.vx,
             self.state.vy,
             self.state.vz,
-            self.state.bank,
-            self.state.pitch,
             self.state.roll_rate,
-            self.state.pitch_rate,
-            nav_info['dist_to_wp'],
-            nav_info['bearing_to_wp'],
+            self.state.yaw_rate,
+            heading,
+            self.state.groundspeed,
         ], dtype=np.float32)
 
         return obs

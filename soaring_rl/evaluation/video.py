@@ -146,6 +146,8 @@ class VideoRenderer:
 
         total_reward = 0
         step = 0
+        state = None
+        episode_start = np.ones((1,), dtype=bool)
 
         while step < max_steps:
             # Record frame
@@ -167,7 +169,12 @@ class VideoRenderer:
             self.trajectory.append((frame.x, frame.y, frame.alt))
 
             # Step environment
-            action, _ = model.predict(obs, deterministic=deterministic)
+            action, state = model.predict(
+                obs,
+                state=state,
+                episode_start=episode_start,
+                deterministic=deterministic,
+            )
             obs, reward, terminated, truncated, info = env.step(action)
             total_reward += reward
             step += 1
@@ -191,6 +198,8 @@ class VideoRenderer:
                 self.frames.append(frame)
                 self.trajectory.append((frame.x, frame.y, frame.alt))
                 break
+
+            episode_start = np.zeros((1,), dtype=bool)
 
         return {
             'steps': step,
