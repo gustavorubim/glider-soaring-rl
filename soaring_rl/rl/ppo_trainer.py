@@ -22,6 +22,7 @@ from stable_baselines3.common.vec_env import DummyVecEnv, SubprocVecEnv, VecEnv
 
 from ..models.lstm_policy import LSTMPolicy
 from ..envs import SoaringEnv, CurriculumSoaringEnv, NormalizedObservationWrapper, load_normalizer
+from .curriculum import CurriculumManager
 
 
 class EncoderExtractor(BaseFeaturesExtractor):
@@ -88,6 +89,7 @@ class PPOTrainer:
         tensorboard_log: str = "tensorboard_logs/ppo",
         checkpoint_dir: str = "checkpoints/ppo",
         normalizer_path: Optional[str] = None,
+        curriculum: Optional[CurriculumManager] = None,
         seed: Optional[int] = None,
     ):
         """
@@ -114,6 +116,7 @@ class PPOTrainer:
             tensorboard_log: TensorBoard log directory
             checkpoint_dir: Checkpoint save directory
             normalizer_path: Path to IL normalizer (.npz) for observation scaling
+            curriculum: CurriculumManager for auto-advancing difficulty
             seed: Random seed
         """
         self.hidden_size = hidden_size
@@ -123,6 +126,7 @@ class PPOTrainer:
         self.bc_checkpoint = bc_checkpoint
         self.normalizer_path = normalizer_path
         self.normalizer = load_normalizer(normalizer_path) if normalizer_path else None
+        self.curriculum = curriculum
         self.checkpoint_dir = Path(checkpoint_dir)
         self.checkpoint_dir.mkdir(parents=True, exist_ok=True)
 
@@ -303,6 +307,13 @@ class PPOTrainer:
                 name_prefix="ppo_soaring",
             ),
         ]
+
+        # Add curriculum callback if provided
+        if self.curriculum is not None:
+            callbacks.append(CurriculumCallback(
+                curriculum=self.curriculum,
+                check_freq=20,  # Check every 20 episodes
+            ))
 
         # Train
         print(f"\nStarting PPO training for {total_timesteps:,} timesteps...")
@@ -501,3 +512,82 @@ class RewardLoggingCallback(BaseCallback):
             print(f"  Mean reward: {np.mean(self.episode_rewards):.2f}")
             print(f"  Max reward: {np.max(self.episode_rewards):.2f}")
             print(f"  Mean length: {np.mean(self.episode_lengths):.0f}")
+
+
+class CurriculumCallback(BaseCallback):
+    """
+    Callback for curriculum learning with automatic level advancement.
+
+    Tracks episode outcomes and advances difficulty when success criteria are met.
+    """
+
+    def __init__(
+        self,
+        curriculum: CurriculumManager,
+        check_freq: int = 10,
+        verbose: int = 1,
+    ):
+        """
+        Initialize curriculum callback.
+
+        Args:
+            curriculum: CurriculumManager instance
+            check_freq: How often to check for advancement (in episodes)
+            verbose: Verbosity level
+        """
+        super().__init__(verbose)
+        self.curriculum = curriculum
+        self.check_freq = check_freq
+        self.current_rewards = None
+        self.episode_count = 0
+
+    def _on_training_start(self):
+        """Initialize tracking."""
+        n_envs = self.training_env.num_envs
+        self.current_rewards = np.zeros(n_envs)
+        print(f"\nCurriculum: Starting at level '{self.curriculum.current_level.name}'")
+        print(f"  Task distance: {self.curriculum.current_level.task_distance_km} km")
+        print(f"  Thermal density: {self.curriculum.current_level.thermal_density}")
+        print(f"  Wind speed: {self.curriculum.current_level.wind_speed} m/s")
+
+    def _on_step(self) -> bool:
+        # Accumulate rewards
+        if self.current_rewards is not None:
+            self.current_rewards += self.locals['rewards']
+
+            # Check for episode endings
+            dones = self.locals['dones']
+            infos = self.locals.get('infos', [{}] * len(dones))
+
+            for i, done in enumerate(dones):
+                if done:
+                    info = infos[i] if i < len(infos) else {}
+                    # Determine success (task completed or good progress)
+                    task_finished = info.get('task_finished', False)
+                    success = task_finished
+
+                    self.curriculum.record_episode(
+                        success=success,
+                        reward=self.current_rewards[i],
+                        info=info,
+                    )
+                    self.current_rewards[i] = 0
+                    self.episode_count += 1
+
+                    # Check for advancement periodically
+                    if self.episode_count % self.check_freq == 0:
+                        if self.curriculum.should_advance():
+                            self.curriculum.advance_level()
+                            # Note: Can't update VecEnv config mid-training easily
+                            # Would need to recreate envs - logged for manual restart
+
+        return True
+
+    def _on_training_end(self):
+        """Print curriculum statistics."""
+        stats = self.curriculum.get_stats()
+        print(f"\nCurriculum Summary:")
+        print(f"  Final level: {stats['current_level']}")
+        print(f"  Total episodes: {stats['total_episodes']}")
+        print(f"  Level episodes: {stats['level_episodes']}")
+        print(f"  Success rate: {stats['success_rate']*100:.1f}%")

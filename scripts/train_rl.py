@@ -18,7 +18,8 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 import torch
 
 from soaring_rl.envs import SoaringEnv, CurriculumSoaringEnv
-from soaring_rl.rl import PPOTrainer, CurriculumManager
+from soaring_rl.rl import PPOTrainer
+from soaring_rl.rl.curriculum import CurriculumManager, CurriculumLevel
 
 
 def main():
@@ -217,10 +218,26 @@ def main():
     if device == "cuda":
         print(f"GPU: {torch.cuda.get_device_name(0)}")
 
-    # Create base environment
+    # Create base environment and curriculum manager
+    curriculum = None
     if args.curriculum:
         print(f"\nCurriculum learning enabled, starting at: {args.curriculum_level}")
-        env = CurriculumSoaringEnv(level=args.curriculum_level)
+
+        # Create curriculum manager
+        curriculum = CurriculumManager()
+
+        # Find starting level index
+        level_names = [level.name for level in curriculum.levels]
+        if args.curriculum_level in level_names:
+            curriculum.current_level_idx = level_names.index(args.curriculum_level)
+
+        # Create env with curriculum config
+        config = curriculum.get_env_config()
+        env = SoaringEnv(
+            task_distance_km=config['task_distance_km'],
+            thermal_density=config['thermal_density'],
+            wind_speed=config['wind_speed'],
+        )
     else:
         env = SoaringEnv(
             task_distance_km=args.task_distance,
@@ -232,6 +249,8 @@ def main():
     print(f"  Task distance: {env.task_distance_km} km")
     print(f"  Thermal density: {env.thermal_density}")
     print(f"  Wind speed: {env.wind_speed} m/s")
+    if curriculum:
+        print(f"  Curriculum level: {curriculum.current_level.name}")
 
     # Normalizer (use IL stats if available)
     normalizer_path = None
@@ -262,6 +281,7 @@ def main():
         tensorboard_log=args.tensorboard_log,
         checkpoint_dir=args.checkpoint_dir,
         normalizer_path=normalizer_path,
+        curriculum=curriculum,
         seed=args.seed,
     )
 
