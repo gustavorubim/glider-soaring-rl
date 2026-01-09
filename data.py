@@ -185,7 +185,9 @@ def fit_circle_pratt(x: np.ndarray, y: np.ndarray) -> tuple:
     uc, vc = np.linalg.solve(A, b)
     xc = uc + xm
     yc = vc + ym
-    r = np.sqrt(((x - xc) ** 2 + (y - yc) ** 2).mean())
+    # Use max distance to ensure circle covers all points, plus 10% margin
+    distances = np.sqrt((x - xc) ** 2 + (y - yc) ** 2)
+    r = distances.max() * 1.1
     return xc, yc, r
 
 
@@ -270,7 +272,9 @@ def detect_thermals(
                 center_lat, center_lon = local_m_to_latlon(xc, yc, lat0, lon0)
             except Exception:
                 center_lat, center_lon = lat0, lon0
-                r = float(np.sqrt(((x - x.mean()) ** 2 + (y - y.mean()) ** 2).mean()))
+                # Use max distance for fallback, plus 10% margin
+                distances = np.sqrt((x - x.mean()) ** 2 + (y - y.mean()) ** 2)
+                r = float(distances.max() * 1.1)
 
             net = float(alt[j - 1] - alt[i])
             avg = float(np.mean(climb[seg]))
