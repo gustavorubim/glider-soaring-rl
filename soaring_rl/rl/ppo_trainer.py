@@ -404,8 +404,9 @@ class PPOTrainer:
                 task_completions += 1
 
             remaining = info.get('remaining_distance', 0)
-            total_dist = eval_env.task.total_distance
-            progress = (total_dist - remaining) / total_dist
+            base_env = eval_env.unwrapped if hasattr(eval_env, "unwrapped") else eval_env
+            total_dist = getattr(base_env, "task", None).total_distance if getattr(base_env, "task", None) else 0
+            progress = (total_dist - remaining) / total_dist if total_dist > 0 else 0.0
             total_distances.append(progress)
 
         metrics = {
