@@ -744,11 +744,139 @@ def export_flight_json(con: sqlite3.Connection, flight_id: int, output_dir: str 
     print(f"Exported: {json_path}")
 
 
+def _fetch_contest_data(flight_id: int) -> dict:
+    """Fetch contest data for a single flight. Thread-safe."""
+    try:
+        sess = requests.Session()
+        detail = fetch_flight_detail(sess, flight_id)
+        if detail and detail.get("contest"):
+            contests = detail["contest"]
+            best_contest = None
+            best_points = -1
+            for c in contests:
+                if c.get("valid") and c.get("points", 0) > best_points:
+                    best_points = c.get("points", 0)
+                    best_contest = c
+
+            if best_contest:
+                scored_route = []
+                contest_info = {
+                    "name": best_contest.get("name"),
+                    "distance": best_contest.get("distance"),
+                    "speed": best_contest.get("speed"),
+                    "points": best_contest.get("points"),
+                }
+                score = best_contest.get("score", {})
+                geom = score.get("geom", {})
+                features = geom.get("features", [])
+
+                turnpoints = []
+                for feat in features:
+                    line_geom = feat.get("geometry", {})
+                    if line_geom.get("type") == "LineString":
+                        coords = line_geom.get("coordinates", [])
+                        if coords:
+                            start = coords[0]
+                            turnpoints.append({"lon": start[0], "lat": start[1]})
+                            if feat == features[-1] and len(coords) > 1:
+                                end = coords[-1]
+                                turnpoints.append({"lon": end[0], "lat": end[1]})
+
+                seen = set()
+                for tp in turnpoints:
+                    key = (round(tp["lon"], 5), round(tp["lat"], 5))
+                    if key not in seen:
+                        seen.add(key)
+                        scored_route.append(tp)
+
+                return {"flight_id": flight_id, "contest": contest_info, "route": scored_route}
+    except Exception:
+        pass
+    return {"flight_id": flight_id, "contest": None, "route": []}
+
+
 def export_all_florida_flights(con: sqlite3.Connection, output_dir: str = "viz_data"):
-    """Export all Florida flights to JSON."""
+    """Export all Florida flights to JSON with parallel contest data fetching."""
+    output_path = Path(output_dir)
+    output_path.mkdir(exist_ok=True)
+
+    # Get all Florida flight IDs
     cur = con.execute("SELECT flight_id FROM flights WHERE in_florida=1")
-    for (fid,) in cur.fetchall():
-        export_flight_json(con, fid, output_dir)
+    flight_ids = [row[0] for row in cur.fetchall()]
+
+    if not flight_ids:
+        print("No Florida flights to export")
+        return
+
+    print(f"Exporting {len(flight_ids)} flights with parallel contest fetching...")
+    start_time = time.time()
+
+    # Pre-fetch all flight data from database (fast)
+    flight_data = {}
+    for fid in flight_ids:
+        cur = con.execute("SELECT * FROM flights WHERE flight_id=?", (fid,))
+        row = cur.fetchone()
+        if not row:
+            continue
+
+        flight_info = {
+            "flight_id": row[0],
+            "date": row[1],
+            "pilot": row[2],
+            "source": row[3],
+            "in_florida": bool(row[4]),
+        }
+
+        cur = con.execute(
+            "SELECT t, lat, lon, alt_m, climb_rate, turn_rate FROM fixes WHERE flight_id=? ORDER BY t",
+            (fid,)
+        )
+        fixes = [{"t": r[0], "lat": r[1], "lon": r[2], "alt_m": r[3],
+                  "climb_rate": r[4], "turn_rate": r[5]} for r in cur.fetchall()]
+
+        cur = con.execute(
+            """SELECT idx, start_t, end_t, direction, center_lat, center_lon,
+                      radius_m, avg_climb, net_gain, turns
+               FROM thermals WHERE flight_id=? ORDER BY idx""",
+            (fid,)
+        )
+        thermals = []
+        for r in cur.fetchall():
+            thermals.append({
+                "idx": r[0], "start_t": r[1], "end_t": r[2], "direction": r[3],
+                "center_lat": r[4], "center_lon": r[5], "radius_m": r[6],
+                "avg_climb": r[7], "net_gain": r[8], "turns": r[9]
+            })
+
+        flight_data[fid] = {"flight": flight_info, "fixes": fixes, "thermals": thermals}
+
+    # Fetch contest data in parallel (slow network I/O)
+    max_workers = min(16, len(flight_ids))
+    contest_data = {}
+
+    with ThreadPoolExecutor(max_workers=max_workers) as executor:
+        future_to_fid = {executor.submit(_fetch_contest_data, fid): fid for fid in flight_ids}
+        for future in as_completed(future_to_fid):
+            result = future.result()
+            fid = result["flight_id"]
+            contest_data[fid] = result
+
+    # Write all JSON files
+    for fid in flight_ids:
+        if fid not in flight_data:
+            continue
+
+        data = flight_data[fid]
+        contest = contest_data.get(fid, {})
+        data["task"] = contest.get("route", [])
+        data["contest"] = contest.get("contest")
+
+        json_path = output_path / f"flight_{fid}.json"
+        with open(json_path, "w") as f:
+            json.dump(data, f, indent=2)
+
+    elapsed = time.time() - start_time
+    print(f"Exported {len(flight_ids)} flights in {elapsed:.1f}s ({len(flight_ids)/elapsed:.1f} flights/sec)")
 
 
 def export_thermal_summary(con: sqlite3.Connection, output_path: str = "viz_data/thermals_summary.json"):
