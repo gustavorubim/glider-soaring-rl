@@ -1,20 +1,25 @@
-# Soaring-DL: WeGlide Florida Flight Analysis
+# Soaring-DL: WeGlide Flight Analysis & RL Training
 
-A pipeline for downloading, analyzing, and visualizing soaring flights from WeGlide, with automatic thermal detection.
+A complete pipeline for downloading, analyzing, and visualizing soaring flights from WeGlide, plus reinforcement learning for training autonomous soaring policies.
 
 ## Features
 
-- **Airport-Based Download**: Fetch flights directly from specific Florida airports (Seminole Lake, Zephyrhills)
+### Data Pipeline
+- **Airport-Based Download**: Fetch flights from Florida airports (Seminole Lake, Zephyrhills)
 - **Thermal Detection**: Rule-based algorithm to detect thermalling segments
 - **Circle Fitting**: Estimate thermal center and radius using Pratt's algebraic method
-- **SQLite Storage**: Store flights, fixes, and thermals for analysis
-- **JSON Export**: Export flight data with thermals and scored route for visualization
-- **Interactive Viewer**: Three.js-based visualization with:
-  - Pan and zoom (drag and scroll wheel)
-  - Thermal circles with center point and radius
-  - Scored route overlay (matches WeGlide display)
-  - Altitude profile view
-  - Time scrubber animation
+- **SQLite Storage**: Store 348 flights with ~1,500 detected thermals
+
+### Reinforcement Learning
+- **Imitation Learning**: LSTM-based behavioral cloning from expert pilot data
+- **PPO Fine-tuning**: Initialize RL from IL checkpoint for faster convergence
+- **Simulation Environment**: Gymnasium-compatible with ASK-21 glider physics
+- **Curriculum Learning**: Progressive difficulty (easy → expert)
+
+### Visualization
+- **Interactive Viewer**: Three.js-based flight visualization
+- **Training Diagnostics**: Plots for IL and PPO training metrics
+- **Agent Videos**: Animated bird's eye and side view of trained agents
 
 ## Installation
 
@@ -75,22 +80,95 @@ uv run python viz/server.py
 # Load a flight JSON from viz_data/
 ```
 
+### 4. Train Imitation Learning Model
+
+```bash
+# Train LSTM policy with behavioral cloning (uses GPU if available)
+uv run python scripts/train_il.py --epochs 100 --batch-size 64
+
+# Results saved to checkpoints/bc/
+```
+
+### 5. Train PPO with IL Initialization
+
+```bash
+# Fine-tune with PPO (recommended: start from IL checkpoint)
+uv run python scripts/train_rl.py --timesteps 1000000 --n-envs 8
+
+# Train from scratch (no IL)
+uv run python scripts/train_rl.py --no-bc --timesteps 1000000
+
+# With curriculum learning
+uv run python scripts/train_rl.py --curriculum --curriculum-level easy
+```
+
+### 6. Generate Diagnostics & Videos
+
+```bash
+# Generate all training diagnostics
+uv run python scripts/diagnostics.py
+
+# Generate video of trained agent
+uv run python scripts/diagnostics.py --video-only --video-steps 1000
+
+# Outputs: plots/ and videos/ directories
+```
+
 ## Project Structure
 
 ```
 soaring-dl/
-├── data.py              # Main pipeline script
-├── pyproject.toml       # uv/Python project config
-├── plan.md              # Detailed implementation plan
-├── README.md            # This file
-├── fl_weglide.sqlite    # SQLite database (created on first run)
-├── viz_data/            # Exported JSON files
-│   ├── flight_*.json    # Individual flight data
-│   └── thermals_summary.json
-└── viz/                 # Visualization app
-    ├── index.html       # Main viewer page
-    ├── viewer.js        # Three.js rendering logic
-    └── server.py        # Local HTTP server
+├── data.py                    # WeGlide data pipeline
+├── fl_weglide.sqlite          # SQLite database (348 Florida flights)
+│
+├── soaring_rl/                # RL training package
+│   ├── data/                  # Data loading & preprocessing
+│   │   ├── loader.py          # FlightDataLoader
+│   │   ├── preprocessing.py   # Feature engineering (12D state)
+│   │   ├── dataset.py         # PyTorch dataset (sliding windows)
+│   │   └── splits.py          # Train/val/test splits
+│   │
+│   ├── models/                # Neural networks
+│   │   ├── base.py            # BasePolicy interface
+│   │   └── lstm_policy.py     # LSTM policy (256 hidden, 2 layers)
+│   │
+│   ├── imitation/             # Behavioral cloning
+│   │   ├── bc_trainer.py      # BC training loop
+│   │   ├── losses.py          # Action prediction loss
+│   │   └── metrics.py         # IL evaluation metrics
+│   │
+│   ├── envs/                  # Gymnasium environment
+│   │   ├── soaring_env.py     # Main env + CurriculumSoaringEnv
+│   │   ├── glider_dynamics.py # ASK-21 3-DoF physics
+│   │   ├── thermal_model.py   # Thermals calibrated to WeGlide
+│   │   ├── wind_model.py      # Wind shear & turbulence
+│   │   └── task.py            # Triangle task geometry
+│   │
+│   ├── rl/                    # PPO training
+│   │   ├── ppo_trainer.py     # PPO with IL initialization
+│   │   ├── curriculum.py      # Curriculum learning
+│   │   └── rewards.py         # Reward configuration
+│   │
+│   └── evaluation/            # Diagnostics & visualization
+│       ├── diagnostics.py     # Training plots
+│       └── video.py           # Agent video rendering
+│
+├── scripts/
+│   ├── train_il.py            # IL training CLI
+│   ├── train_rl.py            # PPO training CLI
+│   └── diagnostics.py         # Generate plots & videos
+│
+├── checkpoints/               # Model checkpoints
+│   ├── bc/                    # IL models
+│   └── ppo/                   # PPO models
+│
+├── plots/                     # Training diagnostics
+├── videos/                    # Agent videos
+│
+└── viz/                       # Flight viewer
+    ├── index.html
+    ├── viewer.js
+    └── server.py
 ```
 
 ## CLI Reference
@@ -210,6 +288,67 @@ The viewer provides:
 - **Altitude Profile**: Time vs altitude with climb/sink coloring
 - **Time Scrubber**: Animate through the flight
 - **Thermal List**: Click to highlight individual thermals
+
+## Reinforcement Learning Pipeline
+
+### Architecture
+
+The RL pipeline uses imitation learning (behavioral cloning) as initialization for PPO:
+
+1. **Data**: 348 Florida flights with ~3,000 GPS fixes each
+2. **State Space (12D)**: position, velocity, attitude, rates, navigation
+3. **Action Space (2D)**: bank angle (±60°), pitch/speed control
+4. **Model**: LSTM with 256 hidden units, 2 layers
+
+### Simulation Environment
+
+The Gymnasium environment (`SoaringEnv`) includes:
+
+- **Glider Physics**: ASK-21 3-DoF point-mass model
+  - Mass: 500 kg, Wing area: 17.95 m², Best L/D: 34
+  - Coordinated turn dynamics, stall modeling
+- **Thermal Model**: Calibrated to WeGlide data
+  - Radius: 270-1250m (lognormal distribution)
+  - Strength: 0.2-2.4 m/s
+  - Lenschow-Stephens vertical profile
+- **Wind Model**: Shear and Dryden turbulence
+- **Task**: Triangle cross-country with waypoints
+
+### Curriculum Levels
+
+| Level | Task Distance | Thermal Density | Wind |
+|-------|---------------|-----------------|------|
+| Easy | 30 km | 0.5/km² | 2 m/s |
+| Medium | 50 km | 0.3/km² | 5 m/s |
+| Hard | 100 km | 0.2/km² | 10 m/s |
+| Expert | 150 km | 0.15/km² | 15 m/s |
+
+### Training Results
+
+IL (Behavioral Cloning):
+- Action MSE: 0.0002
+- Action correlation: 0.9988
+- Training time: ~28 min (CPU)
+
+### Monitoring with TensorBoard
+
+PPO training logs metrics to TensorBoard for real-time monitoring:
+
+```bash
+# Start TensorBoard (in a separate terminal)
+uv run tensorboard --logdir tensorboard_logs/
+
+# Open http://localhost:6006 in your browser
+```
+
+**Available metrics:**
+- `rollout/ep_rew_mean` - Episode reward (higher is better)
+- `rollout/ep_len_mean` - Episode length
+- `train/policy_gradient_loss` - Policy loss
+- `train/value_loss` - Value function loss
+- `train/entropy_loss` - Entropy (exploration)
+- `train/approx_kl` - KL divergence (policy stability)
+- `eval/mean_reward` - Evaluation reward
 
 ## Configuration
 

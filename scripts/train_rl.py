@@ -1,0 +1,276 @@
+#!/usr/bin/env python3
+"""
+Train PPO policy with imitation learning initialization.
+
+Usage:
+    uv run python scripts/train_rl.py
+    uv run python scripts/train_rl.py --bc-checkpoint checkpoints/bc/best_model.pt
+    uv run python scripts/train_rl.py --timesteps 5000000 --n-envs 8
+"""
+
+import argparse
+import sys
+from pathlib import Path
+
+# Add parent directory to path for imports
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
+import torch
+
+from soaring_rl.envs import SoaringEnv, CurriculumSoaringEnv
+from soaring_rl.rl import PPOTrainer, CurriculumManager
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Train PPO policy with IL initialization"
+    )
+
+    # Model arguments
+    parser.add_argument(
+        "--bc-checkpoint",
+        type=str,
+        default="checkpoints/bc/best_model.pt",
+        help="Path to BC model checkpoint for initialization",
+    )
+    parser.add_argument(
+        "--hidden-size",
+        type=int,
+        default=256,
+        help="LSTM hidden size",
+    )
+    parser.add_argument(
+        "--num-layers",
+        type=int,
+        default=2,
+        help="Number of LSTM layers",
+    )
+
+    # Training arguments
+    parser.add_argument(
+        "--timesteps",
+        type=int,
+        default=1_000_000,
+        help="Total training timesteps",
+    )
+    parser.add_argument(
+        "--n-envs",
+        type=int,
+        default=8,
+        help="Number of parallel environments",
+    )
+    parser.add_argument(
+        "--lr",
+        type=float,
+        default=3e-5,
+        help="Learning rate (lower for fine-tuning)",
+    )
+    parser.add_argument(
+        "--batch-size",
+        type=int,
+        default=256,
+        help="Batch size",
+    )
+    parser.add_argument(
+        "--n-steps",
+        type=int,
+        default=2048,
+        help="Steps per environment per update",
+    )
+    parser.add_argument(
+        "--n-epochs",
+        type=int,
+        default=10,
+        help="Number of epochs per update",
+    )
+    parser.add_argument(
+        "--gamma",
+        type=float,
+        default=0.995,
+        help="Discount factor",
+    )
+    parser.add_argument(
+        "--clip-range",
+        type=float,
+        default=0.1,
+        help="PPO clip range",
+    )
+    parser.add_argument(
+        "--ent-coef",
+        type=float,
+        default=0.005,
+        help="Entropy coefficient",
+    )
+
+    # Environment arguments
+    parser.add_argument(
+        "--task-distance",
+        type=float,
+        default=50.0,
+        help="Task distance in km",
+    )
+    parser.add_argument(
+        "--thermal-density",
+        type=float,
+        default=0.3,
+        help="Thermal density (thermals per km²)",
+    )
+    parser.add_argument(
+        "--wind-speed",
+        type=float,
+        default=5.0,
+        help="Mean wind speed (m/s)",
+    )
+    parser.add_argument(
+        "--curriculum",
+        action="store_true",
+        help="Enable curriculum learning",
+    )
+    parser.add_argument(
+        "--curriculum-level",
+        type=str,
+        default="easy",
+        choices=["easy", "medium", "hard", "expert"],
+        help="Starting curriculum level",
+    )
+
+    # Output arguments
+    parser.add_argument(
+        "--checkpoint-dir",
+        type=str,
+        default="checkpoints/ppo",
+        help="Directory for saving checkpoints",
+    )
+    parser.add_argument(
+        "--tensorboard-log",
+        type=str,
+        default="tensorboard_logs/ppo",
+        help="TensorBoard log directory",
+    )
+    parser.add_argument(
+        "--device",
+        type=str,
+        default="auto",
+        help="Device: auto, cuda, or cpu",
+    )
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=42,
+        help="Random seed",
+    )
+
+    # Evaluation arguments
+    parser.add_argument(
+        "--eval-freq",
+        type=int,
+        default=10_000,
+        help="Evaluation frequency (timesteps)",
+    )
+    parser.add_argument(
+        "--save-freq",
+        type=int,
+        default=50_000,
+        help="Checkpoint save frequency (timesteps)",
+    )
+    parser.add_argument(
+        "--no-bc",
+        action="store_true",
+        help="Train from scratch without BC initialization",
+    )
+
+    args = parser.parse_args()
+
+    # Check BC checkpoint
+    bc_checkpoint = None
+    if not args.no_bc:
+        bc_path = Path(args.bc_checkpoint)
+        if bc_path.exists():
+            bc_checkpoint = str(bc_path)
+            print(f"Will initialize from BC checkpoint: {bc_checkpoint}")
+        else:
+            print(f"Warning: BC checkpoint not found: {bc_path}")
+            print("Training from scratch (no IL initialization)")
+
+    print("=" * 60)
+    print("Soaring-RL: PPO Training")
+    print("=" * 60)
+
+    # Device info
+    if args.device == "auto":
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+    else:
+        device = args.device
+
+    print(f"\nDevice: {device}")
+    if device == "cuda":
+        print(f"GPU: {torch.cuda.get_device_name(0)}")
+
+    # Create base environment
+    if args.curriculum:
+        print(f"\nCurriculum learning enabled, starting at: {args.curriculum_level}")
+        env = CurriculumSoaringEnv(level=args.curriculum_level)
+    else:
+        env = SoaringEnv(
+            task_distance_km=args.task_distance,
+            thermal_density=args.thermal_density,
+            wind_speed=args.wind_speed,
+        )
+
+    print(f"\nEnvironment config:")
+    print(f"  Task distance: {env.task_distance_km} km")
+    print(f"  Thermal density: {env.thermal_density}")
+    print(f"  Wind speed: {env.wind_speed} m/s")
+
+    # Create trainer
+    print(f"\nCreating PPO trainer...")
+    trainer = PPOTrainer(
+        env=env,
+        bc_checkpoint=bc_checkpoint,
+        hidden_size=args.hidden_size,
+        num_layers=args.num_layers,
+        learning_rate=args.lr,
+        n_steps=args.n_steps,
+        batch_size=args.batch_size,
+        n_epochs=args.n_epochs,
+        gamma=args.gamma,
+        clip_range=args.clip_range,
+        ent_coef=args.ent_coef,
+        n_envs=args.n_envs,
+        device=device,
+        tensorboard_log=args.tensorboard_log,
+        checkpoint_dir=args.checkpoint_dir,
+        seed=args.seed,
+    )
+
+    print(f"\nTraining config:")
+    print(f"  Total timesteps: {args.timesteps:,}")
+    print(f"  Parallel environments: {args.n_envs}")
+    print(f"  Steps per env: {args.n_steps}")
+    print(f"  Batch size: {args.batch_size}")
+    print(f"  Learning rate: {args.lr}")
+    print(f"  Checkpoint dir: {args.checkpoint_dir}")
+
+    # Train
+    print("\n" + "-" * 60)
+    trainer.train(
+        total_timesteps=args.timesteps,
+        eval_freq=args.eval_freq,
+        save_freq=args.save_freq,
+    )
+
+    # Final evaluation
+    print("\n" + "=" * 60)
+    print("Final Evaluation")
+    print("=" * 60)
+    metrics = trainer.evaluate(n_episodes=50)
+
+    print("\n" + "=" * 60)
+    print("Training complete!")
+    print(f"Best model saved to: {args.checkpoint_dir}/best_model.zip")
+    print(f"Final model saved to: {args.checkpoint_dir}/final_model.zip")
+    print("=" * 60)
+
+
+if __name__ == "__main__":
+    main()

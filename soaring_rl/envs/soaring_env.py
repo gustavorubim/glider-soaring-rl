@@ -1,0 +1,496 @@
+"""
+Gymnasium environment for cross-country soaring.
+
+Main training environment that combines:
+- ASK-21 glider dynamics
+- Thermal field (calibrated to WeGlide data)
+- Wind model with shear/turbulence
+- Triangle task with waypoints
+"""
+
+from typing import Any, Dict, Optional, Tuple
+
+import gymnasium as gym
+from gymnasium import spaces
+import numpy as np
+
+from .glider_dynamics import GliderDynamics, GliderState
+from .thermal_model import ThermalField
+from .wind_model import WindModel
+from .task import TriangleTask
+
+
+class SoaringEnv(gym.Env):
+    """
+    Cross-country soaring environment.
+
+    Observation space (12D):
+        [x, y, alt, vx, vy, vz, bank, pitch, roll_rate, pitch_rate, dist_to_wp, bearing_to_wp]
+
+    Action space (2D continuous):
+        [bank_cmd, pitch_cmd] in [-1, 1] range
+        - bank_cmd: Commanded bank angle (scaled to ±60°)
+        - pitch_cmd: Speed control (negative = faster, positive = slower)
+
+    Reward:
+        Shaped reward encouraging:
+        - Progress toward waypoints
+        - Thermal exploitation
+        - Efficiency (speed-to-fly)
+        - Safety (altitude margin)
+    """
+
+    metadata = {"render_modes": ["human", "rgb_array"], "render_fps": 1}
+
+    def __init__(
+        self,
+        task_distance_km: float = 50.0,
+        thermal_density: float = 0.3,
+        wind_speed: float = 5.0,
+        dt: float = 1.0,
+        max_time: float = 7200.0,  # 2 hours
+        min_altitude: float = 150.0,
+        start_altitude: float = 1000.0,
+        render_mode: Optional[str] = None,
+        seed: Optional[int] = None,
+    ):
+        """
+        Initialize soaring environment.
+
+        Args:
+            task_distance_km: Triangle leg distance (km)
+            thermal_density: Thermals per km²
+            wind_speed: Mean wind speed (m/s)
+            dt: Simulation timestep (seconds)
+            max_time: Maximum episode time (seconds)
+            min_altitude: Minimum safe altitude (meters)
+            start_altitude: Initial altitude (meters)
+            render_mode: Rendering mode
+            seed: Random seed
+        """
+        super().__init__()
+
+        self.task_distance_km = task_distance_km
+        self.thermal_density = thermal_density
+        self.wind_speed = wind_speed
+        self.dt = dt
+        self.max_time = max_time
+        self.min_altitude = min_altitude
+        self.start_altitude = start_altitude
+        self.render_mode = render_mode
+
+        # Initialize RNG
+        self._np_random = np.random.default_rng(seed)
+
+        # Observation space: 12D state
+        self.observation_space = spaces.Box(
+            low=np.array([
+                -200000, -200000, 0,  # x, y, alt
+                -100, -100, -50,  # vx, vy, vz
+                -1.1, -0.3,  # bank, pitch (radians)
+                -1.0, -0.5,  # roll_rate, pitch_rate
+                0, -np.pi,  # dist_to_wp, bearing_to_wp
+            ], dtype=np.float32),
+            high=np.array([
+                200000, 200000, 5000,  # x, y, alt
+                100, 100, 50,  # vx, vy, vz
+                1.1, 0.3,  # bank, pitch
+                1.0, 0.5,  # roll_rate, pitch_rate
+                200000, np.pi,  # dist_to_wp, bearing_to_wp
+            ], dtype=np.float32),
+            dtype=np.float32,
+        )
+
+        # Action space: 2D continuous [-1, 1]
+        self.action_space = spaces.Box(
+            low=np.array([-1.0, -1.0], dtype=np.float32),
+            high=np.array([1.0, 1.0], dtype=np.float32),
+            dtype=np.float32,
+        )
+
+        # Initialize components (will be reset in reset())
+        self.glider = GliderDynamics(dt=dt)
+        self.state: Optional[GliderState] = None
+        self.task: Optional[TriangleTask] = None
+        self.thermals: Optional[ThermalField] = None
+        self.wind: Optional[WindModel] = None
+
+        # Episode tracking
+        self.time = 0.0
+        self.episode_reward = 0.0
+        self.step_count = 0
+
+        # Metrics
+        self._prev_dist_to_wp = 0.0
+        self._total_climb = 0.0
+        self._time_in_thermal = 0.0
+
+    def reset(
+        self,
+        *,
+        seed: Optional[int] = None,
+        options: Optional[Dict[str, Any]] = None,
+    ) -> Tuple[np.ndarray, Dict[str, Any]]:
+        """
+        Reset environment for new episode.
+
+        Args:
+            seed: Random seed
+            options: Additional options (e.g., task_distance, thermal_density)
+
+        Returns:
+            Tuple of (observation, info)
+        """
+        super().reset(seed=seed)
+
+        if seed is not None:
+            self._np_random = np.random.default_rng(seed)
+
+        # Apply options
+        if options:
+            if 'task_distance_km' in options:
+                self.task_distance_km = options['task_distance_km']
+            if 'thermal_density' in options:
+                self.thermal_density = options['thermal_density']
+            if 'wind_speed' in options:
+                self.wind_speed = options['wind_speed']
+
+        # Create task
+        self.task = TriangleTask.create_triangle(
+            center_x=0.0,
+            center_y=0.0,
+            leg_distance_km=self.task_distance_km,
+            rotation=self._np_random.uniform(0, 2 * np.pi),
+        )
+
+        # Create thermal field
+        bounds = self.task.get_bounds(margin=10000)
+        self.thermals = ThermalField(
+            bounds=bounds,
+            density=self.thermal_density,
+            seed=int(self._np_random.integers(0, 2**31)),
+        )
+
+        # Create wind model
+        self.wind = WindModel(
+            mean_speed=self.wind_speed,
+            mean_direction=self._np_random.uniform(0, 2 * np.pi),
+            turbulence_intensity=0.1,
+            seed=int(self._np_random.integers(0, 2**31)),
+        )
+
+        # Initialize glider state at start waypoint
+        start_wp = self.task.waypoints[0]
+        initial_heading = self._np_random.uniform(0, 2 * np.pi)
+
+        self.state = GliderState(
+            x=start_wp.x + self._np_random.uniform(-500, 500),
+            y=start_wp.y + self._np_random.uniform(-500, 500),
+            alt=self.start_altitude,
+            vx=25.0 * np.sin(initial_heading),
+            vy=25.0 * np.cos(initial_heading),
+            vz=0.0,
+            bank=0.0,
+            pitch=0.0,
+            heading=initial_heading,
+        )
+
+        # Reset tracking
+        self.time = 0.0
+        self.episode_reward = 0.0
+        self.step_count = 0
+        self._total_climb = 0.0
+        self._time_in_thermal = 0.0
+
+        # Get initial distance to waypoint
+        nav_info = self.task.get_nav_info(self.state.x, self.state.y)
+        self._prev_dist_to_wp = nav_info['dist_to_wp']
+
+        obs = self._get_observation()
+        info = self._get_info()
+
+        return obs, info
+
+    def step(
+        self,
+        action: np.ndarray,
+    ) -> Tuple[np.ndarray, float, bool, bool, Dict[str, Any]]:
+        """
+        Execute one environment step.
+
+        Args:
+            action: [bank_cmd, pitch_cmd] in [-1, 1]
+
+        Returns:
+            Tuple of (observation, reward, terminated, truncated, info)
+        """
+        assert self.state is not None, "Must call reset() before step()"
+
+        # Clip action to valid range
+        action = np.clip(action, -1.0, 1.0)
+        bank_cmd, pitch_cmd = action
+
+        # Get wind at current position
+        wind_x, wind_y, wind_z = self.wind.get_wind(
+            self.state.x, self.state.y, self.state.alt,
+            airspeed=self.state.airspeed,
+            dt=self.dt,
+        )
+
+        # Get thermal lift at current position
+        thermal_lift = self.thermals.get_lift(
+            self.state.x, self.state.y, self.state.alt
+        )
+
+        # Track thermal time
+        if thermal_lift > 0.5:
+            self._time_in_thermal += self.dt
+
+        # Step glider dynamics
+        self.state = self.glider.step(
+            self.state,
+            bank_cmd=bank_cmd,
+            pitch_cmd=pitch_cmd,
+            wind_x=wind_x,
+            wind_y=wind_y,
+            thermal_lift=thermal_lift,
+        )
+
+        # Track climb
+        if self.state.vz > 0:
+            self._total_climb += self.state.vz * self.dt
+
+        # Update task state
+        wp_reached, task_finished, progress = self.task.update(
+            self.state.x, self.state.y, self.state.alt, self.time
+        )
+
+        # Update time
+        self.time += self.dt
+        self.step_count += 1
+
+        # Calculate reward
+        reward = self._compute_reward(
+            thermal_lift=thermal_lift,
+            wp_reached=wp_reached,
+            task_finished=task_finished,
+            progress=progress,
+        )
+        self.episode_reward += reward
+
+        # Check termination conditions
+        terminated = False
+        truncated = False
+
+        # Crashed (too low)
+        if self.state.alt < self.min_altitude:
+            terminated = True
+            reward -= 10.0  # Crash penalty
+
+        # Task completed
+        if task_finished:
+            terminated = True
+            reward += 50.0  # Completion bonus
+
+        # Time limit
+        if self.time >= self.max_time:
+            truncated = True
+
+        # Update previous distance for next step
+        nav_info = self.task.get_nav_info(self.state.x, self.state.y)
+        self._prev_dist_to_wp = nav_info['dist_to_wp']
+
+        obs = self._get_observation()
+        info = self._get_info()
+
+        return obs, reward, terminated, truncated, info
+
+    def _get_observation(self) -> np.ndarray:
+        """Get current observation."""
+        nav_info = self.task.get_nav_info(self.state.x, self.state.y)
+
+        obs = np.array([
+            self.state.x,
+            self.state.y,
+            self.state.alt,
+            self.state.vx,
+            self.state.vy,
+            self.state.vz,
+            self.state.bank,
+            self.state.pitch,
+            self.state.roll_rate,
+            self.state.pitch_rate,
+            nav_info['dist_to_wp'],
+            nav_info['bearing_to_wp'],
+        ], dtype=np.float32)
+
+        return obs
+
+    def _compute_reward(
+        self,
+        thermal_lift: float,
+        wp_reached: bool,
+        task_finished: bool,
+        progress: float,
+    ) -> float:
+        """
+        Compute shaped reward.
+
+        Components:
+        - Distance progress toward waypoint
+        - Thermal exploitation
+        - Speed efficiency
+        - Altitude safety margin
+        """
+        reward = 0.0
+
+        # 1. Distance progress (0.6 weight)
+        nav_info = self.task.get_nav_info(self.state.x, self.state.y)
+        dist_to_wp = nav_info['dist_to_wp']
+
+        if self.task.started and not self.task.finished:
+            # Reward for getting closer to waypoint
+            dist_delta = self._prev_dist_to_wp - dist_to_wp
+            reward += 0.6 * (dist_delta / 100.0)  # Scale by 100m
+
+        # Waypoint reached bonus
+        if wp_reached:
+            reward += 5.0
+
+        # 2. Thermal exploitation (0.2 weight)
+        if thermal_lift > 0.5:
+            # Reward for being in lift
+            climb_reward = min(thermal_lift / 2.0, 1.0)  # Cap at 2 m/s
+            reward += 0.2 * climb_reward
+
+            # Bonus for centered thermaling (banking while in lift)
+            if abs(self.state.bank) > 0.3:  # ~17 degrees
+                reward += 0.05
+
+        # 3. Efficiency (0.1 weight)
+        # Reward for flying at appropriate speed
+        groundspeed = self.state.groundspeed
+        if self.task.started:
+            # Higher speeds are better when not thermaling
+            if thermal_lift < 0.5:
+                speed_factor = min(groundspeed / 30.0, 1.5)  # Optimal around 30 m/s
+                reward += 0.1 * speed_factor * 0.1
+            else:
+                # Slow down in thermals
+                if groundspeed < 25.0:
+                    reward += 0.05
+
+        # 4. Safety - altitude margin (0.1 weight)
+        alt_margin = (self.state.alt - self.min_altitude) / 1000.0
+        if alt_margin < 0.5:
+            # Penalty for getting too low
+            reward -= 0.1 * (0.5 - alt_margin)
+        elif alt_margin > 1.0:
+            # Small bonus for good altitude
+            reward += 0.02
+
+        return reward
+
+    def _get_info(self) -> Dict[str, Any]:
+        """Get info dictionary."""
+        nav_info = self.task.get_nav_info(self.state.x, self.state.y)
+        thermal_stats = self.thermals.get_statistics()
+        wind_info = self.wind.get_info()
+
+        return {
+            'time': self.time,
+            'altitude': self.state.alt,
+            'groundspeed': self.state.groundspeed,
+            'airspeed': self.state.airspeed,
+            'climb_rate': self.state.vz,
+            'bank_angle': np.degrees(self.state.bank),
+            'heading': np.degrees(self.state.heading),
+            'position': (self.state.x, self.state.y),
+            'task_started': self.task.started,
+            'task_finished': self.task.finished,
+            'current_waypoint': nav_info.get('wp_name', 'Unknown'),
+            'dist_to_waypoint': nav_info['dist_to_wp'],
+            'remaining_distance': nav_info.get('remaining_distance', 0),
+            'total_climb': self._total_climb,
+            'time_in_thermal': self._time_in_thermal,
+            'episode_reward': self.episode_reward,
+            'n_thermals': thermal_stats.get('n_thermals', 0),
+            'wind_speed': wind_info['mean_speed'],
+            'wind_direction': wind_info['mean_direction_deg'],
+        }
+
+    def render(self):
+        """Render environment (placeholder)."""
+        if self.render_mode == "human":
+            info = self._get_info()
+            print(
+                f"T={info['time']:.0f}s | "
+                f"Alt={info['altitude']:.0f}m | "
+                f"GS={info['groundspeed']:.1f}m/s | "
+                f"Climb={info['climb_rate']:.1f}m/s | "
+                f"Bank={info['bank_angle']:.0f}° | "
+                f"WP={info['current_waypoint']} ({info['dist_to_waypoint']:.0f}m)"
+            )
+        return None
+
+    def close(self):
+        """Clean up resources."""
+        pass
+
+
+# Curriculum learning wrapper
+class CurriculumSoaringEnv(SoaringEnv):
+    """
+    Soaring environment with curriculum learning support.
+
+    Difficulty levels:
+    - Easy: High thermal density, short task, low wind
+    - Medium: Moderate conditions
+    - Hard: Sparse thermals, long task, strong wind
+    - Expert: Realistic challenging conditions
+    """
+
+    CURRICULUM_LEVELS = {
+        'easy': {
+            'task_distance_km': 30.0,
+            'thermal_density': 0.5,
+            'wind_speed': 2.0,
+        },
+        'medium': {
+            'task_distance_km': 50.0,
+            'thermal_density': 0.3,
+            'wind_speed': 5.0,
+        },
+        'hard': {
+            'task_distance_km': 100.0,
+            'thermal_density': 0.2,
+            'wind_speed': 10.0,
+        },
+        'expert': {
+            'task_distance_km': 150.0,
+            'thermal_density': 0.15,
+            'wind_speed': 15.0,
+        },
+    }
+
+    def __init__(self, level: str = 'easy', **kwargs):
+        """
+        Initialize curriculum environment.
+
+        Args:
+            level: Difficulty level ('easy', 'medium', 'hard', 'expert')
+            **kwargs: Additional environment arguments
+        """
+        level_config = self.CURRICULUM_LEVELS.get(level, self.CURRICULUM_LEVELS['easy'])
+        merged_kwargs = {**level_config, **kwargs}
+        super().__init__(**merged_kwargs)
+        self.level = level
+
+    def set_level(self, level: str):
+        """Change difficulty level."""
+        if level in self.CURRICULUM_LEVELS:
+            config = self.CURRICULUM_LEVELS[level]
+            self.task_distance_km = config['task_distance_km']
+            self.thermal_density = config['thermal_density']
+            self.wind_speed = config['wind_speed']
+            self.level = level
