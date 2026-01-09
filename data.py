@@ -16,6 +16,7 @@ import math
 import os
 import sqlite3
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
@@ -560,6 +561,75 @@ def fetch_flight_detail(session: requests.Session, flight_id: int) -> Optional[d
     return resp.json()
 
 
+def process_single_flight(flight_info: dict, check_florida: bool = True) -> Optional[dict]:
+    """
+    Fetch and process a single flight. Thread-safe.
+
+    Args:
+        flight_info: Dict with flight metadata (id, scoring_date, user, etc.)
+        check_florida: Whether to check if flight is in Florida bounding box
+
+    Returns:
+        Dict with processed flight data, or None if failed/not in Florida
+    """
+    fid = int(flight_info.get("id", 0))
+    user = flight_info.get("user", {})
+    pilot = user.get("name") if isinstance(user, dict) else None
+    date = str(flight_info.get("scoring_date") or flight_info.get("date", ""))
+
+    # Each thread gets its own session for thread safety
+    sess = requests.Session()
+
+    try:
+        parsed = fetch_flightdata(sess, fid)
+        if not parsed:
+            return {"fid": fid, "date": date, "pilot": pilot, "error": "Failed to fetch flight data"}
+
+        t, lat, lon, alt = parsed
+
+        # Check Florida bounding box
+        if check_florida:
+            in_fl = any(in_bbox(float(la), float(lo)) for la, lo in zip(lat, lon))
+            if not in_fl:
+                return {"fid": fid, "date": date, "pilot": pilot, "in_florida": False}
+
+        # Compute derived values
+        dt_s = np.diff(t, prepend=t[0])
+        dt_s[dt_s <= 0] = np.median(dt_s[dt_s > 0]) if np.any(dt_s > 0) else 1.0
+
+        # Heading calculation
+        hd = []
+        for i in range(len(lat)):
+            j = min(i + 1, len(lat) - 1)
+            y = math.radians(lat[j] - lat[i])
+            x = math.radians(lon[j] - lon[i]) * math.cos(math.radians(0.5 * (lat[j] + lat[i])))
+            hd.append(math.degrees(math.atan2(x, y)) % 360)
+        hd = unwrap_deg(np.array(hd))
+
+        climb = np.gradient(smooth(alt, 9), t, edge_order=1)
+        turn_rate = np.gradient(hd, t, edge_order=1)
+
+        # Detect thermals
+        thermals = detect_thermals(t, lat, lon, alt)
+
+        return {
+            "fid": fid,
+            "date": date,
+            "pilot": pilot,
+            "in_florida": True,
+            "t": t,
+            "lat": lat,
+            "lon": lon,
+            "alt": alt,
+            "climb": climb,
+            "turn_rate": turn_rate,
+            "thermals": thermals,
+        }
+
+    except Exception as e:
+        return {"fid": fid, "date": date, "pilot": pilot, "error": str(e)}
+
+
 # --- JSON Export for Visualization ---
 
 def export_flight_json(con: sqlite3.Connection, flight_id: int, output_dir: str = "viz_data"):
@@ -775,87 +845,101 @@ def download_and_process(max_flights: int = 200, since_days: int = 30,
             return
         print(f"Fetched {len(flights)} flights from WeGlide")
 
+    # Determine number of workers (limit to avoid overwhelming the API)
+    max_workers = min(8, len(flights))
+    check_florida = not airports  # Skip Florida check if filtering by airport
+
+    print(f"Processing {len(flights)} flights with {max_workers} parallel workers...")
+    start_time = time.time()
+
     florida_count = 0
     thermal_count = 0
+    processed = 0
 
-    for f in flights:
-        fid = int(f.get("id", 0))
-        user = f.get("user", {})
-        pilot = user.get("name") if isinstance(user, dict) else None
-        date = str(f.get("scoring_date") or f.get("date", ""))
-        flightdata_url = f"{WEGLIDE_API_URL}/v1/flightdata/{fid}"
-        now = time.strftime("%Y-%m-%d %H:%M:%S")
+    # Process flights in parallel
+    with ThreadPoolExecutor(max_workers=max_workers) as executor:
+        # Submit all tasks
+        future_to_flight = {
+            executor.submit(process_single_flight, f, check_florida): f
+            for f in flights
+        }
 
-        try:
-            parsed = fetch_flightdata(sess, fid)
-            if not parsed:
-                raise RuntimeError("Failed to fetch or parse flight data")
-            t, lat, lon, alt = parsed
-        except Exception as e:
+        # Process results as they complete
+        for future in as_completed(future_to_flight):
+            processed += 1
+            result = future.result()
+
+            if result is None:
+                continue
+
+            fid = result["fid"]
+            date = result.get("date", "")
+            pilot = result.get("pilot")
+            flightdata_url = f"{WEGLIDE_API_URL}/v1/flightdata/{fid}"
+            now = time.strftime("%Y-%m-%d %H:%M:%S")
+
+            # Handle errors
+            if "error" in result:
+                con.execute(
+                    """INSERT OR REPLACE INTO flights VALUES (?,?,?,?,?,?,?,?,?)""",
+                    (fid, date, pilot, "weglide", 0, flightdata_url, now, "error", result["error"])
+                )
+                continue
+
+            # Handle non-Florida flights
+            if not result.get("in_florida", False):
+                con.execute(
+                    """INSERT OR REPLACE INTO flights VALUES (?,?,?,?,?,?,?,?,?)""",
+                    (fid, date, pilot, "weglide", 0, flightdata_url, now, "success", None)
+                )
+                continue
+
+            # Store Florida flight
+            florida_count += 1
+            print(f"  [{processed}/{len(flights)}] Flight {fid} ({date}, {pilot})")
+
             con.execute(
                 """INSERT OR REPLACE INTO flights VALUES (?,?,?,?,?,?,?,?,?)""",
-                (fid, date, pilot, "weglide", 0, flightdata_url, now, "error", str(e))
+                (fid, date, pilot, "weglide", 1, flightdata_url, now, "success", None)
             )
-            continue
 
-        # For airport-filtered flights, mark as Florida; otherwise check bbox
-        if airports:
-            in_fl = 1  # Airport-filtered flights are assumed to be in Florida
-        else:
-            in_fl = int(any(in_bbox(float(la), float(lo)) for la, lo in zip(lat, lon)))
+            # Store fixes
+            t = result["t"]
+            lat = result["lat"]
+            lon = result["lon"]
+            alt = result["alt"]
+            climb = result["climb"]
+            turn_rate = result["turn_rate"]
 
-        con.execute(
-            """INSERT OR REPLACE INTO flights VALUES (?,?,?,?,?,?,?,?,?)""",
-            (fid, date, pilot, "weglide", in_fl, flightdata_url, now, "success", None)
-        )
+            if store_all_fixes:
+                store_fixes(con, fid, t, lat, lon, alt, climb, turn_rate)
 
-        if not in_fl:
-            continue
+            # Store thermals
+            thermals = result["thermals"]
+            con.execute("DELETE FROM thermals WHERE flight_id=?", (fid,))
 
-        florida_count += 1
-        print(f"  Processing Florida flight {fid} ({date}, {pilot})")
+            for k, th in enumerate(thermals):
+                con.execute(
+                    "INSERT OR REPLACE INTO thermals VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                    (fid, k, int(t[th.start_i]), int(t[th.end_i]), th.direction,
+                     th.center_lat, th.center_lon, th.radius_m, th.avg_climb, th.net_gain, th.turns)
+                )
+                store_thermal_points(con, fid, k, t, lat, lon, alt, th.start_i, th.end_i)
+                thermal_count += 1
 
-        # Compute derived values for storage
-        dt_s = np.diff(t, prepend=t[0])
-        dt_s[dt_s <= 0] = np.median(dt_s[dt_s > 0]) if np.any(dt_s > 0) else 1.0
+            # Commit every 10 flights for efficiency
+            if florida_count % 10 == 0:
+                con.commit()
 
-        # Heading
-        hd = []
-        for i in range(len(lat)):
-            j = min(i + 1, len(lat) - 1)
-            y = math.radians(lat[j] - lat[i])
-            x = math.radians(lon[j] - lon[i]) * math.cos(math.radians(0.5 * (lat[j] + lat[i])))
-            hd.append(math.degrees(math.atan2(x, y)) % 360)
-        hd = unwrap_deg(np.array(hd))
-
-        climb = np.gradient(smooth(alt, 9), t, edge_order=1)
-        turn_rate = np.gradient(hd, t, edge_order=1)
-
-        # Store fixes
-        if store_all_fixes:
-            store_fixes(con, fid, t, lat, lon, alt, climb, turn_rate)
-
-        # Detect thermals
-        thermals = detect_thermals(t, lat, lon, alt)
-        con.execute("DELETE FROM thermals WHERE flight_id=?", (fid,))
-
-        for k, th in enumerate(thermals):
-            con.execute(
-                "INSERT OR REPLACE INTO thermals VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-                (fid, k, int(t[th.start_i]), int(t[th.end_i]), th.direction,
-                 th.center_lat, th.center_lon, th.radius_m, th.avg_climb, th.net_gain, th.turns)
-            )
-            # Store thermal points
-            store_thermal_points(con, fid, k, t, lat, lon, alt, th.start_i, th.end_i)
-            thermal_count += 1
-
-        con.commit()
-        time.sleep(0.2)  # Rate limiting
-
+    # Final commit
+    con.commit()
     con.close()
-    print(f"\nDone. DB: {db_path}")
+
+    elapsed = time.time() - start_time
+    print(f"\nDone in {elapsed:.1f}s. DB: {db_path}")
     print(f"  Florida flights: {florida_count}")
     print(f"  Thermals detected: {thermal_count}")
+    print(f"  Throughput: {len(flights)/elapsed:.1f} flights/sec")
 
 
 def main():
