@@ -542,22 +542,14 @@ def export_flight_json(con: sqlite3.Connection, flight_id: int, output_dir: str 
         detail = fetch_flight_detail(sess, flight_id)
         if detail and detail.get("contest"):
             contests = detail["contest"]
-            # Find the best contest to display - prefer triangle, then free
+            # Find the best contest - use highest scoring valid contest
+            # This matches what WeGlide displays as the primary route
             best_contest = None
+            best_points = -1
             for c in contests:
-                name = c.get("name", "")
-                if name == "triangle" and c.get("valid"):
+                if c.get("valid") and c.get("points", 0) > best_points:
+                    best_points = c.get("points", 0)
                     best_contest = c
-                    break
-                elif name == "free" and c.get("valid") and not best_contest:
-                    best_contest = c
-
-            if not best_contest and contests:
-                # Fall back to first valid contest
-                for c in contests:
-                    if c.get("valid"):
-                        best_contest = c
-                        break
 
             if best_contest:
                 contest_info = {
