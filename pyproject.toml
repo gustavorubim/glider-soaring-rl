@@ -1,0 +1,25 @@
+[project]
+name = "soaring-dl"
+version = "0.1.0"
+description = "WeGlide Florida flight analysis: download, thermal detection, and visualization"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "requests>=2.28",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.1",
+]
+
+[project.scripts]
+soaring-dl = "data:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.1",
+]
