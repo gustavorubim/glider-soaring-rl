@@ -401,6 +401,74 @@ WEGLIDE_HEADERS = {
 }
 
 
+# Florida airports of interest
+FLORIDA_AIRPORTS = {
+    "seminole": 178587,  # Seminole Lake Gliderport
+    "zephyrhills": 183052,  # Zephyrhills
+}
+
+
+def search_airport(session: requests.Session, name: str) -> Optional[dict]:
+    """Search for an airport by name."""
+    url = f"{WEGLIDE_API_URL}/v1/search"
+    resp = session.post(
+        url,
+        json={"search_items": [{"key": "name", "value": name}], "documents": ["airport"]},
+        headers=WEGLIDE_HEADERS,
+        timeout=30
+    )
+    if resp.status_code == 200:
+        results = resp.json()
+        if results:
+            return results[0]
+    return None
+
+
+def fetch_flights_by_airport(session: requests.Session, airport_id: int, limit: int = 500) -> list:
+    """
+    Fetch flights from a specific airport via the ranking endpoint.
+
+    The ranking endpoint returns users ranked by their best flights from the airport.
+    We extract all flight IDs and return basic flight info.
+
+    Args:
+        session: requests Session
+        airport_id: WeGlide airport ID
+        limit: Maximum number of users to query (each has up to 5 flights)
+
+    Returns:
+        List of flight dicts with id, scoring_date, and points
+    """
+    url = f"{WEGLIDE_API_URL}/v1/ranking"
+    resp = session.post(
+        url,
+        json={"airport": str(airport_id), "limit": limit},
+        headers=WEGLIDE_HEADERS,
+        timeout=60
+    )
+    resp.raise_for_status()
+
+    data = resp.json()
+    flights = []
+    seen_ids = set()
+
+    for entry in data:
+        user = entry.get("user", {})
+        for f in entry.get("flight", []):
+            fid = f.get("id")
+            if fid and fid not in seen_ids:
+                seen_ids.add(fid)
+                flights.append({
+                    "id": fid,
+                    "scoring_date": f.get("scoring_date"),
+                    "points": f.get("points"),
+                    "user": {"name": user.get("name")},
+                    "takeoff_airport": {"id": airport_id}
+                })
+
+    return flights
+
+
 def fetch_flights_from_weglide(session: requests.Session, limit: int = 200) -> list:
     """Fetch flight list from WeGlide API using direct HTTP with pagination."""
     url = f"{WEGLIDE_API_URL}/v1/flight"
@@ -641,7 +709,8 @@ def export_thermal_summary(con: sqlite3.Connection, output_path: str = "viz_data
 # --- Main Pipeline ---
 
 def download_and_process(max_flights: int = 200, since_days: int = 30,
-                         db_path: str = "fl_weglide.sqlite", store_all_fixes: bool = True):
+                         db_path: str = "fl_weglide.sqlite", store_all_fixes: bool = True,
+                         airports: Optional[list] = None):
     """
     Main pipeline: fetch flights, download IGC, detect thermals, store in DB.
 
@@ -650,21 +719,62 @@ def download_and_process(max_flights: int = 200, since_days: int = 30,
         since_days: Look back this many days (for filtering)
         db_path: SQLite database path
         store_all_fixes: Whether to store all GPS fixes (increases DB size)
+        airports: List of airport names/IDs to filter by (e.g., ["seminole", "zephyrhills"])
     """
     con = db_init(db_path)
     sess = requests.Session()
 
-    # Fetch flights from WeGlide API
-    print(f"Fetching flights from WeGlide...")
-    try:
-        flights = fetch_flights_from_weglide(sess, limit=max_flights)
-    except requests.exceptions.HTTPError as e:
-        print(f"Error fetching flights: {e}")
-        print("Note: WeGlide API may require authentication or have geo-restrictions.")
-        con.close()
-        return
+    flights = []
 
-    print(f"Fetched {len(flights)} flights from WeGlide")
+    # Fetch flights - either by airport or globally
+    if airports:
+        print(f"Fetching flights from airports: {', '.join(airports)}")
+        for airport in airports:
+            # Resolve airport name to ID
+            if airport.lower() in FLORIDA_AIRPORTS:
+                airport_id = FLORIDA_AIRPORTS[airport.lower()]
+                airport_name = airport.lower().title()
+            elif airport.isdigit():
+                airport_id = int(airport)
+                airport_name = f"ID {airport_id}"
+            else:
+                # Search for airport
+                result = search_airport(sess, airport)
+                if result:
+                    airport_id = result["id"]
+                    airport_name = result["name"]
+                else:
+                    print(f"  Warning: Airport '{airport}' not found, skipping")
+                    continue
+
+            print(f"  Fetching from {airport_name} (ID: {airport_id})...")
+            try:
+                airport_flights = fetch_flights_by_airport(sess, airport_id, limit=max_flights)
+                print(f"    Found {len(airport_flights)} flights")
+                flights.extend(airport_flights)
+            except Exception as e:
+                print(f"    Error: {e}")
+
+        # Deduplicate by flight ID
+        seen = set()
+        unique_flights = []
+        for f in flights:
+            if f["id"] not in seen:
+                seen.add(f["id"])
+                unique_flights.append(f)
+        flights = unique_flights
+        print(f"Total unique flights: {len(flights)}")
+    else:
+        print(f"Fetching flights from WeGlide (global)...")
+        try:
+            flights = fetch_flights_from_weglide(sess, limit=max_flights)
+        except requests.exceptions.HTTPError as e:
+            print(f"Error fetching flights: {e}")
+            print("Note: WeGlide API may require authentication or have geo-restrictions.")
+            con.close()
+            return
+        print(f"Fetched {len(flights)} flights from WeGlide")
+
     florida_count = 0
     thermal_count = 0
 
@@ -688,8 +798,11 @@ def download_and_process(max_flights: int = 200, since_days: int = 30,
             )
             continue
 
-        # Check if any point is in Florida
-        in_fl = int(any(in_bbox(float(la), float(lo)) for la, lo in zip(lat, lon)))
+        # For airport-filtered flights, mark as Florida; otherwise check bbox
+        if airports:
+            in_fl = 1  # Airport-filtered flights are assumed to be in Florida
+        else:
+            in_fl = int(any(in_bbox(float(la), float(lo)) for la, lo in zip(lat, lon)))
 
         con.execute(
             """INSERT OR REPLACE INTO flights VALUES (?,?,?,?,?,?,?,?,?)""",
@@ -755,6 +868,8 @@ def main():
     dl_parser.add_argument("--max-flights", type=int, default=200, help="Max flights to fetch")
     dl_parser.add_argument("--db", default="fl_weglide.sqlite", help="Database path")
     dl_parser.add_argument("--no-fixes", action="store_true", help="Don't store all GPS fixes")
+    dl_parser.add_argument("--airports", nargs="+", metavar="NAME",
+                          help="Filter by airports (e.g., seminole zephyrhills)")
 
     # Export command
     exp_parser = subparsers.add_parser("export", help="Export data to JSON")
@@ -770,7 +885,8 @@ def main():
         download_and_process(
             max_flights=args.max_flights,
             db_path=args.db,
-            store_all_fixes=not args.no_fixes
+            store_all_fixes=not args.no_fixes,
+            airports=args.airports
         )
     elif args.command == "export":
         con = sqlite3.connect(args.db)
