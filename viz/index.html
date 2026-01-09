@@ -169,21 +169,27 @@
                 <label><input type="checkbox" id="show-track" checked> Show full track</label>
                 <label><input type="checkbox" id="show-thermals" checked> Highlight thermals</label>
                 <label><input type="checkbox" id="show-circles" checked> Show thermal circles</label>
-                <label><input type="checkbox" id="show-centers" checked> Show thermal centers</label>
+                <label><input type="checkbox" id="show-task" checked> Show scored route</label>
 
                 <label>Time scrubber</label>
                 <input type="range" id="time-slider" min="0" max="100" value="100">
-
-                <label>Altitude scale</label>
-                <input type="range" id="alt-scale" min="1" max="10" value="3">
             </div>
 
             <div class="legend">
                 <h2>Legend</h2>
                 <div class="legend-item"><div class="legend-color" style="background: #4fc3f7;"></div> Flight track</div>
                 <div class="legend-item"><div class="legend-color" style="background: #ff9800;"></div> Thermal segment</div>
-                <div class="legend-item"><div class="legend-color" style="background: #4caf50;"></div> Climb (green)</div>
-                <div class="legend-item"><div class="legend-color" style="background: #f44336;"></div> Sink (red)</div>
+                <div class="legend-item"><div class="legend-color" style="background: #4caf50;"></div> Thermal circle</div>
+                <div class="legend-item"><div class="legend-color" style="background: #e91e63;"></div> Scored route</div>
+            </div>
+
+            <div class="legend" style="margin-top: 8px;">
+                <h2>Map Controls</h2>
+                <div style="font-size: 11px; color: #888;">
+                    Scroll: Zoom in/out<br>
+                    Drag: Pan view<br>
+                    Double-click: Reset view
+                </div>
             </div>
 
             <div id="status">Ready. Load a flight JSON file to begin.</div>

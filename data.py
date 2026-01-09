@@ -477,6 +477,17 @@ def fetch_flightdata(session: requests.Session, flight_id: int) -> Optional[tupl
     return t, lat, lon, alt
 
 
+def fetch_flight_detail(session: requests.Session, flight_id: int) -> Optional[dict]:
+    """Fetch flight detail including task waypoints."""
+    url = f"{WEGLIDE_API_URL}/v1/flightdetail/{flight_id}"
+    resp = session.get(url, headers=WEGLIDE_HEADERS, timeout=30)
+
+    if resp.status_code != 200:
+        return None
+
+    return resp.json()
+
+
 # --- JSON Export for Visualization ---
 
 def export_flight_json(con: sqlite3.Connection, flight_id: int, output_dir: str = "viz_data"):
@@ -522,8 +533,77 @@ def export_flight_json(con: sqlite3.Connection, flight_id: int, output_dir: str 
             "avg_climb": r[7], "net_gain": r[8], "turns": r[9]
         })
 
+    # Fetch scored contest geometry from WeGlide API
+    # This is the actual optimized route shown on WeGlide, not declared waypoints
+    scored_route = []
+    contest_info = {}
+    try:
+        sess = requests.Session()
+        detail = fetch_flight_detail(sess, flight_id)
+        if detail and detail.get("contest"):
+            contests = detail["contest"]
+            # Find the best contest to display - prefer triangle, then free
+            best_contest = None
+            for c in contests:
+                name = c.get("name", "")
+                if name == "triangle" and c.get("valid"):
+                    best_contest = c
+                    break
+                elif name == "free" and c.get("valid") and not best_contest:
+                    best_contest = c
+
+            if not best_contest and contests:
+                # Fall back to first valid contest
+                for c in contests:
+                    if c.get("valid"):
+                        best_contest = c
+                        break
+
+            if best_contest:
+                contest_info = {
+                    "name": best_contest.get("name"),
+                    "distance": best_contest.get("distance"),
+                    "speed": best_contest.get("speed"),
+                    "points": best_contest.get("points"),
+                }
+                score = best_contest.get("score", {})
+                geom = score.get("geom", {})
+                features = geom.get("features", [])
+
+                # Extract turnpoints from the LineString segments
+                turnpoints = []
+                for feat in features:
+                    line_geom = feat.get("geometry", {})
+                    if line_geom.get("type") == "LineString":
+                        coords = line_geom.get("coordinates", [])
+                        if coords:
+                            # Add start point of each segment
+                            start = coords[0]
+                            turnpoints.append({"lon": start[0], "lat": start[1]})
+                            # Add end point of last segment
+                            if feat == features[-1] and len(coords) > 1:
+                                end = coords[-1]
+                                turnpoints.append({"lon": end[0], "lat": end[1]})
+
+                # Remove duplicates while preserving order
+                seen = set()
+                for tp in turnpoints:
+                    key = (round(tp["lon"], 5), round(tp["lat"], 5))
+                    if key not in seen:
+                        seen.add(key)
+                        scored_route.append(tp)
+
+    except Exception:
+        pass  # Contest data is optional
+
     # Write combined JSON
-    data = {"flight": flight_info, "fixes": fixes, "thermals": thermals}
+    data = {
+        "flight": flight_info,
+        "fixes": fixes,
+        "thermals": thermals,
+        "task": scored_route,
+        "contest": contest_info if contest_info else None
+    }
     json_path = output_path / f"flight_{flight_id}.json"
     with open(json_path, "w") as f:
         json.dump(data, f, indent=2)

@@ -10,14 +10,31 @@ let profileCtx;
 let selectedThermal = null;
 let currentTimeIndex = null;
 
+// Map interaction state
+let mapState = {
+    zoom: 1,
+    panX: 0,
+    panY: 0,
+    isDragging: false,
+    lastMouseX: 0,
+    lastMouseY: 0,
+    baseRange: 10000,
+    centerX: 0,
+    centerY: 0
+};
+
 // Colors
 const COLORS = {
     track: 0x4fc3f7,
     thermal: 0xff9800,
     circle: 0x4caf50,
+    circleOutline: 0x2e7d32,
     center: 0xff5722,
+    radiusLine: 0xffeb3b,
     glider: 0xffffff,
     grid: 0x333344,
+    task: 0xe91e63,
+    taskFill: 0xe91e63,
     climb: '#4caf50',
     sink: '#f44336',
     neutral: '#4fc3f7'
@@ -58,10 +75,93 @@ function initMapView() {
     mapRenderer.setSize(width, height);
     mapRenderer.setPixelRatio(window.devicePixelRatio);
 
-    // Add grid
-    const gridHelper = new THREE.GridHelper(20000, 40, COLORS.grid, COLORS.grid);
-    gridHelper.rotation.x = Math.PI / 2;
-    mapScene.add(gridHelper);
+    // Setup map interaction handlers
+    setupMapInteraction();
+}
+
+// Setup mouse interaction for zoom/pan
+function setupMapInteraction() {
+    const canvas = document.getElementById('map-canvas');
+
+    // Mouse wheel zoom
+    canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const zoomFactor = e.deltaY > 0 ? 1.1 : 0.9;
+        mapState.zoom *= zoomFactor;
+        mapState.zoom = Math.max(0.1, Math.min(10, mapState.zoom));
+        updateMapCamera();
+        renderTrack();
+    }, { passive: false });
+
+    // Mouse drag pan
+    canvas.addEventListener('mousedown', (e) => {
+        if (e.button === 0) {
+            mapState.isDragging = true;
+            mapState.lastMouseX = e.clientX;
+            mapState.lastMouseY = e.clientY;
+            canvas.style.cursor = 'grabbing';
+        }
+    });
+
+    canvas.addEventListener('mousemove', (e) => {
+        if (mapState.isDragging) {
+            const dx = e.clientX - mapState.lastMouseX;
+            const dy = e.clientY - mapState.lastMouseY;
+
+            // Convert pixel movement to world coordinates
+            const container = document.getElementById('map-view');
+            const scale = (mapState.baseRange * mapState.zoom) / container.clientWidth;
+
+            mapState.panX -= dx * scale;
+            mapState.panY += dy * scale;
+
+            mapState.lastMouseX = e.clientX;
+            mapState.lastMouseY = e.clientY;
+
+            updateMapCamera();
+            renderTrack();
+        }
+    });
+
+    canvas.addEventListener('mouseup', () => {
+        mapState.isDragging = false;
+        canvas.style.cursor = 'grab';
+    });
+
+    canvas.addEventListener('mouseleave', () => {
+        mapState.isDragging = false;
+        canvas.style.cursor = 'grab';
+    });
+
+    // Set initial cursor
+    canvas.style.cursor = 'grab';
+
+    // Double-click to reset view
+    canvas.addEventListener('dblclick', () => {
+        mapState.zoom = 1;
+        mapState.panX = 0;
+        mapState.panY = 0;
+        updateMapCamera();
+        renderTrack();
+    });
+}
+
+// Update camera based on pan/zoom state
+function updateMapCamera() {
+    const container = document.getElementById('map-view');
+    const aspect = container.clientWidth / container.clientHeight;
+    const range = mapState.baseRange * mapState.zoom;
+
+    mapCamera.left = -range * aspect / 2;
+    mapCamera.right = range * aspect / 2;
+    mapCamera.top = range / 2;
+    mapCamera.bottom = -range / 2;
+
+    const camX = mapState.centerX + mapState.panX;
+    const camY = mapState.centerY + mapState.panY;
+    mapCamera.position.set(camX, camY, 1000);
+    mapCamera.lookAt(camX, camY, 0);
+    mapCamera.updateProjectionMatrix();
 }
 
 // Initialize 2D canvas for profile view
@@ -94,6 +194,145 @@ function clearMapScene() {
     });
 }
 
+// Create a circle with center point and radius line
+function createThermalCircle(centerX, centerY, radius, isSelected, idx) {
+    const group = new THREE.Group();
+
+    // Circle outline (ring)
+    const segments = 64;
+    const circlePoints = [];
+    for (let i = 0; i <= segments; i++) {
+        const theta = (i / segments) * Math.PI * 2;
+        circlePoints.push(new THREE.Vector3(
+            centerX + radius * Math.cos(theta),
+            centerY + radius * Math.sin(theta),
+            0
+        ));
+    }
+    const circleGeom = new THREE.BufferGeometry().setFromPoints(circlePoints);
+    const circleMat = new THREE.LineBasicMaterial({
+        color: isSelected ? 0xffffff : COLORS.circle,
+        linewidth: 2
+    });
+    const circleLine = new THREE.Line(circleGeom, circleMat);
+    group.add(circleLine);
+
+    // Semi-transparent fill
+    const fillGeom = new THREE.CircleGeometry(radius, segments);
+    const fillMat = new THREE.MeshBasicMaterial({
+        color: isSelected ? 0xffffff : COLORS.circle,
+        transparent: true,
+        opacity: 0.15,
+        side: THREE.DoubleSide
+    });
+    const fillMesh = new THREE.Mesh(fillGeom, fillMat);
+    fillMesh.position.set(centerX, centerY, -0.5);
+    group.add(fillMesh);
+
+    // Center point (larger, distinct)
+    const centerGeom = new THREE.CircleGeometry(Math.max(30, radius * 0.1), 16);
+    const centerMat = new THREE.MeshBasicMaterial({
+        color: isSelected ? 0xffffff : COLORS.center
+    });
+    const centerMesh = new THREE.Mesh(centerGeom, centerMat);
+    centerMesh.position.set(centerX, centerY, 1);
+    group.add(centerMesh);
+
+    // Radius line from center to edge
+    const radiusPoints = [
+        new THREE.Vector3(centerX, centerY, 0.5),
+        new THREE.Vector3(centerX + radius, centerY, 0.5)
+    ];
+    const radiusGeom = new THREE.BufferGeometry().setFromPoints(radiusPoints);
+    const radiusMat = new THREE.LineDashedMaterial({
+        color: isSelected ? 0xffffff : COLORS.radiusLine,
+        dashSize: 20,
+        gapSize: 10
+    });
+    const radiusLine = new THREE.Line(radiusGeom, radiusMat);
+    radiusLine.computeLineDistances();
+    group.add(radiusLine);
+
+    // Radius label (as a small marker at the end)
+    const endMarkerGeom = new THREE.CircleGeometry(15, 8);
+    const endMarkerMat = new THREE.MeshBasicMaterial({
+        color: isSelected ? 0xffffff : COLORS.radiusLine
+    });
+    const endMarker = new THREE.Mesh(endMarkerGeom, endMarkerMat);
+    endMarker.position.set(centerX + radius, centerY, 0.5);
+    group.add(endMarker);
+
+    return group;
+}
+
+// Draw task triangle/polygon
+function drawTaskPolygon(taskWaypoints, origin) {
+    if (!taskWaypoints || taskWaypoints.length < 2) return null;
+
+    const group = new THREE.Group();
+
+    // Convert waypoints to local coordinates
+    const points = taskWaypoints.map(wp => {
+        const local = latLonToLocal(wp.lat, wp.lon, origin);
+        return new THREE.Vector3(local.x, local.y, 0);
+    });
+
+    // Close the polygon if it has 3+ points
+    if (points.length >= 3) {
+        points.push(points[0].clone());
+    }
+
+    // Draw polygon outline
+    const lineGeom = new THREE.BufferGeometry().setFromPoints(points);
+    const lineMat = new THREE.LineBasicMaterial({
+        color: COLORS.task,
+        linewidth: 3
+    });
+    const line = new THREE.Line(lineGeom, lineMat);
+    line.position.z = 0.2;
+    group.add(line);
+
+    // Draw waypoint markers and labels
+    taskWaypoints.forEach((wp, idx) => {
+        const local = latLonToLocal(wp.lat, wp.lon, origin);
+
+        // Waypoint marker (triangle or circle)
+        const markerSize = 80;
+        let markerGeom;
+        if (idx === 0) {
+            // Start - use triangle pointing up
+            markerGeom = new THREE.CircleGeometry(markerSize, 3);
+        } else if (idx === taskWaypoints.length - 1) {
+            // Finish - use square (approximated with circle)
+            markerGeom = new THREE.CircleGeometry(markerSize, 4);
+        } else {
+            // Turnpoint - use circle
+            markerGeom = new THREE.CircleGeometry(markerSize, 16);
+        }
+
+        const markerMat = new THREE.MeshBasicMaterial({
+            color: COLORS.task,
+            transparent: true,
+            opacity: 0.8
+        });
+        const marker = new THREE.Mesh(markerGeom, markerMat);
+        marker.position.set(local.x, local.y, 0.3);
+        group.add(marker);
+
+        // Outer ring for visibility
+        const ringGeom = new THREE.RingGeometry(markerSize * 1.2, markerSize * 1.4, 16);
+        const ringMat = new THREE.MeshBasicMaterial({
+            color: COLORS.task,
+            side: THREE.DoubleSide
+        });
+        const ring = new THREE.Mesh(ringGeom, ringMat);
+        ring.position.set(local.x, local.y, 0.3);
+        group.add(ring);
+    });
+
+    return group;
+}
+
 // Render flight track
 function renderTrack() {
     if (!flightData || !flightData.fixes || flightData.fixes.length === 0) return;
@@ -102,6 +341,7 @@ function renderTrack() {
 
     const fixes = flightData.fixes;
     const thermals = flightData.thermals || [];
+    const taskWaypoints = flightData.task || [];
 
     // Compute origin (first fix)
     const origin = { lat: fixes[0].lat, lon: fixes[0].lon };
@@ -112,30 +352,42 @@ function renderTrack() {
         return new THREE.Vector3(local.x, local.y, 0);
     });
 
-    // Compute bounds for camera
-    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-    points.forEach(p => {
-        minX = Math.min(minX, p.x);
-        maxX = Math.max(maxX, p.x);
-        minY = Math.min(minY, p.y);
-        maxY = Math.max(maxY, p.y);
-    });
-    const centerX = (minX + maxX) / 2;
-    const centerY = (minY + maxY) / 2;
-    const rangeX = maxX - minX;
-    const rangeY = maxY - minY;
-    const range = Math.max(rangeX, rangeY) * 1.2;
+    // Compute bounds for camera (only on first load)
+    if (mapState.baseRange === 10000 || mapState.panX === 0 && mapState.panY === 0 && mapState.zoom === 1) {
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        points.forEach(p => {
+            minX = Math.min(minX, p.x);
+            maxX = Math.max(maxX, p.x);
+            minY = Math.min(minY, p.y);
+            maxY = Math.max(maxY, p.y);
+        });
+        mapState.centerX = (minX + maxX) / 2;
+        mapState.centerY = (minY + maxY) / 2;
+        const rangeX = maxX - minX;
+        const rangeY = maxY - minY;
+        mapState.baseRange = Math.max(rangeX, rangeY) * 1.2;
+        mapState.panX = 0;
+        mapState.panY = 0;
+        mapState.zoom = 1;
+    }
 
-    // Update camera
-    const container = document.getElementById('map-view');
-    const aspect = container.clientWidth / container.clientHeight;
-    mapCamera.left = -range * aspect / 2;
-    mapCamera.right = range * aspect / 2;
-    mapCamera.top = range / 2;
-    mapCamera.bottom = -range / 2;
-    mapCamera.position.set(centerX, centerY, 1000);
-    mapCamera.lookAt(centerX, centerY, 0);
-    mapCamera.updateProjectionMatrix();
+    updateMapCamera();
+
+    // Add grid
+    const gridSize = mapState.baseRange * 2;
+    const gridDivisions = 20;
+    const gridHelper = new THREE.GridHelper(gridSize, gridDivisions, COLORS.grid, COLORS.grid);
+    gridHelper.rotation.x = Math.PI / 2;
+    gridHelper.position.set(mapState.centerX, mapState.centerY, -1);
+    mapScene.add(gridHelper);
+
+    // Draw task polygon first (underneath everything)
+    if (document.getElementById('show-task') && document.getElementById('show-task').checked) {
+        const taskGroup = drawTaskPolygon(taskWaypoints, origin);
+        if (taskGroup) {
+            mapScene.add(taskGroup);
+        }
+    }
 
     // Draw full track if enabled
     if (document.getElementById('show-track').checked) {
@@ -159,51 +411,45 @@ function renderTrack() {
                         linewidth: 2
                     });
                     const thermalLine = new THREE.Line(thermalGeom, thermalMat);
+                    thermalLine.position.z = 0.1;
                     mapScene.add(thermalLine);
                 }
             }
         });
     }
 
-    // Draw thermal circles
+    // Draw thermal circles with center and radius
     if (document.getElementById('show-circles').checked) {
         thermals.forEach((th, idx) => {
             const circleLocal = latLonToLocal(th.center_lat, th.center_lon, origin);
-            const circleGeom = new THREE.RingGeometry(th.radius_m * 0.95, th.radius_m * 1.05, 64);
-            const circleMat = new THREE.MeshBasicMaterial({
-                color: selectedThermal === idx ? 0xffffff : COLORS.circle,
-                side: THREE.DoubleSide,
-                transparent: true,
-                opacity: 0.5
-            });
-            const circleMesh = new THREE.Mesh(circleGeom, circleMat);
-            circleMesh.position.set(circleLocal.x, circleLocal.y, 0);
-            mapScene.add(circleMesh);
-        });
-    }
-
-    // Draw thermal centers
-    if (document.getElementById('show-centers').checked) {
-        thermals.forEach((th, idx) => {
-            const centerLocal = latLonToLocal(th.center_lat, th.center_lon, origin);
-            const centerGeom = new THREE.CircleGeometry(50, 16);
-            const centerMat = new THREE.MeshBasicMaterial({
-                color: selectedThermal === idx ? 0xffffff : COLORS.center
-            });
-            const centerMesh = new THREE.Mesh(centerGeom, centerMat);
-            centerMesh.position.set(centerLocal.x, centerLocal.y, 1);
-            mapScene.add(centerMesh);
+            const thermalCircle = createThermalCircle(
+                circleLocal.x, circleLocal.y, th.radius_m,
+                selectedThermal === idx, idx
+            );
+            mapScene.add(thermalCircle);
         });
     }
 
     // Draw glider position if time slider is used
     if (currentTimeIndex !== null && currentTimeIndex < points.length) {
-        const gliderGeom = new THREE.CircleGeometry(80, 16);
+        const gliderSize = Math.max(50, mapState.baseRange * 0.01);
+        const gliderGeom = new THREE.CircleGeometry(gliderSize, 16);
         const gliderMat = new THREE.MeshBasicMaterial({ color: COLORS.glider });
         const gliderMesh = new THREE.Mesh(gliderGeom, gliderMat);
         gliderMesh.position.copy(points[currentTimeIndex]);
         gliderMesh.position.z = 2;
         mapScene.add(gliderMesh);
+
+        // Glider trail (last 50 points)
+        const trailStart = Math.max(0, currentTimeIndex - 50);
+        const trailPoints = points.slice(trailStart, currentTimeIndex + 1);
+        if (trailPoints.length > 1) {
+            const trailGeom = new THREE.BufferGeometry().setFromPoints(trailPoints);
+            const trailMat = new THREE.LineBasicMaterial({ color: 0xffffff, linewidth: 2 });
+            const trailLine = new THREE.Line(trailGeom, trailMat);
+            trailLine.position.z = 1.5;
+            mapScene.add(trailLine);
+        }
     }
 
     mapRenderer.render(mapScene, mapCamera);
@@ -335,12 +581,26 @@ function updateFlightInfo() {
     const f = flightData.flight;
     const fixes = flightData.fixes || [];
     const thermals = flightData.thermals || [];
+    const taskWaypoints = flightData.task || [];
+    const contest = flightData.contest || null;
 
     document.getElementById('flight-info').style.display = 'block';
     document.getElementById('thermals-section').style.display = 'block';
 
     const duration = fixes.length > 0 ? fixes[fixes.length - 1].t : 0;
     const maxAlt = fixes.length > 0 ? Math.max(...fixes.map(f => f.alt_m)) : 0;
+
+    let contestInfo = '';
+    if (contest) {
+        contestInfo = `
+            <div style="margin-top: 8px; padding: 8px; background: #1a2744; border-radius: 4px;">
+                <div><strong>${contest.name.toUpperCase()}</strong></div>
+                <div><span>Distance:</span> ${contest.distance.toFixed(1)} km</div>
+                <div><span>Speed:</span> ${contest.speed.toFixed(1)} km/h</div>
+                <div><span>Points:</span> ${contest.points.toFixed(1)}</div>
+            </div>
+        `;
+    }
 
     document.getElementById('flight-details').innerHTML = `
         <div><span>Date:</span> ${f.date || 'Unknown'}</div>
@@ -349,6 +609,7 @@ function updateFlightInfo() {
         <div><span>Max altitude:</span> ${Math.round(maxAlt)} m</div>
         <div><span>Fixes:</span> ${fixes.length}</div>
         <div><span>Thermals:</span> ${thermals.length}</div>
+        ${contestInfo}
     `;
 
     // Thermal list
@@ -387,6 +648,13 @@ function loadFlightJSON(jsonData) {
         flightData = JSON.parse(jsonData);
         selectedThermal = null;
         currentTimeIndex = null;
+
+        // Reset map state for new flight
+        mapState.baseRange = 10000;
+        mapState.panX = 0;
+        mapState.panY = 0;
+        mapState.zoom = 1;
+
         document.getElementById('time-slider').value = 100;
         updateFlightInfo();
         renderTrack();
@@ -409,10 +677,13 @@ function setupEventHandlers() {
     });
 
     // Checkboxes
-    ['show-track', 'show-thermals', 'show-circles', 'show-centers'].forEach(id => {
-        document.getElementById(id).addEventListener('change', () => {
-            renderTrack();
-        });
+    ['show-track', 'show-thermals', 'show-circles', 'show-task'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.addEventListener('change', () => {
+                renderTrack();
+            });
+        }
     });
 
     // Time slider
@@ -428,16 +699,12 @@ function setupEventHandlers() {
         renderProfile();
     });
 
-    // Altitude scale (for future 3D view)
-    document.getElementById('alt-scale').addEventListener('input', () => {
-        renderTrack();
-    });
-
     // Window resize
     window.addEventListener('resize', () => {
         const mapContainer = document.getElementById('map-view');
         mapRenderer.setSize(mapContainer.clientWidth, mapContainer.clientHeight);
         initProfileView();
+        updateMapCamera();
         renderTrack();
         renderProfile();
     });
