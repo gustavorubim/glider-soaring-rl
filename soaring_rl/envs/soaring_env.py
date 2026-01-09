@@ -283,12 +283,12 @@ class SoaringEnv(gym.Env):
         # Crashed (too low)
         if self.state.alt < self.min_altitude:
             terminated = True
-            reward -= 10.0  # Crash penalty
+            reward -= 50.0  # Crash penalty
 
         # Task completed
         if task_finished:
             terminated = True
-            reward += 50.0  # Completion bonus
+            reward += 200.0  # Completion bonus
 
         # Time limit
         if self.time >= self.max_time:
@@ -340,20 +340,28 @@ class SoaringEnv(gym.Env):
         """
         reward = 0.0
 
-        # 1. Distance progress (0.6 weight)
+        # 1. Distance progress (primary shaping)
         nav_info = self.task.get_nav_info(self.state.x, self.state.y)
         dist_to_wp = nav_info['dist_to_wp']
 
         if self.task.started and not self.task.finished:
             # Reward for getting closer to waypoint
             dist_delta = self._prev_dist_to_wp - dist_to_wp
-            reward += 0.6 * (dist_delta / 100.0)  # Scale by 100m
+            progress_reward = np.clip(dist_delta / 50.0, -2.0, 2.0)
+            reward += 1.0 * progress_reward
+
+            # Penalize moving away from the waypoint
+            if dist_delta < -5.0:
+                reward -= 0.1
+
+            # Small time penalty to discourage loitering
+            reward -= 0.002
 
         # Waypoint reached bonus
         if wp_reached:
-            reward += 5.0
+            reward += 20.0
 
-        # 2. Thermal exploitation (0.2 weight)
+        # 2. Thermal exploitation
         if thermal_lift > 0.5:
             # Reward for being in lift
             climb_reward = min(thermal_lift / 2.0, 1.0)  # Cap at 2 m/s
@@ -363,7 +371,7 @@ class SoaringEnv(gym.Env):
             if abs(self.state.bank) > 0.3:  # ~17 degrees
                 reward += 0.05
 
-        # 3. Efficiency (0.1 weight)
+        # 3. Efficiency and loitering penalty
         # Reward for flying at appropriate speed
         groundspeed = self.state.groundspeed
         if self.task.started:
@@ -371,12 +379,14 @@ class SoaringEnv(gym.Env):
             if thermal_lift < 0.5:
                 speed_factor = min(groundspeed / 30.0, 1.5)  # Optimal around 30 m/s
                 reward += 0.1 * speed_factor * 0.1
+                if groundspeed < 18.0:
+                    reward -= 0.02
             else:
                 # Slow down in thermals
                 if groundspeed < 25.0:
                     reward += 0.05
 
-        # 4. Safety - altitude margin (0.1 weight)
+        # 4. Safety - altitude margin
         alt_margin = (self.state.alt - self.min_altitude) / 1000.0
         if alt_margin < 0.5:
             # Penalty for getting too low
@@ -448,24 +458,24 @@ class CurriculumSoaringEnv(SoaringEnv):
 
     CURRICULUM_LEVELS = {
         'easy': {
-            'task_distance_km': 30.0,
-            'thermal_density': 0.5,
-            'wind_speed': 2.0,
+            'task_distance_km': 20.0,
+            'thermal_density': 0.6,
+            'wind_speed': 1.0,
         },
         'medium': {
-            'task_distance_km': 50.0,
-            'thermal_density': 0.3,
-            'wind_speed': 5.0,
+            'task_distance_km': 40.0,
+            'thermal_density': 0.4,
+            'wind_speed': 3.0,
         },
         'hard': {
-            'task_distance_km': 100.0,
-            'thermal_density': 0.2,
-            'wind_speed': 10.0,
+            'task_distance_km': 80.0,
+            'thermal_density': 0.25,
+            'wind_speed': 7.0,
         },
         'expert': {
-            'task_distance_km': 150.0,
-            'thermal_density': 0.15,
-            'wind_speed': 15.0,
+            'task_distance_km': 120.0,
+            'thermal_density': 0.2,
+            'wind_speed': 12.0,
         },
     }
 

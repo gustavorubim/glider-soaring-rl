@@ -5,7 +5,9 @@ Trains a policy network to imitate expert pilot behavior
 from recorded flight trajectories.
 """
 
+import re
 import time
+from datetime import datetime
 from pathlib import Path
 from typing import Optional
 
@@ -18,6 +20,41 @@ from torch.utils.tensorboard import SummaryWriter
 from ..models.base import BasePolicy
 from .losses import BCLoss
 from .metrics import compute_il_metrics, MetricTracker, ILMetrics
+
+
+def _get_next_run_dir(base_dir: str, prefix: str = "BC") -> Path:
+    """
+    Get the next available run directory with incrementing number.
+
+    Creates directories like: BC_1, BC_2, BC_3, etc.
+
+    Args:
+        base_dir: Base directory for TensorBoard logs
+        prefix: Prefix for run directories (default: "BC")
+
+    Returns:
+        Path to new unique run directory
+    """
+    base_path = Path(base_dir)
+    base_path.mkdir(parents=True, exist_ok=True)
+
+    # Find existing run directories
+    pattern = re.compile(rf"^{prefix}_(\d+)$")
+    max_num = 0
+
+    for item in base_path.iterdir():
+        if item.is_dir():
+            match = pattern.match(item.name)
+            if match:
+                num = int(match.group(1))
+                max_num = max(max_num, num)
+
+    # Create next run directory
+    next_num = max_num + 1
+    run_dir = base_path / f"{prefix}_{next_num}"
+    run_dir.mkdir(parents=True, exist_ok=True)
+
+    return run_dir
 
 
 class BCTrainer:
@@ -81,12 +118,14 @@ class BCTrainer:
         self.checkpoint_dir = Path(checkpoint_dir)
         self.checkpoint_dir.mkdir(parents=True, exist_ok=True)
 
-        # TensorBoard writer
-        self.tensorboard_log = tensorboard_log
+        # TensorBoard writer - create unique run directory
         if tensorboard_log:
-            Path(tensorboard_log).mkdir(parents=True, exist_ok=True)
-            self.writer = SummaryWriter(log_dir=tensorboard_log)
+            run_dir = _get_next_run_dir(tensorboard_log, prefix="BC")
+            self.tensorboard_log = str(run_dir)
+            self.writer = SummaryWriter(log_dir=self.tensorboard_log)
+            print(f"TensorBoard logs: {self.tensorboard_log}")
         else:
+            self.tensorboard_log = None
             self.writer = None
 
         # Loss function

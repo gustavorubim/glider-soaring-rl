@@ -122,10 +122,12 @@ class VideoRenderer:
 
         obs, info = env.reset()
 
+        base_env = env.unwrapped if hasattr(env, "unwrapped") else env
+
         # Store thermal positions
         self.thermals = []
-        if hasattr(env, 'thermals') and env.thermals:
-            for thermal in env.thermals.thermals:
+        if hasattr(base_env, 'thermals') and base_env.thermals:
+            for thermal in base_env.thermals.thermals:
                 self.thermals.append({
                     'x': thermal.x,
                     'y': thermal.y,
@@ -135,8 +137,8 @@ class VideoRenderer:
 
         # Store waypoints
         self.waypoints = []
-        if hasattr(env, 'task') and env.task:
-            for wp in env.task.waypoints:
+        if hasattr(base_env, 'task') and base_env.task:
+            for wp in base_env.task.waypoints:
                 self.waypoints.append({
                     'x': wp.x,
                     'y': wp.y,

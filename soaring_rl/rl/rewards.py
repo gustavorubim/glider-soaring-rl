@@ -20,7 +20,7 @@ class SoaringReward:
     """
 
     # Progress toward waypoints
-    distance_weight: float = 0.6
+    distance_weight: float = 1.0
 
     # Thermal exploitation (climbing in lift)
     thermal_weight: float = 0.2
@@ -32,9 +32,9 @@ class SoaringReward:
     safety_weight: float = 0.1
 
     # Bonus rewards
-    waypoint_bonus: float = 5.0
-    completion_bonus: float = 50.0
-    crash_penalty: float = -10.0
+    waypoint_bonus: float = 20.0
+    completion_bonus: float = 200.0
+    crash_penalty: float = -50.0
 
     def compute(
         self,
