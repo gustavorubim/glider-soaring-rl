@@ -676,6 +676,35 @@ function setupEventHandlers() {
         }
     });
 
+    // Random flight button
+    document.getElementById('random-btn').addEventListener('click', async () => {
+        const statusEl = document.getElementById('status');
+        statusEl.textContent = 'Loading flight list...';
+
+        try {
+            // Fetch list of available flights
+            const resp = await fetch('/api/flights');
+            const data = await resp.json();
+
+            if (!data.flights || data.flights.length === 0) {
+                statusEl.textContent = 'No flights available. Run export first.';
+                return;
+            }
+
+            // Pick a random flight
+            const randomFlight = data.flights[Math.floor(Math.random() * data.flights.length)];
+            statusEl.textContent = `Loading flight ${randomFlight.id}...`;
+
+            // Fetch and load the flight
+            const flightResp = await fetch(randomFlight.path);
+            const flightJson = await flightResp.text();
+            loadFlightJSON(flightJson);
+
+        } catch (err) {
+            statusEl.textContent = `Error: ${err.message}`;
+        }
+    });
+
     // Checkboxes
     ['show-track', 'show-thermals', 'show-circles', 'show-task'].forEach(id => {
         const el = document.getElementById(id);
