@@ -6,6 +6,7 @@ stable-baselines3>=2.2
 sb3-contrib>=2.2
 pandas>=2.0
 scipy>=1.11
+numba>=0.59
 tensorboard>=2.15
 tqdm>=4.67.1
 rich>=14.2.0
