@@ -18,6 +18,7 @@ class CurriculumLevel:
     task_distance_km: float
     thermal_density: float
     wind_speed: float
+    max_time: float = 7200.0  # Maximum episode time (seconds)
     success_threshold: float = 0.7  # Required success rate to advance
     min_episodes: int = 100  # Minimum episodes before advancing
 
@@ -103,6 +104,7 @@ class CurriculumManager:
             'task_distance_km': level.task_distance_km,
             'thermal_density': level.thermal_density,
             'wind_speed': level.wind_speed,
+            'max_time': level.max_time,
         }
 
     def record_episode(
