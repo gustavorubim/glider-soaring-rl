@@ -3,6 +3,7 @@ ASK-21 glider dynamics model.
 
 3-DoF point-mass model with coordinated turns.
 Provides realistic sailplane flight mechanics for RL training.
+Performance optimized with Numba JIT compilation.
 """
 
 from dataclasses import dataclass
@@ -10,6 +11,142 @@ from typing import Tuple
 import math
 
 import numpy as np
+import numba
+
+
+# JIT-compiled core dynamics computation
+@numba.jit(nopython=True, cache=True, fastmath=True)
+def _step_dynamics_jit(
+    # Current state
+    x: float, y: float, alt: float,
+    vx: float, vy: float, vz: float,
+    bank: float, heading: float,
+    # Commands
+    bank_cmd: float, pitch_cmd: float,
+    # External forces
+    wind_x: float, wind_y: float, thermal_lift: float,
+    # Parameters
+    dt: float,
+    max_bank: float, max_bank_rate: float,
+    v_stall: float, v_ne: float, v_best_ld: float,
+    cd0: float, k: float, cl_max: float,
+    mass: float, wing_area: float, rho: float, g: float,
+) -> tuple:
+    """
+    JIT-compiled glider dynamics step.
+
+    Returns tuple of new state values.
+    """
+    # Scale commands to physical limits
+    target_bank = bank_cmd * max_bank
+
+    # Apply rate limits to bank
+    bank_error = target_bank - bank
+    max_bank_change = max_bank_rate * dt
+    if bank_error > max_bank_change:
+        bank_change = max_bank_change
+    elif bank_error < -max_bank_change:
+        bank_change = -max_bank_change
+    else:
+        bank_change = bank_error
+    new_bank = bank + bank_change
+
+    # Clamp bank angle
+    if new_bank > max_bank:
+        new_bank = max_bank
+    elif new_bank < -max_bank:
+        new_bank = -max_bank
+
+    # Calculate airspeed (ground speed minus wind)
+    airspeed_x = vx - wind_x
+    airspeed_y = vy - wind_y
+    airspeed = np.sqrt(airspeed_x * airspeed_x + airspeed_y * airspeed_y + vz * vz)
+
+    # Speed control via pitch
+    target_speed = v_best_ld + pitch_cmd * 10.0
+    if target_speed < v_stall + 2.0:
+        target_speed = v_stall + 2.0
+    elif target_speed > v_ne - 10.0:
+        target_speed = v_ne - 10.0
+
+    # Smooth speed change
+    speed_error = target_speed - airspeed
+    speed_change = speed_error * 0.5
+    if speed_change > 2.0:
+        speed_change = 2.0
+    elif speed_change < -2.0:
+        speed_change = -2.0
+    speed_change *= dt
+
+    # Calculate turn rate: omega = g * tan(bank) / V
+    if airspeed > 1.0:
+        turn_rate = g * np.tan(new_bank) / airspeed
+    else:
+        turn_rate = 0.0
+
+    # Calculate new heading
+    new_heading = heading + turn_rate * dt
+    two_pi = 2.0 * np.pi
+    while new_heading >= two_pi:
+        new_heading -= two_pi
+    while new_heading < 0.0:
+        new_heading += two_pi
+
+    # Calculate sink rate
+    if airspeed < v_stall:
+        sink = 5.0 + (v_stall - airspeed) * 2.0
+    else:
+        # Load factor in coordinated turn
+        cos_bank = np.cos(new_bank)
+        if cos_bank < 0.1:
+            cos_bank = 0.1
+        load_factor = 1.0 / cos_bank
+
+        # Lift coefficient
+        q = 0.5 * rho * airspeed * airspeed
+        lift_required = mass * g * load_factor
+        cl = lift_required / (q * wing_area)
+        if cl > cl_max:
+            cl = cl_max
+
+        # Drag coefficient (quadratic polar)
+        cd = cd0 + k * cl * cl
+
+        # L/D ratio
+        if cl > 0.0:
+            ld = cl / cd
+        else:
+            ld = 1.0
+
+        # Sink rate
+        sink = airspeed / ld * load_factor
+        if sink < 0.1:
+            sink = 0.1
+
+    # Net vertical velocity
+    new_vz = thermal_lift - sink
+
+    # Update airspeed magnitude
+    new_airspeed = airspeed + speed_change
+
+    # Calculate new horizontal velocity components
+    new_vx = new_airspeed * np.sin(new_heading) + wind_x
+    new_vy = new_airspeed * np.cos(new_heading) + wind_y
+
+    # Update position (trapezoidal integration)
+    new_x = x + (vx + new_vx) * 0.5 * dt
+    new_y = y + (vy + new_vy) * 0.5 * dt
+    new_alt = alt + (vz + new_vz) * 0.5 * dt
+
+    if new_alt < 0.0:
+        new_alt = 0.0
+
+    # Calculate rates
+    new_roll_rate = (new_bank - bank) / dt
+    new_yaw_rate = turn_rate
+
+    return (new_x, new_y, new_alt, new_vx, new_vy, new_vz,
+            new_bank, new_heading, new_roll_rate, new_yaw_rate)
 
 
 @dataclass
@@ -245,6 +382,8 @@ class GliderDynamics:
         """
         Advance simulation by one timestep.
 
+        Uses JIT-compiled dynamics for performance.
+
         Args:
             state: Current glider state
             bank_cmd: Commanded bank angle [-1, 1] -> [-60°, +60°]
@@ -256,68 +395,21 @@ class GliderDynamics:
         Returns:
             New state after dt seconds
         """
-        # Scale commands to physical limits
-        target_bank = bank_cmd * self.MAX_BANK
-        # Pitch command maps to speed change (simplified)
-        # Negative pitch (nose down) = accelerate, positive = slow down
+        # Call JIT-compiled dynamics
+        result = _step_dynamics_jit(
+            state.x, state.y, state.alt,
+            state.vx, state.vy, state.vz,
+            state.bank, state.heading,
+            float(bank_cmd), float(pitch_cmd),
+            wind_x, wind_y, thermal_lift,
+            self.dt,
+            self.MAX_BANK, self.MAX_BANK_RATE,
+            self.V_STALL, self.V_NE, self.V_BEST_LD,
+            self.CD0, self.K, self.CL_MAX,
+            self.MASS, self.WING_AREA, self.RHO, self.G,
+        )
 
-        # Apply rate limits to bank
-        bank_error = target_bank - state.bank
-        max_bank_change = self.MAX_BANK_RATE * self.dt
-        bank_change = np.clip(bank_error, -max_bank_change, max_bank_change)
-        new_bank = state.bank + bank_change
-
-        # Clamp bank angle
-        new_bank = np.clip(new_bank, -self.MAX_BANK, self.MAX_BANK)
-
-        # Calculate airspeed (ground speed minus wind)
-        airspeed_x = state.vx - wind_x
-        airspeed_y = state.vy - wind_y
-        airspeed = math.sqrt(airspeed_x ** 2 + airspeed_y ** 2 + state.vz ** 2)
-
-        # Speed control via pitch
-        target_speed = self.V_BEST_LD + pitch_cmd * 10.0  # ±10 m/s from best glide
-        target_speed = np.clip(target_speed, self.V_STALL + 2.0, self.V_NE - 10.0)
-
-        # Smooth speed change
-        speed_error = target_speed - airspeed
-        speed_change = np.clip(speed_error * 0.5, -2.0, 2.0) * self.dt
-
-        # Calculate new heading from turn rate
-        turn_rate = self.get_turn_rate(airspeed, new_bank)
-        new_heading = state.heading + turn_rate * self.dt
-
-        # Normalize heading to [0, 2π]
-        while new_heading >= 2 * math.pi:
-            new_heading -= 2 * math.pi
-        while new_heading < 0:
-            new_heading += 2 * math.pi
-
-        # Calculate sink rate (negative of climb)
-        sink = self.get_sink_rate(airspeed, new_bank, state.alt)
-
-        # Net vertical velocity = thermal lift - sink rate
-        new_vz = thermal_lift - sink
-
-        # Update airspeed magnitude
-        new_airspeed = airspeed + speed_change
-
-        # Calculate new horizontal velocity components (airspeed frame)
-        new_vx = new_airspeed * math.sin(new_heading) + wind_x
-        new_vy = new_airspeed * math.cos(new_heading) + wind_y
-
-        # Update position
-        new_x = state.x + (state.vx + new_vx) / 2 * self.dt
-        new_y = state.y + (state.vy + new_vy) / 2 * self.dt
-        new_alt = state.alt + (state.vz + new_vz) / 2 * self.dt
-
-        # Prevent negative altitude
-        new_alt = max(new_alt, 0.0)
-
-        # Calculate rates for observation
-        new_roll_rate = (new_bank - state.bank) / self.dt
-        new_yaw_rate = turn_rate
-        new_pitch_rate = 0.0  # Simplified - could derive from vz change
+        new_x, new_y, new_alt, new_vx, new_vy, new_vz, new_bank, new_heading, new_roll_rate, new_yaw_rate = result
 
         return GliderState(
             x=new_x,
@@ -327,10 +419,10 @@ class GliderDynamics:
             vy=new_vy,
             vz=new_vz,
             bank=new_bank,
-            pitch=state.pitch,  # Simplified
+            pitch=state.pitch,
             heading=new_heading,
             roll_rate=new_roll_rate,
-            pitch_rate=new_pitch_rate,
+            pitch_rate=0.0,
             yaw_rate=new_yaw_rate,
         )
 

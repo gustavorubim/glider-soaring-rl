@@ -126,6 +126,9 @@ class SoaringEnv(gym.Env):
         self._total_climb = 0.0
         self._time_in_thermal = 0.0
 
+        # Cached nav info for performance (computed once per step)
+        self._cached_nav_info: Optional[Dict[str, Any]] = None
+
     def reset(
         self,
         *,
@@ -271,7 +274,10 @@ class SoaringEnv(gym.Env):
         self.time += self.dt
         self.step_count += 1
 
-        # Calculate reward
+        # Cache nav_info ONCE for this step (reused by reward, obs, info)
+        self._cached_nav_info = self.task.get_nav_info(self.state.x, self.state.y)
+
+        # Calculate reward (uses cached nav_info)
         reward = self._compute_reward(
             thermal_lift=thermal_lift,
             wp_reached=wp_reached,
@@ -298,10 +304,9 @@ class SoaringEnv(gym.Env):
         if self.time >= self.max_time:
             truncated = True
 
-        # Update previous distance for next step
-        nav_info = self.task.get_nav_info(self.state.x, self.state.y)
-        self._prev_dist_to_wp = nav_info['dist_to_wp']
-        self._prev_remaining_distance = self.task.remaining_distance
+        # Update previous distance for next step (use cached values)
+        self._prev_dist_to_wp = self._cached_nav_info['dist_to_wp']
+        self._prev_remaining_distance = self._cached_nav_info.get('remaining_distance', 0.0)
 
         obs = self._get_observation()
         info = self._get_info()
@@ -309,11 +314,15 @@ class SoaringEnv(gym.Env):
         return obs, reward, terminated, truncated, info
 
     def _get_observation(self) -> np.ndarray:
-        """Get current observation."""
-        nav_info = self.task.get_nav_info(self.state.x, self.state.y) if self.task else {
-            'dist_to_wp': 0.0,
-            'bearing_to_wp': 0.0,
-        }
+        """Get current observation (uses cached nav_info)."""
+        # Use cached nav_info if available, otherwise compute
+        if self._cached_nav_info is not None:
+            nav_info = self._cached_nav_info
+        elif self.task:
+            nav_info = self.task.get_nav_info(self.state.x, self.state.y)
+        else:
+            nav_info = {'dist_to_wp': 0.0, 'bearing_to_wp': 0.0}
+
         heading = ((self.state.heading + np.pi) % (2 * np.pi)) - np.pi
 
         obs = np.array([
@@ -351,10 +360,10 @@ class SoaringEnv(gym.Env):
         """
         reward = 0.0
 
-        # 1. Distance progress (primary shaping)
-        nav_info = self.task.get_nav_info(self.state.x, self.state.y)
+        # 1. Distance progress (primary shaping) - uses cached nav_info
+        nav_info = self._cached_nav_info if self._cached_nav_info else self.task.get_nav_info(self.state.x, self.state.y)
         dist_to_wp = nav_info['dist_to_wp']
-        remaining_distance = self.task.remaining_distance
+        remaining_distance = nav_info.get('remaining_distance', 0.0)
 
         if self.task.started and not self.task.finished:
             # Reward for getting closer to waypoint
@@ -423,8 +432,8 @@ class SoaringEnv(gym.Env):
         return reward
 
     def _get_info(self) -> Dict[str, Any]:
-        """Get info dictionary."""
-        nav_info = self.task.get_nav_info(self.state.x, self.state.y)
+        """Get info dictionary (uses cached nav_info)."""
+        nav_info = self._cached_nav_info if self._cached_nav_info else self.task.get_nav_info(self.state.x, self.state.y)
         thermal_stats = self.thermals.get_statistics()
         wind_info = self.wind.get_info()
 

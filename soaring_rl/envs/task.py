@@ -64,6 +64,44 @@ class TriangleTask:
     FINISH_RADIUS = 3000.0  # meters
     MIN_START_ALT = 300.0  # meters
 
+    # Cached distances (for performance)
+    _leg_distances: List[float] = field(default_factory=list)
+    _cumulative_distances: List[float] = field(default_factory=list)
+    _last_x: float = 0.0
+    _last_y: float = 0.0
+
+    def __post_init__(self):
+        """Pre-compute distances after initialization."""
+        if self.waypoints:
+            self._precompute_distances()
+
+    def _precompute_distances(self):
+        """Pre-compute cumulative distances from each waypoint to finish."""
+        self._leg_distances = []
+
+        # Compute leg distances
+        for i in range(len(self.waypoints) - 1):
+            wp1 = self.waypoints[i]
+            wp2 = self.waypoints[i + 1]
+            dx = wp2.x - wp1.x
+            dy = wp2.y - wp1.y
+            self._leg_distances.append(math.sqrt(dx * dx + dy * dy))
+
+        # Compute cumulative remaining distance from each waypoint
+        # For waypoint i, remaining = sum of legs from i to end
+        # E.g., for 4 waypoints (Start, TP1, TP2, Finish) with 3 legs:
+        # - wp0 (Start): leg0 + leg1 + leg2
+        # - wp1 (TP1): leg1 + leg2
+        # - wp2 (TP2): leg2
+        # - wp3 (Finish): 0
+        n_waypoints = len(self.waypoints)
+        self._cumulative_distances = [0.0] * n_waypoints
+
+        cumulative = 0.0
+        for i in range(n_waypoints - 2, -1, -1):  # Iterate backwards from second-to-last
+            cumulative += self._leg_distances[i]
+            self._cumulative_distances[i] = cumulative
+
     @classmethod
     def create_triangle(
         cls,
@@ -141,11 +179,13 @@ class TriangleTask:
 
         total_distance = 3 * leg_distance
 
-        return cls(
+        task = cls(
             waypoints=waypoints,
             total_distance=total_distance,
             current_waypoint_idx=0,
         )
+        task._precompute_distances()
+        return task
 
     @classmethod
     def create_out_and_return(
@@ -199,11 +239,13 @@ class TriangleTask:
             is_finish=True,
         ))
 
-        return cls(
+        task = cls(
             waypoints=waypoints,
             total_distance=2 * distance,
             current_waypoint_idx=0,
         )
+        task._precompute_distances()
+        return task
 
     def reset(self):
         """Reset task state for new attempt."""
@@ -222,10 +264,17 @@ class TriangleTask:
 
     @property
     def remaining_distance(self) -> float:
-        """Calculate remaining task distance from current waypoint."""
+        """Calculate remaining task distance from current waypoint (O(1) with cache)."""
         if self.finished or self.current_waypoint is None:
             return 0.0
 
+        # O(1) lookup using pre-computed cumulative distances
+        idx = self.current_waypoint_idx
+        if idx < len(self._cumulative_distances):
+            # Just return the cumulative leg distance (same semantics as original)
+            return self._cumulative_distances[idx]
+
+        # Fallback if cache not initialized
         remaining = 0.0
         for i in range(self.current_waypoint_idx, len(self.waypoints) - 1):
             wp1 = self.waypoints[i]
@@ -233,7 +282,6 @@ class TriangleTask:
             dx = wp2.x - wp1.x
             dy = wp2.y - wp1.y
             remaining += math.sqrt(dx * dx + dy * dy)
-
         return remaining
 
     def update(
@@ -255,6 +303,10 @@ class TriangleTask:
         Returns:
             Tuple of (waypoint_reached, task_finished, distance_progress)
         """
+        # Cache position for remaining_distance calculation
+        self._last_x = x
+        self._last_y = y
+
         if self.finished:
             return False, True, 0.0
 

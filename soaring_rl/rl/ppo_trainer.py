@@ -219,7 +219,7 @@ class PPOTrainer:
         encoder_dropout: float = 0.1,
         learning_rate: float = 3e-5,
         n_steps: int = 8192,
-        batch_size: int = 512,
+        batch_size: int = 128,
         n_epochs: int = 5,
         gamma: float = 0.995,
         clip_range: float = 0.1,
@@ -234,6 +234,7 @@ class PPOTrainer:
         curriculum: Optional[CurriculumManager] = None,
         seed: Optional[int] = None,
         verbose: int = 1,
+        use_subproc: bool = True,
     ):
         """
         Initialize PPO trainer.
@@ -262,6 +263,9 @@ class PPOTrainer:
             curriculum: CurriculumManager for auto-advancing difficulty
             seed: Random seed
             verbose: Verbosity level (0=minimal, 1=normal, 2=detailed with epoch info)
+            use_subproc: Use SubprocVecEnv (multiprocessing) for parallel env stepping.
+                         Default True since LSTM policies benefit from overlapping
+                         env stepping with GPU inference.
         """
         self.verbose = verbose
         self.hidden_size = hidden_size
@@ -272,6 +276,7 @@ class PPOTrainer:
         self.normalizer_path = normalizer_path
         self.normalizer = load_normalizer(normalizer_path) if normalizer_path else None
         self.curriculum = curriculum
+        self.use_subproc = use_subproc
         self.checkpoint_dir = Path(checkpoint_dir)
         self.checkpoint_dir.mkdir(parents=True, exist_ok=True)
 
@@ -342,9 +347,11 @@ class PPOTrainer:
                 return e
             return _init
 
-        if n_envs == 1:
-            return DummyVecEnv([make_env(0)])
+        if n_envs == 1 or not self.use_subproc:
+            # DummyVecEnv is faster for optimized envs (no IPC overhead)
+            return DummyVecEnv([make_env(i) for i in range(n_envs)])
         else:
+            # SubprocVecEnv for slow envs where parallelism helps
             return SubprocVecEnv([make_env(i) for i in range(n_envs)])
 
     def _load_bc_weights(self, checkpoint_path: str):

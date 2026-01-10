@@ -4,12 +4,119 @@ Wind model with shear and turbulence.
 Provides realistic wind conditions for soaring simulation:
 - Mean wind with altitude gradient (wind shear)
 - Turbulence using simplified Dryden model
+
+Performance optimized with Numba JIT compilation.
 """
 
 from typing import Tuple, Optional
 import math
 
 import numpy as np
+import numba
+
+
+@numba.jit(nopython=True, cache=True, fastmath=True)
+def _get_turbulence_jit(
+    altitude: float,
+    airspeed: float,
+    dt: float,
+    mean_speed: float,
+    turbulence_intensity: float,
+    turb_x: float,
+    turb_y: float,
+    turb_z: float,
+) -> tuple:
+    """
+    JIT-compiled Dryden turbulence model.
+
+    Returns tuple of (turb_x, turb_y, turb_z).
+    """
+    if turbulence_intensity <= 0:
+        return 0.0, 0.0, 0.0
+
+    # Turbulence scale length
+    L_u = min(altitude, 1000.0)
+    L_v = L_u
+    L_w = min(altitude, 500.0)
+
+    # Turbulence intensity
+    sigma = mean_speed * turbulence_intensity
+    if altitude > 100:
+        sigma *= np.exp(-(altitude - 100) / 1000)
+
+    # Time constants
+    if airspeed > 1.0:
+        tau_u = L_u / airspeed
+        tau_v = L_v / airspeed
+        tau_w = L_w / airspeed
+    else:
+        tau_u = 10.0
+        tau_v = 10.0
+        tau_w = 10.0
+
+    # First-order Markov process
+    if tau_u < 0.1:
+        tau_u = 0.1
+    if tau_v < 0.1:
+        tau_v = 0.1
+    if tau_w < 0.1:
+        tau_w = 0.1
+
+    alpha_u = np.exp(-dt / tau_u)
+    alpha_v = np.exp(-dt / tau_v)
+    alpha_w = np.exp(-dt / tau_w)
+
+    # Noise scaling
+    sqrt_factor_u = np.sqrt(1 - alpha_u * alpha_u)
+    sqrt_factor_v = np.sqrt(1 - alpha_v * alpha_v)
+    sqrt_factor_w = np.sqrt(1 - alpha_w * alpha_w)
+
+    # Generate noise using numba's random
+    noise_u = np.random.randn() * sigma * sqrt_factor_u
+    noise_v = np.random.randn() * sigma * sqrt_factor_v
+    noise_w = np.random.randn() * sigma * 0.5 * sqrt_factor_w
+
+    # Update turbulence state
+    new_turb_x = alpha_u * turb_x + noise_u
+    new_turb_y = alpha_v * turb_y + noise_v
+    new_turb_z = alpha_w * turb_z + noise_w
+
+    return new_turb_x, new_turb_y, new_turb_z
+
+
+@numba.jit(nopython=True, cache=True, fastmath=True)
+def _get_wind_at_altitude_jit(
+    altitude: float,
+    mean_speed: float,
+    mean_direction: float,
+    log_ref: float,
+    surface_roughness: float,
+) -> tuple:
+    """
+    JIT-compiled wind profile calculation.
+
+    Returns tuple of (wind_x, wind_y).
+    """
+    if altitude < 1.0:
+        altitude = 1.0
+
+    # Logarithmic wind profile
+    log_profile = np.log(altitude / surface_roughness)
+    speed_factor = log_profile / log_ref
+
+    # Clamp to reasonable range
+    if speed_factor < 0.5:
+        speed_factor = 0.5
+    elif speed_factor > 3.0:
+        speed_factor = 3.0
+
+    speed = mean_speed * speed_factor
+
+    # Convert to components (wind blows FROM direction)
+    wind_x = -speed * np.sin(mean_direction)
+    wind_y = -speed * np.cos(mean_direction)
+
+    return wind_x, wind_y
 
 
 class WindModel:
@@ -25,6 +132,9 @@ class WindModel:
     # Reference altitudes
     REFERENCE_ALT = 10.0  # meters (standard wind measurement height)
     SURFACE_ROUGHNESS = 0.1  # meters (terrain roughness)
+
+    # Pre-computed log constant for wind profile (performance optimization)
+    _LOG_REF = math.log(REFERENCE_ALT / SURFACE_ROUGHNESS)  # log(10/0.1) = log(100)
 
     def __init__(
         self,
@@ -57,6 +167,7 @@ class WindModel:
         Get mean wind components at altitude.
 
         Uses logarithmic wind profile (Prandtl).
+        JIT-compiled for performance.
 
         Args:
             altitude: Height above ground (meters)
@@ -64,29 +175,13 @@ class WindModel:
         Returns:
             Tuple of (wind_x, wind_y) in m/s (x=east, y=north)
         """
-        if altitude < 1.0:
-            altitude = 1.0
-
-        # Logarithmic wind profile
-        # V(z) = V_ref * ln(z/z0) / ln(z_ref/z0)
-        log_profile = math.log(altitude / self.SURFACE_ROUGHNESS)
-        log_ref = math.log(self.REFERENCE_ALT / self.SURFACE_ROUGHNESS)
-
-        if log_ref > 0:
-            speed_factor = log_profile / log_ref
-        else:
-            speed_factor = 1.0
-
-        # Clamp to reasonable range
-        speed_factor = max(0.5, min(speed_factor, 3.0))
-
-        speed = self.mean_speed * speed_factor
-
-        # Convert to components (wind blows FROM direction)
-        wind_x = -speed * math.sin(self.mean_direction)
-        wind_y = -speed * math.cos(self.mean_direction)
-
-        return wind_x, wind_y
+        return _get_wind_at_altitude_jit(
+            altitude,
+            self.mean_speed,
+            self.mean_direction,
+            self._LOG_REF,
+            self.SURFACE_ROUGHNESS,
+        )
 
     def get_turbulence(
         self,
@@ -98,6 +193,7 @@ class WindModel:
         Get turbulence velocity components.
 
         Uses simplified Dryden model with temporal correlation.
+        JIT-compiled for performance.
 
         Args:
             altitude: Height above ground (meters)
@@ -107,42 +203,16 @@ class WindModel:
         Returns:
             Tuple of (turb_x, turb_y, turb_z) in m/s
         """
-        if self.turbulence_intensity <= 0:
-            return 0.0, 0.0, 0.0
-
-        # Turbulence scale length (increases with altitude)
-        L_u = min(altitude, 1000.0)
-        L_v = L_u
-        L_w = min(altitude, 500.0)
-
-        # Turbulence intensity (decreases with altitude in CBL)
-        sigma = self.mean_speed * self.turbulence_intensity
-        if altitude > 100:
-            # Reduced turbulence above boundary layer
-            sigma *= math.exp(-(altitude - 100) / 1000)
-
-        # Time constants
-        if airspeed > 1.0:
-            tau_u = L_u / airspeed
-            tau_v = L_v / airspeed
-            tau_w = L_w / airspeed
-        else:
-            tau_u = tau_v = tau_w = 10.0
-
-        # First-order Markov process (Dryden approximation)
-        alpha_u = math.exp(-dt / max(tau_u, 0.1))
-        alpha_v = math.exp(-dt / max(tau_v, 0.1))
-        alpha_w = math.exp(-dt / max(tau_w, 0.1))
-
-        # Update turbulence state
-        noise_u = self.rng.normal(0, sigma * math.sqrt(1 - alpha_u ** 2))
-        noise_v = self.rng.normal(0, sigma * math.sqrt(1 - alpha_v ** 2))
-        noise_w = self.rng.normal(0, sigma * 0.5 * math.sqrt(1 - alpha_w ** 2))
-
-        self._turb_x = alpha_u * self._turb_x + noise_u
-        self._turb_y = alpha_v * self._turb_y + noise_v
-        self._turb_z = alpha_w * self._turb_z + noise_w
-
+        self._turb_x, self._turb_y, self._turb_z = _get_turbulence_jit(
+            altitude,
+            airspeed,
+            dt,
+            self.mean_speed,
+            self.turbulence_intensity,
+            self._turb_x,
+            self._turb_y,
+            self._turb_z,
+        )
         return self._turb_x, self._turb_y, self._turb_z
 
     def get_wind(
