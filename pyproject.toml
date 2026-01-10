@@ -17,6 +17,8 @@ dependencies = [
     # Data & ML
     "pandas>=2.0",
     "scipy>=1.11",
+    # Performance
+    "numba>=0.59",
     # Logging
     "tensorboard>=2.15",
     "tqdm>=4.67.1",
