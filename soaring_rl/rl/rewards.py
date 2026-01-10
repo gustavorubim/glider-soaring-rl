@@ -23,7 +23,7 @@ class SoaringReward:
     distance_weight: float = 1.2
 
     # Thermal exploitation (climbing in lift)
-    thermal_weight: float = 0.2
+    thermal_weight: float = 0.4
 
     # Speed efficiency (MacCready theory)
     efficiency_weight: float = 0.1
