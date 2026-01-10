@@ -6,6 +6,7 @@ initialized from behavioral cloning checkpoint.
 """
 
 import json
+import time
 from pathlib import Path
 from typing import Any, Dict, Optional, Union
 
@@ -16,6 +17,7 @@ from gymnasium import spaces
 
 from sb3_contrib import RecurrentPPO
 from sb3_contrib.common.recurrent.policies import RecurrentActorCriticPolicy
+from sb3_contrib.ppo_recurrent.ppo_recurrent import RecurrentRolloutBuffer
 from stable_baselines3.common.torch_layers import BaseFeaturesExtractor
 from stable_baselines3.common.callbacks import BaseCallback, EvalCallback
 from stable_baselines3.common.vec_env import DummyVecEnv, SubprocVecEnv, VecEnv
@@ -23,6 +25,146 @@ from stable_baselines3.common.vec_env import DummyVecEnv, SubprocVecEnv, VecEnv
 from ..models.lstm_policy import LSTMPolicy
 from ..envs import SoaringEnv, CurriculumSoaringEnv, NormalizedObservationWrapper, load_normalizer
 from .curriculum import CurriculumManager
+
+
+class VerboseRecurrentPPO(RecurrentPPO):
+    """
+    RecurrentPPO with verbose logging during optimization epochs.
+
+    Shows progress during the train() phase which otherwise has no output.
+    """
+
+    def __init__(self, *args, verbose_level: int = 1, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.verbose_level = verbose_level
+        self._epoch_start_time = None
+        self._update_start_time = None
+
+    def train(self) -> None:
+        """Override train to add epoch-level logging."""
+        if self.verbose_level < 2:
+            # Normal training without extra logging
+            return super().train()
+
+        self._update_start_time = time.time()
+
+        # Calculate expected iterations
+        buffer_size = self.rollout_buffer.buffer_size
+        batch_size = self.batch_size
+        n_epochs = self.n_epochs
+        total_minibatches = (buffer_size // batch_size) * n_epochs if batch_size else 0
+
+        # We need to replicate the parent's train() logic but add logging
+        # This is adapted from sb3-contrib RecurrentPPO.train()
+
+        self.policy.set_training_mode(True)
+        self._update_learning_rate(self.policy.optimizer)
+
+        # Compute current clip range
+        clip_range = self.clip_range(self._current_progress_remaining)
+        if self.clip_range_vf is not None:
+            clip_range_vf = self.clip_range_vf(self._current_progress_remaining)
+        else:
+            clip_range_vf = None
+
+        entropy_losses = []
+        pg_losses = []
+        value_losses = []
+        clip_fractions = []
+
+        continue_training = True
+        minibatch_count = 0
+
+        for epoch in range(self.n_epochs):
+            epoch_start = time.time()
+            approx_kl_divs = []
+            epoch_minibatches = 0
+
+            for rollout_data in self.rollout_buffer.get(self.batch_size):
+                actions = rollout_data.actions
+                if isinstance(self.action_space, spaces.Discrete):
+                    actions = rollout_data.actions.long().flatten()
+
+                values, log_prob, entropy = self.policy.evaluate_actions(
+                    rollout_data.observations,
+                    actions,
+                    rollout_data.lstm_states,
+                    rollout_data.episode_starts,
+                )
+
+                values = values.flatten()
+                advantages = rollout_data.advantages
+                if self.normalize_advantage and len(advantages) > 1:
+                    advantages = (advantages - advantages.mean()) / (advantages.std() + 1e-8)
+
+                ratio = torch.exp(log_prob - rollout_data.old_log_prob)
+
+                policy_loss_1 = advantages * ratio
+                policy_loss_2 = advantages * torch.clamp(ratio, 1 - clip_range, 1 + clip_range)
+                policy_loss = -torch.min(policy_loss_1, policy_loss_2).mean()
+
+                pg_losses.append(policy_loss.item())
+                clip_fraction = torch.mean((torch.abs(ratio - 1) > clip_range).float()).item()
+                clip_fractions.append(clip_fraction)
+
+                if self.clip_range_vf is None:
+                    values_pred = values
+                else:
+                    values_pred = rollout_data.old_values + torch.clamp(
+                        values - rollout_data.old_values, -clip_range_vf, clip_range_vf
+                    )
+
+                value_loss = torch.nn.functional.mse_loss(rollout_data.returns, values_pred)
+                value_losses.append(value_loss.item())
+
+                if entropy is None:
+                    entropy_loss = -torch.mean(-log_prob)
+                else:
+                    entropy_loss = -torch.mean(entropy)
+
+                entropy_losses.append(entropy_loss.item())
+
+                loss = policy_loss + self.ent_coef * entropy_loss + self.vf_coef * value_loss
+
+                self.policy.optimizer.zero_grad()
+                loss.backward()
+                torch.nn.utils.clip_grad_norm_(self.policy.parameters(), self.max_grad_norm)
+                self.policy.optimizer.step()
+
+                approx_kl_divs.append(torch.mean(rollout_data.old_log_prob - log_prob).detach().cpu().numpy())
+                minibatch_count += 1
+                epoch_minibatches += 1
+
+            epoch_elapsed = time.time() - epoch_start
+            avg_kl = np.mean(approx_kl_divs)
+
+            print(f"    Epoch {epoch + 1}/{self.n_epochs} complete | "
+                  f"{epoch_minibatches} batches | "
+                  f"{epoch_elapsed:.1f}s | "
+                  f"KL: {avg_kl:.4f} | "
+                  f"Loss: {np.mean(pg_losses[-epoch_minibatches:]):.3f}", flush=True)
+
+            self._n_updates += 1
+
+            if self.target_kl is not None and avg_kl > 1.5 * self.target_kl:
+                print(f"    Early stopping at epoch {epoch + 1} due to reaching max KL: {avg_kl:.4f}", flush=True)
+                continue_training = False
+                break
+
+        total_elapsed = time.time() - self._update_start_time
+        print(f"  Update complete: {minibatch_count} minibatches in {total_elapsed:.1f}s "
+              f"({minibatch_count/total_elapsed:.0f} batches/s)", flush=True)
+
+        # Log to tensorboard
+        self.logger.record("train/entropy_loss", np.mean(entropy_losses))
+        self.logger.record("train/policy_gradient_loss", np.mean(pg_losses))
+        self.logger.record("train/value_loss", np.mean(value_losses))
+        self.logger.record("train/approx_kl", np.mean(approx_kl_divs))
+        self.logger.record("train/clip_fraction", np.mean(clip_fractions))
+        self.logger.record("train/loss", loss.item())
+        self.logger.record("train/clip_range", clip_range)
+        if self.clip_range_vf is not None:
+            self.logger.record("train/clip_range_vf", clip_range_vf)
 
 
 class EncoderExtractor(BaseFeaturesExtractor):
@@ -119,7 +261,9 @@ class PPOTrainer:
             normalizer_path: Path to IL normalizer (.npz) for observation scaling
             curriculum: CurriculumManager for auto-advancing difficulty
             seed: Random seed
+            verbose: Verbosity level (0=minimal, 1=normal, 2=detailed with epoch info)
         """
+        self.verbose = verbose
         self.hidden_size = hidden_size
         self.num_layers = num_layers
         self.encoder_dim = encoder_dim
@@ -137,24 +281,25 @@ class PPOTrainer:
         else:
             self.env = self._make_vec_env(env, n_envs, seed)
 
-        # Create recurrent PPO model
-        self.model = RecurrentPPO(
-            policy=RecurrentActorCriticPolicy,
-            env=self.env,
-            learning_rate=learning_rate,
-            n_steps=n_steps,
-            batch_size=batch_size,
-            n_epochs=n_epochs,
-            gamma=gamma,
-            clip_range=clip_range,
-            ent_coef=ent_coef,
-            vf_coef=vf_coef,
-            max_grad_norm=max_grad_norm,
-            tensorboard_log=tensorboard_log,
-            device=device,
-            seed=seed,
-            verbose=1,
-            policy_kwargs={
+        # Create recurrent PPO model (use verbose version for detailed logging)
+        ppo_class = VerboseRecurrentPPO if verbose >= 2 else RecurrentPPO
+        ppo_kwargs = {
+            "policy": RecurrentActorCriticPolicy,
+            "env": self.env,
+            "learning_rate": learning_rate,
+            "n_steps": n_steps,
+            "batch_size": batch_size,
+            "n_epochs": n_epochs,
+            "gamma": gamma,
+            "clip_range": clip_range,
+            "ent_coef": ent_coef,
+            "vf_coef": vf_coef,
+            "max_grad_norm": max_grad_norm,
+            "tensorboard_log": tensorboard_log,
+            "device": device,
+            "seed": seed,
+            "verbose": verbose,
+            "policy_kwargs": {
                 "features_extractor_class": EncoderExtractor,
                 "features_extractor_kwargs": {
                     "features_dim": encoder_dim,
@@ -167,7 +312,10 @@ class PPOTrainer:
                 "enable_critic_lstm": False,
                 "lstm_kwargs": {"dropout": encoder_dropout},
             },
-        )
+        }
+        if verbose >= 2:
+            ppo_kwargs["verbose_level"] = verbose
+        self.model = ppo_class(**ppo_kwargs)
 
         # Load BC weights if provided
         if bc_checkpoint:
@@ -293,7 +441,19 @@ class PPOTrainer:
 
         # Callbacks
         callbacks = [
-            RewardLoggingCallback(log_freq=2000),
+            RewardLoggingCallback(log_freq=2000, verbose=self.verbose),
+        ]
+
+        # Add update progress callback for verbose=2
+        if self.verbose >= 2:
+            callbacks.append(UpdateProgressCallback(
+                n_steps=self.model.n_steps,
+                n_envs=self.env.num_envs,
+                n_epochs=self.model.n_epochs,
+                batch_size=self.model.batch_size,
+            ))
+
+        callbacks.extend([
             EvalCallback(
                 eval_env,
                 best_model_save_path=str(self.checkpoint_dir),
@@ -307,7 +467,7 @@ class PPOTrainer:
                 save_path=str(self.checkpoint_dir),
                 name_prefix="ppo_soaring",
             ),
-        ]
+        ])
 
         # Add curriculum callback if provided
         if self.curriculum is not None:
@@ -459,12 +619,77 @@ class CheckpointCallback(BaseCallback):
         return True
 
 
+class UpdateProgressCallback(BaseCallback):
+    """
+    Callback for showing detailed progress during PPO updates.
+
+    Shows iteration number, rollout collection progress, and update epoch info.
+    """
+
+    def __init__(
+        self,
+        n_steps: int,
+        n_envs: int,
+        n_epochs: int,
+        batch_size: int,
+    ):
+        super().__init__(verbose=0)
+        self.n_steps = n_steps
+        self.n_envs = n_envs
+        self.n_epochs = n_epochs
+        self.batch_size = batch_size
+        self.rollout_buffer_size = n_steps * n_envs
+        self.n_minibatches = self.rollout_buffer_size // batch_size
+        self.iteration = 0
+        self.steps_in_rollout = 0
+        self.rollout_start_time = None
+        import time
+        self.time = time
+
+    def _on_training_start(self):
+        """Show training configuration."""
+        print(f"\n[Detailed Mode] Training started", flush=True)
+        print(f"  Rollout size: {self.rollout_buffer_size:,} ({self.n_steps} steps x {self.n_envs} envs)", flush=True)
+        print(f"  Minibatches per epoch: {self.n_minibatches}", flush=True)
+        print(f"  Total minibatches per update: {self.n_minibatches * self.n_epochs}", flush=True)
+        self.rollout_start_time = self.time.time()
+
+    def _on_step(self) -> bool:
+        self.steps_in_rollout += self.n_envs
+
+        # Show progress every 10% of rollout
+        progress = self.steps_in_rollout / self.rollout_buffer_size
+        if self.steps_in_rollout % (self.rollout_buffer_size // 10) < self.n_envs:
+            elapsed = self.time.time() - self.rollout_start_time if self.rollout_start_time else 0
+            fps = self.steps_in_rollout / elapsed if elapsed > 0 else 0
+            print(f"    Rollout: {progress*100:.0f}% ({self.steps_in_rollout:,}/{self.rollout_buffer_size:,}) | FPS: {fps:.0f}", flush=True)
+
+        return True
+
+    def _on_rollout_end(self):
+        """Called when rollout is complete, before updates begin."""
+        elapsed = self.time.time() - self.rollout_start_time if self.rollout_start_time else 0
+        fps = self.rollout_buffer_size / elapsed if elapsed > 0 else 0
+        print(f"\n  [Iter {self.iteration + 1}] Rollout complete ({elapsed:.1f}s, {fps:.0f} FPS)", flush=True)
+        print(f"  Starting {self.n_epochs} epochs of updates ({self.n_minibatches * self.n_epochs} minibatches)...", flush=True)
+
+        # Reset for next rollout
+        self.iteration += 1
+        self.steps_in_rollout = 0
+        self.rollout_start_time = self.time.time()
+
+    def _on_training_end(self):
+        """Show final summary."""
+        print(f"\n[Detailed Mode] Training completed after {self.iteration} iterations", flush=True)
+
+
 class RewardLoggingCallback(BaseCallback):
     """Callback for logging rewards during training to TensorBoard and console."""
 
     def __init__(self, log_freq: int = 1000, verbose: int = 1):
         super().__init__(verbose)
         self.log_freq = log_freq
+        self.verbosity = verbose  # Store our custom verbose level
         self.episode_rewards = []
         self.episode_lengths = []
         self.current_rewards = None
@@ -511,11 +736,11 @@ class RewardLoggingCallback(BaseCallback):
             self.logger.record("train/total_episodes", len(self.episode_rewards))
 
             # Console output
-            if self.verbose:
+            if self.verbosity >= 1:
                 print(f"  Timestep {self.num_timesteps:,} | "
                       f"Episodes: {len(self.episode_rewards)} | "
                       f"Reward: {mean_reward:.1f} ± {std_reward:.1f} | "
-                      f"Length: {mean_length:.0f}")
+                      f"Length: {mean_length:.0f}", flush=True)
 
         return True
 

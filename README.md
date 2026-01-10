@@ -142,6 +142,11 @@ uv run python scripts/train_rl.py --no-bc --timesteps 5000000
 # With curriculum learning (progressive difficulty)
 uv run python scripts/train_rl.py --curriculum --curriculum-level easy
 
+#
+uv run python scripts/train_rl.py --timesteps 10000000 --curriculum --curriculum-level easy --n-envs 64
+
+
+
 # Full training with all options
 uv run python scripts/train_rl.py \
     --timesteps 2000000 \

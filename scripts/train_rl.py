@@ -174,7 +174,7 @@ def main():
     parser.add_argument(
         "--verbose",
         type=int,
-        default=1,
+        default=2,
         choices=[0, 1, 2],
         help="Verbosity level: 0=minimal, 1=normal, 2=detailed (show update epochs)",
     )
