@@ -82,7 +82,7 @@ class SoaringEnv(gym.Env):
         # Initialize RNG
         self._np_random = np.random.default_rng(seed)
 
-        # Observation space: 12D state
+        # Observation space: 13D state (added thermal_lift for explicit thermal sensing)
         self.observation_space = spaces.Box(
             low=np.array([
                 -200000, -200000, 0,  # x, y, alt
@@ -90,6 +90,7 @@ class SoaringEnv(gym.Env):
                 -1.0, -1.0,  # roll_rate, yaw_rate
                 -np.pi, 0,  # heading, groundspeed
                 0, -np.pi,  # dist_to_wp, bearing_to_wp
+                -2.0,  # thermal_lift (negative = sink)
             ], dtype=np.float32),
             high=np.array([
                 200000, 200000, 5000,  # x, y, alt
@@ -97,6 +98,7 @@ class SoaringEnv(gym.Env):
                 1.0, 1.0,  # roll_rate, yaw_rate
                 np.pi, 100,  # heading, groundspeed
                 200000, np.pi,  # dist_to_wp, bearing_to_wp
+                5.0,  # thermal_lift (max ~5 m/s)
             ], dtype=np.float32),
             dtype=np.float32,
         )
@@ -125,6 +127,7 @@ class SoaringEnv(gym.Env):
         self._prev_remaining_distance = 0.0
         self._total_climb = 0.0
         self._time_in_thermal = 0.0
+        self._current_thermal_lift = 0.0  # Current thermal lift for observation
 
         # Cached nav info for performance (computed once per step)
         self._cached_nav_info: Optional[Dict[str, Any]] = None
@@ -246,6 +249,7 @@ class SoaringEnv(gym.Env):
         thermal_lift = self.thermals.get_lift(
             self.state.x, self.state.y, self.state.alt
         )
+        self._current_thermal_lift = thermal_lift  # Store for observation
 
         # Track thermal time
         if thermal_lift > 0.5:
@@ -338,6 +342,7 @@ class SoaringEnv(gym.Env):
             self.state.groundspeed,
             nav_info['dist_to_wp'],
             nav_info['bearing_to_wp'],
+            self._current_thermal_lift,  # Explicit thermal sensing
         ], dtype=np.float32)
 
         return obs
@@ -399,7 +404,7 @@ class SoaringEnv(gym.Env):
         if thermal_lift > 0.5:
             # Reward for being in lift
             climb_reward = min(thermal_lift / 2.0, 1.0)  # Cap at 2 m/s
-            reward += 0.2 * climb_reward
+            reward += 0.4 * climb_reward  # Increased from 0.2 to encourage thermaling
 
             # Bonus for centered thermaling (banking while in lift)
             if abs(self.state.bank) > 0.3:  # ~17 degrees
@@ -514,7 +519,7 @@ class CurriculumSoaringEnv(SoaringEnv):
     CURRICULUM_LEVELS = {
         'easy': {
             'task_distance_km': 15.0,
-            'thermal_density': 0.7,
+            'thermal_density': 0.5,  # Reduced from 0.7 for more realistic training
             'wind_speed': 0.5,
         },
         'medium': {

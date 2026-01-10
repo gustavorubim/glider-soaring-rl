@@ -56,7 +56,7 @@ class CurriculumManager:
             CurriculumLevel(
                 name="easy",
                 task_distance_km=15.0,
-                thermal_density=0.7,
+                thermal_density=0.5,  # Reduced from 0.7 for more realistic training
                 wind_speed=0.5,
                 success_threshold=0.4,
                 min_episodes=30,
