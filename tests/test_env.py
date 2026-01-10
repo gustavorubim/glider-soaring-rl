@@ -30,9 +30,9 @@ class TestSoaringEnvSpaces:
         yield env
         env.close()
 
-    def test_observation_space_is_12d(self, env):
-        """Observation space should be 12D Box."""
-        assert env.observation_space.shape == (12,)
+    def test_observation_space_is_13d(self, env):
+        """Observation space should be 13D Box (including thermal_lift)."""
+        assert env.observation_space.shape == (13,)
         assert env.observation_space.dtype == np.float32
 
     def test_action_space_is_2d(self, env):
@@ -71,9 +71,9 @@ class TestSoaringEnvReset:
         assert isinstance(info, dict)
 
     def test_reset_observation_shape(self, env):
-        """reset() observation should be 12D."""
+        """reset() observation should be 13D (including thermal_lift)."""
         obs, _ = env.reset()
-        assert obs.shape == (12,)
+        assert obs.shape == (13,)
         assert obs.dtype == np.float32
 
     def test_reset_observation_in_bounds(self, env):
@@ -117,10 +117,10 @@ class TestSoaringEnvStep:
         assert isinstance(info, dict)
 
     def test_step_observation_shape(self, env):
-        """step() observation should be 12D."""
+        """step() observation should be 13D (including thermal_lift)."""
         action = env.action_space.sample()
         obs, _, _, _, _ = env.step(action)
-        assert obs.shape == (12,)
+        assert obs.shape == (13,)
         assert obs.dtype == np.float32
 
     def test_step_observation_in_bounds(self, env):
@@ -135,19 +135,19 @@ class TestSoaringEnvStep:
         """step() with zero action should work."""
         action = np.array([0.0, 0.0], dtype=np.float32)
         obs, reward, terminated, truncated, info = env.step(action)
-        assert obs.shape == (12,)
+        assert obs.shape == (13,)
 
     def test_step_with_extreme_actions(self, env):
         """step() with extreme actions should work."""
         # Max bank left, max pitch up
         action = np.array([-1.0, 1.0], dtype=np.float32)
         obs1, _, _, _, _ = env.step(action)
-        assert obs1.shape == (12,)
+        assert obs1.shape == (13,)
 
         # Max bank right, max pitch down
         action = np.array([1.0, -1.0], dtype=np.float32)
         obs2, _, _, _, _ = env.step(action)
-        assert obs2.shape == (12,)
+        assert obs2.shape == (13,)
 
 
 class TestObservationFeatureOrder:

@@ -89,16 +89,7 @@ Train an LSTM policy using behavioral cloning on expert pilot data:
 uv run python scripts/train_il.py
 
 # Full training with all options
-uv run python scripts/train_il.py \
-    --db fl_weglide.sqlite \
-    --epochs 100 \
-    --batch-size 64 \
-    --lr 1e-4 \
-    --hidden-size 256 \
-    --num-layers 2 \
-    --seq-len 64 \
-    --checkpoint-dir checkpoints/bc \
-    --tensorboard-log tensorboard_logs/bc
+uv run python scripts/train_il.py --db fl_weglide.sqlite --epochs 100 --batch-size 64 --lr 1e-4 --hidden-size 256 --num-layers 2 --seq-len 64 --checkpoint-dir checkpoints/bc --tensorboard-log tensorboard_logs/bc
 ```
 
 **IL Training Options:**
@@ -142,21 +133,11 @@ uv run python scripts/train_rl.py --no-bc --timesteps 5000000
 # With curriculum learning (progressive difficulty)
 uv run python scripts/train_rl.py --curriculum --curriculum-level easy
 
-#
-uv run python scripts/train_rl.py --timesteps 10000000 --curriculum --curriculum-level easy --n-envs 64
-
-
+# Full training with BC init, curriculum, and normalization (recommended)
+uv run python scripts/train_rl.py --timesteps 10000000 --curriculum --curriculum-level easy --bc-checkpoint checkpoints/bc/best_model.pt --normalizer checkpoints/bc/normalizer.npz --n-envs 16
 
 # Full training with all options
-uv run python scripts/train_rl.py \
-    --timesteps 2000000 \
-    --n-envs 8 \
-    --lr 3e-5 \
-    --batch-size 256 \
-    --bc-checkpoint checkpoints/bc/best_model.pt \
-    --checkpoint-dir checkpoints/ppo \
-    --tensorboard-log tensorboard_logs/ppo \
-    --eval-freq 10000
+uv run python scripts/train_rl.py --timesteps 10000000 --n-envs 16 --lr 3e-5 --batch-size 256 --bc-checkpoint checkpoints/bc/best_model.pt --normalizer checkpoints/bc/normalizer.npz --checkpoint-dir checkpoints/ppo --tensorboard-log tensorboard_logs/ppo --eval-freq 10000
 ```
 
 **PPO Training Options:**
