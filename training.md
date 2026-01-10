@@ -259,6 +259,126 @@ Training progresses through difficulty levels:
 
 ## Quick Start Commands
 
+### Option A: End-to-End Training (Recommended)
+
+The `train_e2e.py` script runs the complete pipeline: IL → RL in one command.
+
+```bash
+# Full pipeline: IL -> RL with 10M steps (takes several hours)
+uv run python scripts/train_e2e.py
+
+# Skip IL if BC model already exists
+uv run python scripts/train_e2e.py --skip-il
+
+# Custom timesteps
+uv run python scripts/train_e2e.py --rl-timesteps 5000000
+
+# Monitor training
+uv run tensorboard --logdir tensorboard_logs
+```
+
+#### E2E Script Options
+
+**General Options:**
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `--db` | fl_weglide.sqlite | Path to SQLite database |
+| `--device` | auto | Device: auto, cuda, or cpu |
+| `--seed` | 42 | Random seed for reproducibility |
+| `--verbose` | 1 | Verbosity level (0-2) |
+| `--num-workers` | 4 | DataLoader workers |
+| `--hidden-size` | 256 | LSTM hidden size (shared IL/RL) |
+| `--num-layers` | 2 | Number of LSTM layers (shared IL/RL) |
+
+**IL (Behavioral Cloning) Options:**
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `--skip-il` | False | Skip IL if BC model exists |
+| `--il-epochs` | 100 | IL training epochs |
+| `--il-batch-size` | 64 | IL batch size |
+| `--il-lr` | 1e-4 | IL learning rate |
+| `--il-seq-len` | 64 | IL sequence length |
+| `--il-stride` | 16 | IL stride between sequences |
+| `--il-early-stopping` | 10 | IL early stopping patience |
+| `--il-augment` | False | Enable IL data augmentation |
+| `--bc-checkpoint-dir` | checkpoints/bc | BC checkpoint directory |
+| `--il-tensorboard-log` | tensorboard_logs/bc | IL TensorBoard log directory |
+
+**RL (PPO) Options:**
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `--rl-timesteps` | 10,000,000 | RL total training timesteps |
+| `--rl-n-envs` | 16 | RL parallel environments |
+| `--rl-lr` | 3e-5 | RL learning rate |
+| `--rl-batch-size` | 256 | RL batch size |
+| `--rl-n-steps` | 8192 | RL steps per env per update |
+| `--rl-n-epochs` | 5 | RL epochs per update |
+| `--rl-gamma` | 0.995 | RL discount factor |
+| `--rl-clip-range` | 0.1 | RL PPO clip range |
+| `--rl-ent-coef` | 0.005 | RL entropy coefficient |
+| `--rl-curriculum-level` | easy | Starting curriculum level |
+| `--rl-checkpoint-dir` | checkpoints/ppo | RL checkpoint directory |
+| `--rl-tensorboard-log` | tensorboard_logs/ppo | RL TensorBoard log directory |
+| `--rl-eval-freq` | 50,000 | RL evaluation frequency (timesteps) |
+| `--rl-save-freq` | 100,000 | RL checkpoint save frequency |
+
+#### E2E Examples
+
+```bash
+# Quick smoke test (2 epochs IL, 10k steps RL)
+uv run python scripts/train_e2e.py --il-epochs 2 --rl-timesteps 10000 --rl-n-envs 2
+
+# Full training with 8 envs (less GPU memory)
+uv run python scripts/train_e2e.py --rl-n-envs 8 --rl-timesteps 10000000
+
+# Resume from existing BC model, train RL only
+uv run python scripts/train_e2e.py --skip-il --rl-timesteps 5000000
+
+# Start curriculum at medium difficulty
+uv run python scripts/train_e2e.py --skip-il --rl-curriculum-level medium
+
+# Custom architecture (larger model)
+uv run python scripts/train_e2e.py --hidden-size 512 --num-layers 3
+
+# Full customization example
+uv run python scripts/train_e2e.py \
+    --il-epochs 150 \
+    --il-batch-size 128 \
+    --rl-timesteps 20000000 \
+    --rl-n-envs 16 \
+    --rl-lr 1e-5 \
+    --rl-ent-coef 0.01 \
+    --rl-curriculum-level easy \
+    --device cuda \
+    --verbose 2
+```
+
+#### E2E Output Artifacts
+
+```
+checkpoints/
+├── bc/
+│   ├── best_model.pt          # Best BC policy
+│   ├── final_model.pt         # Final BC policy
+│   ├── normalizer.npz         # Observation normalization
+│   └── splits.json            # Train/val/test split info
+│
+└── ppo/
+    ├── best_model.zip         # Best PPO model
+    ├── final_model.zip        # Final PPO model
+    ├── e2e_results.json       # Combined training results
+    └── ppo_soaring_*_steps.zip  # Periodic checkpoints
+
+tensorboard_logs/
+├── bc/                        # IL training metrics
+└── ppo/                       # RL training metrics
+```
+
+### Option B: Step-by-Step Training
+
 ```bash
 # 1. Train BC (if not done)
 uv run python scripts/train_il.py --epochs 100
