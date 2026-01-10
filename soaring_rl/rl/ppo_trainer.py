@@ -76,7 +76,7 @@ class PPOTrainer:
         encoder_dim: int = 128,
         encoder_dropout: float = 0.1,
         learning_rate: float = 3e-5,
-        n_steps: int = 2048,
+        n_steps: int = 8192,
         batch_size: int = 256,
         n_epochs: int = 10,
         gamma: float = 0.995,
