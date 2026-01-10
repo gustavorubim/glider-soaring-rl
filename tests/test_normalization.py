@@ -50,24 +50,24 @@ class TestNormalizedObservationWrapper:
         wrapped_env.close()
 
     def test_wrapper_preserves_shape(self, env, normalizer):
-        """Wrapper should preserve observation shape."""
+        """Wrapper should preserve observation shape (13D with thermal_lift)."""
         wrapped_env = NormalizedObservationWrapper(env, normalizer)
 
         obs, _ = wrapped_env.reset()
-        assert obs.shape == (12,)
+        assert obs.shape == (13,)  # 13D observation space
         assert obs.dtype == np.float32
 
         action = wrapped_env.action_space.sample()
         obs, _, _, _, _ = wrapped_env.step(action)
-        assert obs.shape == (12,)
+        assert obs.shape == (13,)
 
         wrapped_env.close()
 
     def test_wrapper_observation_space(self, env, normalizer):
-        """Wrapper should have correct observation space."""
+        """Wrapper should have correct observation space (13D)."""
         wrapped_env = NormalizedObservationWrapper(env, normalizer)
 
-        assert wrapped_env.observation_space.shape == (12,)
+        assert wrapped_env.observation_space.shape == (13,)  # 13D observation space
         assert wrapped_env.observation_space.dtype == np.float32
 
         wrapped_env.close()
@@ -154,15 +154,18 @@ class TestILRLConsistency:
         )
         wrapped_env = NormalizedObservationWrapper(env, normalizer)
 
-        # Get raw observation
+        # Get raw observation (13D)
         raw_obs, _ = env.reset(seed=42)
+        assert raw_obs.shape == (13,)  # Env now returns 13D
 
         # Get wrapped observation
         env.reset(seed=42)  # Reset base env to same state
         wrapped_obs, _ = wrapped_env.reset(seed=42)
 
         # Manually normalize raw observation
-        expected = normalizer.transform(raw_obs[None, :])[0]
+        # First 12D normalized by normalizer, 13th dimension passed through (mean=0, std=1)
+        expected_12d = normalizer.transform(raw_obs[:12][None, :])[0]
+        expected = np.concatenate([expected_12d, raw_obs[12:13]])  # 13th dim unchanged
 
         # Should match
         np.testing.assert_allclose(wrapped_obs, expected, rtol=1e-5)

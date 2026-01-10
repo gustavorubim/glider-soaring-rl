@@ -25,9 +25,14 @@ def _get_turbulence_jit(
     turb_x: float,
     turb_y: float,
     turb_z: float,
+    noise_u: float,
+    noise_v: float,
+    noise_w: float,
 ) -> tuple:
     """
     JIT-compiled Dryden turbulence model.
+
+    Random noise must be passed in from Python to respect per-env seed.
 
     Returns tuple of (turb_x, turb_y, turb_z).
     """
@@ -71,15 +76,15 @@ def _get_turbulence_jit(
     sqrt_factor_v = np.sqrt(1 - alpha_v * alpha_v)
     sqrt_factor_w = np.sqrt(1 - alpha_w * alpha_w)
 
-    # Generate noise using numba's random
-    noise_u = np.random.randn() * sigma * sqrt_factor_u
-    noise_v = np.random.randn() * sigma * sqrt_factor_v
-    noise_w = np.random.randn() * sigma * 0.5 * sqrt_factor_w
+    # Scale pre-generated noise (passed in from seeded RNG)
+    scaled_noise_u = noise_u * sigma * sqrt_factor_u
+    scaled_noise_v = noise_v * sigma * sqrt_factor_v
+    scaled_noise_w = noise_w * sigma * 0.5 * sqrt_factor_w
 
     # Update turbulence state
-    new_turb_x = alpha_u * turb_x + noise_u
-    new_turb_y = alpha_v * turb_y + noise_v
-    new_turb_z = alpha_w * turb_z + noise_w
+    new_turb_x = alpha_u * turb_x + scaled_noise_u
+    new_turb_y = alpha_v * turb_y + scaled_noise_v
+    new_turb_z = alpha_w * turb_z + scaled_noise_w
 
     return new_turb_x, new_turb_y, new_turb_z
 
@@ -203,6 +208,11 @@ class WindModel:
         Returns:
             Tuple of (turb_x, turb_y, turb_z) in m/s
         """
+        # Generate noise using seeded RNG (not global state)
+        noise_u = self.rng.standard_normal()
+        noise_v = self.rng.standard_normal()
+        noise_w = self.rng.standard_normal()
+
         self._turb_x, self._turb_y, self._turb_z = _get_turbulence_jit(
             altitude,
             airspeed,
@@ -212,6 +222,9 @@ class WindModel:
             self._turb_x,
             self._turb_y,
             self._turb_z,
+            noise_u,
+            noise_v,
+            noise_w,
         )
         return self._turb_x, self._turb_y, self._turb_z
 

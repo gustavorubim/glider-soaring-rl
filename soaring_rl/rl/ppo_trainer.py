@@ -397,12 +397,31 @@ class PPOTrainer:
         loaded_count = 0
         for bc_key, ppo_key in weight_mapping.items():
             if bc_key in bc_state and ppo_key in ppo_state:
-                if bc_state[bc_key].shape == ppo_state[ppo_key].shape:
-                    ppo_state[ppo_key] = bc_state[bc_key]
+                bc_tensor = bc_state[bc_key]
+                ppo_tensor = ppo_state[ppo_key]
+
+                if bc_tensor.shape == ppo_tensor.shape:
+                    ppo_state[ppo_key] = bc_tensor
                     loaded_count += 1
+                elif bc_key == 'encoder.0.weight' and len(bc_tensor.shape) == 2:
+                    # Handle 12D BC -> 13D PPO encoder input dimension mismatch
+                    # Pad BC weights with zeros for the extra input dimension
+                    bc_out, bc_in = bc_tensor.shape
+                    ppo_out, ppo_in = ppo_tensor.shape
+                    if bc_out == ppo_out and ppo_in > bc_in:
+                        # Pad with zeros for new input dimensions
+                        extra_dims = ppo_in - bc_in
+                        padding = torch.zeros(bc_out, extra_dims, device=bc_tensor.device, dtype=bc_tensor.dtype)
+                        padded_weights = torch.cat([bc_tensor, padding], dim=1)
+                        ppo_state[ppo_key] = padded_weights
+                        loaded_count += 1
+                        print(f"  Padded {bc_key}: {bc_tensor.shape} -> {padded_weights.shape} (added {extra_dims} input dims)")
+                    else:
+                        print(f"  Shape mismatch for {bc_key}: "
+                              f"{bc_tensor.shape} vs {ppo_tensor.shape}")
                 else:
                     print(f"  Shape mismatch for {bc_key}: "
-                          f"{bc_state[bc_key].shape} vs {ppo_state[ppo_key].shape}")
+                          f"{bc_tensor.shape} vs {ppo_tensor.shape}")
 
         # Load updated state dict
         ppo_policy.load_state_dict(ppo_state)

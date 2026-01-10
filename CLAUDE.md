@@ -24,7 +24,13 @@ uv run python data.py export --all
 # Start the visualization server (serves at http://localhost:8000)
 uv run python viz/server.py
 
-# Train imitation learning model (behavioral cloning)
+# End-to-end training: IL -> RL (recommended)
+uv run python scripts/train_e2e.py
+
+# End-to-end with custom options
+uv run python scripts/train_e2e.py --skip-il --rl-timesteps 5000000
+
+# Train imitation learning model (behavioral cloning) separately
 uv run python scripts/train_il.py --epochs 100 --batch-size 64
 
 # Train PPO with IL initialization (on GPU)
@@ -80,7 +86,7 @@ Package for training autonomous soaring policies using imitation learning and PP
 soaring_rl/
 ├── data/                  # Data loading and preprocessing
 │   ├── loader.py          # FlightDataLoader: Load from SQLite
-│   ├── preprocessing.py   # FeatureEngineering: 12D state features
+│   ├── preprocessing.py   # FeatureEngineering: 12D state features (IL uses 12D)
 │   ├── dataset.py         # SoaringSequenceDataset: Sliding windows
 │   └── splits.py          # Train/val/test split utilities
 │
@@ -106,9 +112,9 @@ soaring_rl/
     └── rewards.py         # SoaringReward configuration
 ```
 
-### State Features (12D)
+### State Features
 
-Processed from raw GPS data for ML training:
+**IL (12D)** - Processed from raw GPS data:
 - Position: `x, y` (local meters)
 - Altitude: `alt` (meters)
 - Velocity: `vx, vy, vz` (m/s)
@@ -116,12 +122,28 @@ Processed from raw GPS data for ML training:
 - Rates: `roll_rate, pitch_rate` (rad/s)
 - Navigation: `heading, groundspeed`
 
+**RL (13D)** - Same as IL plus:
+- Thermal sensing: `thermal_lift` (m/s)
+
 ### Action Space (2D)
 
 - `bank_angle`: Normalized [-1, 1] → [-60°, +60°]
 - `pitch`: Normalized [-1, 1] → [-15°, +15°]
 
 Actions derived from trajectory kinematics: `bank = atan(v * turn_rate / g)`
+
+### BC→RL Semantics Mismatch (Known Issue)
+
+**Pitch command semantics differ between IL and RL:**
+- **IL (preprocessing.py)**: `action_pitch = arctan(vz/groundspeed)` - a climb-angle proxy
+- **RL (glider_dynamics.py)**: `pitch_cmd` controls target airspeed via `target_speed = v_best_ld + pitch_cmd * 10.0`
+
+**Navigation target differs:**
+- **IL**: `dist_to_wp` uses end-of-flight position as goal
+- **RL**: `dist_to_wp` uses current waypoint in triangle task
+
+**Impact**: BC initialization for `pitch` won't transfer well. Bank angle transfers correctly.
+PPO will learn the correct speed-to-fly behavior during training.
 
 ### Visualization (`viz/`)
 
@@ -134,7 +156,7 @@ Actions derived from trajectory kinematics: `bank = atan(v * turn_rate / g)`
 - `FlightData`: Flight with GPS fixes and detected thermals
 - `ProcessedFlight`: Flight with computed ML features and action labels
 - `Thermal`: `center_lat, center_lon, radius_m, avg_climb, net_gain, turns`
-- `LSTMPolicy`: 12D state → 256 hidden → 2D action (bank, pitch)
+- `LSTMPolicy`: 12D state (IL) / 13D (RL) → 256 hidden → 2D action (bank, pitch)
 
 ## WeGlide API Notes
 
@@ -167,12 +189,13 @@ obs, reward, terminated, truncated, info = env.step(action)
 env = CurriculumSoaringEnv(level='easy')  # easy, medium, hard, expert
 ```
 
-### Observation Space (12D)
+### Observation Space (13D)
 - `[x, y, alt]`: Position (meters)
 - `[vx, vy, vz]`: Velocity (m/s)
 - `[bank, pitch]`: Attitude (radians)
 - `[roll_rate, pitch_rate]`: Angular rates (rad/s)
 - `[dist_to_wp, bearing_to_wp]`: Navigation
+- `[thermal_lift]`: Current thermal lift (m/s)
 
 ### Action Space (2D, continuous [-1, 1])
 - `bank_cmd`: Bank angle command → scaled to ±60°
