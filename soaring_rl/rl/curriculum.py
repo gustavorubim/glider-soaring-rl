@@ -18,6 +18,7 @@ class CurriculumLevel:
     task_distance_km: float
     thermal_density: float
     wind_speed: float
+    max_time: float = 7200.0  # Maximum episode time (seconds)
     success_threshold: float = 0.7  # Required success rate to advance
     min_episodes: int = 100  # Minimum episodes before advancing
 
@@ -57,6 +58,7 @@ class CurriculumManager:
                 task_distance_km=20.0,
                 thermal_density=0.6,
                 wind_speed=1.0,
+                max_time=1800.0,  # 30 minutes
                 success_threshold=0.5,
                 min_episodes=50,
             ),
@@ -65,6 +67,7 @@ class CurriculumManager:
                 task_distance_km=40.0,
                 thermal_density=0.4,
                 wind_speed=3.0,
+                max_time=3600.0,  # 1 hour
                 success_threshold=0.5,
                 min_episodes=100,
             ),
@@ -73,6 +76,7 @@ class CurriculumManager:
                 task_distance_km=80.0,
                 thermal_density=0.25,
                 wind_speed=7.0,
+                max_time=5400.0,  # 1.5 hours
                 success_threshold=0.4,
                 min_episodes=150,
             ),
@@ -81,6 +85,7 @@ class CurriculumManager:
                 task_distance_km=120.0,
                 thermal_density=0.2,
                 wind_speed=12.0,
+                max_time=7200.0,  # 2 hours
                 success_threshold=0.3,
                 min_episodes=200,
             ),
@@ -103,6 +108,7 @@ class CurriculumManager:
             'task_distance_km': level.task_distance_km,
             'thermal_density': level.thermal_density,
             'wind_speed': level.wind_speed,
+            'max_time': level.max_time,
         }
 
     def record_episode(
