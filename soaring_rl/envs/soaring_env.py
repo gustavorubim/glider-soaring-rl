@@ -122,6 +122,7 @@ class SoaringEnv(gym.Env):
 
         # Metrics
         self._prev_dist_to_wp = 0.0
+        self._prev_remaining_distance = 0.0
         self._total_climb = 0.0
         self._time_in_thermal = 0.0
 
@@ -205,6 +206,7 @@ class SoaringEnv(gym.Env):
         # Get initial distance to waypoint
         nav_info = self.task.get_nav_info(self.state.x, self.state.y)
         self._prev_dist_to_wp = nav_info['dist_to_wp']
+        self._prev_remaining_distance = self.task.remaining_distance
 
         obs = self._get_observation()
         info = self._get_info()
@@ -285,12 +287,12 @@ class SoaringEnv(gym.Env):
         # Crashed (too low)
         if self.state.alt < self.min_altitude:
             terminated = True
-            reward -= 75.0  # Crash penalty
+            reward -= 100.0  # Crash penalty
 
         # Task completed
         if task_finished:
             terminated = True
-            reward += 300.0  # Completion bonus
+            reward += 500.0  # Completion bonus
 
         # Time limit
         if self.time >= self.max_time:
@@ -299,6 +301,7 @@ class SoaringEnv(gym.Env):
         # Update previous distance for next step
         nav_info = self.task.get_nav_info(self.state.x, self.state.y)
         self._prev_dist_to_wp = nav_info['dist_to_wp']
+        self._prev_remaining_distance = self.task.remaining_distance
 
         obs = self._get_observation()
         info = self._get_info()
@@ -351,6 +354,7 @@ class SoaringEnv(gym.Env):
         # 1. Distance progress (primary shaping)
         nav_info = self.task.get_nav_info(self.state.x, self.state.y)
         dist_to_wp = nav_info['dist_to_wp']
+        remaining_distance = self.task.remaining_distance
 
         if self.task.started and not self.task.finished:
             # Reward for getting closer to waypoint
@@ -358,20 +362,29 @@ class SoaringEnv(gym.Env):
             if wp_reached:
                 dist_delta = 0.0
             progress_reward = np.clip(dist_delta / 50.0, -2.0, 2.0)
-            reward += 1.2 * progress_reward
+            reward += 1.5 * progress_reward
 
             # Penalize moving away from the waypoint
             if dist_delta < -5.0:
-                reward -= 0.2
+                reward -= 0.3
 
             # Small time penalty to discourage loitering
-            reward -= 0.003
+            reward -= 0.004
             if thermal_lift < 0.5 and abs(dist_delta) < 1.0:
-                reward -= 0.01
+                reward -= 0.02
+
+            # Reward overall progress toward task completion
+            remaining_delta = self._prev_remaining_distance - remaining_distance
+            remaining_reward = np.clip(remaining_delta / 200.0, -2.0, 2.0)
+            reward += 0.4 * remaining_reward
+
+            # Encourage heading alignment toward the waypoint
+            angle_diff = ((nav_info['bearing_to_wp'] - self.state.heading + np.pi) % (2 * np.pi)) - np.pi
+            reward += 0.08 * np.cos(angle_diff)
 
         # Waypoint reached bonus
         if wp_reached:
-            reward += 30.0
+            reward += 50.0
 
         # 2. Thermal exploitation
         if thermal_lift > 0.5:
@@ -488,24 +501,24 @@ class CurriculumSoaringEnv(SoaringEnv):
 
     CURRICULUM_LEVELS = {
         'easy': {
-            'task_distance_km': 20.0,
-            'thermal_density': 0.6,
-            'wind_speed': 1.0,
+            'task_distance_km': 15.0,
+            'thermal_density': 0.7,
+            'wind_speed': 0.5,
         },
         'medium': {
-            'task_distance_km': 40.0,
-            'thermal_density': 0.4,
-            'wind_speed': 3.0,
+            'task_distance_km': 30.0,
+            'thermal_density': 0.5,
+            'wind_speed': 2.0,
         },
         'hard': {
-            'task_distance_km': 80.0,
-            'thermal_density': 0.25,
-            'wind_speed': 7.0,
+            'task_distance_km': 60.0,
+            'thermal_density': 0.35,
+            'wind_speed': 5.0,
         },
         'expert': {
-            'task_distance_km': 120.0,
-            'thermal_density': 0.2,
-            'wind_speed': 12.0,
+            'task_distance_km': 100.0,
+            'thermal_density': 0.25,
+            'wind_speed': 9.0,
         },
     }
 
