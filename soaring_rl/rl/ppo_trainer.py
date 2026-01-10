@@ -589,7 +589,8 @@ class CurriculumCallback(BaseCallback):
                     info = infos[i] if i < len(infos) else {}
                     # Determine success (task completed or good progress)
                     task_finished = info.get('task_finished', False)
-                    success = task_finished
+                    current_wp = info.get('current_waypoint', '')
+                    success = task_finished or current_wp == 'Finish'
 
                     self.curriculum.record_episode(
                         success=success,

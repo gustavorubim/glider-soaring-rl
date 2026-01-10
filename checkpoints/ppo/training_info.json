@@ -1,6 +1,6 @@
 {
-  "total_timesteps": 1000000,
-  "bc_checkpoint": "checkpoints\\bc\\best_model.pt",
+  "total_timesteps": 2920000,
+  "bc_checkpoint": null,
   "hidden_size": 256,
   "num_layers": 2,
   "encoder_dim": 128,

@@ -191,7 +191,8 @@ Both IL and PPO training log metrics to TensorBoard:
 
 ```bash
 # Start TensorBoard (in a separate terminal)
-uv run tensorboard --logdir tensorboard_logs/
+uv run tensorboard --logdir tensorboard_logs/ 
+uv run tensorboard --logdir tensorboard_logs --bind_all
 
 # Or monitor specific training
 uv run tensorboard --logdir tensorboard_logs/bc   # IL only
