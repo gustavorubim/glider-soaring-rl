@@ -24,18 +24,23 @@ class SoaringEnv(gym.Env):
     """
     Cross-country soaring environment.
 
-    Observation space (12D):
-        [x, y, alt, vx, vy, vz, roll_rate, yaw_rate, heading, groundspeed, dist_to_wp, bearing_to_wp]
+    Observation space (13D):
+        [x, y, alt, vx, vy, vz, roll_rate, yaw_rate, heading, groundspeed, dist_to_wp, bearing_to_wp, thermal_lift]
 
     Action space (2D continuous):
         [bank_cmd, pitch_cmd] in [-1, 1] range
         - bank_cmd: Commanded bank angle (scaled to ±60°)
         - pitch_cmd: Speed control (negative = faster, positive = slower)
 
+    Note on IL/RL semantics:
+        - pitch_cmd in RL controls airspeed, but IL action_pitch is a climb-angle proxy
+        - dist_to_wp in RL targets current waypoint, but IL targets end-of-flight
+        - BC initialization transfers bank behavior well, but pitch requires PPO learning
+
     Reward:
         Shaped reward encouraging:
         - Progress toward waypoints
-        - Thermal exploitation
+        - Thermal exploitation (only when making progress)
         - Efficiency (speed-to-fly)
         - Safety (altitude margin)
     """
@@ -208,6 +213,8 @@ class SoaringEnv(gym.Env):
         self.step_count = 0
         self._total_climb = 0.0
         self._time_in_thermal = 0.0
+        self._current_thermal_lift = 0.0
+        self._cached_nav_info = None  # Clear stale cache from previous episode
 
         # Get initial distance to waypoint
         nav_info = self.task.get_nav_info(self.state.x, self.state.y)
@@ -255,13 +262,14 @@ class SoaringEnv(gym.Env):
         if thermal_lift > 0.5:
             self._time_in_thermal += self.dt
 
-        # Step glider dynamics
+        # Step glider dynamics (wind_z contains vertical turbulence)
         self.state = self.glider.step(
             self.state,
             bank_cmd=bank_cmd,
             pitch_cmd=pitch_cmd,
             wind_x=wind_x,
             wind_y=wind_y,
+            wind_z=wind_z,
             thermal_lift=thermal_lift,
         )
 
@@ -382,10 +390,18 @@ class SoaringEnv(gym.Env):
             if dist_delta < -5.0:
                 reward -= 0.3
 
-            # Small time penalty to discourage loitering
-            reward -= 0.004
-            if thermal_lift < 0.5 and abs(dist_delta) < 1.0:
-                reward -= 0.02
+            # Time penalty to discourage loitering
+            reward -= 0.02
+
+            # Penalize loitering in lift without making progress
+            if thermal_lift > 0.5 and dist_delta < 2.0:
+                # In lift but not advancing toward goal
+                # Scale penalty to exceed thermal reward (~0.45 max)
+                loiter_penalty = 0.5 * (1.0 - dist_delta / 2.0)
+                reward -= max(0, loiter_penalty)
+            elif thermal_lift < 0.5 and abs(dist_delta) < 1.0:
+                # Not in thermal and not moving
+                reward -= 0.03
 
             # Reward overall progress toward task completion
             remaining_delta = self._prev_remaining_distance - remaining_distance
@@ -417,7 +433,7 @@ class SoaringEnv(gym.Env):
             # Higher speeds are better when not thermaling
             if thermal_lift < 0.5:
                 speed_factor = min(groundspeed / 30.0, 1.5)  # Optimal around 30 m/s
-                reward += 0.1 * speed_factor * 0.1
+                reward += 0.05 * speed_factor  # Increased from 0.01
                 if groundspeed < 18.0:
                     reward -= 0.02
             else:

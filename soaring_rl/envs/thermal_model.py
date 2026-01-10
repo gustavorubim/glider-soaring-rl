@@ -251,7 +251,9 @@ class ThermalField:
         area_km2 = (x_max - x_min) * (y_max - y_min) / 1e6
 
         n_thermals = int(area_km2 * self.density)
-        n_thermals = max(n_thermals, 1)
+        # Only enforce minimum if density > 0 (allow empty field for testing)
+        if self.density > 0:
+            n_thermals = max(n_thermals, 1)
 
         self.thermals = []
         for _ in range(n_thermals):
@@ -398,17 +400,28 @@ class ThermalField:
             return
 
         # Simple lifecycle: random activation/deactivation
+        changed = False
         for thermal in self.thermals:
             if self.rng.random() < 0.001 * dt:
                 thermal.active = not thermal.active
+                changed = True
 
         # Occasionally spawn new thermals
         if self.rng.random() < 0.0005 * dt:
             new_thermal = self._create_thermal()
             self.thermals.append(new_thermal)
+            changed = True
 
         # Remove old inactive thermals
+        old_count = len(self.thermals)
         self.thermals = [t for t in self.thermals if t.active or self.rng.random() > 0.1]
+        if len(self.thermals) != old_count:
+            changed = True
+
+        # Rebuild JIT arrays if thermal field changed (activation, spawn, or removal)
+        if changed:
+            self._build_thermal_arrays()
+            self._cached_statistics = None  # Invalidate stats cache
 
     def reset(self, seed: Optional[int] = None):
         """Reset thermal field with new random configuration."""

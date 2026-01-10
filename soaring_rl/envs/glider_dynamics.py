@@ -24,7 +24,7 @@ def _step_dynamics_jit(
     # Commands
     bank_cmd: float, pitch_cmd: float,
     # External forces
-    wind_x: float, wind_y: float, thermal_lift: float,
+    wind_x: float, wind_y: float, wind_z: float, thermal_lift: float,
     # Parameters
     dt: float,
     max_bank: float, max_bank_rate: float,
@@ -123,8 +123,8 @@ def _step_dynamics_jit(
         if sink < 0.1:
             sink = 0.1
 
-    # Net vertical velocity
-    new_vz = thermal_lift - sink
+    # Net vertical velocity (thermal lift + wind turbulence - sink)
+    new_vz = thermal_lift + wind_z - sink
 
     # Update airspeed magnitude
     new_airspeed = airspeed + speed_change
@@ -377,6 +377,7 @@ class GliderDynamics:
         pitch_cmd: float,
         wind_x: float = 0.0,
         wind_y: float = 0.0,
+        wind_z: float = 0.0,
         thermal_lift: float = 0.0,
     ) -> GliderState:
         """
@@ -390,7 +391,8 @@ class GliderDynamics:
             pitch_cmd: Commanded pitch [-1, 1] -> controls speed
             wind_x: Wind velocity east component (m/s)
             wind_y: Wind velocity north component (m/s)
-            thermal_lift: Vertical air motion (m/s, positive up)
+            wind_z: Vertical wind/turbulence component (m/s, positive up)
+            thermal_lift: Vertical air motion from thermals (m/s, positive up)
 
         Returns:
             New state after dt seconds
@@ -401,7 +403,7 @@ class GliderDynamics:
             state.vx, state.vy, state.vz,
             state.bank, state.heading,
             float(bank_cmd), float(pitch_cmd),
-            wind_x, wind_y, thermal_lift,
+            wind_x, wind_y, wind_z, thermal_lift,
             self.dt,
             self.MAX_BANK, self.MAX_BANK_RATE,
             self.V_STALL, self.V_NE, self.V_BEST_LD,
