@@ -21,7 +21,7 @@ class ProcessedFlight:
     # Time (1D)
     t: np.ndarray  # [N] seconds from start
 
-    # Derived features (state array uses a 10D subset)
+    # Derived features (state array uses a 12D subset)
     x: np.ndarray  # [N] local x position (meters, East)
     y: np.ndarray  # [N] local y position (meters, North)
     alt: np.ndarray  # [N] altitude (meters)
@@ -35,6 +35,8 @@ class ProcessedFlight:
     yaw_rate: np.ndarray  # [N] turn rate (rad/s)
     heading: np.ndarray  # [N] heading (radians)
     groundspeed: np.ndarray  # [N] ground speed (m/s)
+    dist_to_wp: np.ndarray  # [N] distance to goal (meters)
+    bearing_to_wp: np.ndarray  # [N] bearing to goal (radians)
 
     # Action labels (2D)
     action_bank: np.ndarray  # [N] normalized bank command [-1, 1]
@@ -53,7 +55,7 @@ class ProcessedFlight:
 
     def get_state_array(self) -> np.ndarray:
         """
-        Get full state as [N, 10] array.
+        Get full state as [N, 12] array.
 
         State dimensions:
         0-1: x, y (position)
@@ -61,12 +63,14 @@ class ProcessedFlight:
         3-5: vx, vy, vz (velocity)
         6-7: roll_rate, yaw_rate (rates)
         8-9: heading, groundspeed (navigation)
+        10-11: dist_to_wp, bearing_to_wp (goal navigation)
         """
         return np.stack([
             self.x, self.y, self.alt,
             self.vx, self.vy, self.vz,
             self.roll_rate, self.yaw_rate,
-            self.heading, self.groundspeed
+            self.heading, self.groundspeed,
+            self.dist_to_wp, self.bearing_to_wp
         ], axis=-1).astype(np.float32)
 
     def get_action_array(self) -> np.ndarray:
@@ -177,6 +181,23 @@ class FeatureEngineering:
         pitch_rate = self._smooth(pitch_rate)
         yaw_rate = self._smooth(yaw_rate)
 
+        # Compute goal-relative navigation features (end-of-flight goal)
+        goal_lat = float(lat[-1])
+        goal_lon = float(lon[-1])
+        goal_x, goal_y = latlon_to_local_m(
+            np.array([goal_lat], dtype=np.float32),
+            np.array([goal_lon], dtype=np.float32),
+            origin_lat,
+            origin_lon,
+        )
+        goal_x = float(goal_x[0])
+        goal_y = float(goal_y[0])
+
+        dx = goal_x - x
+        dy = goal_y - y
+        dist_to_wp = np.sqrt(dx**2 + dy**2)
+        bearing_to_wp = np.arctan2(dx, dy)
+
         # Compute action labels (normalized to [-1, 1])
         action_bank = bank / np.radians(self.MAX_BANK_DEG)
         action_pitch = pitch / np.radians(self.MAX_PITCH_DEG)
@@ -200,6 +221,8 @@ class FeatureEngineering:
             yaw_rate=yaw_rate.astype(np.float32),
             heading=heading.astype(np.float32),
             groundspeed=groundspeed.astype(np.float32),
+            dist_to_wp=dist_to_wp.astype(np.float32),
+            bearing_to_wp=bearing_to_wp.astype(np.float32),
             action_bank=action_bank.astype(np.float32),
             action_pitch=action_pitch.astype(np.float32),
             in_thermal=in_thermal,

@@ -313,6 +313,7 @@ class PPOTrainer:
             callbacks.append(CurriculumCallback(
                 curriculum=self.curriculum,
                 check_freq=20,  # Check every 20 episodes
+                eval_env=eval_env,
             ))
 
         # Train
@@ -526,6 +527,7 @@ class CurriculumCallback(BaseCallback):
         self,
         curriculum: CurriculumManager,
         check_freq: int = 10,
+        eval_env: Optional[VecEnv] = None,
         verbose: int = 1,
     ):
         """
@@ -539,6 +541,7 @@ class CurriculumCallback(BaseCallback):
         super().__init__(verbose)
         self.curriculum = curriculum
         self.check_freq = check_freq
+        self.eval_env = eval_env
         self.current_rewards = None
         self.episode_count = 0
 
@@ -578,9 +581,9 @@ class CurriculumCallback(BaseCallback):
                     # Check for advancement periodically
                     if self.episode_count % self.check_freq == 0:
                         if self.curriculum.should_advance():
-                            self.curriculum.advance_level()
-                            # Note: Can't update VecEnv config mid-training easily
-                            # Would need to recreate envs - logged for manual restart
+                            if self.curriculum.advance_level():
+                                config = self.curriculum.get_env_config()
+                                self._update_envs(config)
 
         return True
 
@@ -592,3 +595,9 @@ class CurriculumCallback(BaseCallback):
         print(f"  Total episodes: {stats['total_episodes']}")
         print(f"  Level episodes: {stats['level_episodes']}")
         print(f"  Success rate: {stats['success_rate']*100:.1f}%")
+
+    def _update_envs(self, config: Dict[str, float]) -> None:
+        if self.training_env is not None:
+            self.training_env.env_method("set_task_config", **config)
+        if self.eval_env is not None:
+            self.eval_env.env_method("set_task_config", **config)

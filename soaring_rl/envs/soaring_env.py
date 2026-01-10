@@ -24,8 +24,8 @@ class SoaringEnv(gym.Env):
     """
     Cross-country soaring environment.
 
-    Observation space (10D):
-        [x, y, alt, vx, vy, vz, roll_rate, yaw_rate, heading, groundspeed]
+    Observation space (12D):
+        [x, y, alt, vx, vy, vz, roll_rate, yaw_rate, heading, groundspeed, dist_to_wp, bearing_to_wp]
 
     Action space (2D continuous):
         [bank_cmd, pitch_cmd] in [-1, 1] range
@@ -82,19 +82,21 @@ class SoaringEnv(gym.Env):
         # Initialize RNG
         self._np_random = np.random.default_rng(seed)
 
-        # Observation space: 10D state
+        # Observation space: 12D state
         self.observation_space = spaces.Box(
             low=np.array([
                 -200000, -200000, 0,  # x, y, alt
                 -100, -100, -50,  # vx, vy, vz
                 -1.0, -1.0,  # roll_rate, yaw_rate
                 -np.pi, 0,  # heading, groundspeed
+                0, -np.pi,  # dist_to_wp, bearing_to_wp
             ], dtype=np.float32),
             high=np.array([
                 200000, 200000, 5000,  # x, y, alt
                 100, 100, 50,  # vx, vy, vz
                 1.0, 1.0,  # roll_rate, yaw_rate
                 np.pi, 100,  # heading, groundspeed
+                200000, np.pi,  # dist_to_wp, bearing_to_wp
             ], dtype=np.float32),
             dtype=np.float32,
         )
@@ -283,12 +285,12 @@ class SoaringEnv(gym.Env):
         # Crashed (too low)
         if self.state.alt < self.min_altitude:
             terminated = True
-            reward -= 50.0  # Crash penalty
+            reward -= 75.0  # Crash penalty
 
         # Task completed
         if task_finished:
             terminated = True
-            reward += 200.0  # Completion bonus
+            reward += 300.0  # Completion bonus
 
         # Time limit
         if self.time >= self.max_time:
@@ -305,6 +307,10 @@ class SoaringEnv(gym.Env):
 
     def _get_observation(self) -> np.ndarray:
         """Get current observation."""
+        nav_info = self.task.get_nav_info(self.state.x, self.state.y) if self.task else {
+            'dist_to_wp': 0.0,
+            'bearing_to_wp': 0.0,
+        }
         heading = ((self.state.heading + np.pi) % (2 * np.pi)) - np.pi
 
         obs = np.array([
@@ -318,6 +324,8 @@ class SoaringEnv(gym.Env):
             self.state.yaw_rate,
             heading,
             self.state.groundspeed,
+            nav_info['dist_to_wp'],
+            nav_info['bearing_to_wp'],
         ], dtype=np.float32)
 
         return obs
@@ -347,19 +355,23 @@ class SoaringEnv(gym.Env):
         if self.task.started and not self.task.finished:
             # Reward for getting closer to waypoint
             dist_delta = self._prev_dist_to_wp - dist_to_wp
+            if wp_reached:
+                dist_delta = 0.0
             progress_reward = np.clip(dist_delta / 50.0, -2.0, 2.0)
-            reward += 1.0 * progress_reward
+            reward += 1.2 * progress_reward
 
             # Penalize moving away from the waypoint
             if dist_delta < -5.0:
-                reward -= 0.1
+                reward -= 0.2
 
             # Small time penalty to discourage loitering
-            reward -= 0.002
+            reward -= 0.003
+            if thermal_lift < 0.5 and abs(dist_delta) < 1.0:
+                reward -= 0.01
 
         # Waypoint reached bonus
         if wp_reached:
-            reward += 20.0
+            reward += 30.0
 
         # 2. Thermal exploitation
         if thermal_lift > 0.5:
@@ -442,6 +454,24 @@ class SoaringEnv(gym.Env):
     def close(self):
         """Clean up resources."""
         pass
+
+    def set_task_config(
+        self,
+        task_distance_km: Optional[float] = None,
+        thermal_density: Optional[float] = None,
+        wind_speed: Optional[float] = None,
+    ) -> None:
+        """
+        Update task configuration for the next reset.
+
+        This is used by curriculum callbacks to adjust difficulty.
+        """
+        if task_distance_km is not None:
+            self.task_distance_km = float(task_distance_km)
+        if thermal_density is not None:
+            self.thermal_density = float(thermal_density)
+        if wind_speed is not None:
+            self.wind_speed = float(wind_speed)
 
 
 # Curriculum learning wrapper
