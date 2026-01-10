@@ -91,6 +91,7 @@ class PPOTrainer:
         normalizer_path: Optional[str] = None,
         curriculum: Optional[CurriculumManager] = None,
         seed: Optional[int] = None,
+        verbose: int = 1,
     ):
         """
         Initialize PPO trainer.

@@ -57,7 +57,7 @@ def main():
     parser.add_argument(
         "--n-envs",
         type=int,
-        default=8,
+        default=16,
         help="Number of parallel environments",
     )
     parser.add_argument(
@@ -69,19 +69,19 @@ def main():
     parser.add_argument(
         "--batch-size",
         type=int,
-        default=256,
+        default=512,
         help="Batch size",
     )
     parser.add_argument(
         "--n-steps",
         type=int,
-        default=2048,
+        default=8192,
         help="Steps per environment per update",
     )
     parser.add_argument(
         "--n-epochs",
         type=int,
-        default=10,
+        default=5,
         help="Number of epochs per update",
     )
     parser.add_argument(
@@ -170,6 +170,13 @@ def main():
         type=int,
         default=42,
         help="Random seed",
+    )
+    parser.add_argument(
+        "--verbose",
+        type=int,
+        default=1,
+        choices=[0, 1, 2],
+        help="Verbosity level: 0=minimal, 1=normal, 2=detailed (show update epochs)",
     )
 
     # Evaluation arguments
@@ -283,6 +290,7 @@ def main():
         normalizer_path=normalizer_path,
         curriculum=curriculum,
         seed=args.seed,
+        verbose=args.verbose,
     )
 
     print(f"\nTraining config:")

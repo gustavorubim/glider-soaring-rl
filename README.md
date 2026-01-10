@@ -134,10 +134,10 @@ Fine-tune the IL model with Proximal Policy Optimization (PPO):
 
 ```bash
 # Train PPO initialized from IL checkpoint (recommended)
-uv run python scripts/train_rl.py --timesteps 1000000
+uv run python scripts/train_rl.py --timesteps 5000000
 
 # Train from scratch without IL initialization
-uv run python scripts/train_rl.py --no-bc --timesteps 1000000
+uv run python scripts/train_rl.py --no-bc --timesteps 5000000
 
 # With curriculum learning (progressive difficulty)
 uv run python scripts/train_rl.py --curriculum --curriculum-level easy
