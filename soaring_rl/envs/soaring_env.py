@@ -460,6 +460,7 @@ class SoaringEnv(gym.Env):
         task_distance_km: Optional[float] = None,
         thermal_density: Optional[float] = None,
         wind_speed: Optional[float] = None,
+        max_time: Optional[float] = None,
     ) -> None:
         """
         Update task configuration for the next reset.
@@ -472,6 +473,8 @@ class SoaringEnv(gym.Env):
             self.thermal_density = float(thermal_density)
         if wind_speed is not None:
             self.wind_speed = float(wind_speed)
+        if max_time is not None:
+            self.max_time = float(max_time)
 
 
 # Curriculum learning wrapper
