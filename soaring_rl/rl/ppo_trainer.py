@@ -459,7 +459,7 @@ class CheckpointCallback(BaseCallback):
 
 
 class RewardLoggingCallback(BaseCallback):
-    """Callback for logging rewards during training."""
+    """Callback for logging rewards during training to TensorBoard and console."""
 
     def __init__(self, log_freq: int = 1000, verbose: int = 1):
         super().__init__(verbose)
@@ -498,11 +498,23 @@ class RewardLoggingCallback(BaseCallback):
             mean_reward = np.mean(recent_rewards)
             std_reward = np.std(recent_rewards)
             mean_length = np.mean(recent_lengths)
+            min_reward = np.min(recent_rewards)
+            max_reward = np.max(recent_rewards)
 
-            print(f"  Timestep {self.num_timesteps:,} | "
-                  f"Episodes: {len(self.episode_rewards)} | "
-                  f"Reward: {mean_reward:.1f} ± {std_reward:.1f} | "
-                  f"Length: {mean_length:.0f}")
+            # Log to TensorBoard
+            self.logger.record("train/mean_reward", mean_reward)
+            self.logger.record("train/std_reward", std_reward)
+            self.logger.record("train/min_reward", min_reward)
+            self.logger.record("train/max_reward", max_reward)
+            self.logger.record("train/mean_episode_length", mean_length)
+            self.logger.record("train/total_episodes", len(self.episode_rewards))
+
+            # Console output
+            if self.verbose:
+                print(f"  Timestep {self.num_timesteps:,} | "
+                      f"Episodes: {len(self.episode_rewards)} | "
+                      f"Reward: {mean_reward:.1f} ± {std_reward:.1f} | "
+                      f"Length: {mean_length:.0f}")
 
         return True
 
@@ -521,6 +533,7 @@ class CurriculumCallback(BaseCallback):
     Callback for curriculum learning with automatic level advancement.
 
     Tracks episode outcomes and advances difficulty when success criteria are met.
+    Logs curriculum progress to TensorBoard.
     """
 
     def __init__(
@@ -528,6 +541,7 @@ class CurriculumCallback(BaseCallback):
         curriculum: CurriculumManager,
         check_freq: int = 10,
         eval_env: Optional[VecEnv] = None,
+        log_freq: int = 1000,
         verbose: int = 1,
     ):
         """
@@ -536,23 +550,30 @@ class CurriculumCallback(BaseCallback):
         Args:
             curriculum: CurriculumManager instance
             check_freq: How often to check for advancement (in episodes)
+            eval_env: Evaluation environment to update on level change
+            log_freq: How often to log curriculum stats to TensorBoard (in timesteps)
             verbose: Verbosity level
         """
         super().__init__(verbose)
         self.curriculum = curriculum
         self.check_freq = check_freq
         self.eval_env = eval_env
+        self.log_freq = log_freq
         self.current_rewards = None
         self.episode_count = 0
+        self.level_names = {level.name: idx for idx, level in enumerate(curriculum.levels)}
 
     def _on_training_start(self):
-        """Initialize tracking."""
+        """Initialize tracking and log initial curriculum state."""
         n_envs = self.training_env.num_envs
         self.current_rewards = np.zeros(n_envs)
         print(f"\nCurriculum: Starting at level '{self.curriculum.current_level.name}'")
         print(f"  Task distance: {self.curriculum.current_level.task_distance_km} km")
         print(f"  Thermal density: {self.curriculum.current_level.thermal_density}")
         print(f"  Wind speed: {self.curriculum.current_level.wind_speed} m/s")
+
+        # Log initial curriculum state to TensorBoard
+        self._log_curriculum_stats()
 
     def _on_step(self) -> bool:
         # Accumulate rewards
@@ -584,8 +605,36 @@ class CurriculumCallback(BaseCallback):
                             if self.curriculum.advance_level():
                                 config = self.curriculum.get_env_config()
                                 self._update_envs(config)
+                                # Log level change to TensorBoard
+                                self._log_curriculum_stats()
+
+        # Log curriculum stats periodically
+        if self.num_timesteps % self.log_freq == 0:
+            self._log_curriculum_stats()
 
         return True
+
+    def _log_curriculum_stats(self):
+        """Log curriculum statistics to TensorBoard."""
+        stats = self.curriculum.get_stats()
+        level = self.curriculum.current_level
+
+        # Log curriculum level as a numeric index (0=easy, 1=medium, 2=hard, 3=expert)
+        self.logger.record("curriculum/level_idx", stats['level_idx'])
+        self.logger.record("curriculum/level_episodes", stats['level_episodes'])
+        self.logger.record("curriculum/success_rate", stats['success_rate'])
+        self.logger.record("curriculum/total_episodes", stats['total_episodes'])
+
+        # Log current level configuration
+        self.logger.record("curriculum/task_distance_km", level.task_distance_km)
+        self.logger.record("curriculum/thermal_density", level.thermal_density)
+        self.logger.record("curriculum/wind_speed", level.wind_speed)
+
+        # Log progress toward advancement
+        episodes_needed = max(0, level.min_episodes - stats['level_episodes'])
+        success_gap = max(0, level.success_threshold - stats['success_rate'])
+        self.logger.record("curriculum/episodes_until_eligible", episodes_needed)
+        self.logger.record("curriculum/success_gap", success_gap)
 
     def _on_training_end(self):
         """Print curriculum statistics."""

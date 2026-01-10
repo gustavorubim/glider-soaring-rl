@@ -2,7 +2,7 @@
 Tests for SoaringEnv Gymnasium environment.
 
 Verifies:
-- Observation space is 10D Box
+- Observation space is 12D Box
 - Action space is 2D Box [-1, 1]
 - reset() returns correct types
 - step() returns correct types
@@ -30,9 +30,9 @@ class TestSoaringEnvSpaces:
         yield env
         env.close()
 
-    def test_observation_space_is_10d(self, env):
-        """Observation space should be 10D Box."""
-        assert env.observation_space.shape == (10,)
+    def test_observation_space_is_12d(self, env):
+        """Observation space should be 12D Box."""
+        assert env.observation_space.shape == (12,)
         assert env.observation_space.dtype == np.float32
 
     def test_action_space_is_2d(self, env):
@@ -71,9 +71,9 @@ class TestSoaringEnvReset:
         assert isinstance(info, dict)
 
     def test_reset_observation_shape(self, env):
-        """reset() observation should be 10D."""
+        """reset() observation should be 12D."""
         obs, _ = env.reset()
-        assert obs.shape == (10,)
+        assert obs.shape == (12,)
         assert obs.dtype == np.float32
 
     def test_reset_observation_in_bounds(self, env):
@@ -117,10 +117,10 @@ class TestSoaringEnvStep:
         assert isinstance(info, dict)
 
     def test_step_observation_shape(self, env):
-        """step() observation should be 10D."""
+        """step() observation should be 12D."""
         action = env.action_space.sample()
         obs, _, _, _, _ = env.step(action)
-        assert obs.shape == (10,)
+        assert obs.shape == (12,)
         assert obs.dtype == np.float32
 
     def test_step_observation_in_bounds(self, env):
@@ -135,19 +135,19 @@ class TestSoaringEnvStep:
         """step() with zero action should work."""
         action = np.array([0.0, 0.0], dtype=np.float32)
         obs, reward, terminated, truncated, info = env.step(action)
-        assert obs.shape == (10,)
+        assert obs.shape == (12,)
 
     def test_step_with_extreme_actions(self, env):
         """step() with extreme actions should work."""
         # Max bank left, max pitch up
         action = np.array([-1.0, 1.0], dtype=np.float32)
         obs1, _, _, _, _ = env.step(action)
-        assert obs1.shape == (10,)
+        assert obs1.shape == (12,)
 
         # Max bank right, max pitch down
         action = np.array([1.0, -1.0], dtype=np.float32)
         obs2, _, _, _, _ = env.step(action)
-        assert obs2.shape == (10,)
+        assert obs2.shape == (12,)
 
 
 class TestObservationFeatureOrder:
@@ -166,12 +166,12 @@ class TestObservationFeatureOrder:
 
     def test_observation_order_matches_il(self, env):
         """
-        Observation should match IL state order:
-        [x, y, alt, vx, vy, vz, roll_rate, yaw_rate, heading, groundspeed]
+        Observation should match IL state order (12D):
+        [x, y, alt, vx, vy, vz, roll_rate, yaw_rate, heading, groundspeed, dist_to_wp, bearing_to_wp]
         """
         obs, _ = env.reset()
 
-        # Feature indices as documented
+        # Feature indices as documented (12D state)
         # 0: x - position
         # 1: y - position
         # 2: alt - altitude (should be positive)
@@ -182,6 +182,8 @@ class TestObservationFeatureOrder:
         # 7: yaw_rate - rate
         # 8: heading - angle in radians
         # 9: groundspeed - should be positive
+        # 10: dist_to_wp - distance to waypoint (should be positive)
+        # 11: bearing_to_wp - bearing to waypoint (radians)
 
         # Altitude should be positive (start altitude)
         assert obs[2] > 0, "Altitude should be positive"
@@ -191,6 +193,12 @@ class TestObservationFeatureOrder:
 
         # Heading should be in [-pi, pi]
         assert -np.pi <= obs[8] <= np.pi, "Heading should be in [-pi, pi]"
+
+        # Distance to waypoint should be positive
+        assert obs[10] >= 0, "Distance to waypoint should be non-negative"
+
+        # Bearing to waypoint should be in [-pi, pi]
+        assert -np.pi <= obs[11] <= np.pi, "Bearing to waypoint should be in [-pi, pi]"
 
 
 class TestEpisodeTermination:

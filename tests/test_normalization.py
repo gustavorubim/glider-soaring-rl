@@ -23,8 +23,8 @@ class TestNormalizedObservationWrapper:
     def normalizer(self):
         """Create a fitted normalizer."""
         normalizer = StateNormalizer()
-        # Simulate training data statistics
-        states = np.random.randn(1000, 10).astype(np.float32) * 100 + 50
+        # Simulate training data statistics (12D state)
+        states = np.random.randn(1000, 12).astype(np.float32) * 100 + 50
         normalizer.fit(states)
         return normalizer
 
@@ -54,12 +54,12 @@ class TestNormalizedObservationWrapper:
         wrapped_env = NormalizedObservationWrapper(env, normalizer)
 
         obs, _ = wrapped_env.reset()
-        assert obs.shape == (10,)
+        assert obs.shape == (12,)
         assert obs.dtype == np.float32
 
         action = wrapped_env.action_space.sample()
         obs, _, _, _, _ = wrapped_env.step(action)
-        assert obs.shape == (10,)
+        assert obs.shape == (12,)
 
         wrapped_env.close()
 
@@ -67,7 +67,7 @@ class TestNormalizedObservationWrapper:
         """Wrapper should have correct observation space."""
         wrapped_env = NormalizedObservationWrapper(env, normalizer)
 
-        assert wrapped_env.observation_space.shape == (10,)
+        assert wrapped_env.observation_space.shape == (12,)
         assert wrapped_env.observation_space.dtype == np.float32
 
         wrapped_env.close()
@@ -80,15 +80,16 @@ class TestILRLConsistency:
         """IL normalizer and RL wrapper should produce identical outputs."""
         # Create and fit normalizer
         normalizer = StateNormalizer()
-        training_states = np.random.randn(100, 10).astype(np.float32) * 100
+        training_states = np.random.randn(100, 12).astype(np.float32) * 100
         normalizer.fit(training_states)
 
-        # Create a test observation
+        # Create a test observation (12D state)
         test_obs = np.array([
             1000.0, 500.0, 800.0,  # x, y, alt
             10.0, 5.0, -1.0,  # vx, vy, vz
             0.1, 0.2,  # roll_rate, yaw_rate
             0.5, 25.0,  # heading, groundspeed
+            50000.0, 1.5,  # dist_to_wp, bearing_to_wp
         ], dtype=np.float32)
 
         # IL transform
@@ -103,11 +104,11 @@ class TestILRLConsistency:
         """Saved and loaded normalizer should produce identical outputs."""
         # Create and fit normalizer
         normalizer = StateNormalizer()
-        training_states = np.random.randn(100, 10).astype(np.float32) * 100
+        training_states = np.random.randn(100, 12).astype(np.float32) * 100
         normalizer.fit(training_states)
 
-        # Create test observation
-        test_obs = np.random.randn(10).astype(np.float32) * 50
+        # Create test observation (12D state)
+        test_obs = np.random.randn(12).astype(np.float32) * 50
 
         # Transform before save
         original_output = normalizer.transform(test_obs[None, :])[0]
@@ -128,7 +129,7 @@ class TestILRLConsistency:
         """NormalizedObservationWrapper should use normalizer transform."""
         # Create and fit normalizer
         normalizer = StateNormalizer()
-        # Use realistic ranges
+        # Use realistic ranges (12D state)
         training_states = np.column_stack([
             np.random.randn(100) * 10000,  # x
             np.random.randn(100) * 10000,  # y
@@ -140,6 +141,8 @@ class TestILRLConsistency:
             np.random.randn(100) * 0.5,  # yaw_rate
             np.random.randn(100) * np.pi,  # heading
             np.abs(np.random.randn(100)) * 30,  # groundspeed
+            np.abs(np.random.randn(100)) * 50000,  # dist_to_wp
+            np.random.randn(100) * np.pi,  # bearing_to_wp
         ]).astype(np.float32)
         normalizer.fit(training_states)
 
@@ -173,9 +176,9 @@ class TestLoadNormalizer:
 
     def test_load_normalizer_returns_fitted(self):
         """load_normalizer should return a fitted normalizer."""
-        # Create and save normalizer
+        # Create and save normalizer (12D state)
         normalizer = StateNormalizer()
-        states = np.random.randn(50, 10).astype(np.float32)
+        states = np.random.randn(50, 12).astype(np.float32)
         normalizer.fit(states)
 
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -184,13 +187,13 @@ class TestLoadNormalizer:
 
             loaded = load_normalizer(path)
             assert loaded.fitted
-            assert loaded.mean.shape == (10,)
-            assert loaded.std.shape == (10,)
+            assert loaded.mean.shape == (12,)
+            assert loaded.std.shape == (12,)
 
     def test_load_normalizer_can_transform(self):
         """Loaded normalizer should be ready to transform."""
         normalizer = StateNormalizer()
-        states = np.random.randn(50, 10).astype(np.float32)
+        states = np.random.randn(50, 12).astype(np.float32)
         normalizer.fit(states)
 
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -200,6 +203,6 @@ class TestLoadNormalizer:
             loaded = load_normalizer(path)
 
             # Should not raise
-            test_obs = np.random.randn(5, 10).astype(np.float32)
+            test_obs = np.random.randn(5, 12).astype(np.float32)
             result = loaded.transform(test_obs)
-            assert result.shape == (5, 10)
+            assert result.shape == (5, 12)
