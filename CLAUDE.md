@@ -99,17 +99,24 @@ soaring_rl/
 │   ├── losses.py          # BCLoss: Multi-component loss
 │   └── metrics.py         # ILMetrics: Evaluation metrics
 │
-├── envs/                  # Gymnasium environment
+├── envs/                  # Gymnasium environment (Numba JIT-optimized)
 │   ├── soaring_env.py     # Main env and CurriculumSoaringEnv
-│   ├── glider_dynamics.py # ASK-21 3-DoF physics
-│   ├── thermal_model.py   # ThermalField calibrated to WeGlide
-│   ├── wind_model.py      # Wind shear and turbulence
+│   ├── glider_dynamics.py # ASK-21 3-DoF physics (JIT compiled)
+│   ├── thermal_model.py   # ThermalField calibrated to WeGlide (JIT compiled)
+│   ├── wind_model.py      # Wind shear and Dryden turbulence (JIT compiled)
 │   └── task.py            # TriangleTask geometry
 │
 └── rl/                    # PPO training
-    ├── ppo_trainer.py     # PPOTrainer with IL initialization
+    ├── ppo_trainer.py     # PPOTrainer with IL initialization + encoder padding
     ├── curriculum.py      # CurriculumManager for progressive difficulty
     └── rewards.py         # SoaringReward configuration
+
+scripts/
+├── train_e2e.py           # End-to-end IL → RL pipeline (recommended)
+├── train_il.py            # Standalone BC training
+├── train_rl.py            # Standalone PPO training
+├── resume_train_rl.py     # Resume interrupted training
+└── diagnostics.py         # Evaluation and video generation
 ```
 
 ### State Features
@@ -202,10 +209,12 @@ env = CurriculumSoaringEnv(level='easy')  # easy, medium, hard, expert
 - `pitch_cmd`: Speed control (negative=faster)
 
 ### Reward Components
-- **Distance progress** (0.6): Getting closer to waypoints
-- **Thermal exploitation** (0.2): Climb rate when in lift
+- **Distance progress** (1.5): Getting closer to waypoints
+- **Remaining distance** (0.4): Bonus for task completion progress
+- **Thermal exploitation** (0.4): Climb rate when in lift (increased to encourage thermaling)
 - **Efficiency** (0.1): Speed-to-fly optimization
-- **Safety** (0.1): Altitude margin bonus/penalty
+- **Safety** (varies): Altitude margin bonus/penalty
+- **Anti-loitering** (-0.5): Penalty for circling without gaining altitude
 
 ### Glider Physics (ASK-21)
 - Mass: 500 kg, Wing area: 17.95 m², Best L/D: 34
@@ -248,7 +257,75 @@ curriculum = CurriculumManager()
 
 ### Key Hyperparameters
 - `learning_rate`: 3e-5 (lower for IL fine-tuning)
-- `n_steps`: 2048 per env per update
+- `n_steps`: 8192 per env per update
 - `batch_size`: 256
+- `n_envs`: 16 (default for GPU training)
 - `gamma`: 0.995 (high for long-horizon soaring)
 - `clip_range`: 0.1 (conservative for fine-tuning)
+- `ent_coef`: 0.005 (entropy bonus for exploration)
+
+### Curriculum Levels
+
+| Level | Distance | Thermals/km² | Wind | Success Threshold |
+|-------|----------|--------------|------|-------------------|
+| Easy | 15 km | 0.5 | 0.5 m/s | 40% |
+| Medium | 30 km | 0.5 | 2.0 m/s | 45% |
+| Hard | 60 km | 0.35 | 5.0 m/s | 40% |
+| Expert | 100 km | 0.25 | 9.0 m/s | 30% |
+
+### BC→RL Weight Transfer
+
+The PPOTrainer automatically handles the 12D→13D observation space mismatch:
+- BC model has 12D input (no thermal_lift)
+- RL model has 13D input (includes thermal_lift)
+- Encoder weights are zero-padded for the extra dimension
+- This allows the BC-learned bank behavior to transfer while PPO learns thermal sensing
+
+## Performance Optimizations
+
+The environment uses Numba JIT compilation for ~14x speedup:
+- `glider_dynamics.py`: Physics step computation
+- `thermal_model.py`: Multi-thermal lift field calculation
+- `wind_model.py`: Dryden turbulence generation
+
+Key optimizations:
+- Thermal arrays pre-built and passed to JIT functions
+- Wind turbulence noise generated in Python with seeded RNG, passed to JIT
+- Statistics cached with invalidation on thermal field changes
+
+Expected training FPS: ~4,700 steps/sec with 16 envs on modern GPU.
+
+## Testing
+
+```bash
+# Run all tests
+uv run pytest
+
+# Run specific test modules
+uv run pytest tests/test_env.py -v
+uv run pytest tests/test_normalization.py -v
+
+# Run with coverage
+uv run pytest --cov=soaring_rl
+```
+
+## Output Artifacts
+
+```
+checkpoints/
+├── bc/
+│   ├── best_model.pt          # Best BC policy
+│   ├── final_model.pt         # Final BC policy
+│   ├── normalizer.npz         # Observation normalization stats
+│   └── splits.json            # Train/val/test flight IDs
+│
+└── ppo/
+    ├── best_model.zip         # Best PPO model
+    ├── final_model.zip        # Final PPO model
+    ├── e2e_results.json       # Combined training metrics
+    └── ppo_soaring_*_steps.zip  # Periodic checkpoints
+
+tensorboard_logs/
+├── bc/                        # IL training metrics
+└── ppo/                       # RL training metrics
+```
