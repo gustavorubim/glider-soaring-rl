@@ -292,7 +292,7 @@ soaring-dl/
 ├── soaring_rl/                # RL training package
 │   ├── data/                  # Data loading & preprocessing
 │   │   ├── loader.py          # FlightDataLoader
-│   │   ├── preprocessing.py   # Feature engineering (12D state)
+│   │   ├── preprocessing.py   # Feature engineering (12D IL state)
 │   │   ├── dataset.py         # PyTorch dataset (sliding windows)
 │   │   └── splits.py          # Train/val/test splits
 │   │
@@ -464,7 +464,7 @@ The viewer provides:
 The RL pipeline uses imitation learning (behavioral cloning) as initialization for PPO:
 
 1. **Data**: 348 Florida flights with ~3,000 GPS fixes each
-2. **State Space (12D)**: position, velocity, rates, navigation
+2. **State Space (13D RL; 12D IL)**: position, velocity, rates, navigation (+ thermal_lift in RL)
 3. **Action Space (2D)**: bank angle (±60°), pitch/speed control
 4. **Model**: LSTM with 256 hidden units, 2 layers
 
@@ -618,7 +618,7 @@ graph LR
     end
 ```
 
-**State Array Structure:**
+**State Array Structure (IL 12D; RL adds thermal_lift as 13th feature):**
 
 | Index | Feature | Units | Description |
 |-------|---------|-------|-------------|
@@ -632,8 +632,9 @@ graph LR
 | 7 | yaw_rate | rad/s | Turn rate |
 | 8 | heading | radians | Direction (0=North, π/2=East) |
 | 9 | groundspeed | m/s | Horizontal speed |
-| 10 | dist_to_wp | m | Distance to goal waypoint |
-| 11 | bearing_to_wp | radians | Bearing to goal (0=North, ?/2=East) |
+| 10 | dist_to_wp | m | Distance to waypoint (IL uses lookahead waypoint) |
+| 11 | bearing_to_wp | radians | Bearing to waypoint (0=North, ?/2=East) |
+| 12 | thermal_lift | m/s | Estimated lift (RL observation only) |
 
 ### Preventing Action Leakage
 
@@ -650,7 +651,7 @@ graph TD
     subgraph Solution["Our Solution"]
         KINEMATIC[turn_rate, climb_rate] --> DERIVE[Derive bank/pitch]
         DERIVE --> ACTION[Action labels]
-        STATE[12D State] --> MODEL
+        STATE[12D (IL) / 13D (RL) State] --> MODEL
         MODEL --> PREDICT[Predict actions]
         ACTION --> LOSS[Compute loss]
         PREDICT --> LOSS
@@ -664,8 +665,10 @@ Bank and pitch are **computed** from kinematics for action labels but **excluded
 bank = np.arctan2(groundspeed * turn_rate_rad, G)
 action_bank = bank / np.radians(60.0)  # Normalize to [-1, 1]
 
-# State array (12D) - NO bank, NO pitch
-state = [x, y, alt, vx, vy, vz, roll_rate, yaw_rate, heading, groundspeed, dist_to_wp, bearing_to_wp]
+# State array (IL 12D) - NO bank, NO pitch
+state_il = [x, y, alt, vx, vy, vz, roll_rate, yaw_rate, heading, groundspeed, dist_to_wp, bearing_to_wp]
+# RL observation adds thermal_lift as 13th feature
+state_rl = state_il + [thermal_lift]
 ```
 
 ## Action Space
@@ -695,7 +698,7 @@ graph LR
 ```mermaid
 graph TB
     subgraph Input["Input Layer"]
-        OBS["Observation [B, T, 12]"]
+        OBS["Observation [B, T, 12] (IL) / [B, T, 13] (RL)"]
     end
 
     subgraph Encoder["Encoder Block"]
@@ -1247,14 +1250,14 @@ The test suite verifies critical invariants:
 ```mermaid
 graph TB
     subgraph Preprocessing["test_preprocessing.py (9 tests)"]
-        P1[State is 12D]
+        P1[State is 12D (IL data)]
         P2[No action leakage]
         P3[Normalizer save/load]
         P4[Transform consistency]
     end
 
     subgraph Environment["test_env.py (14 tests)"]
-        E1[Obs space = 12D Box]
+        E1[Obs space = 13D Box]
         E2[Action space = 2D [-1,1]]
         E3[reset() returns correct types]
         E4[step() returns 5 values]

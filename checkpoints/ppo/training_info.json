@@ -1,0 +1,8 @@
+{
+  "total_timesteps": 10000000,
+  "bc_checkpoint": "checkpoints\\bc\\best_model.pt",
+  "hidden_size": 256,
+  "num_layers": 2,
+  "encoder_dim": 128,
+  "normalizer_path": "checkpoints\\bc\\normalizer.npz"
+}

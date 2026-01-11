@@ -271,7 +271,7 @@ uv run python scripts/train_e2e.py
 uv run python scripts/train_e2e.py --skip-il
 
 # Custom timesteps
-uv run python scripts/train_e2e.py --rl-timesteps 5000000
+uv run python scripts/train_e2e.py --rl-timesteps 100000000
 
 # Monitor training
 uv run tensorboard --logdir tensorboard_logs
@@ -384,7 +384,7 @@ tensorboard_logs/
 uv run python scripts/train_il.py --epochs 100
 
 # 2. Train PPO with BC init
-uv run python scripts/train_rl.py --bc-checkpoint checkpoints/bc/best_model.pt --normalizer checkpoints/bc/normalizer.npz --timesteps 5000000 --n-envs 16
+uv run python scripts/train_rl.py --bc-checkpoint checkpoints/bc/best_model.pt --normalizer checkpoints/bc/normalizer.npz --timesteps 100000000 --n-envs 16 --rl-curriculum-level easy 
 
 # 3. Monitor
 uv run tensorboard --logdir tensorboard_logs/ppo

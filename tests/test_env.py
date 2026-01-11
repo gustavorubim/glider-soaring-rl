@@ -2,11 +2,11 @@
 Tests for SoaringEnv Gymnasium environment.
 
 Verifies:
-- Observation space is 12D Box
+- Observation space is 13D Box (includes thermal_lift)
 - Action space is 2D Box [-1, 1]
 - reset() returns correct types
 - step() returns correct types
-- Observation features match IL state order
+- Observation core features match IL state order
 """
 
 import numpy as np
@@ -166,7 +166,7 @@ class TestObservationFeatureOrder:
 
     def test_observation_order_matches_il(self, env):
         """
-        Observation should match IL state order (12D):
+        Observation core should match IL state order (first 12D):
         [x, y, alt, vx, vy, vz, roll_rate, yaw_rate, heading, groundspeed, dist_to_wp, bearing_to_wp]
         """
         obs, _ = env.reset()

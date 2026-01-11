@@ -316,10 +316,14 @@ def train_rl(args, bc_model_path: str, normalizer_path: str) -> dict:
     rl_time = time.time() - start_time
 
     # Final evaluation
-    print("\n" + "=" * 70)
-    print("Final Evaluation")
-    print("=" * 70)
-    metrics = trainer.evaluate(n_episodes=50)
+    metrics = None
+    if args.rl_final_eval_episodes > 0:
+        print("\n" + "=" * 70)
+        print("Final Evaluation")
+        print("=" * 70)
+        metrics = trainer.evaluate(n_episodes=args.rl_final_eval_episodes)
+    else:
+        print("\nSkipping final evaluation (rl_final_eval_episodes <= 0)")
 
     print(f"\nRL training completed in {rl_time / 3600:.1f} hours")
 
@@ -407,6 +411,10 @@ def main():
                         help="RL evaluation frequency (timesteps)")
     parser.add_argument("--rl-save-freq", type=int, default=100_000,
                         help="RL checkpoint save frequency (timesteps)")
+    parser.add_argument("--rl-final-eval-episodes", type=int, default=50,
+                        help="Episodes for final evaluation (0 to skip)")
+    parser.add_argument("--rl-verbose", type=int, default=2, choices=[0, 1, 2],
+                        help="RL verbosity level")
 
     args = parser.parse_args()
 

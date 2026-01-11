@@ -35,12 +35,12 @@ class ProcessedFlight:
     yaw_rate: np.ndarray  # [N] turn rate (rad/s)
     heading: np.ndarray  # [N] heading (radians)
     groundspeed: np.ndarray  # [N] ground speed (m/s)
-    dist_to_wp: np.ndarray  # [N] distance to goal (meters)
-    bearing_to_wp: np.ndarray  # [N] bearing to goal (radians)
+    dist_to_wp: np.ndarray  # [N] distance to lookahead waypoint (meters)
+    bearing_to_wp: np.ndarray  # [N] bearing to lookahead waypoint (radians)
 
     # Action labels (2D)
     action_bank: np.ndarray  # [N] normalized bank command [-1, 1]
-    action_pitch: np.ndarray  # [N] normalized pitch command [-1, 1]
+    action_pitch: np.ndarray  # [N] normalized speed command [-1, 1]
 
     # Thermal labels (for auxiliary task)
     in_thermal: np.ndarray  # [N] binary mask: 1 if in thermal segment
@@ -63,7 +63,7 @@ class ProcessedFlight:
         3-5: vx, vy, vz (velocity)
         6-7: roll_rate, yaw_rate (rates)
         8-9: heading, groundspeed (navigation)
-        10-11: dist_to_wp, bearing_to_wp (goal navigation)
+        10-11: dist_to_wp, bearing_to_wp (lookahead navigation)
         """
         return np.stack([
             self.x, self.y, self.alt,
@@ -95,10 +95,17 @@ class FeatureEngineering:
     MAX_BANK_DEG = 60.0  # degrees
     MAX_PITCH_DEG = 15.0  # degrees
 
+    # Speed command mapping (aligns IL action_pitch with RL pitch_cmd)
+    V_STALL = 18.0  # m/s (stall speed)
+    V_NE = 55.0  # m/s (never exceed)
+    V_BEST_LD = 24.0  # m/s (best glide)
+    SPEED_CMD_SCALE = 10.0  # m/s per unit pitch_cmd
+
     def __init__(
         self,
         smoothing_window: int = 5,
         min_groundspeed: float = 5.0,  # m/s, below this we can't estimate bank
+        nav_lookahead_s: float = 300.0,  # seconds ahead for navigation features
     ):
         """
         Initialize feature engineering.
@@ -106,9 +113,11 @@ class FeatureEngineering:
         Args:
             smoothing_window: Window size for smoothing derivatives
             min_groundspeed: Minimum groundspeed for bank estimation
+            nav_lookahead_s: Time horizon for lookahead waypoint (seconds)
         """
         self.smoothing_window = smoothing_window
         self.min_groundspeed = min_groundspeed
+        self.nav_lookahead_s = nav_lookahead_s
 
     def process_flight(self, flight) -> Optional[ProcessedFlight]:
         """
@@ -181,17 +190,17 @@ class FeatureEngineering:
         pitch_rate = self._smooth(pitch_rate)
         yaw_rate = self._smooth(yaw_rate)
 
-        # Compute goal-relative navigation features (end-of-flight goal)
-        goal_lat = float(lat[-1])
-        goal_lon = float(lon[-1])
-        goal_x, goal_y = latlon_to_local_m(
-            np.array([goal_lat], dtype=np.float32),
-            np.array([goal_lon], dtype=np.float32),
-            origin_lat,
-            origin_lon,
-        )
-        goal_x = float(goal_x[0])
-        goal_y = float(goal_y[0])
+        # Compute lookahead navigation features (local waypoint along the track)
+        # This produces a nearer-term target more aligned with RL waypoint navigation.
+        if self.nav_lookahead_s and self.nav_lookahead_s > 0:
+            target_times = t + self.nav_lookahead_s
+            target_idx = np.searchsorted(t, target_times, side="left")
+            target_idx = np.clip(target_idx, 0, len(t) - 1)
+        else:
+            target_idx = np.full_like(t, len(t) - 1, dtype=np.int32)
+
+        goal_x = x[target_idx]
+        goal_y = y[target_idx]
 
         dx = goal_x - x
         dy = goal_y - y
@@ -200,7 +209,11 @@ class FeatureEngineering:
 
         # Compute action labels (normalized to [-1, 1])
         action_bank = bank / np.radians(self.MAX_BANK_DEG)
-        action_pitch = pitch / np.radians(self.MAX_PITCH_DEG)
+
+        # Map observed speed to RL pitch_cmd scale (speed control)
+        target_speed = np.clip(groundspeed, self.V_STALL + 2.0, self.V_NE - 10.0)
+        action_pitch = (target_speed - self.V_BEST_LD) / self.SPEED_CMD_SCALE
+        action_pitch = np.clip(action_pitch, -1.0, 1.0)
 
         # Create thermal mask
         in_thermal = self._create_thermal_mask(t, flight.thermals)

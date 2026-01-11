@@ -33,9 +33,9 @@ class SoaringEnv(gym.Env):
         - pitch_cmd: Speed control (negative = faster, positive = slower)
 
     Note on IL/RL semantics:
-        - pitch_cmd in RL controls airspeed, but IL action_pitch is a climb-angle proxy
-        - dist_to_wp in RL targets current waypoint, but IL targets end-of-flight
-        - BC initialization transfers bank behavior well, but pitch requires PPO learning
+        - pitch_cmd in RL uses the same speed-control scale as IL action_pitch
+        - dist_to_wp in RL targets the current task waypoint; IL uses a lookahead waypoint
+        - BC initialization transfers low-level control; PPO adapts navigation behavior
 
     Reward:
         Shaped reward encouraging:
