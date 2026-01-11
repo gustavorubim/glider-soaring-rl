@@ -4,7 +4,7 @@ Tests for preprocessing and feature engineering.
 Verifies:
 - 12D state array structure
 - No action leakage (bank/pitch not in state)
-- Action derivation from turn_rate/climb_rate
+- Action derivation from turn_rate and speed control
 - Normalizer save/load
 """
 
@@ -111,7 +111,7 @@ class TestFeatureEngineering:
     """Tests for FeatureEngineering class."""
 
     def test_action_derivation_from_bank(self):
-        """Actions should be derived from bank/pitch, not raw state."""
+        """Actions should be derived from bank and speed control, not raw state."""
         fe = FeatureEngineering()
 
         # Check normalization constants

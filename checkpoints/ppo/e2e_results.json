@@ -1,0 +1,33 @@
+{
+  "start_time": "2026-01-10T17:34:51.899913",
+  "il": {
+    "stage": "IL",
+    "training_time_seconds": 1811.9076557159424,
+    "best_val_loss": 0.0017865243845597272,
+    "test_metrics": {
+      "action_mse": 0.00031460600439459085,
+      "bank_mse": 0.0006100283935666084,
+      "pitch_mse": 1.918382622534409e-05,
+      "action_mae": 0.008695497177541256,
+      "bank_mae": 0.015103451907634735,
+      "pitch_mae": 0.0022875391878187656,
+      "action_correlation": 0.9993808948361791,
+      "smoothness": 0.982401430606842
+    },
+    "epochs_trained": 63
+  },
+  "rl": {
+    "stage": "RL",
+    "training_time_seconds": 28409.223044872284,
+    "final_metrics": {
+      "mean_reward": 427.48475146852337,
+      "std_reward": 309.46897288848686,
+      "mean_length": 820.28,
+      "completion_rate": 0.0,
+      "mean_progress": 0.3333333333333332
+    },
+    "timesteps_trained": 10000000
+  },
+  "total_time_seconds": 30319.751335144043,
+  "end_time": "2026-01-11T02:00:11.651248"
+}
