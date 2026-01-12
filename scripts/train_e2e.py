@@ -382,7 +382,7 @@ def main():
                         help="IL TensorBoard log directory")
 
     # RL arguments
-    parser.add_argument("--rl-timesteps", type=int, default=10_000_000,
+    parser.add_argument("--rl-timesteps", type=int, default=100_000_000,
                         help="RL total training timesteps")
     parser.add_argument("--rl-n-envs", type=int, default=16,
                         help="RL parallel environments")

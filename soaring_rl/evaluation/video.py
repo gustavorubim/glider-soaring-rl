@@ -314,14 +314,24 @@ class VideoRenderer:
 
         # Setup video writer
         output_path = self.output_dir / filename
-        fourcc = cv2.VideoWriter_fourcc(*'mp4v')
-        out = cv2.VideoWriter(str(output_path), fourcc, self.fps, (width, height))
+        is_gif = output_path.suffix.lower() == '.gif'
 
-        if not out.isOpened():
-            # Fallback to AVI
-            output_path = output_path.with_suffix('.avi')
-            fourcc = cv2.VideoWriter_fourcc(*'XVID')
+        if is_gif:
+            # For GIF: collect frames in memory, then batch-save with PIL (much faster)
+            gif_frames = []
+            out = None
+            use_imageio = True
+        else:
+            # Use OpenCV VideoWriter for mp4/avi (fast)
+            gif_frames = None
+            fourcc = cv2.VideoWriter_fourcc(*'mp4v')
             out = cv2.VideoWriter(str(output_path), fourcc, self.fps, (width, height))
+            if not out.isOpened():
+                # Fallback to AVI
+                output_path = output_path.with_suffix('.avi')
+                fourcc = cv2.VideoWriter_fourcc(*'XVID')
+                out = cv2.VideoWriter(str(output_path), fourcc, self.fps, (width, height))
+            use_imageio = False
 
         print(f"Rendering {len(frame_indices)} frames to {output_path}...")
 
@@ -335,41 +345,44 @@ class VideoRenderer:
         ORANGE = (0, 165, 255)  # thermal color
         DARK_BLUE = (185, 128, 41)  # #2980b9
 
+        # Pre-render static background (grid, thermals, waypoints) ONCE for speed
+        static_bg = np.ones((height, width, 3), dtype=np.uint8) * 255
+
+        # Draw grid on static background
+        for i in range(5):
+            gx = int(20 + i * (top_view_width - 40) / 4)
+            cv2.line(static_bg, (gx, 40), (gx, height - 40), GRAY, 1)
+            gy = int(40 + i * (height - 80) / 4)
+            cv2.line(static_bg, (20, gy), (top_view_width - 20, gy), GRAY, 1)
+
+        # Draw thermals on static background (expensive alpha blending done once)
+        if show_thermals:
+            for thermal in self.thermals:
+                tx, ty = world_to_screen(thermal['x'], thermal['y'])
+                radius = int(thermal['radius'] / (x_max - x_min) * (top_view_width - 40))
+                radius = max(5, min(radius, 100))
+                alpha = min(thermal['strength'] / 2.0, 0.5)
+                overlay = static_bg.copy()
+                cv2.circle(overlay, (tx, ty), radius, ORANGE, -1)
+                cv2.addWeighted(overlay, alpha, static_bg, 1 - alpha, 0, static_bg)
+                cv2.circle(static_bg, (tx, ty), radius, ORANGE, 1)
+
+        # Draw waypoints on static background
+        for wp in self.waypoints:
+            wx, wy = world_to_screen(wp['x'], wp['y'])
+            radius = int(wp['radius'] / (x_max - x_min) * (top_view_width - 40))
+            radius = max(10, min(radius, 50))
+            color = GREEN if wp['name'] == 'Start' else RED if wp['name'] == 'Finish' else BLUE
+            cv2.circle(static_bg, (wx, wy), radius, color, 2)
+            cv2.putText(static_bg, wp['name'], (wx - 20, wy - radius - 5),
+                       cv2.FONT_HERSHEY_SIMPLEX, 0.4, color, 1)
+
         try:
             for render_idx, frame_idx in enumerate(frame_indices):
-                # Create blank frame
-                img = np.ones((height, width, 3), dtype=np.uint8) * 255
+                # Start from pre-rendered static background (fast copy)
+                img = static_bg.copy()
 
                 frame = self.frames[frame_idx]
-
-                # Draw grid on top view
-                for i in range(5):
-                    gx = int(20 + i * (top_view_width - 40) / 4)
-                    cv2.line(img, (gx, 40), (gx, height - 40), GRAY, 1)
-                    gy = int(40 + i * (height - 80) / 4)
-                    cv2.line(img, (20, gy), (top_view_width - 20, gy), GRAY, 1)
-
-                # Draw thermals
-                if show_thermals:
-                    for thermal in self.thermals:
-                        tx, ty = world_to_screen(thermal['x'], thermal['y'])
-                        radius = int(thermal['radius'] / (x_max - x_min) * (top_view_width - 40))
-                        radius = max(5, min(radius, 100))
-                        alpha = min(thermal['strength'] / 2.0, 0.5)
-                        overlay = img.copy()
-                        cv2.circle(overlay, (tx, ty), radius, ORANGE, -1)
-                        cv2.addWeighted(overlay, alpha, img, 1 - alpha, 0, img)
-                        cv2.circle(img, (tx, ty), radius, ORANGE, 1)
-
-                # Draw waypoints
-                for wp in self.waypoints:
-                    wx, wy = world_to_screen(wp['x'], wp['y'])
-                    radius = int(wp['radius'] / (x_max - x_min) * (top_view_width - 40))
-                    radius = max(10, min(radius, 50))
-                    color = GREEN if wp['name'] == 'Start' else RED if wp['name'] == 'Finish' else BLUE
-                    cv2.circle(img, (wx, wy), radius, color, 2)
-                    cv2.putText(img, wp['name'], (wx - 20, wy - radius - 5),
-                               cv2.FONT_HERSHEY_SIMPLEX, 0.4, BLACK, 1)
 
                 # Draw trajectory trail
                 start_idx = max(0, frame_idx - trail_length)
@@ -448,7 +461,12 @@ class VideoRenderer:
                            cv2.FONT_HERSHEY_SIMPLEX, 0.7, BLACK, 2)
 
                 # Write frame
-                out.write(img)
+                if use_imageio:
+                    # Collect frame for batch GIF save (convert BGR to RGB)
+                    rgb_img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+                    gif_frames.append(rgb_img)
+                else:
+                    out.write(img)
 
                 # Progress
                 if (render_idx + 1) % progress_interval == 0 or render_idx == len(frame_indices) - 1:
@@ -458,7 +476,23 @@ class VideoRenderer:
                     print(f"  Progress: {render_idx + 1}/{len(frame_indices)} ({pct:.0f}%) - {fps_actual:.1f} fps")
 
         finally:
-            out.release()
+            if use_imageio:
+                # Batch-save GIF using PIL (much faster than per-frame imageio)
+                if gif_frames:
+                    from PIL import Image
+                    print(f"  Saving GIF ({len(gif_frames)} frames)...")
+                    pil_frames = [Image.fromarray(f) for f in gif_frames]
+                    duration_ms = int(1000 / self.fps)
+                    pil_frames[0].save(
+                        str(output_path),
+                        save_all=True,
+                        append_images=pil_frames[1:],
+                        duration=duration_ms,
+                        loop=0,
+                        optimize=False,  # Skip optimization for speed
+                    )
+            else:
+                out.release()
 
         elapsed = time.time() - start_time
         print(f"Saved video to: {output_path} ({elapsed:.1f}s)")
