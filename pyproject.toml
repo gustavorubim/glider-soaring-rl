@@ -8,7 +8,7 @@ dependencies = [
     # Existing
     "numpy>=1.24",
     "requests>=2.28",
-    # Deep Learning
+    # Deep Learning - PyTorch (platform-specific, see [tool.uv.sources])
     "torch>=2.0",
     # Reinforcement Learning
     "gymnasium>=0.29",
@@ -27,6 +27,10 @@ dependencies = [
     "imageio>=2.37.2",
     "imageio-ffmpeg>=0.6.0",
     "opencv-python>=4.8",
+    # Weather data (thermal prediction)
+    "cdsapi>=0.7",           # Copernicus Climate Data Store API
+    "xarray>=2024.1",        # NetCDF handling
+    "netCDF4>=1.6",          # NetCDF file format
 ]
 
 [project.optional-dependencies]
@@ -61,7 +65,7 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-include = ["soaring_rl*"]
+include = ["soaring_rl*", "thermal_prediction*"]
 
 [tool.ruff]
 line-length = 100
@@ -77,11 +81,18 @@ warn_return_any = true
 warn_unused_configs = true
 ignore_missing_imports = true
 
-# PyTorch CUDA 13.0 configuration
+# PyTorch platform-specific configuration
+# - macOS: Uses default PyPI PyTorch (includes MPS support for Apple Silicon)
+# - Windows/Linux: Uses CUDA 12.4 from PyTorch index
+
 [[tool.uv.index]]
-name = "pytorch-cu130"
-url = "https://download.pytorch.org/whl/cu130"
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
 explicit = true
 
 [tool.uv.sources]
-torch = { index = "pytorch-cu130" }
+# Use CUDA PyTorch on Windows and Linux, default (MPS-enabled) on macOS
+torch = [
+    { index = "pytorch-cu124", marker = "sys_platform == 'win32'" },
+    { index = "pytorch-cu124", marker = "sys_platform == 'linux'" },
+]
