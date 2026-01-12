@@ -11,6 +11,15 @@ Usage:
     uv run python scripts/diagnostics.py
     uv run python scripts/diagnostics.py --il-only
     uv run python scripts/diagnostics.py --video-only --model checkpoints/ppo/best_model.zip
+
+    # Generate only PNG summary images
+    uv run python scripts/diagnostics.py --png-only --num-flights 5
+
+    # Generate GIF animations
+    uv run python scripts/diagnostics.py --gif-only --num-flights 3
+
+    # Generate both PNG and GIF for multiple flights
+    uv run python scripts/diagnostics.py --video-only --num-flights 10 --video-format gif
 """
 
 import argparse
@@ -43,10 +52,26 @@ def main():
         help="Only generate video",
     )
     parser.add_argument(
+        "--png-only",
+        action="store_true",
+        help="Only generate PNG summary images (no video/gif)",
+    )
+    parser.add_argument(
+        "--gif-only",
+        action="store_true",
+        help="Only generate GIF animations (no PNG or mp4)",
+    )
+    parser.add_argument(
         "--all",
         action="store_true",
         default=True,
         help="Generate all diagnostics and video (default)",
+    )
+    parser.add_argument(
+        "--num-flights",
+        type=int,
+        default=1,
+        help="Number of flights to generate (each saved separately)",
     )
 
     # Paths
@@ -143,12 +168,20 @@ def main():
         default=0.3,
         help="Thermal density for video",
     )
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=None,
+        help="Random seed for reproducible flights (default: random)",
+    )
 
     args = parser.parse_args()
 
     # Determine what to generate
-    generate_il = not args.ppo_only and not args.video_only
-    generate_ppo = not args.il_only and not args.video_only
+    # png-only and gif-only imply video-only behavior (skip IL/PPO diagnostics)
+    video_mode = args.video_only or args.png_only or args.gif_only
+    generate_il = not args.ppo_only and not video_mode
+    generate_ppo = not args.il_only and not video_mode
     generate_video = not args.il_only and not args.ppo_only
 
     print("=" * 60)
@@ -203,10 +236,15 @@ def main():
         except Exception as e:
             print(f"Error generating comparison: {e}")
 
-    # Generate video
+    # Generate video/png/gif
     if generate_video:
         print("\n" + "-" * 40)
-        print("Generating Agent Video...")
+        if args.png_only:
+            print(f"Generating {args.num_flights} PNG Summary Image(s)...")
+        elif args.gif_only:
+            print(f"Generating {args.num_flights} GIF Animation(s)...")
+        else:
+            print(f"Generating {args.num_flights} Flight Video(s)...")
         print("-" * 40)
 
         try:
@@ -252,46 +290,96 @@ def main():
                 model = BCWrapper(bc_model)
                 print("Loaded BC model")
 
-            # Create environment
+            # Import environment components
             from soaring_rl.envs import SoaringEnv, NormalizedObservationWrapper, load_normalizer
 
-            env = SoaringEnv(
-                task_distance_km=args.task_distance,
-                thermal_density=args.thermal_density,
-                wind_speed=5.0,
-            )
+            # Load normalizer once
+            normalizer = None
             if not args.no_normalizer and Path(args.normalizer).exists():
                 normalizer = load_normalizer(args.normalizer)
-                env = NormalizedObservationWrapper(env, normalizer)
 
-            # Record and render
-            renderer = VideoRenderer(
-                output_dir=args.video_dir,
-                fps=args.video_fps,
-            )
+            # Generate multiple flights
+            all_stats = []
+            for flight_idx in range(args.num_flights):
+                flight_num = flight_idx + 1
+                print(f"\n--- Flight {flight_num}/{args.num_flights} ---")
 
-            print("Recording episode...")
-            stats = renderer.record_episode(
-                model=model,
-                env=env,
-                max_steps=args.video_steps,
-            )
+                # Create environment with unique seed for each flight
+                flight_seed = None
+                if args.seed is not None:
+                    flight_seed = args.seed + flight_idx
+                    print(f"  Using seed: {flight_seed}")
 
-            print(f"Episode stats: {stats}")
+                env = SoaringEnv(
+                    task_distance_km=args.task_distance,
+                    thermal_density=args.thermal_density,
+                    wind_speed=5.0,
+                    seed=flight_seed,
+                )
+                if normalizer is not None:
+                    env = NormalizedObservationWrapper(env, normalizer)
 
-            # Generate summary image
-            renderer.render_summary_image("flight_summary.png")
-
-            # Generate full video if not summary-only
-            if not args.summary_only:
-                video_filename = f"flight.{args.video_format}"
-                print(f"Rendering {args.video_format.upper()} video...")
-                renderer.render(
-                    video_filename,
-                    max_frames=args.video_frames,
+                # Create fresh renderer for each flight
+                renderer = VideoRenderer(
+                    output_dir=args.video_dir,
+                    fps=args.video_fps,
                 )
 
-            print("Video generation complete!")
+                print(f"Recording flight {flight_num}...")
+                stats = renderer.record_episode(
+                    model=model,
+                    env=env,
+                    max_steps=args.video_steps,
+                )
+                stats['flight_num'] = flight_num
+                all_stats.append(stats)
+
+                print(f"Flight {flight_num} stats: steps={stats['steps']}, "
+                      f"reward={stats['total_reward']:.1f}, "
+                      f"finished={stats['task_finished']}")
+
+                # Determine filenames based on number of flights
+                if args.num_flights == 1:
+                    png_filename = "flight_summary.png"
+                    gif_filename = "flight.gif"
+                    video_filename = f"flight.{args.video_format}"
+                else:
+                    png_filename = f"flight_{flight_num:03d}.png"
+                    gif_filename = f"flight_{flight_num:03d}.gif"
+                    video_filename = f"flight_{flight_num:03d}.{args.video_format}"
+
+                # Generate PNG summary (always for png-only, or if not gif-only)
+                if args.png_only or not args.gif_only:
+                    print(f"  Saving PNG: {png_filename}")
+                    renderer.render_summary_image(png_filename)
+
+                # Generate GIF (for gif-only, or if format is gif)
+                if args.gif_only:
+                    print(f"  Rendering GIF: {gif_filename}")
+                    renderer.render(
+                        gif_filename,
+                        max_frames=args.video_frames,
+                    )
+                # Generate video if not png-only and not summary-only
+                elif not args.png_only and not args.summary_only:
+                    print(f"  Rendering {args.video_format.upper()}: {video_filename}")
+                    renderer.render(
+                        video_filename,
+                        max_frames=args.video_frames,
+                    )
+
+            # Print summary for multiple flights
+            if args.num_flights > 1:
+                print("\n" + "-" * 40)
+                print("Summary of all flights:")
+                completed = sum(1 for s in all_stats if s['task_finished'])
+                avg_reward = sum(s['total_reward'] for s in all_stats) / len(all_stats)
+                avg_steps = sum(s['steps'] for s in all_stats) / len(all_stats)
+                print(f"  Completed: {completed}/{args.num_flights} ({100*completed/args.num_flights:.1f}%)")
+                print(f"  Avg reward: {avg_reward:.1f}")
+                print(f"  Avg steps: {avg_steps:.0f}")
+
+            print("\nVideo/image generation complete!")
 
         except Exception as e:
             import traceback
