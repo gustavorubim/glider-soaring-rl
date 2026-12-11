@@ -33,8 +33,7 @@ uv run pytest
 # Download flights from Florida airports
 uv run python data.py download --airports seminole zephyrhills
 
-# Check download status
-uv run python data.py status
+# (data.py has two commands: download and export)
 ```
 
 This populates `fl_weglide.sqlite` with:
