@@ -66,9 +66,17 @@ def main():
         ax.set_xlim(*xl); ax.set_ylim(*yl); ax.set_aspect('equal'); ax.set_xticks([]); ax.set_yticks([])
         res = eps[i]['result']
         outcome = 'finished' if res['success'] else ('crashed' if res['crash'] else 'timed out')
-        ax.set_title(f"{a.labels[i]}: {outcome}, progress {res['progress']:.0%}", color=C[i], fontsize=11)
+        from thermal_use import thermals_used
+        nth = thermals_used(eps[i])[0]
+        ax.set_title(f"{a.labels[i]}: {outcome}, progress {res['progress']:.0%}, {nth} thermal{'s' * (nth != 1)} used",
+                     color=C[i], fontsize=11)
         lines.append(ax.plot([], [], color=C[i], lw=1.4)[0]); dots.append(ax.plot([], [], 'o', color=C[i], ms=6)[0])
-        texts.append(ax.text(0.02, 0.98, '', transform=ax.transAxes, va='top', fontsize=9, family='monospace',
+        # put the readout in the map corner farthest from any waypoint, so it never hides one
+        fx = [(w[0] - xl[0]) / (xl[1] - xl[0]) for w in wps]; fy = [(w[1] - yl[0]) / (yl[1] - yl[0]) for w in wps]
+        cx, cy = max([(0.02, 0.98), (0.98, 0.98), (0.02, 0.02), (0.98, 0.02)],
+                     key=lambda c: min(np.hypot(c[0] - u, c[1] - v) for u, v in zip(fx, fy)))
+        texts.append(ax.text(cx, cy, '', transform=ax.transAxes, va='top' if cy > 0.5 else 'bottom',
+                             ha='left' if cx < 0.5 else 'right', fontsize=9, family='monospace',
                              bbox=dict(facecolor='white', alpha=0.8, lw=0)))
         alines.append(alt_ax.plot([], [], color=C[i], lw=1.6, label=a.labels[i])[0])
     alt_ax.axhline(150, color='r', lw=0.8, ls='--'); alt_ax.text(5, 160, 'crash floor 150 m', color='r', fontsize=8)
