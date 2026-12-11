@@ -33,6 +33,24 @@ On 30 fixed easy test tasks:
 | Scripted thermalling pilot | 23 / 30 | 7 / 30 | 641 m | 637 s |
 | Best agent | 27 / 30 | 3 / 30 | 701 m | 565 s |
 
+### General agent: larger and random tasks
+
+A second agent is trained on random tasks: 1 to 3 turnpoints, 30 to 200 km, varying thermal
+density and wind. It is tested on 180 tasks it never saw, including longer, weaker, windier and
+5-turnpoint tasks outside its training range.
+
+![Large triangle, 3 x 50 km, seed 10003: the small-triangle agent glides down, the general agent uses 18 thermals and finishes](docs/media/phase2/xl_seed10003.gif)
+
+![197 km task with 5 turnpoints, seed 38000: the scripted pilot crashes, the general agent finishes](docs/media/phase2/five_turnpoints_seed38000.gif)
+
+| Agent | Large triangle (30 tasks) | Unseen random tasks (180) |
+|-------|---------------------------|---------------------------|
+| Small-triangle best agent | 0 / 30 | 13 / 180 |
+| Scripted thermalling pilot | 2 / 30 | 24 / 180 |
+| General agent | 29 / 30 | 47 / 180 |
+
+On the large triangle the general agent uses about 15 thermals per finished flight.
+
 Method, every challenger and the open problems are in the
 [experiment log](experiments/EXPERIMENTS.md).
 
