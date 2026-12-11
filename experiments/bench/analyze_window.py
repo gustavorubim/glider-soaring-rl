@@ -1,9 +1,13 @@
-import json, sys, glob, os
+import glob
+import json
+import os
+import sys
+
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 name = sys.argv[1]
 runs = []
 for f in sorted(glob.glob(f"win_{name}_*.jsonl")):
-    rs = [json.loads(l) for l in open(f) if l.strip()]
+    rs = [json.loads(line) for line in open(f) if line.strip()]
     runs.append([r for r in rs if r["kind"] == "rs"])
 # window: from when every run has started its 2nd rollout (warm-up done) to the earliest last rollout start
 t0 = max(r[1]["t"] for r in runs); t1 = min(r[-1]["t"] for r in runs)

@@ -26,6 +26,7 @@ def main():
     if a.torch_threads:
         torch.set_num_threads(a.torch_threads)
     from stable_baselines3.common.callbacks import BaseCallback
+
     from soaring_rl.envs import SoaringEnv
     from soaring_rl.rl import PPOTrainer
 

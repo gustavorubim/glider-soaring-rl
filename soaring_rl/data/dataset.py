@@ -286,10 +286,10 @@ def collate_variable_length(batch):
     padded_actions = torch.zeros(len(batch), max_len, actions_list[0].shape[-1])
     padded_masks = torch.zeros(len(batch), max_len)
 
-    for i, (s, a, m, l) in enumerate(batch):
-        padded_states[i, :l] = s
-        padded_actions[i, :l] = a
-        padded_masks[i, :l] = m
+    for i, (s, a, m, n) in enumerate(batch):
+        padded_states[i, :n] = s
+        padded_actions[i, :n] = a
+        padded_masks[i, :n] = m
 
     lengths = torch.tensor(lengths, dtype=torch.long)
 

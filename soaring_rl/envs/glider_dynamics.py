@@ -336,7 +336,6 @@ class GliderDynamics:
         load_factor = 1.0 / cos_bank
 
         # Calculate coefficients
-        rho = self.get_air_density(altitude)
         cl = self.get_lift_coefficient(airspeed, load_factor)
         cd = self.get_drag_coefficient(cl)
 
