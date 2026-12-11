@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Evaluate a saved model on the fixed eval seeds used by experiments/run.py."""
+import argparse, csv, json, sys
+from pathlib import Path
+from types import SimpleNamespace
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import run as R  # noqa: E402
+
+p = argparse.ArgumentParser()
+p.add_argument('--model', required=True); p.add_argument('--config', help='config.json of the run (for env/obs settings)')
+p.add_argument('--algo', default='recurrent'); p.add_argument('--obs', default='legacy'); p.add_argument('--reward-mode', default='legacy')
+p.add_argument('--frame-stack', type=int, default=1); p.add_argument('--level', default='easy')
+p.add_argument('--eval-episodes', type=int, default=10); p.add_argument('--eval-seed-base', type=int, default=10_000)
+p.add_argument('--out', required=True); p.add_argument('--trajectories', action='store_true')
+a = p.parse_args()
+cfg = dict(algo=a.algo, obs=a.obs, reward_mode=a.reward_mode, frame_stack=a.frame_stack, energy_ld=20.0)
+if a.config:
+    cfg.update({k: v for k, v in json.load(open(a.config)).items() if k in ('algo', 'obs', 'reward_mode', 'frame_stack', 'energy_ld')})
+ns = SimpleNamespace(**cfg, level=a.level, eval_episodes=a.eval_episodes, eval_seed_base=a.eval_seed_base)
+rec = ns.algo == 'recurrent'
+if rec:
+    from sb3_contrib import RecurrentPPO as M
+else:
+    from stable_baselines3 import PPO as M
+model = M.load(a.model, device='cpu')
+norm = R.load_normalizer(str(R.REPO / 'checkpoints/bc/normalizer.npz')) if ns.obs == 'legacy' else None
+rows, trajs = R.evaluate(model, ns, norm, rec, trajectories=a.trajectories)
+out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+with open(out / 'episodes.csv', 'w', newline='') as f:
+    keys = sorted({k for r in rows for k in r}); w = csv.DictWriter(f, fieldnames=keys); w.writeheader(); w.writerows(rows)
+summ = {k: float(np.mean([r[k] for r in rows])) for k in rows[0] if k not in ('episode', 'eval_seed')}
+(out / 'summary.json').write_text(json.dumps(dict(model=a.model, level=a.level, **summ), indent=2))
+if trajs:
+    import pickle
+    pickle.dump(trajs, open(out / 'trajectories.pkl', 'wb'))
+print(json.dumps(summ))
