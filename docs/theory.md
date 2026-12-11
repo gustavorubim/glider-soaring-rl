@@ -85,7 +85,9 @@ For $z_i \approx 2$ to 2.5 km at mid height, $D \approx 280$ to 350 m (radius ab
 $N \approx 1.5$ to 2.5 per km². The number of thermals met per km of straight flight,
 $\lambda \approx \text{density} \times 2r$, is similar in both skies (about 0.5 per km), but the WeGlide
 sky covers about three times more ground with lift. The **realistic sky** uses Allen's numbers:
-median radius 150 m, 1.5 to 2.5 per km².
+median radius 150 m, 1.5 to 2.5 per km². This is a deep, summer boundary layer; for $z_i$ of 1 to
+1.5 km Allen gives narrower (radius about 65 to 110 m) and more numerous updrafts. The sources and a
+comparison with measured thermal sizes are in [thermal_realism.md](thermal_realism.md).
 
 **Drift.** In the realistic sky the thermal field, and its clouds, move with the air mass the
 glider is in: each step the field shifts by the mean wind at the glider's height. A glider
