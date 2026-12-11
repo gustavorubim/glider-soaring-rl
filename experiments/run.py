@@ -40,6 +40,7 @@ def parse():
     p.add_argument('--crash-penalty', type=float, default=100.0)
     p.add_argument('--obs', choices=['legacy', 'ego'], default='legacy')
     p.add_argument('--frame-stack', type=int, default=1)
+    p.add_argument('--ego-wind', action='store_true', help='ego obs: add wind along/across the heading')
     p.add_argument('--critic-warmup', type=int, default=0, help='MLP only: rollouts during which only the value net is trained')
     p.add_argument('--lr-schedule', choices=['const', 'linear'], default='const')
     p.add_argument('--save-evals', action='store_true', help='save a checkpoint at every eval point')
@@ -95,7 +96,7 @@ def make_vec(a, n, normalizer):
         e = SoaringEnv(**level_cfg(a.level), reward_mode=a.reward_mode, energy_ld=a.energy_ld,
                        finish_bonus=a.finish_bonus, finish_time_bonus=a.finish_time_bonus, crash_penalty=a.crash_penalty)
         if a.obs == 'ego':
-            e = EgocentricObservationWrapper(e)
+            e = EgocentricObservationWrapper(e, wind=getattr(a, 'ego_wind', False))
         elif normalizer is not None:
             e = NormalizedObservationWrapper(e, normalizer)
         return e
@@ -103,6 +104,21 @@ def make_vec(a, n, normalizer):
     if a.frame_stack > 1:
         v = VecFrameStack(v, a.frame_stack)
     return v
+
+
+def widen_obs(src, dst, frame_stack):
+    """Copy a state_dict into a policy whose per-frame observation has extra trailing features.
+    Input weights of the old features are copied frame by frame; the new features start at zero
+    weight, so the widened policy acts exactly like the source until training moves them."""
+    out = dict(src)
+    for k, w in src.items():
+        if w.ndim == 2 and dst[k].shape != w.shape and dst[k].shape[0] == w.shape[0]:
+            old, new = w.shape[1] // frame_stack, dst[k].shape[1] // frame_stack
+            W = torch.zeros_like(dst[k])
+            for f in range(frame_stack):
+                W[:, f * new:f * new + old] = w[:, f * old:(f + 1) * old]
+            out[k] = W
+    return out
 
 
 def base_env(vec):
@@ -275,7 +291,8 @@ def main():
                     ent_coef=a.ent_coef, seed=a.seed, device='cpu', verbose=0,
                     policy_kwargs=dict(net_arch=dict(pi=net, vf=net)))
         if a.init_model:
-            model.policy.load_state_dict(PPO.load(a.init_model, device='cpu').policy.state_dict())
+            src = PPO.load(a.init_model, device='cpu').policy.state_dict()
+            model.policy.load_state_dict(widen_obs(src, model.policy.state_dict(), a.frame_stack))
     vec.seed(a.seed)
     t0 = time.time()
     cb = EvalCB(a, normalizer, recurrent, run_dir, t0)
