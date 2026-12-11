@@ -42,6 +42,7 @@ def parse():
     p.add_argument('--frame-stack', type=int, default=1)
     p.add_argument('--ego-wind', action='store_true', help='ego obs: add wind along/across the heading')
     p.add_argument('--critic-warmup', type=int, default=0, help='MLP only: rollouts during which only the value net is trained')
+    p.add_argument('--target-kl', type=float, default=None, help='MLP only: stop an update early past this KL')
     p.add_argument('--lr-schedule', choices=['const', 'linear'], default='const')
     p.add_argument('--save-evals', action='store_true', help='save a checkpoint at every eval point')
     p.add_argument('--bc-reg', type=float, default=0.0, help='MLP only: weight of an auxiliary loss pulling the policy mean toward scripted-pilot actions')
@@ -286,7 +287,7 @@ def main():
     else:
         net = [int(x) for x in a.net.split(',')]
         lr = a.lr if a.lr_schedule == 'const' else (lambda f, lr0=a.lr: lr0 * f)
-        model = PPO('MlpPolicy', vec, learning_rate=lr, n_steps=a.n_steps, batch_size=a.batch_size,
+        model = PPO('MlpPolicy', vec, learning_rate=lr, n_steps=a.n_steps, batch_size=a.batch_size, target_kl=a.target_kl,
                     n_epochs=a.n_epochs, gamma=a.gamma, gae_lambda=a.gae_lambda, clip_range=a.clip_range,
                     ent_coef=a.ent_coef, seed=a.seed, device='cpu', verbose=0,
                     policy_kwargs=dict(net_arch=dict(pi=net, vf=net)))
