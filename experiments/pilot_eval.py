@@ -21,7 +21,7 @@ for i in range(a.eval_episodes):
     th = [(t.x, t.y, t.radius, t.strength) for t in env.thermals.thermals]; cues = _cues_near_course(env)
     while not done:
         if a.trajectories:
-            s = env.state; track.append((s.x, s.y, s.alt, s.bank, s.vz, env._current_thermal_lift))
+            s = env.state; track.append((s.x, s.y, s.alt, s.bank, s.vz, env._current_thermal_lift, *env.field_xy(s.x, s.y)))
         _, r, term, trunc, info = env.step(pilot.act(env)); ret += r; done = term or trunc
         max_alt = max(max_alt, info['altitude']); circ += int(info['climb_rate'] > 0.3 and abs(info['bank_angle']) > 15)
     fin = bool(info['task_finished']); crash = (not fin) and info['altitude'] < env.min_altitude + 1.0 and info['time'] < env.max_time

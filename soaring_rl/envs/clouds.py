@@ -59,10 +59,13 @@ _LAT_REACH = abs(_L).max() + 3 * KERNEL_M
 _REACH = np.hypot(_LAT_REACH, max(abs(_F[0]), abs(_F[-1])) + 3 * KERNEL_M)
 
 
-def cloud_map(cues: Cues, x: float, y: float, heading: float) -> np.ndarray:
+def cloud_map(cues: Cues, x: float, y: float, heading: float, wrap=None) -> np.ndarray:
     """GRID x GRID map in the glider's frame (rows: forward from behind to ahead; cols: left to right),
-    flattened row-major, values in [0, 1)."""
+    flattened row-major, values in [0, 1). wrap=(x0, y0, x1, y1) for a field that wraps round."""
     dx, dy = cues.x - x, cues.y - y
+    if wrap is not None:
+        w, h = wrap[2] - wrap[0], wrap[3] - wrap[1]
+        dx, dy = (dx + w / 2) % w - w / 2, (dy + h / 2) % h - h / 2
     m = (np.abs(dx) < _REACH) & (np.abs(dy) < _REACH)
     if not m.any():
         return np.zeros(N_MAP, np.float32)
