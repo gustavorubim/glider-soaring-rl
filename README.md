@@ -33,6 +33,34 @@ On 30 fixed easy test tasks:
 | Scripted thermalling pilot | 23 / 30 | 7 / 30 | 641 m | 637 s |
 | Best agent | 27 / 30 | 3 / 30 | 701 m | 565 s |
 
+### How the final policy is built
+
+Only the first step is imitation learning. Everything after it is PPO, each stage starting from the
+checkpoint before it. Real WeGlide flights set the simulator's thermal sizes and strengths; the
+behavioural cloning on real flights (the original baseline) is not part of the final policy.
+
+```mermaid
+flowchart TD
+    WG["WeGlide flights"] -->|"thermal sizes and strengths"| SIM["SoaringEnv simulator"]
+    SIM --> PILOT["Scripted thermalling pilot<br/>200 demo flights, 140 finish"]
+    PILOT --> IL["Supervised warm start<br/>actor: MSE on pilot actions<br/>critic: discounted returns"]
+    IL --> C5["PPO on the 3 x 15 km triangle<br/>checkpoint picked on 50 validation tasks<br/>small-triangle agent: 27/30"]
+    C5 --> X1["PPO fine-tune on the 3 x 50 km triangle<br/>large-triangle agent: 14/30"]
+    X1 --> G4["PPO on random tasks (1 to 3 turnpoints, 30 to 200 km)<br/>height valued at L/D 34, wind added to observations<br/>checkpoint picked on 50 validation tasks"]
+    G4 --> TEST["General agent<br/>29/30 large triangles, 47/180 unseen tasks"]
+
+    classDef data fill:#eef2f7,stroke:#7a8ca3,color:#1f2d3d
+    classDef il fill:#fff2d6,stroke:#c9962b,color:#3d2c00
+    classDef rl fill:#dff3e4,stroke:#3c8d57,color:#0f3a1e
+    classDef result fill:#e3ecfb,stroke:#3b6fc4,color:#0d2a5c
+    class WG,SIM,PILOT data
+    class IL il
+    class C5,X1,G4 rl
+    class TEST result
+```
+
+Yellow: imitation learning. Green: reinforcement learning (PPO). The scores are finished flights on held-out test tasks.
+
 ### General agent: larger and random tasks
 
 A second agent is trained on random tasks: 1 to 3 turnpoints, 30 to 200 km, varying thermal
