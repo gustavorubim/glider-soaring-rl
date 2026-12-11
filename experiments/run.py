@@ -40,6 +40,8 @@ def parse():
     p.add_argument('--crash-penalty', type=float, default=100.0)
     p.add_argument('--obs', choices=['legacy', 'ego'], default='legacy')
     p.add_argument('--frame-stack', type=int, default=1)
+    p.add_argument('--save-evals', action='store_true', help='save a checkpoint at every eval point')
+    p.add_argument('--init-model', help='MLP only: start from this model.zip (e.g. from pretrain_demos.py)')
     p.add_argument('--bc', action='store_true', help='init recurrent policy from checkpoints/bc')
     p.add_argument('--level', default='easy')
     p.add_argument('--n-envs', type=int, default=4)
@@ -163,6 +165,8 @@ class EvalCB(BaseCallback):
                 self.ep_buf.append(info['episode']['r'])
         if self.num_timesteps >= self.next_eval:
             self._do_eval()
+            if self.a.save_evals:
+                self.model.save(str(self.dir / 'ckpt' / f'model_{self.num_timesteps}'))
             if self.ep_buf:
                 self.train_rows.append(dict(timesteps=self.num_timesteps, ep_rew_mean=float(np.mean(self.ep_buf[-50:])),
                                             wallclock_s=round(time.time() - self.t0 - self.eval_time, 1)))
@@ -202,6 +206,8 @@ def main():
                     n_epochs=a.n_epochs, gamma=a.gamma, gae_lambda=a.gae_lambda, clip_range=a.clip_range,
                     ent_coef=a.ent_coef, seed=a.seed, device='cpu', verbose=0,
                     policy_kwargs=dict(net_arch=dict(pi=net, vf=net)))
+        if a.init_model:
+            model.policy.load_state_dict(PPO.load(a.init_model, device='cpu').policy.state_dict())
     vec.seed(a.seed)
     t0 = time.time()
     cb = EvalCB(a, normalizer, recurrent, run_dir, t0)
