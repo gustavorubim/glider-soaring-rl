@@ -35,6 +35,9 @@ def parse():
     p.add_argument('--algo', choices=['recurrent', 'mlp'], default='recurrent')
     p.add_argument('--reward-mode', choices=['legacy', 'energy'], default='energy')
     p.add_argument('--energy-ld', type=float, default=20.0)
+    p.add_argument('--finish-bonus', type=float, default=300.0)
+    p.add_argument('--finish-time-bonus', type=float, default=0.0)
+    p.add_argument('--crash-penalty', type=float, default=100.0)
     p.add_argument('--obs', choices=['legacy', 'ego'], default='legacy')
     p.add_argument('--frame-stack', type=int, default=1)
     p.add_argument('--bc', action='store_true', help='init recurrent policy from checkpoints/bc')
@@ -67,7 +70,8 @@ def level_cfg(name):
 
 def make_vec(a, n, normalizer):
     def f():
-        e = SoaringEnv(**level_cfg(a.level), reward_mode=a.reward_mode, energy_ld=a.energy_ld)
+        e = SoaringEnv(**level_cfg(a.level), reward_mode=a.reward_mode, energy_ld=a.energy_ld,
+                       finish_bonus=a.finish_bonus, finish_time_bonus=a.finish_time_bonus, crash_penalty=a.crash_penalty)
         if a.obs == 'ego':
             e = EgocentricObservationWrapper(e)
         elif normalizer is not None:

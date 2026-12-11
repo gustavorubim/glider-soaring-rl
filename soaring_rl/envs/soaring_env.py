@@ -60,6 +60,9 @@ class SoaringEnv(gym.Env):
         seed: Optional[int] = None,
         reward_mode: str = "energy",
         energy_ld: float = 20.0,
+        finish_bonus: float = 300.0,
+        finish_time_bonus: float = 0.0,
+        crash_penalty: float = 100.0,
     ):
         """
         Initialize soaring environment.
@@ -87,6 +90,11 @@ class SoaringEnv(gym.Env):
             raise ValueError(f"Unknown reward_mode: {reward_mode}")
         self.reward_mode = reward_mode
         self.energy_ld = energy_ld
+        # Energy-mode sparse terms. Completion dominates; no reward for finishing fast, so
+        # time spent climbing in lift costs only the small per-step time penalty.
+        self.finish_bonus = finish_bonus
+        self.finish_time_bonus = finish_time_bonus
+        self.crash_penalty = crash_penalty
         self._prev_potential = 0.0
         self._prev_height = 0.0
         self._reward_terms: Dict[str, float] = {}
@@ -391,9 +399,9 @@ class SoaringEnv(gym.Env):
         if wp_reached and not task_finished:
             bonus += 10.0
         if task_finished:
-            bonus += 100.0 + 100.0 * max(0.0, 1.0 - self.time / self.max_time)
+            bonus += self.finish_bonus + self.finish_time_bonus * max(0.0, 1.0 - self.time / self.max_time)
         if crashed:
-            bonus -= 50.0
+            bonus -= self.crash_penalty
         terms = {'distance': d_dist, 'height': d_height, 'time': -0.01, 'bonus': bonus}
         for k, v in terms.items():
             self._reward_terms[k] = self._reward_terms.get(k, 0.0) + v
