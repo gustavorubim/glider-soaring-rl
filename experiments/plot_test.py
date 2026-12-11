@@ -24,6 +24,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dirs', nargs='+', required=True); ap.add_argument('--labels', nargs='+', required=True)
     ap.add_argument('--results', default='experiments/results'); ap.add_argument('--out', required=True)
+    ap.add_argument('--task-name', default='easy', help='task label for the title')
     a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     dfs = [pd.read_csv(Path(a.results) / d / 'episodes.csv') for d in a.dirs]
     n = len(dfs[0]); x = np.arange(len(dfs))
@@ -42,7 +43,7 @@ def main():
             ax.text(i, v, f'{v:.2f}' if abs(v) < 5 else f'{v:.0f}', ha='center', va='bottom', fontsize=9)
     for ax in axes.flat:
         ax.set_xticks(x); ax.set_xticklabels(a.labels, rotation=20, ha='right'); ax.grid(axis='y', alpha=0.3)
-    fig.suptitle(f'Test set: the same {n} easy tasks (env seeds 10000 to {10000 + n - 1}) for every agent, deterministic policy')
+    fig.suptitle(f'Test set: the same {n} {a.task_name} tasks (env seeds 10000 to {10000 + n - 1}) for every agent, deterministic policy')
     fig.tight_layout(); fig.savefig(out / 'test_metrics.png', dpi=120); plt.close(fig)
 
     # energy-reward breakdown per episode (every agent scored under the same energy reward)

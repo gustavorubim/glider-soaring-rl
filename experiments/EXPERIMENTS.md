@@ -83,3 +83,134 @@ Champion checkpoint selection (50 validation tasks, seeds 20000 to 20049): 1.5M 
    is one decision instead of a held bank angle.
 3. Harder levels (medium onward), sink between thermals and thermal drift with the wind, so the easy level
    stops being nearly glide-completable.
+
+---
+
+# Phase 2: larger tasks and a general agent (Dec 11)
+
+Goal from Gustavo: a much larger triangle that needs many thermals, then a glider that can be sent on
+any task and complete it. Same priority order: completion first, then thermal use.
+
+## How many thermals the small-triangle champion uses
+
+`experiments/thermal_use.py` counts a thermal as used when the glider circles in it (bank > 15°,
+climb > 0.3 m/s, within 1.5 radii of its centre) for at least 30 s and gains at least 50 m there.
+On the 3 × 15 km easy triangle the champion's finished flights use **2.0 thermals on average, and 10 of
+27 finish on a single thermal**. From the 1000 m start the glider can glide about 28 km of the 45 km.
+
+## Large triangle (level `xl`)
+
+3 × 50 km legs (150 km), same thermals (0.5 per km²) and wind (0.5 m/s) as easy, time limit 6 h.
+Levels `easy30` (3 × 30 km, 4 h) and `xxl` (3 × 80 km, 9 h) are also defined in `run.py`.
+Test set: the same 30 env seeds 10000 to 10029, now on `xl`.
+
+| Agent | Finished | Crashed | Progress | Climb (m) | Circling climb (s) | Time aloft (s) | Thermals per finished flight |
+|---|---|---|---|---|---|---|---|
+| Small-triangle champion (c5) | 0/30 | 30/30 | 0.00 | 139 | 170 | 1745 | |
+| Scripted pilot | 2/30 | 28/30 | 0.43 | 917 | 941 | 4412 | 13.5 |
+| Large-triangle agent (x1 @ 2.25M) | 14/30 | 16/30 | 0.74 | 2793 | 2840 | 6973 | 10.6 |
+| **General agent (g4 @ 3.5M)** | **29/30** | **1/30** | **1.00** | **5231** | **5463** | **14347** | **15.4** |
+
+The small-triangle champion fails from the start on `xl`: its distance features are far outside
+what it saw on easy, and it glides straight down.
+
+Iterations on `xl` (10 validation episodes, seeds 20000+, every 250k steps):
+
+- **x1, champion fine-tuned on xl:** 7/10 at 500k and 9/10 at 2.25M, but it swings between 0 and 9.
+  This is the same drift back to straight gliding seen in phase 1. Kept as the large-triangle agent.
+- **x2, warm start from scripted-pilot demos on xl:** 0/10 throughout. Loss.
+  The pilot was first tuned on validation seeds (ceiling 2400 m, lift threshold 1.0 m/s, max 1200 s per climb).
+- **x3a, champion on easy30 as a curriculum step:** 9/10 on easy30 at 750k, then drifted. Not continued, because
+  the general run below made it moot.
+- **x4, x1 with 4× longer rollouts (n_steps 8192):** best 6/10. No better than x1.
+
+## Random tasks and the held-out test suite
+
+`soaring_rl/envs/task_generator.py` draws a new task on every reset (`SoaringEnv(task_sampler=...)`,
+level `gen` in `run.py`):
+
+- **Shape:** 1, 2 or 3 turnpoints, giving an out-and-return, a triangle or a quadrilateral. Turnpoints are placed at
+  random angles and distances, with every leg at least 15% of the course.
+- **Size:** 30 to 200 km.
+- **Conditions:** thermal density 0.25 to 0.7 per km², mean wind 0 to 5 m/s.
+- **Time limit:** distance at 25 km/h, clipped to 2 to 10 h.
+
+The held-out suite (`TEST_BUCKETS`) is 9 groups of 20 tasks. Group k uses env seeds 30000 + 1000k + i,
+which training (seeded from the PPO seed) and validation (20000+, 21000+) never use. Four groups go
+outside the training range: 250 to 300 km, thermal density 0.15 to 0.2, wind 7 to 8 m/s, and 5 turnpoints.
+`experiments/eval_suite.py` runs an agent on every group; `experiments/plot_suite.py` plots them.
+
+### Training the general agent
+
+Every run is MLP PPO, egocentric obs with a 4-frame stack and the champion's hyperparameters, initialised
+from x1 @ 2.25M unless noted. The validation set is 20 `gen` tasks per point; candidates were then re-scored on 50
+fresh `gen` tasks (seeds 21000 to 21049).
+
+| Run | One change | Best on 20 val | 50 fresh val | Verdict |
+|---|---|---|---|---|
+| x1 @ 2.25M (no general training) | | 7/20 at step 0 | 7/50 | reference |
+| g0 | init from the small-triangle champion instead | 2/20 | | loss, killed at 1.5M |
+| g1 | fine-tune on `gen` | 7/20 at step 0, then 2 to 4 | | loss: drifts to gliding |
+| **g2** | **height valued at L/D 34 in the potential (was 20)** | 9/20 | 17/50 | **win** |
+| g3 | g1 with gamma 0.999 | 6/20 | | loss, killed at 2.25M |
+| **g4** | **g2 plus wind in the observation** | 10/20 | **23/50 at 3.5M**, 22/50 at 5M | **win, the general agent** |
+| g5 | g4 with target_kl 0.02 | 9/20 | | loss, killed at 3.25M |
+| g6 | g4 @ 3.5M continued at lr 1e-4 | 11/20 | 23/50 at 500k, then drifted | no gain |
+| g2, seed 1 | g2 with another seed | 8/20 | | weaker: seed sensitivity remains |
+
+Two changes did the work:
+
+1. **Value height at the glider's real glide ratio.** The energy potential converted height to range at L/D 20,
+   but the ASK-21 model glides at 34. So plain gliding earned reward on every step, and the crash that ends a
+   glide-only flight came thousands of seconds later, where gamma 0.995 discounts it to nothing. With L/D 34,
+   gliding at best speed is reward-neutral. Only climbing and flying more efficiently than a straight glide pay,
+   and the drift stopped. A longer horizon alone (g3, gamma 0.999) did not fix it.
+2. **Let the agent see the wind.** `EgocentricObservationWrapper(wind=True)` adds the mean wind at the
+   glider's height along and across its heading. Old models are widened with zero weights on the new inputs
+   (`run.py: widen_obs`), so they start out flying exactly as before.
+
+### Held-out suite results (20 unseen tasks per group)
+
+| Test group | Scripted pilot | Small-triangle agent | Large-triangle agent | General agent |
+|---|---|---|---|---|
+| in_dist (training range) | 2/20 | 1/20 | 1/20 | 5/20 |
+| short_30_60km | 12/20 | 7/20 | 8/20 | 14/20 |
+| long_150_200km | 1/20 | 0/20 | 1/20 | 3/20 |
+| weak_day_0.25_0.35 | 2/20 | 1/20 | 1/20 | 6/20 |
+| windy_4_5 | 1/20 | 1/20 | 1/20 | 2/20 |
+| stress_long_250_300km | 1/20 | 0/20 | 0/20 | 1/20 |
+| stress_weak_0.15_0.2 | 1/20 | 0/20 | 1/20 | 3/20 |
+| stress_wind_7_8 | 0/20 | 0/20 | 0/20 | 0/20 |
+| stress_5_turnpoints | 4/20 | 3/20 | 6/20 | 13/20 |
+| **total** | **24/180** | **13/180** | **19/180** | **47/180** |
+
+The general agent's finished flights use 4 thermals on short tasks, 14 to 15 on long ones and up to 35 on
+the 250 to 300 km group. On the easy triangle it finishes 23/30 (the small-triangle champion 27/30). It loiters
+more there, with 3.5 thermals and 1499 s circling per finished flight, against 2.0 thermals and 602 s for the champion.
+
+## What limits generality now
+
+- **Wind.** In the simulator, thermals are fixed to the ground while the glider drifts with the wind. At 5 m/s a
+  glider circling a 450 m thermal is blown out of it in about a minute and a half. Real thermals drift with the
+  wind, so this makes windy days harder than they should be. Every agent fails at 7 to 8 m/s. Making thermals
+  drift with the wind is the next physics fix.
+- **The time limit.** The time limit is 25 km/h over the course. Many in-distribution failures are weak-day or
+  long tasks that may not be possible at that speed even for a good pilot. No reference pilot sets a ceiling here.
+- **Seed sensitivity** is still there: g2 with seed 1 was clearly weaker than with seed 0.
+- **Small test groups.** 20 tasks per group gives wide intervals: 5/20 is 11% to 47%. The in-distribution group
+  was re-run with 100 tasks (see below).
+
+### In-distribution re-run on 100 tasks (seeds 30000 to 30099)
+
+| Agent | Finished | Crashed | Progress | Climb (m) |
+|---|---|---|---|---|
+| Scripted pilot (tuned) | 18/100 | 82/100 | 0.53 | 834 |
+| **General agent (g4 @ 3.5M)** | **55/100** | 43/100 | 0.72 | 2545 |
+
+The first 20 of these seeds held 5 general-agent finishes, so the 5/20 in the table above was an unlucky draw.
+The 55% here agrees with the 46% (23/50) on fresh validation.
+
+GIFs: `docs/media/phase2/` has 3 large triangles (small-triangle agent vs general agent), a 197 km
+5-turnpoint task the scripted pilot fails, and a 167 km out-and-return (both against the general agent).
+Plots: `experiments/results/plots_gen/`. The general agent is `experiments/results/g4_ld34_wind/seed0/ckpt/model_3500000.zip`
+(use `--ego-wind`; its config.json is beside the checkpoint folder).

@@ -20,9 +20,9 @@ p.add_argument('--eval-episodes', type=int, default=10); p.add_argument('--eval-
 p.add_argument('--out', required=True); p.add_argument('--trajectories', action='store_true')
 a = p.parse_args()
 cfg = dict(algo=a.algo, obs=a.obs, reward_mode=a.reward_mode, frame_stack=a.frame_stack, energy_ld=20.0,
-           finish_bonus=300.0, finish_time_bonus=0.0, crash_penalty=100.0)
+           finish_bonus=300.0, finish_time_bonus=0.0, crash_penalty=100.0, ego_wind=False)
 if a.config:
-    cfg.update({k: v for k, v in json.load(open(a.config)).items() if k in ('algo', 'obs', 'reward_mode', 'frame_stack', 'energy_ld', 'finish_bonus', 'finish_time_bonus', 'crash_penalty')})
+    cfg.update({k: v for k, v in json.load(open(a.config)).items() if k in ('algo', 'obs', 'reward_mode', 'frame_stack', 'energy_ld', 'finish_bonus', 'finish_time_bonus', 'crash_penalty', 'ego_wind')})
 ns = SimpleNamespace(**cfg, level=a.level, eval_episodes=a.eval_episodes, eval_seed_base=a.eval_seed_base)
 rec = ns.algo == 'recurrent'
 if rec:
@@ -35,7 +35,7 @@ rows, trajs = R.evaluate(model, ns, norm, rec, trajectories=a.trajectories)
 out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
 with open(out / 'episodes.csv', 'w', newline='') as f:
     keys = sorted({k for r in rows for k in r}); w = csv.DictWriter(f, fieldnames=keys); w.writeheader(); w.writerows(rows)
-summ = {k: float(np.mean([r[k] for r in rows])) for k in rows[0] if k not in ('episode', 'eval_seed')}
+summ = {k: float(np.mean([r[k] for r in rows])) for k in rows[0] if k not in ('episode', 'eval_seed') and not isinstance(rows[0][k], str)}
 (out / 'summary.json').write_text(json.dumps(dict(model=a.model, level=a.level, **summ), indent=2))
 if trajs:
     import pickle

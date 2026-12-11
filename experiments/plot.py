@@ -66,7 +66,7 @@ def main():
                     band(ax, ev, xcol, col, COLORS[i], lab)
             ax.set_title(title); ax.set_xlabel(xlab); ax.grid(alpha=0.3)
         axes[0, 0].legend()
-        fig.suptitle('Evaluation during training (fixed eval episodes per point: 10 on test seeds for baseline to c4, 20 on validation seeds from c5; band = min to max over training seeds)', fontsize=10)
+        fig.suptitle('Evaluation during training (fixed eval episodes per point: 10 or 20 per point on validation seeds, see EXPERIMENTS.md; band = min to max over training seeds)', fontsize=10)
         fig.tight_layout(); fig.savefig(out / fname, dpi=120); plt.close(fig)
 
     # 2. final evaluation metrics, bars = mean over training seeds, whiskers = seed std
