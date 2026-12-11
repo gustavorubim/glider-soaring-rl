@@ -15,6 +15,7 @@ Current pipeline first; the pages marked *original* describe the first BC then r
 | [review.md](review.md) | December 2026 review of the original repo and pipeline, and what came of it |
 | [../models/README.md](../models/README.md) | Trained models (final cloud-map agent, earlier general agent) and how to evaluate them |
 | [../experiments/EXPERIMENTS.md](../experiments/EXPERIMENTS.md) | Experiment log: every run, wins and losses, test protocol |
+| [benchmark.md](benchmark.md) | Training throughput on the workstation: fastest setup for each pipeline |
 | [history/](history/) | Planning notes from earlier phases |
 
 `media/phase1/` holds the baseline and champion GIFs, `media/phase2/` the general agent on large and random tasks, and `media/phase3/` the final agent's condition sweep, made by `experiments/sweep_gifs.py`. See also [../AGENTS.md](../AGENTS.md) for a one-page guide to the repo and [../experiments/README.md](../experiments/README.md) for the experiment scripts.

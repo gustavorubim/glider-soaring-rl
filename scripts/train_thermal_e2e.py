@@ -399,7 +399,7 @@ def step_generate_visualizations(
             ax_overlay = axes[i, 2]
 
             # Ground truth
-            im_gt = ax_gt.imshow(
+            ax_gt.imshow(
                 gt_heatmap,
                 origin="lower",
                 extent=[
@@ -414,7 +414,7 @@ def step_generate_visualizations(
             ax_gt.set_ylabel("Latitude")
 
             # Prediction
-            im_pred = ax_pred.imshow(
+            ax_pred.imshow(
                 pred_heatmap,
                 origin="lower",
                 extent=[
@@ -505,7 +505,7 @@ def generate_metrics_summary(checkpoint_dir: str, output_dir: Path) -> None:
     fn = metrics.get("fn", 0)
     tn = metrics.get("tn", 0)
     confusion = np.array([[tn, fp], [fn, tp]])
-    im = ax2.imshow(confusion, cmap="Blues")
+    ax2.imshow(confusion, cmap="Blues")
     ax2.set_xticks([0, 1])
     ax2.set_yticks([0, 1])
     ax2.set_xticklabels(["Pred: No", "Pred: Yes"])
@@ -676,7 +676,7 @@ Examples:
             logger.info("Skipping flight download (--skip-download)")
 
         # Step 2: Verify thermals
-        stats = step_verify_thermals(args.db)
+        step_verify_thermals(args.db)
 
         # Step 3: Download weather
         if not args.skip_weather:

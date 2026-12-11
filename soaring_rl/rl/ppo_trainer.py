@@ -46,12 +46,6 @@ class VerboseRecurrentPPO(RecurrentPPO):
 
         self._update_start_time = time.time()
 
-        # Calculate expected iterations
-        buffer_size = self.rollout_buffer.buffer_size
-        batch_size = self.batch_size
-        n_epochs = self.n_epochs
-        total_minibatches = (buffer_size // batch_size) * n_epochs if batch_size else 0
-
         # We need to replicate the parent's train() logic but add logging
         # This is adapted from sb3-contrib RecurrentPPO.train()
 
@@ -70,7 +64,6 @@ class VerboseRecurrentPPO(RecurrentPPO):
         value_losses = []
         clip_fractions = []
 
-        continue_training = True
         minibatch_count = 0
 
         for epoch in range(self.n_epochs):
@@ -146,7 +139,6 @@ class VerboseRecurrentPPO(RecurrentPPO):
 
             if self.target_kl is not None and avg_kl > 1.5 * self.target_kl:
                 print(f"    Early stopping at epoch {epoch + 1} due to reaching max KL: {avg_kl:.4f}", flush=True)
-                continue_training = False
                 break
 
         total_elapsed = time.time() - self._update_start_time

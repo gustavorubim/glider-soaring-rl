@@ -3,11 +3,15 @@
 
   python experiments/plot_suite.py --agents name=results/suite/dir ... --out plots/suite
 """
-import argparse, csv
+import argparse
+import csv
 from pathlib import Path
+
+import matplotlib
 import numpy as np
-import matplotlib; matplotlib.use('Agg')
-import matplotlib.pyplot as plt
+
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt  # noqa: E402
 
 
 def wilson(k, n, z=1.96):

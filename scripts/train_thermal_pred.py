@@ -315,7 +315,7 @@ def main():
     # Train
     logger.info("Starting training...")
     logger.info("-" * 50)
-    history = trainer.train(epochs=args.epochs)
+    trainer.train(epochs=args.epochs)
 
     # Evaluate on test set
     if test_dates:
