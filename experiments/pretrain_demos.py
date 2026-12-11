@@ -95,7 +95,8 @@ def main():
             lat_pi, lat_vf = pol.mlp_extractor(feats)
             mean = pol.action_net(lat_pi); v = pol.value_net(lat_vf).squeeze(-1)
             loss_a = ((mean - Ut[idx]) ** 2).mean(); loss_v = (((v - Gt[idx]) / gs) ** 2).mean()
-            opt.zero_grad(); (loss_a + 0.5 * loss_v).backward(); opt.step()
+            opt.zero_grad(); (loss_a + 0.5 * loss_v).backward()
+            torch.nn.utils.clip_grad_norm_(pol.parameters(), 0.5); opt.step()
             la += loss_a.item() * len(idx); lv += loss_v.item() * len(idx)
         print(f'epoch {ep} actor_mse={la / n:.4f} value_mse_scaled={lv / n:.4f}', flush=True)
     with torch.no_grad():
