@@ -334,7 +334,7 @@ class DiagnosticsPlotter:
         if not tb_path.exists():
             raise FileNotFoundError(f"TensorBoard logs not found: {tb_path}")
 
-        run_dirs = sorted(tb_path.glob("PPO_*"))
+        run_dirs = sorted(tb_path.glob("*PPO_*"), key=lambda p: p.stat().st_mtime)
         if not run_dirs:
             raise FileNotFoundError(f"No PPO runs found in: {tb_path}")
 

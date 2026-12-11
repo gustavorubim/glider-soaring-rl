@@ -1,3 +1,97 @@
+# Thermal prediction from weather data
+
+A separate deep learning pipeline that predicts thermal probability heatmaps from ERA5 weather data. This model learns to predict where thermals are likely to occur based on atmospheric conditions, using the detected thermals from WeGlide flights as ground truth.
+
+The detailed design follows the quick start below.
+
+### Quick Start
+
+#### End-to-End Training (Recommended)
+
+Run the complete pipeline with a single command:
+
+```bash
+# Full pipeline: download flights → detect thermals → download weather → train → visualize
+uv run python scripts/train_thermal_e2e.py --airports seminole zephyrhills
+
+# With custom options
+uv run python scripts/train_thermal_e2e.py \
+    --airports seminole zephyrhills \
+    --max-flights 500 \
+    --max-dates 50 \
+    --epochs 100 \
+    --batch-size 32
+
+# Skip already-completed steps
+uv run python scripts/train_thermal_e2e.py --skip-download --skip-weather
+```
+
+**E2E Script Options:**
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `--airports` | seminole zephyrhills | Airports to download from |
+| `--max-flights` | 200 | Max flights per airport |
+| `--max-dates` | 30 | Max dates for weather download |
+| `--epochs` | 50 | Training epochs |
+| `--batch-size` | 16 | Batch size |
+| `--skip-download` | False | Skip flight download |
+| `--skip-weather` | False | Skip weather download |
+| `--skip-training` | False | Skip model training |
+
+**Outputs:**
+- `checkpoints/thermal_pred/` - Model checkpoints and training results
+- `plots/thermal_pred/` - Diagnostic visualizations
+  - `train_comparison_*.png` - Train set heatmap comparisons
+  - `test_comparison_*.png` - Test set heatmap comparisons
+  - `metrics.png` - Performance metrics bar chart
+  - `confusion_matrix.png` - Classification confusion matrix
+  - `training_curves.png` - Loss curves over training
+
+#### Step-by-Step (Manual Pipeline)
+
+```bash
+# 1. Setup CDS API (one-time)
+# Create ~/.cdsapirc with:
+#   url: https://cds.climate.copernicus.eu/api
+#   key: your-api-key
+
+# 2. Download weather data for flight dates
+uv run python scripts/download_weather.py
+
+# 3. Train the thermal prediction model
+uv run python scripts/train_thermal_pred.py --epochs 100
+
+# 4. Generate predictions
+uv run python scripts/predict_thermals.py --date 2024-03-15
+
+# 5. View predictions in the flight viewer
+uv run python viz/server.py
+# Open http://localhost:8000 and enable "Show thermal prediction"
+```
+
+### Architecture
+
+```
+thermal_prediction/
+├── data/              # ERA5 download, grid alignment, dataset
+├── models/            # U-Net for spatial prediction
+├── training/          # Training loop with early stopping
+├── inference/         # Prediction from weather data
+└── viz/               # Heatmap export for Three.js
+```
+
+### Key Features
+
+- **Input**: 21 ERA5 weather variables (CAPE, boundary layer height, temperature, wind, etc.)
+- **Output**: Probability heatmap (18x12 grid covering Central Florida)
+- **Ground Truth**: ~5,976 thermals detected from ~350 Florida flights
+- **Model**: U-Net with Focal + Dice loss for class imbalance
+- **Use Case**: Pre-flight planning - predict thermal locations from weather forecasts
+
+
+---
+
 # Thermal Prediction from Weather Data
 
 ## Goal

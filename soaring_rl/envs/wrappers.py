@@ -69,3 +69,44 @@ def load_normalizer(path: str) -> StateNormalizer:
     normalizer = StateNormalizer()
     normalizer.load(path)
     return normalizer
+
+
+class EgocentricObservationWrapper(gym.ObservationWrapper):
+    """
+    Pilot-centred observation built from the simulator state.
+
+    Replaces absolute map position and absolute heading/bearing (which the policy would
+    have to difference, across a ±π wrap) with what a pilot actually uses: relative
+    bearing to the turnpoint as sin/cos, distances, height above the floor, vario,
+    sensed lift, airspeed, bank, turn rate and time left. All features are scaled to
+    roughly [-1, 1] with fixed constants, so no fitted normalizer is needed.
+    """
+
+    N_FEATURES = 12
+
+    def __init__(self, env: gym.Env):
+        super().__init__(env)
+        self.observation_space = gym.spaces.Box(
+            low=-10.0, high=10.0, shape=(self.N_FEATURES,), dtype=np.float32
+        )
+
+    def observation(self, observation: np.ndarray) -> np.ndarray:
+        e = self.env.unwrapped
+        s, task = e.state, e.task
+        nav = e._cached_nav_info or task.get_nav_info(s.x, s.y)
+        rel = nav['bearing_to_wp'] - s.heading
+        total = max(task.total_distance, 1.0)
+        return np.array([
+            np.sin(rel),
+            np.cos(rel),
+            min(nav['dist_to_wp'] / 10000.0, 10.0),
+            task.distance_to_go(s.x, s.y) / total,
+            (s.alt - e.min_altitude) / 1000.0,
+            s.vz / 3.0,
+            e._current_thermal_lift / 3.0,
+            s.airspeed / 30.0 - 1.0,
+            s.bank / np.radians(60.0),
+            s.yaw_rate / 0.3,
+            1.0 - e.time / e.max_time,
+            float(task.started),
+        ], dtype=np.float32)
