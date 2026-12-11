@@ -30,7 +30,7 @@ class ThermalPilot:
         self.mode, self.t, self.weak, self.cool, self.dir = 'cruise', 0, 0, 0, 1.0
 
     def act(self, env):
-        s = env.state; nav = env.task.get_nav_info(s.x, s.y); lift = env._current_thermal_lift
+        s = env.state; nav = env.task.get_nav_info(s.x, s.y); lift = env.sensed_lift
         diff = ((nav['bearing_to_wp'] - s.heading + np.pi) % (2 * np.pi)) - np.pi
         self.cool -= 1
         if self.mode == 'cruise' and self.cool <= 0 and lift > self.lift_on and s.alt < self.ceiling - 200:

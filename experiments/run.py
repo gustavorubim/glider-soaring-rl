@@ -41,6 +41,9 @@ def parse():
     p.add_argument('--obs', choices=['legacy', 'ego'], default='legacy')
     p.add_argument('--frame-stack', type=int, default=1)
     p.add_argument('--ego-wind', action='store_true', help='ego obs: add wind along/across the heading')
+    p.add_argument('--cloud-map', action='store_true', help='ego obs: add the coarse, noisy 7x7 cloud-cue map')
+    p.add_argument('--lift-sensor', choices=['exact', 'vario', 'off'], default=None,
+                   help="override the level's lift reading (default: the level's, else exact)")
     p.add_argument('--critic-warmup', type=int, default=0, help='MLP only: rollouts during which only the value net is trained')
     p.add_argument('--target-kl', type=float, default=None, help='MLP only: stop an update early past this KL')
     p.add_argument('--lr-schedule', choices=['const', 'linear'], default='const')
@@ -82,9 +85,12 @@ EXTRA_LEVELS = {
 
 def level_cfg(name):
     """Env kwargs for a level: curriculum names, EXTRA_LEVELS, 'gen' (random tasks) or 'test:<bucket>'."""
-    if name == 'gen' or name.startswith('test:'):
-        from soaring_rl.envs.task_generator import TEST_BUCKETS, TRAIN
-        return dict(task_sampler=TRAIN if name == 'gen' else TEST_BUCKETS[name.split(':', 1)[1]])
+    if name in ('gen', 'curr') or name.startswith('test:'):
+        from soaring_rl.envs.task_generator import CURRICULUM, REAL_BUCKETS, TEST_BUCKETS, TRAIN
+        if name != 'gen' and name != 'curr':
+            b = name.split(':', 1)[1]
+            return dict(task_sampler={**TEST_BUCKETS, **REAL_BUCKETS}[b])
+        return dict(task_sampler=TRAIN if name == 'gen' else CURRICULUM)
     if name in EXTRA_LEVELS:
         return dict(EXTRA_LEVELS[name])
     lv = {lvl.name: lvl for lvl in CurriculumManager().levels}[name]
@@ -92,12 +98,22 @@ def level_cfg(name):
                 wind_speed=lv.wind_speed, max_time=lv.max_time)
 
 
+def _with_sensor(dist, sensor):
+    import dataclasses
+    return dataclasses.replace(dist, lift_sensor=sensor)
+
+
 def make_vec(a, n, normalizer):
     def f():
-        e = SoaringEnv(**level_cfg(a.level), reward_mode=a.reward_mode, energy_ld=a.energy_ld,
+        kw = level_cfg(a.level)
+        if getattr(a, 'lift_sensor', None):
+            kw['lift_sensor'] = a.lift_sensor
+            if 'task_sampler' in kw:   # the sampler's per-task value would win, so override it there
+                kw['task_sampler'] = _with_sensor(kw['task_sampler'], a.lift_sensor)
+        e = SoaringEnv(**kw, reward_mode=a.reward_mode, energy_ld=a.energy_ld,
                        finish_bonus=a.finish_bonus, finish_time_bonus=a.finish_time_bonus, crash_penalty=a.crash_penalty)
         if a.obs == 'ego':
-            e = EgocentricObservationWrapper(e, wind=getattr(a, 'ego_wind', False))
+            e = EgocentricObservationWrapper(e, wind=getattr(a, 'ego_wind', False), cloud_map=getattr(a, 'cloud_map', False))
         elif normalizer is not None:
             e = NormalizedObservationWrapper(e, normalizer)
         return e
@@ -129,6 +145,16 @@ def base_env(vec):
     return v.envs[0].unwrapped
 
 
+def _cues_near_course(env, margin=12000.0):
+    """Cloud cues (x, y, guessed strength, real) within margin of the course, for plots and GIFs."""
+    c = env.cues
+    if c is None:
+        return None
+    xs, ys = [w.x for w in env.task.waypoints], [w.y for w in env.task.waypoints]
+    m = (c.x > min(xs) - margin) & (c.x < max(xs) + margin) & (c.y > min(ys) - margin) & (c.y < max(ys) + margin)
+    return np.stack([c.x[m], c.y[m], c.s[m], c.real[m]], 1).astype(np.float32)
+
+
 def evaluate(model, a, normalizer, recurrent, trajectories=False):
     vec = make_vec(a, 1, normalizer)
     rows, trajs = [], []
@@ -141,6 +167,7 @@ def evaluate(model, a, normalizer, recurrent, trajectories=False):
         # capture the layout now: the vec env auto-resets to a new task when the episode ends
         env_wps = [(w.x, w.y, w.radius, w.name) for w in env.task.waypoints]
         th = [(t.x, t.y, t.radius, t.strength) for t in env.thermals.thermals]
+        cues = _cues_near_course(env)
         meta = {f'task_{k}': (round(v, 3) if isinstance(v, float) else v) for k, v in getattr(env, 'task_meta', {}).items()}
         while True:
             if recurrent:
@@ -170,7 +197,7 @@ def evaluate(model, a, normalizer, recurrent, trajectories=False):
         row.update(meta)
         rows.append(row)
         if trajectories:
-            trajs.append(dict(eval_seed=a.eval_seed_base + i, track=track, waypoints=env_wps, thermals=th, result=row))
+            trajs.append(dict(eval_seed=a.eval_seed_base + i, track=track, waypoints=env_wps, thermals=th, cues=cues, result=row))
     vec.close()
     return rows, trajs
 
