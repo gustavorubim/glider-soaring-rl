@@ -17,6 +17,7 @@ for i in range(a.eval_episodes):
     env = SoaringEnv(**level_cfg(a.level)); env.reset(seed=a.eval_seed_base + i); pilot = ThermalPilot(lift_on=a.lift_on, ceiling=a.ceiling, max_climb=a.max_climb)
     ret, circ, max_alt, done, track = 0.0, 0, env.state.alt, False, []
     wps = [(w.x, w.y, w.radius, w.name) for w in env.task.waypoints]
+    meta = {f'task_{k}': (round(v, 3) if isinstance(v, float) else v) for k, v in env.task_meta.items()}
     th = [(t.x, t.y, t.radius, t.strength) for t in env.thermals.thermals]
     while not done:
         if a.trajectories:
@@ -28,13 +29,13 @@ for i in range(a.eval_episodes):
                progress=1.0 if fin else round(1 - info['distance_to_go'] / info['task_distance'], 4), flight_time_s=info['time'],
                total_climb_m=round(info['total_climb'], 1), max_alt_m=round(max_alt, 1), climb_circling_s=circ,
                time_in_lift_s=info['time_in_thermal'], ret=round(ret, 2))
-    row.update({f'term_{k}': round(v, 2) for k, v in info['reward_terms'].items()}); rows.append(row)
+    row.update({f'term_{k}': round(v, 2) for k, v in info['reward_terms'].items()}); row.update(meta); rows.append(row)
     if a.trajectories:
         trajs.append(dict(eval_seed=a.eval_seed_base + i, track=track, waypoints=wps, thermals=th, result=row))
 out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
 with open(out / 'episodes.csv', 'w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
-summ = {k: float(np.mean([r[k] for r in rows])) for k in rows[0] if k not in ('episode', 'eval_seed')}
+summ = {k: float(np.mean([r[k] for r in rows])) for k in rows[0] if k not in ('episode', 'eval_seed') and not isinstance(rows[0][k], str)}
 if a.trajectories:
     import pickle; pickle.dump(trajs, open(out / 'trajectories.pkl', 'wb'))
 (out / 'summary.json').write_text(json.dumps(dict(model='scripted pilot', level=a.level, ceiling=a.ceiling, lift_on=a.lift_on, max_climb=a.max_climb, **summ), indent=2)); print(summ)
