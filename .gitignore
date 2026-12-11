@@ -37,3 +37,7 @@ Thumbs.db
 
 # Local agent settings
 .claude/settings.local.json
+
+# Build artifacts
+*.egg-info/
+experiments/results/

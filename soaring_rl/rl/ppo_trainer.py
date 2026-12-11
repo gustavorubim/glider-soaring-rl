@@ -340,8 +340,10 @@ class PPOTrainer:
                     thermal_density=env.thermal_density,
                     wind_speed=env.wind_speed,
                     dt=env.dt,
+                    max_time=env.max_time,
+                    reward_mode=env.reward_mode,
                 )
-                e.reset(seed=seed + rank if seed else None)
+                e.reset(seed=seed + rank if seed is not None else None)
                 if self.normalizer is not None:
                     e = NormalizedObservationWrapper(e, self.normalizer)
                 return e
@@ -458,6 +460,8 @@ class PPOTrainer:
                 task_distance_km=self.env.get_attr('task_distance_km')[0],
                 thermal_density=self.env.get_attr('thermal_density')[0],
                 wind_speed=self.env.get_attr('wind_speed')[0],
+                max_time=self.env.get_attr('max_time')[0],
+                reward_mode=self.env.get_attr('reward_mode')[0],
             )
             if self.normalizer is not None:
                 e = NormalizedObservationWrapper(e, self.normalizer)
@@ -551,10 +555,13 @@ class PPOTrainer:
         Returns:
             Evaluation metrics
         """
+        # Evaluate on the training env's current config (curriculum level), not a fixed task
         eval_env = SoaringEnv(
-            task_distance_km=50.0,
-            thermal_density=0.3,
-            wind_speed=5.0,
+            task_distance_km=self.env.get_attr('task_distance_km')[0],
+            thermal_density=self.env.get_attr('thermal_density')[0],
+            wind_speed=self.env.get_attr('wind_speed')[0],
+            max_time=self.env.get_attr('max_time')[0],
+            reward_mode=self.env.get_attr('reward_mode')[0],
         )
         if self.normalizer is not None:
             eval_env = NormalizedObservationWrapper(eval_env, self.normalizer)
@@ -591,10 +598,8 @@ class PPOTrainer:
             if info.get('task_finished', False):
                 task_completions += 1
 
-            remaining = info.get('remaining_distance', 0)
-            base_env = eval_env.unwrapped if hasattr(eval_env, "unwrapped") else eval_env
-            total_dist = getattr(base_env, "task", None).total_distance if getattr(base_env, "task", None) else 0
-            progress = (total_dist - remaining) / total_dist if total_dist > 0 else 0.0
+            total_dist = info.get('task_distance', 0.0)
+            progress = 1.0 - info.get('distance_to_go', total_dist) / total_dist if total_dist > 0 else 0.0
             total_distances.append(progress)
 
         metrics = {
