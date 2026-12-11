@@ -40,6 +40,7 @@ def parse():
     p.add_argument('--crash-penalty', type=float, default=100.0)
     p.add_argument('--obs', choices=['legacy', 'ego'], default='legacy')
     p.add_argument('--frame-stack', type=int, default=1)
+    p.add_argument('--critic-warmup', type=int, default=0, help='MLP only: rollouts during which only the value net is trained')
     p.add_argument('--lr-schedule', choices=['const', 'linear'], default='const')
     p.add_argument('--save-evals', action='store_true', help='save a checkpoint at every eval point')
     p.add_argument('--bc-reg', type=float, default=0.0, help='MLP only: weight of an auxiliary loss pulling the policy mean toward scripted-pilot actions')
@@ -161,6 +162,29 @@ class BCRegCB(BaseCallback):
         pol.set_training_mode(False)
 
 
+class CriticWarmupCB(BaseCallback):
+    """Freeze the actor for the first K rollouts so the critic can catch up with a warm-started policy."""
+    def __init__(self, k):
+        super().__init__(); self.k, self.n = k, 0
+
+    def _actor_params(self):
+        pol = self.model.policy
+        return list(pol.mlp_extractor.policy_net.parameters()) + list(pol.action_net.parameters()) + [pol.log_std]
+
+    def _on_training_start(self):
+        for q in self._actor_params():
+            q.requires_grad_(False)
+
+    def _on_step(self):
+        return True
+
+    def _on_rollout_end(self):
+        self.n += 1
+        if self.n == self.k + 1:  # this rollout is the first one whose update also trains the actor
+            for q in self._actor_params():
+                q.requires_grad_(True)
+
+
 class EvalCB(BaseCallback):
     def __init__(self, a, normalizer, recurrent, run_dir, t0):
         super().__init__()
@@ -239,6 +263,8 @@ def main():
     t0 = time.time()
     cb = EvalCB(a, normalizer, recurrent, run_dir, t0)
     cbs = [cb]
+    if a.critic_warmup > 0:
+        cbs.append(CriticWarmupCB(a.critic_warmup))
     if a.bc_reg > 0:
         cbs.append(BCRegCB(a.bc_demos, a.bc_reg, a.bc_reg_steps))
     model.learn(total_timesteps=a.timesteps, callback=cbs)

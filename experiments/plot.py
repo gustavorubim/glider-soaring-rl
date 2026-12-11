@@ -66,7 +66,7 @@ def main():
                     band(ax, ev, xcol, col, COLORS[i], lab)
             ax.set_title(title); ax.set_xlabel(xlab); ax.grid(alpha=0.3)
         axes[0, 0].legend()
-        fig.suptitle('Evaluation during training (10 fixed-seed episodes per point; band = min to max over training seeds)')
+        fig.suptitle('Evaluation during training (fixed eval episodes per point: 10 on test seeds for baseline to c4, 20 on validation seeds from c5; band = min to max over training seeds)', fontsize=10)
         fig.tight_layout(); fig.savefig(out / fname, dpi=120); plt.close(fig)
 
     # 2. final evaluation metrics, bars = mean over training seeds, whiskers = seed std
@@ -82,7 +82,7 @@ def main():
         for i, m in enumerate(means):
             if np.isfinite(m):
                 ax.text(i, m, f'{m:.2f}' if abs(m) < 10 else f'{m:.0f}', ha='center', va='bottom', fontsize=9)
-    fig.suptitle('Final evaluation (10 fixed-seed episodes per training seed)')
+    fig.suptitle('Final in-training evaluation (see test_metrics.png for the 30-episode test set)')
     fig.tight_layout(); fig.savefig(out / 'final_metrics.png', dpi=120); plt.close(fig)
 
     # 3. reward-term breakdown (energy reward terms: distance, height, time, bonus), per-episode means
