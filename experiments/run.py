@@ -69,7 +69,18 @@ def parse():
     return p.parse_args()
 
 
+# Extra task sizes for the large-triangle study. Same thermals and wind as 'easy', longer legs
+# and a time limit scaled to match (6 h for 3 x 50 km, a long but ordinary soaring day).
+EXTRA_LEVELS = {
+    'easy30': dict(task_distance_km=30.0, thermal_density=0.5, wind_speed=0.5, max_time=14400.0),
+    'xl': dict(task_distance_km=50.0, thermal_density=0.5, wind_speed=0.5, max_time=21600.0),
+    'xxl': dict(task_distance_km=80.0, thermal_density=0.5, wind_speed=0.5, max_time=32400.0),
+}
+
+
 def level_cfg(name):
+    if name in EXTRA_LEVELS:
+        return dict(EXTRA_LEVELS[name])
     lv = {lvl.name: lvl for lvl in CurriculumManager().levels}[name]
     return dict(task_distance_km=lv.task_distance_km, thermal_density=lv.thermal_density,
                 wind_speed=lv.wind_speed, max_time=lv.max_time)

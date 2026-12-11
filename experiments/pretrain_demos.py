@@ -22,8 +22,8 @@ from stable_baselines3 import PPO  # noqa: E402
 
 
 class ThermalPilot:
-    def __init__(self, lift_on=0.8, ceiling=1600.0, bank=0.6, pitch=-0.6):
-        self.lift_on, self.ceiling, self.bank, self.pitch = lift_on, ceiling, bank, pitch
+    def __init__(self, lift_on=0.8, ceiling=1600.0, bank=0.6, pitch=-0.6, max_climb=400):
+        self.lift_on, self.ceiling, self.bank, self.pitch, self.max_climb = lift_on, ceiling, bank, pitch, max_climb
         self.reset()
 
     def reset(self):
@@ -38,7 +38,7 @@ class ThermalPilot:
             self.dir = 1.0 if diff >= 0 else -1.0  # turn toward the course side
         if self.mode == 'climb':
             self.t += 1; self.weak = self.weak + 1 if s.vz < 0.3 else 0
-            if s.alt > self.ceiling or self.t > 400 or (self.t > 30 and self.weak > 15):
+            if s.alt > self.ceiling or self.t > self.max_climb or (self.t > 30 and self.weak > 15):
                 self.mode, self.cool = 'cruise', 60
             else:
                 return np.array([self.dir * self.bank, self.pitch], np.float32)
@@ -46,7 +46,7 @@ class ThermalPilot:
 
 
 def collect(a, ns):
-    vec = R.make_vec(ns, 1, None); env = R.base_env(vec); pilot = ThermalPilot()
+    vec = R.make_vec(ns, 1, None); env = R.base_env(vec); pilot = ThermalPilot(lift_on=a.lift_on, ceiling=a.ceiling, max_climb=a.max_climb)
     X, U, G, outcomes = [], [], [], []
     for ep in range(a.episodes):
         vec.seed(ep); obs = vec.reset(); pilot.reset(); rews = []
@@ -73,6 +73,8 @@ def main():
     p.add_argument('--gamma', type=float, default=0.99); p.add_argument('--log-std', type=float, default=-1.0)
     p.add_argument('--seed', type=int, default=0); p.add_argument('--batch', type=int, default=2048)
     p.add_argument('--threads', type=int, default=1)
+    p.add_argument('--ceiling', type=float, default=1600.0); p.add_argument('--lift-on', type=float, default=0.8)
+    p.add_argument('--max-climb', type=int, default=400)
     a = p.parse_args()
     torch.set_num_threads(a.threads)
     torch.manual_seed(a.seed); np.random.seed(a.seed)
