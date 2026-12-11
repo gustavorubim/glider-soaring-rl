@@ -58,6 +58,8 @@ class SoaringEnv(gym.Env):
         start_altitude: float = 1000.0,
         render_mode: Optional[str] = None,
         seed: Optional[int] = None,
+        reward_mode: str = "energy",
+        energy_ld: float = 20.0,
     ):
         """
         Initialize soaring environment.
@@ -72,8 +74,20 @@ class SoaringEnv(gym.Env):
             start_altitude: Initial altitude (meters)
             render_mode: Rendering mode
             seed: Random seed
+            reward_mode: "energy" (default) uses potential-based shaping on
+                glide-range surplus, so climbing in lift is rewarded. "legacy"
+                is the original hand-tuned reward, kept for comparison; it
+                penalizes circling in lift and its optimum is a straight glide.
+            energy_ld: Glide ratio used to convert altitude into distance credit
+                in the energy reward (below the polar's best L/D on purpose,
+                to leave margin for wind and sink).
         """
         super().__init__()
+        if reward_mode not in ("energy", "legacy"):
+            raise ValueError(f"Unknown reward_mode: {reward_mode}")
+        self.reward_mode = reward_mode
+        self.energy_ld = energy_ld
+        self._prev_potential = 0.0
 
         self.task_distance_km = task_distance_km
         self.thermal_density = thermal_density
@@ -220,6 +234,7 @@ class SoaringEnv(gym.Env):
         nav_info = self.task.get_nav_info(self.state.x, self.state.y)
         self._prev_dist_to_wp = nav_info['dist_to_wp']
         self._prev_remaining_distance = self.task.remaining_distance
+        self._prev_potential = self._potential(self.task.distance_to_go(self.state.x, self.state.y))
 
         obs = self._get_observation()
         info = self._get_info()
@@ -289,32 +304,25 @@ class SoaringEnv(gym.Env):
         # Cache nav_info ONCE for this step (reused by reward, obs, info)
         self._cached_nav_info = self.task.get_nav_info(self.state.x, self.state.y)
 
-        # Calculate reward (uses cached nav_info)
-        reward = self._compute_reward(
-            thermal_lift=thermal_lift,
-            wp_reached=wp_reached,
-            task_finished=task_finished,
-            progress=progress,
-        )
+        crashed = self.state.alt < self.min_altitude
+        terminated = bool(crashed or task_finished)
+        truncated = bool(self.time >= self.max_time and not terminated)
+
+        if self.reward_mode == "energy":
+            reward = self._compute_energy_reward(wp_reached, task_finished, crashed)
+        else:
+            # Legacy reward (uses cached nav_info)
+            reward = self._compute_reward(
+                thermal_lift=thermal_lift,
+                wp_reached=wp_reached,
+                task_finished=task_finished,
+                progress=progress,
+            )
+            if crashed:
+                reward -= 100.0  # Crash penalty
+            if task_finished:
+                reward += 500.0  # Completion bonus
         self.episode_reward += reward
-
-        # Check termination conditions
-        terminated = False
-        truncated = False
-
-        # Crashed (too low)
-        if self.state.alt < self.min_altitude:
-            terminated = True
-            reward -= 100.0  # Crash penalty
-
-        # Task completed
-        if task_finished:
-            terminated = True
-            reward += 500.0  # Completion bonus
-
-        # Time limit
-        if self.time >= self.max_time:
-            truncated = True
 
         # Update previous distance for next step (use cached values)
         self._prev_dist_to_wp = self._cached_nav_info['dist_to_wp']
@@ -354,6 +362,31 @@ class SoaringEnv(gym.Env):
         ], dtype=np.float32)
 
         return obs
+
+    def _potential(self, remaining_distance: float) -> float:
+        """Glide-range surplus in km: distance reachable on current height minus distance left."""
+        height = max(self.state.alt - self.min_altitude, 0.0)
+        return (height * self.energy_ld - remaining_distance) / 1000.0
+
+    def _compute_energy_reward(self, wp_reached: bool, task_finished: bool, crashed: bool) -> float:
+        """
+        Potential-based shaping (Ng et al. 1999) on glide-range surplus, plus sparse terms.
+
+        Closing distance and gaining height both raise the potential, so a pilot is paid
+        for climbing in lift and for gliding efficiently, and loses when circling in sink.
+        """
+        remaining = self.task.distance_to_go(self.state.x, self.state.y)
+        potential = self._potential(remaining)
+        reward = 10.0 * (potential - self._prev_potential)
+        self._prev_potential = potential
+        reward -= 0.01  # small time cost: prefer faster tasks
+        if wp_reached and not task_finished:
+            reward += 10.0
+        if task_finished:
+            reward += 100.0 + 100.0 * max(0.0, 1.0 - self.time / self.max_time)
+        if crashed:
+            reward -= 50.0
+        return float(reward)
 
     def _compute_reward(
         self,
@@ -472,6 +505,8 @@ class SoaringEnv(gym.Env):
             'current_waypoint': nav_info.get('wp_name', 'Unknown'),
             'dist_to_waypoint': nav_info['dist_to_wp'],
             'remaining_distance': nav_info.get('remaining_distance', 0),
+            'distance_to_go': self.task.distance_to_go(self.state.x, self.state.y),
+            'task_distance': self.task.total_distance,
             'total_climb': self._total_climb,
             'time_in_thermal': self._time_in_thermal,
             'episode_reward': self.episode_reward,
@@ -518,6 +553,11 @@ class SoaringEnv(gym.Env):
             self.wind_speed = float(wind_speed)
         if max_time is not None:
             self.max_time = float(max_time)
+
+    def set_reward_mode(self, reward_mode: str) -> None:
+        if reward_mode not in ("energy", "legacy"):
+            raise ValueError(f"Unknown reward_mode: {reward_mode}")
+        self.reward_mode = reward_mode
 
 
 # Curriculum learning wrapper

@@ -284,6 +284,17 @@ class TriangleTask:
             remaining += math.sqrt(dx * dx + dy * dy)
         return remaining
 
+    def distance_to_go(self, x: float, y: float) -> float:
+        """
+        Continuous remaining task distance (meters): distance to the edge of the
+        current waypoint's cylinder plus all legs after it. Unlike
+        `remaining_distance`, this decreases smoothly as the glider flies.
+        """
+        if self.finished or self.current_waypoint is None:
+            return 0.0
+        wp = self.current_waypoint
+        return max(wp.distance_to(x, y) - wp.radius, 0.0) + self.remaining_distance
+
     def update(
         self,
         x: float,
