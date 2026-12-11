@@ -119,6 +119,9 @@ BOSS = TaskDistribution(total_km=(50.0, 150.0), thermal_density=(1.5, 2.5), wind
 # to sparse, always with the vario, the rough wind estimate and drifting thermals.
 CURRICULUM = TaskDistribution(total_km=(30.0, 150.0), wind_speed=(0.0, 4.0), thermal_radius=(150.0, 450.0),
                               encounter_per_km=(0.1, 0.7), lift_sensor='vario', wind_sensor='estimate', thermal_drift=True)
+# Same curriculum with the wind weighted up (10 m speed 1 to 4 m/s), for fine-tuning in wind.
+CURRICULUM_WIND = TaskDistribution(total_km=(30.0, 150.0), wind_speed=(1.0, 4.0), thermal_radius=(150.0, 450.0),
+                                   encounter_per_km=(0.1, 0.7), lift_sensor='vario', wind_sensor='estimate', thermal_drift=True)
 # Density sweep at realistic width: density per km2 -> thermals met per km of straight flight.
 DENSITY_SWEEP = {f'dens_{d:g}': TaskDistribution(total_km=(50.0, 150.0), thermal_density=(d, d), wind_speed=(0.0, 3.0),
                                                   thermal_radius=REAL_RADIUS, lift_sensor='vario', wind_sensor='estimate', thermal_drift=True)

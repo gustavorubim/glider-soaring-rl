@@ -87,12 +87,12 @@ EXTRA_LEVELS = {
 
 def level_cfg(name):
     """Env kwargs for a level: curriculum names, EXTRA_LEVELS, 'gen' (random tasks) or 'test:<bucket>'."""
-    if name in ('gen', 'curr') or name.startswith('test:'):
-        from soaring_rl.envs.task_generator import CURRICULUM, REAL_BUCKETS, TEST_BUCKETS, TRAIN
-        if name != 'gen' and name != 'curr':
+    if name in ('gen', 'curr', 'currwind') or name.startswith('test:'):
+        from soaring_rl.envs.task_generator import CURRICULUM, CURRICULUM_WIND, REAL_BUCKETS, TEST_BUCKETS, TRAIN
+        if name.startswith('test:'):
             b = name.split(':', 1)[1]
             return dict(task_sampler={**TEST_BUCKETS, **REAL_BUCKETS}[b])
-        return dict(task_sampler=TRAIN if name == 'gen' else CURRICULUM)
+        return dict(task_sampler={'gen': TRAIN, 'curr': CURRICULUM, 'currwind': CURRICULUM_WIND}[name])
     if name in EXTRA_LEVELS:
         return dict(EXTRA_LEVELS[name])
     lv = {lvl.name: lvl for lvl in CurriculumManager().levels}[name]

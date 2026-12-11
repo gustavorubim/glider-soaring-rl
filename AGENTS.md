@@ -8,6 +8,21 @@ Soaring-DL is a reinforcement learning pipeline for training autonomous glider (
 
 **Key Goal**: Train a glider agent to complete triangle cross-country tasks by exploiting thermals for altitude gain.
 
+## Current pipeline (December 2026)
+
+The best agents are trained with `experiments/run.py` (MLP PPO, egocentric 4-frame observations,
+energy reward), not with `scripts/train_rl.py`:
+
+- `models/cloud_map_agent/`: final agent for the realistic sky (vario, wind estimate, 7 x 7 cloud map,
+  thermals drifting with the wind). `models/general_agent/`: earlier agent with exact sensors.
+  Always pass the model's `config.json` to `experiments/eval_model.py` or `experiments/eval_suite.py`.
+- Task distributions and test buckets: `soaring_rl/envs/task_generator.py` (`BOSS`, `CURRICULUM`,
+  `DENSITY_SWEEP`, `CONDITION_SWEEP`, `TEST_BUCKETS`). Levels in `run.py`: `curr`, `currwind`, `gen`, `test:<bucket>`.
+- Sensors and cues: `SoaringEnv(lift_sensor, wind_sensor, thermal_drift, thermal_radius)`, `soaring_rl/envs/clouds.py`,
+  `EgocentricObservationWrapper(wind=True, cloud_map=True)`.
+- Equations and principles: `docs/theory.md`. Every run and result: `experiments/EXPERIMENTS.md`.
+- `experiments/results/`, `tensorboard_logs/`, `videos/`, `plots/` and periodic checkpoints are git-ignored.
+
 ## Quick Start
 
 ```bash
@@ -128,13 +143,15 @@ checkpoints/
     ├── best_model.zip     # PPO policy
     └── e2e_results.json   # Training metrics
 
-tensorboard_logs/          # Training curves
+models/                    # Committed final agents (model.zip + config.json)
+tensorboard_logs/          # Training curves (git-ignored)
 ```
 
 ## Known Issues
 
 1. **BC→RL pitch semantics differ**: BC learns climb-angle proxy, RL uses speed control. PPO relearns this.
-2. **Static thermals**: Thermals don't drift or have lifecycle. Time-varying mode exists but not fully tested.
+2. **Thermal lifecycle**: thermals drift with the wind when `thermal_drift=True` (on in the realistic buckets) but do not grow and decay. Time-varying mode exists but is not fully tested.
+3. **Wind**: the final agent finishes few tasks above about 2 m/s of wind at 10 m; see `experiments/EXPERIMENTS.md`.
 
 ## Dependencies
 

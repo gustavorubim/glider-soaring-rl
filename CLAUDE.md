@@ -6,6 +6,21 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Soaring-DL is a pipeline for downloading, analyzing, and visualizing soaring (glider) flights from the WeGlide API, with reinforcement learning capabilities for training autonomous soaring policies. It focuses on Florida airports and includes automatic thermal detection with circle fitting.
 
+## Current pipeline (December 2026)
+
+The best agents are trained with `experiments/run.py` (MLP PPO, egocentric 4-frame observations,
+energy reward), not with `scripts/train_rl.py`:
+
+- `models/cloud_map_agent/`: final agent for the realistic sky (vario, wind estimate, 7 x 7 cloud map,
+  thermals drifting with the wind). `models/general_agent/`: earlier agent with exact sensors.
+  Always pass the model's `config.json` to `experiments/eval_model.py` or `experiments/eval_suite.py`.
+- Task distributions and test buckets: `soaring_rl/envs/task_generator.py` (`BOSS`, `CURRICULUM`,
+  `DENSITY_SWEEP`, `CONDITION_SWEEP`, `TEST_BUCKETS`). Levels in `run.py`: `curr`, `currwind`, `gen`, `test:<bucket>`.
+- Sensors and cues: `SoaringEnv(lift_sensor, wind_sensor, thermal_drift, thermal_radius)`, `soaring_rl/envs/clouds.py`,
+  `EgocentricObservationWrapper(wind=True, cloud_map=True)`.
+- Equations and principles: `docs/theory.md`. Every run and result: `experiments/EXPERIMENTS.md`.
+- `experiments/results/`, `tensorboard_logs/`, `videos/`, `plots/` and periodic checkpoints are git-ignored.
+
 ## Common Commands
 
 ```bash
@@ -323,9 +338,8 @@ checkpoints/
     ├── best_model.zip         # Best PPO model
     ├── final_model.zip        # Final PPO model
     ├── e2e_results.json       # Combined training metrics
-    └── ppo_soaring_*_steps.zip  # Periodic checkpoints
+    └── ppo_soaring_*_steps.zip  # Periodic checkpoints (git-ignored)
 
-tensorboard_logs/
-├── bc/                        # IL training metrics
-└── ppo/                       # RL training metrics
+models/                        # Committed final agents (model.zip + config.json)
+tensorboard_logs/              # Training curves (git-ignored)
 ```

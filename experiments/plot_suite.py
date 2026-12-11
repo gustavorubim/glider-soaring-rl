@@ -17,6 +17,8 @@ def wilson(k, n, z=1.96):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--agents', nargs='+', required=True); ap.add_argument('--out', required=True)
+    ap.add_argument('--title', default='Held-out test suite: unseen tasks, 20 per group')
+    ap.add_argument('--divider', type=float, default=4.6, help='x of the out-of-training-range line; negative for none')
     a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     data = {}
     for spec in a.agents:
@@ -34,10 +36,12 @@ def main():
     axs[1].set_ylabel('metres climbed per flight'); axs[2].set_ylabel('circling climb s per flight')
     for ax in axs:
         ax.grid(axis='y', alpha=0.3)
-        ax.axvline(4.6, color='k', lw=0.8, ls='--')
-    axs[0].text(4.7, 0.97, 'outside training range ->', fontsize=9, va='top')
+        if a.divider >= 0:
+            ax.axvline(a.divider, color='k', lw=0.8, ls='--')
+    if a.divider >= 0:
+        axs[0].text(a.divider + 0.1, 0.97, 'outside training range ->', fontsize=9, va='top')
     axs[2].set_xticks(x + w * (len(data) - 1) / 2); axs[2].set_xticklabels([b.replace('_', '\n', 1) for b in buckets], fontsize=8)
-    fig.suptitle('Held-out test suite: unseen tasks, 20 per group'); fig.tight_layout()
+    fig.suptitle(a.title); fig.tight_layout()
     fig.savefig(out / 'suite_comparison.png', dpi=110)
     with open(out / 'suite_summary.csv', 'w', newline='') as fh:
         wr = csv.writer(fh); wr.writerow(['agent', 'bucket', 'finished', 'episodes', 'crashed', 'progress', 'climb_m', 'circling_s', 'thermals_per_finished'])
