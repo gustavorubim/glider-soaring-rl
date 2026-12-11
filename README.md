@@ -15,6 +15,27 @@ flowchart LR
     DB --> TP["Thermal prediction<br/>(ERA5 + U-Net, optional)"]
 ```
 
+## Results
+
+Baseline (original recurrent PPO setup) against the current best agent, on the same task,
+thermals and start. The best agent is an MLP PPO with egocentric observations, the energy
+reward, and a warm start from a scripted thermalling pilot.
+
+![Baseline vs best agent, seed 10012: the best agent climbs in thermals and finishes](docs/media/baseline_vs_champion_seed10012.gif)
+
+![Baseline vs best agent, seed 10013: the best agent recovers from about 170 m in a thermal and finishes](docs/media/baseline_vs_champion_seed10013.gif)
+
+On 30 fixed easy test tasks:
+
+| Agent | Finished | Crashed | Climbed per flight | Circling in lift per flight |
+|-------|----------|---------|--------------------|-----------------------------|
+| Baseline | 0 / 30 | 30 / 30 | 132 m | 0 s |
+| Scripted thermalling pilot | 23 / 30 | 7 / 30 | 641 m | 637 s |
+| Best agent | 27 / 30 | 3 / 30 | 701 m | 565 s |
+
+Method, every challenger and the open problems are in the
+[experiment log](experiments/EXPERIMENTS.md).
+
 ## Components
 
 | Part | Where | What it does |
@@ -81,7 +102,7 @@ thermal_prediction/     ERA5-based thermal prediction pipeline
 viz/                    Flight viewer (python viz/server.py)
 checkpoints/            Committed BC and PPO checkpoints
 tests/                  pytest suite
-docs/                   Detailed documentation
+docs/                   Detailed documentation (media/ holds the README GIFs)
 ```
 
 ## Documentation
