@@ -123,6 +123,20 @@ def main():
         help="Mean wind speed (m/s)",
     )
     parser.add_argument(
+        "--reward-mode",
+        type=str,
+        default="energy",
+        choices=["energy", "legacy"],
+        help="Reward: 'energy' (potential-based, rewards climbing) or 'legacy' (original)",
+    )
+    parser.add_argument(
+        "--encoder-dropout",
+        type=float,
+        default=0.0,
+        help="Dropout in the policy encoder/LSTM. Keep 0 for PPO: dropout makes the "
+             "update-time log-probs differ from the rollout-time ones",
+    )
+    parser.add_argument(
         "--curriculum",
         action="store_true",
         help="Enable curriculum learning",
@@ -244,12 +258,15 @@ def main():
             task_distance_km=config['task_distance_km'],
             thermal_density=config['thermal_density'],
             wind_speed=config['wind_speed'],
+            max_time=config['max_time'],
+            reward_mode=args.reward_mode,
         )
     else:
         env = SoaringEnv(
             task_distance_km=args.task_distance,
             thermal_density=args.thermal_density,
             wind_speed=args.wind_speed,
+            reward_mode=args.reward_mode,
         )
 
     print(f"\nEnvironment config:")
@@ -276,6 +293,7 @@ def main():
         bc_checkpoint=bc_checkpoint,
         hidden_size=args.hidden_size,
         num_layers=args.num_layers,
+        encoder_dropout=args.encoder_dropout,
         learning_rate=args.lr,
         n_steps=args.n_steps,
         batch_size=args.batch_size,
