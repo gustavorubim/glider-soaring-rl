@@ -17,9 +17,10 @@ p.add_argument('--frame-stack', type=int, default=1); p.add_argument('--level', 
 p.add_argument('--eval-episodes', type=int, default=10); p.add_argument('--eval-seed-base', type=int, default=10_000)
 p.add_argument('--out', required=True); p.add_argument('--trajectories', action='store_true')
 a = p.parse_args()
-cfg = dict(algo=a.algo, obs=a.obs, reward_mode=a.reward_mode, frame_stack=a.frame_stack, energy_ld=20.0)
+cfg = dict(algo=a.algo, obs=a.obs, reward_mode=a.reward_mode, frame_stack=a.frame_stack, energy_ld=20.0,
+           finish_bonus=300.0, finish_time_bonus=0.0, crash_penalty=100.0)
 if a.config:
-    cfg.update({k: v for k, v in json.load(open(a.config)).items() if k in ('algo', 'obs', 'reward_mode', 'frame_stack', 'energy_ld')})
+    cfg.update({k: v for k, v in json.load(open(a.config)).items() if k in ('algo', 'obs', 'reward_mode', 'frame_stack', 'energy_ld', 'finish_bonus', 'finish_time_bonus', 'crash_penalty')})
 ns = SimpleNamespace(**cfg, level=a.level, eval_episodes=a.eval_episodes, eval_seed_base=a.eval_seed_base)
 rec = ns.algo == 'recurrent'
 if rec:

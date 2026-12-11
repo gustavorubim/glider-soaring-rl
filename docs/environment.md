@@ -32,13 +32,26 @@ Potential-based shaping (Ng, Harada & Russell 1999) on the glide-range surplus
 
     Φ = ((alt − min_altitude) × energy_ld − distance_to_go) / 1000      [km]
     r_t = 10 × (Φ_t − Φ_t−1) − 0.01
-          + 10 per turnpoint, + 100 + 100 × (1 − t / max_time) on finish, − 50 on crash
+          + 10 per turnpoint, + finish_bonus (300) on finish, − crash_penalty (100) on crash
+
+The objective is to complete the circuit first and, within that, to use thermals as much
+as helps. So the finish bonus dominates, there is no reward for finishing fast
+(`finish_time_bonus` defaults to 0), and time spent climbing in lift costs only the
+0.01 per second time penalty. Because Φ counts height, a glider that climbs before
+finishing also finishes with more potential. Loitering that ends in a time-out or a crash
+forfeits the finish bonus, so it never pays more than completing.
 
 `energy_ld` defaults to 20, deliberately below the polar's best L/D of 34. Closing
 distance and gaining height both raise Φ, so a glider is paid for climbing in lift, a
 little for gliding efficiently, and loses for circling in sink. Because the dense part is
 a potential difference, it does not change which policies are optimal for the sparse
 finish/crash objective.
+
+Evaluation metrics, in priority order: completion rate (finished within `max_time`,
+no crash); then loiter use, measured as seconds spent circling (bank over 15°) while
+climbing over 0.3 m/s and as total metres climbed; then course progress and time aloft.
+A challenger beats the baseline if its completion rate is higher, or equal with more
+circling climb.
 
 ### `legacy`
 
