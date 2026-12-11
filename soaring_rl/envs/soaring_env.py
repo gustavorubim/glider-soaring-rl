@@ -63,6 +63,7 @@ class SoaringEnv(gym.Env):
         finish_bonus: float = 300.0,
         finish_time_bonus: float = 0.0,
         crash_penalty: float = 100.0,
+        task_sampler=None,
     ):
         """
         Initialize soaring environment.
@@ -95,6 +96,9 @@ class SoaringEnv(gym.Env):
         self.finish_bonus = finish_bonus
         self.finish_time_bonus = finish_time_bonus
         self.crash_penalty = crash_penalty
+        # Optional callable rng -> dict(turnpoints, thermal_density, wind_speed, max_time), see task_generator.py
+        self.task_sampler = task_sampler
+        self.task_meta: Dict[str, Any] = {}
         self._prev_potential = 0.0
         self._prev_height = 0.0
         self._reward_terms: Dict[str, float] = {}
@@ -192,12 +196,20 @@ class SoaringEnv(gym.Env):
                 self.wind_speed = options['wind_speed']
 
         # Create task
-        self.task = TriangleTask.create_triangle(
-            center_x=0.0,
-            center_y=0.0,
-            leg_distance_km=self.task_distance_km,
-            rotation=self._np_random.uniform(0, 2 * np.pi),
-        )
+        if self.task_sampler is not None:
+            from .task_generator import build_task
+            cfg = self.task_sampler(self._np_random)
+            self.task = build_task(cfg['turnpoints'])
+            self.thermal_density, self.wind_speed, self.max_time = cfg['thermal_density'], cfg['wind_speed'], cfg['max_time']
+            self.task_meta = {k: v for k, v in cfg.items() if k != 'turnpoints'}
+            self.task_meta['total_km'] = self.task.total_distance / 1000.0
+        else:
+            self.task = TriangleTask.create_triangle(
+                center_x=0.0,
+                center_y=0.0,
+                leg_distance_km=self.task_distance_km,
+                rotation=self._np_random.uniform(0, 2 * np.pi),
+            )
 
         # Create thermal field
         bounds = self.task.get_bounds(margin=10000)

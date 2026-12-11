@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Evaluate one agent on every held-out test bucket (soaring_rl/envs/task_generator.TEST_BUCKETS).
+
+Bucket k uses env seeds 30000 + 1000*k + i, which training and validation never use.
+Writes <out>/<bucket>/{episodes.csv,summary.json,trajectories.pkl} and <out>/suite.csv.
+
+  python experiments/eval_suite.py --model m.zip --config config.json --out results/suite/agent
+  python experiments/eval_suite.py --pilot --out results/suite/pilot
+"""
+import argparse, csv, json, os, pickle, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent))
+from soaring_rl.envs.task_generator import TEST_BUCKETS  # noqa: E402
+from thermal_use import thermals_used  # noqa: E402
+
+
+def run_bucket(a, k, name):
+    out = Path(a.out) / name
+    if (out / 'summary.json').exists() and not a.force:
+        return
+    base = ['--level', f'test:{name}', '--eval-episodes', str(a.episodes), '--eval-seed-base', str(30000 + 1000 * k),
+            '--out', str(out), '--trajectories']
+    if a.pilot:
+        cmd = [sys.executable, str(HERE / 'pilot_eval.py'), '--ceiling', str(a.ceiling), '--lift-on', str(a.lift_on),
+               '--max-climb', str(a.max_climb)] + base
+    else:
+        cmd = [sys.executable, str(HERE / 'eval_model.py'), '--model', a.model, '--config', a.config] + base
+    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, env={**os.environ, 'OMP_NUM_THREADS': '1'})
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('--model'); p.add_argument('--config'); p.add_argument('--pilot', action='store_true')
+    p.add_argument('--ceiling', type=float, default=1600.0); p.add_argument('--lift-on', type=float, default=0.8)
+    p.add_argument('--max-climb', type=int, default=400)
+    p.add_argument('--episodes', type=int, default=20); p.add_argument('--out', required=True)
+    p.add_argument('--jobs', type=int, default=4); p.add_argument('--force', action='store_true')
+    p.add_argument('--buckets', nargs='*', default=list(TEST_BUCKETS))
+    a = p.parse_args()
+    names = list(TEST_BUCKETS)
+    with ThreadPoolExecutor(a.jobs) as ex:
+        list(ex.map(lambda n: run_bucket(a, names.index(n), n), a.buckets))
+    rows = []
+    for n in a.buckets:
+        d = Path(a.out) / n; eps = list(csv.DictReader(open(d / 'episodes.csv')))
+        tr = pickle.load(open(d / 'trajectories.pkl', 'rb'))
+        nth = [thermals_used(t)[0] for t in tr]; fin = [x for x, t in zip(nth, tr) if t['result']['success']]
+        f = lambda k: sum(float(e[k]) for e in eps) / len(eps)  # noqa: E731
+        rows.append(dict(bucket=n, episodes=len(eps), finished=sum(int(e['success']) for e in eps),
+                         crashed=sum(int(e['crash']) for e in eps), progress=round(f('progress'), 3),
+                         climb_m=round(f('total_climb_m'), 0), circling_s=round(f('climb_circling_s'), 0),
+                         flight_time_s=round(f('flight_time_s'), 0), task_km=round(f('task_total_km'), 1),
+                         thermals_per_finished=round(sum(fin) / len(fin), 1) if fin else ''))
+    with open(Path(a.out) / 'suite.csv', 'w', newline='') as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+    for r in rows:
+        print(json.dumps(r))
+
+
+if __name__ == '__main__':
+    main()

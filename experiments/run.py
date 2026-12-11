@@ -40,7 +40,9 @@ def parse():
     p.add_argument('--crash-penalty', type=float, default=100.0)
     p.add_argument('--obs', choices=['legacy', 'ego'], default='legacy')
     p.add_argument('--frame-stack', type=int, default=1)
+    p.add_argument('--ego-wind', action='store_true', help='ego obs: add wind along/across the heading')
     p.add_argument('--critic-warmup', type=int, default=0, help='MLP only: rollouts during which only the value net is trained')
+    p.add_argument('--target-kl', type=float, default=None, help='MLP only: stop an update early past this KL')
     p.add_argument('--lr-schedule', choices=['const', 'linear'], default='const')
     p.add_argument('--save-evals', action='store_true', help='save a checkpoint at every eval point')
     p.add_argument('--bc-reg', type=float, default=0.0, help='MLP only: weight of an auxiliary loss pulling the policy mean toward scripted-pilot actions')
@@ -69,7 +71,22 @@ def parse():
     return p.parse_args()
 
 
+# Extra task sizes for the large-triangle study. Same thermals and wind as 'easy', longer legs
+# and a time limit scaled to match (6 h for 3 x 50 km, a long but ordinary soaring day).
+EXTRA_LEVELS = {
+    'easy30': dict(task_distance_km=30.0, thermal_density=0.5, wind_speed=0.5, max_time=14400.0),
+    'xl': dict(task_distance_km=50.0, thermal_density=0.5, wind_speed=0.5, max_time=21600.0),
+    'xxl': dict(task_distance_km=80.0, thermal_density=0.5, wind_speed=0.5, max_time=32400.0),
+}
+
+
 def level_cfg(name):
+    """Env kwargs for a level: curriculum names, EXTRA_LEVELS, 'gen' (random tasks) or 'test:<bucket>'."""
+    if name == 'gen' or name.startswith('test:'):
+        from soaring_rl.envs.task_generator import TEST_BUCKETS, TRAIN
+        return dict(task_sampler=TRAIN if name == 'gen' else TEST_BUCKETS[name.split(':', 1)[1]])
+    if name in EXTRA_LEVELS:
+        return dict(EXTRA_LEVELS[name])
     lv = {lvl.name: lvl for lvl in CurriculumManager().levels}[name]
     return dict(task_distance_km=lv.task_distance_km, thermal_density=lv.thermal_density,
                 wind_speed=lv.wind_speed, max_time=lv.max_time)
@@ -80,7 +97,7 @@ def make_vec(a, n, normalizer):
         e = SoaringEnv(**level_cfg(a.level), reward_mode=a.reward_mode, energy_ld=a.energy_ld,
                        finish_bonus=a.finish_bonus, finish_time_bonus=a.finish_time_bonus, crash_penalty=a.crash_penalty)
         if a.obs == 'ego':
-            e = EgocentricObservationWrapper(e)
+            e = EgocentricObservationWrapper(e, wind=getattr(a, 'ego_wind', False))
         elif normalizer is not None:
             e = NormalizedObservationWrapper(e, normalizer)
         return e
@@ -88,6 +105,21 @@ def make_vec(a, n, normalizer):
     if a.frame_stack > 1:
         v = VecFrameStack(v, a.frame_stack)
     return v
+
+
+def widen_obs(src, dst, frame_stack):
+    """Copy a state_dict into a policy whose per-frame observation has extra trailing features.
+    Input weights of the old features are copied frame by frame; the new features start at zero
+    weight, so the widened policy acts exactly like the source until training moves them."""
+    out = dict(src)
+    for k, w in src.items():
+        if w.ndim == 2 and dst[k].shape != w.shape and dst[k].shape[0] == w.shape[0]:
+            old, new = w.shape[1] // frame_stack, dst[k].shape[1] // frame_stack
+            W = torch.zeros_like(dst[k])
+            for f in range(frame_stack):
+                W[:, f * new:f * new + old] = w[:, f * old:(f + 1) * old]
+            out[k] = W
+    return out
 
 
 def base_env(vec):
@@ -109,6 +141,7 @@ def evaluate(model, a, normalizer, recurrent, trajectories=False):
         # capture the layout now: the vec env auto-resets to a new task when the episode ends
         env_wps = [(w.x, w.y, w.radius, w.name) for w in env.task.waypoints]
         th = [(t.x, t.y, t.radius, t.strength) for t in env.thermals.thermals]
+        meta = {f'task_{k}': (round(v, 3) if isinstance(v, float) else v) for k, v in getattr(env, 'task_meta', {}).items()}
         while True:
             if recurrent:
                 act, state = model.predict(obs, state=state, episode_start=start, deterministic=True)
@@ -134,6 +167,7 @@ def evaluate(model, a, normalizer, recurrent, trajectories=False):
                    ret=round(ret, 2))
         for k, v in info.get('reward_terms', {}).items():
             row[f'term_{k}'] = round(v, 2)
+        row.update(meta)
         rows.append(row)
         if trajectories:
             trajs.append(dict(eval_seed=a.eval_seed_base + i, track=track, waypoints=env_wps, thermals=th, result=row))
@@ -196,7 +230,7 @@ class EvalCB(BaseCallback):
         te = time.time()
         rows, _ = evaluate(self.model, self.a, self.norm, self.rec)
         self.eval_time += time.time() - te
-        agg = {k: float(np.mean([r[k] for r in rows])) for k in rows[0] if k not in ('episode', 'eval_seed')}
+        agg = {k: float(np.mean([r[k] for r in rows])) for k in rows[0] if k not in ('episode', 'eval_seed') and not isinstance(rows[0][k], str)}
         agg.update(timesteps=self.num_timesteps, train_wallclock_s=round(time.time() - self.t0 - self.eval_time, 1))
         path = self.dir / 'eval.csv'
         new = not path.exists()
@@ -234,7 +268,7 @@ def main():
     commit = subprocess.run(['git', '-C', str(REPO), 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True).stdout.strip()
     dirty = bool(subprocess.run(['git', '-C', str(REPO), 'status', '--porcelain', '--', 'soaring_rl', 'experiments/run.py'],
                                 capture_output=True, text=True).stdout.strip())
-    cfg = dict(vars(a), commit=commit, dirty_tree=dirty, level_config=level_cfg(a.level),
+    cfg = dict(vars(a), commit=commit, dirty_tree=dirty, level_config={k: (repr(v) if k == 'task_sampler' else v) for k, v in level_cfg(a.level).items()},
                torch=torch.__version__, cpu_count=os.cpu_count())
     (run_dir / 'config.json').write_text(json.dumps(cfg, indent=2))
 
@@ -253,12 +287,13 @@ def main():
     else:
         net = [int(x) for x in a.net.split(',')]
         lr = a.lr if a.lr_schedule == 'const' else (lambda f, lr0=a.lr: lr0 * f)
-        model = PPO('MlpPolicy', vec, learning_rate=lr, n_steps=a.n_steps, batch_size=a.batch_size,
+        model = PPO('MlpPolicy', vec, learning_rate=lr, n_steps=a.n_steps, batch_size=a.batch_size, target_kl=a.target_kl,
                     n_epochs=a.n_epochs, gamma=a.gamma, gae_lambda=a.gae_lambda, clip_range=a.clip_range,
                     ent_coef=a.ent_coef, seed=a.seed, device='cpu', verbose=0,
                     policy_kwargs=dict(net_arch=dict(pi=net, vf=net)))
         if a.init_model:
-            model.policy.load_state_dict(PPO.load(a.init_model, device='cpu').policy.state_dict())
+            src = PPO.load(a.init_model, device='cpu').policy.state_dict()
+            model.policy.load_state_dict(widen_obs(src, model.policy.state_dict(), a.frame_stack))
     vec.seed(a.seed)
     t0 = time.time()
     cb = EvalCB(a, normalizer, recurrent, run_dir, t0)
@@ -282,7 +317,7 @@ def main():
                 train_wallclock_s=round(wall - cb.eval_time, 1),
                 train_sps=round(model.num_timesteps / max(wall - cb.eval_time, 1e-9), 1),
                 final={k: float(np.mean([r[k] for r in final_rows])) for k in final_rows[0]
-                       if k not in ('episode', 'eval_seed')})
+                       if k not in ('episode', 'eval_seed') and not isinstance(final_rows[0][k], str)})
     (run_dir / 'summary.json').write_text(json.dumps(summ, indent=2))
     print(json.dumps(summ), flush=True)
 
