@@ -5,7 +5,7 @@ from .glider_dynamics import GliderDynamics, GliderState
 from .thermal_model import ThermalField, Thermal
 from .wind_model import WindModel
 from .task import TriangleTask, Waypoint
-from .wrappers import NormalizedObservationWrapper, load_normalizer
+from .wrappers import EgocentricObservationWrapper, NormalizedObservationWrapper, load_normalizer
 
 __all__ = [
     "SoaringEnv",
@@ -18,5 +18,6 @@ __all__ = [
     "TriangleTask",
     "Waypoint",
     "NormalizedObservationWrapper",
+    "EgocentricObservationWrapper",
     "load_normalizer",
 ]

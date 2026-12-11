@@ -88,6 +88,8 @@ class SoaringEnv(gym.Env):
         self.reward_mode = reward_mode
         self.energy_ld = energy_ld
         self._prev_potential = 0.0
+        self._prev_height = 0.0
+        self._reward_terms: Dict[str, float] = {}
 
         self.task_distance_km = task_distance_km
         self.thermal_density = thermal_density
@@ -235,6 +237,8 @@ class SoaringEnv(gym.Env):
         self._prev_dist_to_wp = nav_info['dist_to_wp']
         self._prev_remaining_distance = self.task.remaining_distance
         self._prev_potential = self._potential(self.task.distance_to_go(self.state.x, self.state.y))
+        self._prev_height = max(self.state.alt - self.min_altitude, 0.0)
+        self._reward_terms = {}
 
         obs = self._get_observation()
         info = self._get_info()
@@ -376,17 +380,24 @@ class SoaringEnv(gym.Env):
         for climbing in lift and for gliding efficiently, and loses when circling in sink.
         """
         remaining = self.task.distance_to_go(self.state.x, self.state.y)
+        height = max(self.state.alt - self.min_altitude, 0.0)
         potential = self._potential(remaining)
-        reward = 10.0 * (potential - self._prev_potential)
+        # Split the potential change into its distance and height parts for logging
+        d_height = 10.0 * (height - self._prev_height) * self.energy_ld / 1000.0
+        d_dist = 10.0 * (potential - self._prev_potential) - d_height
         self._prev_potential = potential
-        reward -= 0.01  # small time cost: prefer faster tasks
+        self._prev_height = height
+        bonus = 0.0
         if wp_reached and not task_finished:
-            reward += 10.0
+            bonus += 10.0
         if task_finished:
-            reward += 100.0 + 100.0 * max(0.0, 1.0 - self.time / self.max_time)
+            bonus += 100.0 + 100.0 * max(0.0, 1.0 - self.time / self.max_time)
         if crashed:
-            reward -= 50.0
-        return float(reward)
+            bonus -= 50.0
+        terms = {'distance': d_dist, 'height': d_height, 'time': -0.01, 'bonus': bonus}
+        for k, v in terms.items():
+            self._reward_terms[k] = self._reward_terms.get(k, 0.0) + v
+        return float(d_dist + d_height - 0.01 + bonus)
 
     def _compute_reward(
         self,
@@ -507,6 +518,7 @@ class SoaringEnv(gym.Env):
             'remaining_distance': nav_info.get('remaining_distance', 0),
             'distance_to_go': self.task.distance_to_go(self.state.x, self.state.y),
             'task_distance': self.task.total_distance,
+            'reward_terms': dict(self._reward_terms),
             'total_climb': self._total_climb,
             'time_in_thermal': self._time_in_thermal,
             'episode_reward': self.episode_reward,
