@@ -6,7 +6,6 @@ Ensures proper separation to avoid data leakage.
 
 import random
 from dataclasses import dataclass
-from typing import Optional
 
 from .loader import FlightDataLoader
 

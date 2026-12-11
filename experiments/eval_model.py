@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Evaluate a saved model on the fixed eval seeds used by experiments/run.py."""
-import argparse, csv, json, sys
+import argparse
+import csv
+import json
+import sys
 from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
 import torch
+
 torch.set_num_threads(1)
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -18,12 +22,14 @@ p.add_argument('--algo', default='recurrent'); p.add_argument('--obs', default='
 p.add_argument('--frame-stack', type=int, default=1); p.add_argument('--level', default='easy')
 p.add_argument('--eval-episodes', type=int, default=10); p.add_argument('--eval-seed-base', type=int, default=10_000)
 p.add_argument('--out', required=True); p.add_argument('--trajectories', action='store_true')
+p.add_argument('--lift-sensor', choices=['exact', 'vario', 'off'], default=None, help="override the level's lift reading")
+p.add_argument('--wind-sensor', choices=['exact', 'estimate'], default=None, help="override the level's wind reading")
 a = p.parse_args()
 cfg = dict(algo=a.algo, obs=a.obs, reward_mode=a.reward_mode, frame_stack=a.frame_stack, energy_ld=20.0,
-           finish_bonus=300.0, finish_time_bonus=0.0, crash_penalty=100.0, ego_wind=False)
+           finish_bonus=300.0, finish_time_bonus=0.0, crash_penalty=100.0, ego_wind=False, cloud_map=False)
 if a.config:
-    cfg.update({k: v for k, v in json.load(open(a.config)).items() if k in ('algo', 'obs', 'reward_mode', 'frame_stack', 'energy_ld', 'finish_bonus', 'finish_time_bonus', 'crash_penalty', 'ego_wind')})
-ns = SimpleNamespace(**cfg, level=a.level, eval_episodes=a.eval_episodes, eval_seed_base=a.eval_seed_base)
+    cfg.update({k: v for k, v in json.load(open(a.config)).items() if k in ('algo', 'obs', 'reward_mode', 'frame_stack', 'energy_ld', 'finish_bonus', 'finish_time_bonus', 'crash_penalty', 'ego_wind', 'cloud_map')})
+ns = SimpleNamespace(**cfg, level=a.level, lift_sensor=a.lift_sensor, wind_sensor=a.wind_sensor, eval_episodes=a.eval_episodes, eval_seed_base=a.eval_seed_base)
 rec = ns.algo == 'recurrent'
 if rec:
     from sb3_contrib import RecurrentPPO as M

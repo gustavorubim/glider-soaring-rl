@@ -9,16 +9,17 @@ Creates animated visualizations showing:
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Tuple
+
 import numpy as np
 
 try:
-    import matplotlib.pyplot as plt
-    import matplotlib.patches as mpatches
-    from matplotlib.patches import Circle, FancyArrow, Polygon
-    from matplotlib.collections import PatchCollection
     import matplotlib.animation as animation
+    import matplotlib.patches as mpatches
+    import matplotlib.pyplot as plt
     from matplotlib.backends.backend_agg import FigureCanvasAgg
+    from matplotlib.collections import PatchCollection
+    from matplotlib.patches import Circle, FancyArrow, Polygon
     HAS_MATPLOTLIB = True
 except ImportError:
     HAS_MATPLOTLIB = False

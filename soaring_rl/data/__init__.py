@@ -1,8 +1,8 @@
 """Data loading and preprocessing for soaring flight trajectories."""
 
-from .loader import FlightDataLoader, FlightData
-from .preprocessing import FeatureEngineering
 from .dataset import SoaringSequenceDataset
+from .loader import FlightData, FlightDataLoader
+from .preprocessing import FeatureEngineering
 from .splits import create_splits
 
 __all__ = [

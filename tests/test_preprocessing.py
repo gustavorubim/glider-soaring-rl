@@ -8,14 +8,15 @@ Verifies:
 - Normalizer save/load
 """
 
+import os
+import tempfile
+
 import numpy as np
 import pytest
-import tempfile
-import os
 
 from soaring_rl.data.preprocessing import (
-    ProcessedFlight,
     FeatureEngineering,
+    ProcessedFlight,
     StateNormalizer,
 )
 

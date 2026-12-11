@@ -13,14 +13,13 @@ import torch
 from torch.utils.data import Dataset
 
 from .era5_config import (
-    N_INPUT_CHANNELS,
-    SURFACE_VARIABLES,
-    PRESSURE_VARIABLES,
-    PRESSURE_LEVELS,
-    VARIABLE_SHORT_NAMES,
     ERA5_HOURS,
+    N_INPUT_CHANNELS,
+    PRESSURE_VARIABLES,
+    SURFACE_VARIABLES,
+    VARIABLE_SHORT_NAMES,
 )
-from .grid_alignment import GridAligner, ThermalInfo
+from .grid_alignment import GridAligner
 from .thermal_loader import ThermalLoader
 
 

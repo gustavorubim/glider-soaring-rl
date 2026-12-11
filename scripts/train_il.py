@@ -16,14 +16,17 @@ from pathlib import Path
 # Add parent directory to path for imports
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-import torch
 from torch.utils.data import DataLoader
 
-from soaring_rl.data.loader import FlightDataLoader
-from soaring_rl.data.splits import create_splits_from_db, save_splits, load_splits, get_split_statistics
 from soaring_rl.data.dataset import SoaringSequenceDataset
-from soaring_rl.models.lstm_policy import LSTMPolicy
+from soaring_rl.data.splits import (
+    create_splits_from_db,
+    get_split_statistics,
+    load_splits,
+    save_splits,
+)
 from soaring_rl.imitation.bc_trainer import BCTrainer
+from soaring_rl.models.lstm_policy import LSTMPolicy
 
 
 def main():
@@ -231,7 +234,7 @@ def main():
     trainer.load_checkpoint(str(best_model_path))
 
     test_metrics = trainer.evaluate(test_loader)
-    print(f"\nTest Results:")
+    print("\nTest Results:")
     print(test_metrics)
 
     # Save results

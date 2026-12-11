@@ -4,13 +4,12 @@ Feature engineering and preprocessing for soaring flight data.
 Computes derived state features and action labels for imitation learning.
 """
 
-import math
 from dataclasses import dataclass
 from typing import Optional
 
 import numpy as np
 
-from ..utils.geometry import latlon_to_local_m, unwrap_angles
+from ..utils.geometry import latlon_to_local_m
 
 
 @dataclass

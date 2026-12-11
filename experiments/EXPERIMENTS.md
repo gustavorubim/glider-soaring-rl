@@ -50,6 +50,8 @@ Losses (validation, 20 episodes on seeds 20000+, best point during training):
 Champion checkpoint selection (50 validation tasks, seeds 20000 to 20049): 1.5M 42/50, 3.75M 36/50,
 4.0M 37/50, 4.5M 36/50, 5.0M 34/50.
 
+GIFs of the baseline and the champion on the same tasks: `docs/media/phase1/`.
+
 ## Notes per iteration
 
 - **baseline.** Never finishes, never circles in lift. The BC-initialised policy starts by flying away from the
@@ -214,3 +216,106 @@ GIFs: `docs/media/phase2/` has 3 large triangles (small-triangle agent vs genera
 5-turnpoint task the scripted pilot fails, and a 167 km out-and-return (both against the general agent).
 Plots: `experiments/results/plots_gen/`. The general agent is `experiments/results/g4_ld34_wind/seed0/ckpt/model_3500000.zip`
 (use `--ego-wind`; its config.json is beside the checkpoint folder).
+
+# Phase 3: realistic sky and partial observability
+
+Gustavo's questions: is the number of thermals realistic, does the agent know where every thermal is,
+and can it survive a sparse sky if, like a pilot, it only has a rough idea from the clouds? The final
+test ("boss") should use a realistic density and partial observability, with density allowed in the
+curriculum.
+
+## What changed in the simulator
+
+- **Realistic thermals.** The Allen (2006) model (NASA TM-2006-214382) gives an updraft diameter of
+  about 0.2 zi to 0.4 zi and N = 1.2 / (zi D) updrafts per unit area. For a 1 to 1.5 km boundary layer
+  that is a radius of about 150 m and 1.5 to 2.5 updrafts per km². The phase 2 sky had about the right
+  count per km of flight but thermals about three times too wide. `ThermalField(radius_mean=...)` now sets
+  the width; the strength range is unchanged.
+- **Partial observability.** Before phase 3 every agent read the exact lift at its own position and the
+  exact mean wind; none saw thermal positions. Now:
+  - `lift_sensor='vario'`: lift lagged 2 s (first order) plus 0.15 m/s white noise.
+  - `wind_sensor='estimate'`: mean wind plus an AR(1) error, 1 m/s per axis, time constant 300 s.
+  - Cloud cues (`soaring_rl/envs/clouds.py`): 70% of thermals get a cloud, placed with 400 m error per
+    axis, strength guessed within a factor of about 1.6 (lognormal sigma 0.5), plus 30% extra clouds with
+    no thermal. The agent sees a 7 x 7 map of 1.5 km cells in its heading frame (cell centres from 1.5 km
+    behind to 7.5 km ahead, up to 4.5 km either side). Each cell is tanh(max over cues of s G(d, 600 m) / 2); max-pooling
+    because a sum saturated in dense skies. Cues and sensor noise come from their own RNG stream, so the
+    task, thermals and wind are the same with and without them.
+- **Thermals drift with the wind.** The field is offset by the integral of the mean wind at the glider's
+  height, and wraps round its bounds. Without drift a glider circling in 5 m/s of wind is blown out of a
+  150 m thermal in under a minute. A first version moved the field with the 1000 m wind; gliders at other
+  heights then drifted relative to their thermal (log profile), so it was replaced by the glider's own height.
+- **Buckets** (`task_generator.py`): `BOSS` = 50 to 150 km, radius 150 m, 1.5 to 2.5 per km², wind 0 to
+  3 m/s at 10 m (about double at 1000 m), vario, wind estimate, drift. `DENSITY_SWEEP` and
+  `CONDITION_SWEEP` change one thing at a time. `CURRICULUM` (level `curr`) = 30 to 150 km, radius 150 to
+  450 m, 0.1 to 0.7 thermal encounters per km (density = rate / 2r), wind 0 to 4, all sensors realistic.
+  Older buckets draw exactly the same tasks as before.
+
+## Training runs
+
+All MLP PPO with egocentric 4-frame observations, wind inputs and the energy reward at L/D 34. The cloud
+map adds 49 inputs per frame; `widen_obs` gives them zero weights so a widened model starts out flying
+exactly like its parent. Validation: 20 boss tasks (seeds 25000+) every 250k steps, then 50 boss tasks
+(seeds 25000 to 25049) for the final pick.
+
+| Run | Change | Validation | Verdict |
+|---|---|---|---|
+| p1 to p3 | from g4, before drift existed | | superseded by drift, killed |
+| r1 | from g4, curriculum, map, lr 3e-4 | 2/20 at 1.25M | loss, killed |
+| r2 | from g4, boss sky directly, map, lr 3e-4 | 0 to 3/20, loiters near the start | loss: the curriculum matters |
+| **r3** | **from g4, curriculum, map, lr 1e-4** | 8/20 at 1M; 17/50 | **win, base for the fine-tunes** |
+| r3 seeds 1, 2 | same | 2/20, 6/20 | weaker: seed sensitivity again |
+| r4 | r3 without the map | 0 to 3/20 up to 2M | loss: the map helps |
+| f1 seed 0 | r3 @ 1M continued, lr 1e-4 | 8/20 at 500k, then 1/20 at 1M; 50 tasks: 18 at 250k, 21 at 500k | peaks early |
+| **f1 seed 1** | **same, seed 1** | 9/20 at 250k, 2/20 at 750k; **26/50 at 250k**, 16/50 at 500k | **final agent** |
+| f2 | f1 s1 @ 250k, lr 3e-5 | 10/20 at 250k, 5/20 at 1M | no gain, killed |
+| f3 | f1 s1 @ 250k, lr 3e-5, wind 1 to 4 m/s | 10/20 at 250k and 1M; 50 tasks: 23 at 250k, 21 at 1M | no gain in wind |
+
+Every fine-tune peaked within 250k to 500k steps and then declined, at both learning rates. The final
+pick is the best of several 50-task scores, so 26/50 is optimistic; the held-out boss test below (11/30)
+is the honest number.
+
+## Held-out condition sweep (30 tasks per row, seeds 39000+)
+
+| Bucket | Final agent | Scripted pilot | General agent g4 (exact sensors, no map) |
+|---|---|---|---|
+| boss | **11** | 4 | 2 |
+| dens_2 | **10** | 4 | 2 |
+| dens_1 | **3** | 2 | 0 |
+| dens_0.5 | 0 | 0 | 0 |
+| dens_0.25 | 0 | 0 | 0 |
+| dens_0.12 | 0 | 0 | 0 |
+| width_100m | 0 | | |
+| width_250m | 23 | | |
+| width_450m | 21 | | |
+| wind_0 | 19 | | |
+| wind_2 | 6 | | |
+| wind_4 | 0 | | |
+| wind_6 | 0 | | |
+| km_50 | 14 | | |
+| km_100 | 10 | | |
+| km_200 | 7 | | |
+| km_300 | 6 | | |
+
+g4 here runs in the realistic sky with the vario and wind estimate it was not trained for (it reads them
+in place of exact values); the pilot uses the vario.
+
+## Findings
+
+- **Density.** Below 1 thermal per km² nothing finishes, the scripted pilot included. The agent glides
+  along the course line and does not search; its median 0.5 per km² flight uses no thermal. A pilot would
+  deviate towards clouds there. The map helps on average (r4) but the agent does not yet use it to search.
+- **Width.** 100 m thermals are almost never climbed; 150 m (realistic) is near the edge; 250 m or wider
+  makes the agent reliable (23 of 30).
+- **Wind.** The main weakness. On 16 boss tasks at 2.5 m/s (seeds 26000) the parent model r3 @ 1M finished 1; with the
+  exact wind 1, without drift 1, without turbulence 2, and with the wind dropped to 0.5 m/s 8. So it is the
+  wind itself, not the estimate, the drift or the gusts. In wind the agent climbs less (about 1500 m per
+  flight against 2240 m calm) and circling carries it downwind off the course. Training with more wind (f3)
+  did not help. Next ideas: speed-to-fly against the headwind component, and a reward or map that
+  accounts for drift while climbing.
+- **Length.** Finishes fall with distance (14, 10, 7 and 6 of 30 at 50, 100, 200 and 300 km): every extra leg is another
+  chance to land out.
+
+GIFs: `docs/media/phase3/` (made by `experiments/sweep_gifs.py`). Model: `models/cloud_map_agent/`.
+Raw results: `experiments/results/suite_real/` (git-ignored); the final agent's table is also in
+`models/cloud_map_agent/sweep.csv`.

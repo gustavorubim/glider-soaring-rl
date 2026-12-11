@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import Dict, Sequence, Tuple
+from typing import Dict, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -26,6 +26,12 @@ class TaskDistribution:
     min_leg_frac: float = 0.15          # shortest leg as a fraction of the task distance (2+ turnpoints)
     required_speed_kmh: float = 25.0    # time limit = distance / this speed, clipped below
     time_limit_s: Tuple[float, float] = (7200.0, 36000.0)
+    # Optional, so older buckets draw exactly the same tasks:
+    thermal_radius: Optional[Tuple[float, float]] = None     # median thermal radius (m), None = 450
+    encounter_per_km: Optional[Tuple[float, float]] = None   # if set, density = encounters / (2 x radius)
+    lift_sensor: Optional[str] = None                         # 'exact', 'vario' or 'off'
+    wind_sensor: Optional[str] = None                         # 'exact' or 'estimate'
+    thermal_drift: Optional[bool] = None                      # thermals and clouds move with the wind
 
     def __call__(self, rng: np.random.Generator) -> Dict:
         n = int(rng.choice(np.asarray(self.n_turnpoints)))
@@ -34,8 +40,21 @@ class TaskDistribution:
         per = _perimeter([(0.0, 0.0)] + pts + [(0.0, 0.0)])
         pts = [(x * total / per, y * total / per) for x, y in pts]
         max_time = float(np.clip(total / 1000.0 / self.required_speed_kmh * 3600.0, *self.time_limit_s))
-        return dict(turnpoints=pts, thermal_density=float(rng.uniform(*self.thermal_density)),
-                    wind_speed=float(rng.uniform(*self.wind_speed)), max_time=max_time, shape=SHAPES.get(n, f'{n}-tp'))
+        out = dict(turnpoints=pts, thermal_density=float(rng.uniform(*self.thermal_density)),
+                   wind_speed=float(rng.uniform(*self.wind_speed)), max_time=max_time, shape=SHAPES.get(n, f'{n}-tp'))
+        if self.thermal_radius is not None:
+            out['thermal_radius'] = float(rng.uniform(*self.thermal_radius))
+        if self.encounter_per_km is not None:
+            # thermals met per km of straight flight ~ density x diameter (Allen 2006: N = 1.2 L / zi)
+            out['encounter_per_km'] = float(rng.uniform(*self.encounter_per_km))
+            out['thermal_density'] = out['encounter_per_km'] / (2.0 * out.get('thermal_radius', 450.0) / 1000.0)
+        if self.lift_sensor is not None:
+            out['lift_sensor'] = self.lift_sensor
+        if self.wind_sensor is not None:
+            out['wind_sensor'] = self.wind_sensor
+        if self.thermal_drift is not None:
+            out['thermal_drift'] = self.thermal_drift
+        return out
 
 
 def _perimeter(p):
@@ -86,3 +105,35 @@ TEST_BUCKETS = {
     'stress_wind_7_8': TaskDistribution(wind_speed=(7.0, 8.0)),
     'stress_5_turnpoints': TaskDistribution(n_turnpoints=(5,), min_leg_frac=0.08),
 }
+
+# Realistic sky (phase 3). Allen (2006, NASA/TM-2006-214382) gives updraft diameter
+# 0.203 (z/zi)^(1/3) (1 - 0.25 z/zi) zi, about 280-350 m mid-boundary-layer for zi 2-2.5 km, and
+# 1.2 / (zi x diameter) updrafts per km2, about 1.5-2.5. So: median radius 150 m, 1.5-2.5 per km2,
+# a vario instead of the exact lift reading, a rough wind estimate instead of the exact wind, and
+# thermals that drift with the wind. The WeGlide-fitted default (radius 450 m, 0.25-0.7 per
+# km2) has a similar thermal count per km flown, but covers about 3x more ground with lift.
+REAL_RADIUS = (150.0, 150.0)
+BOSS = TaskDistribution(total_km=(50.0, 150.0), thermal_density=(1.5, 2.5), wind_speed=(0.0, 3.0),
+                        thermal_radius=REAL_RADIUS, lift_sensor='vario', wind_sensor='estimate', thermal_drift=True)
+# Curriculum: thermal width from today's wide thermals down to realistic, encounter rate from busy
+# to sparse, always with the vario, the rough wind estimate and drifting thermals.
+CURRICULUM = TaskDistribution(total_km=(30.0, 150.0), wind_speed=(0.0, 4.0), thermal_radius=(150.0, 450.0),
+                              encounter_per_km=(0.1, 0.7), lift_sensor='vario', wind_sensor='estimate', thermal_drift=True)
+# Same curriculum with the wind weighted up (10 m speed 1 to 4 m/s), for fine-tuning in wind.
+CURRICULUM_WIND = TaskDistribution(total_km=(30.0, 150.0), wind_speed=(1.0, 4.0), thermal_radius=(150.0, 450.0),
+                                   encounter_per_km=(0.1, 0.7), lift_sensor='vario', wind_sensor='estimate', thermal_drift=True)
+# Density sweep at realistic width: density per km2 -> thermals met per km of straight flight.
+DENSITY_SWEEP = {f'dens_{d:g}': TaskDistribution(total_km=(50.0, 150.0), thermal_density=(d, d), wind_speed=(0.0, 3.0),
+                                                  thermal_radius=REAL_RADIUS, lift_sensor='vario', wind_sensor='estimate', thermal_drift=True)
+                 for d in (2.0, 1.0, 0.5, 0.25, 0.12)}
+# One condition at a time away from the boss sky (density 2 per km2 where it is fixed). Wind is the
+# 10 m reference speed; the log profile roughly doubles it at 1000 m (wind_4 is about 8 m/s aloft).
+import dataclasses as _dc  # noqa: E402
+
+_B2 = _dc.replace(BOSS, thermal_density=(2.0, 2.0))
+CONDITION_SWEEP = {
+    **{f'width_{r:g}m': _dc.replace(_B2, thermal_radius=(r, r)) for r in (100.0, 250.0, 450.0)},
+    **{f'wind_{w:g}': _dc.replace(_B2, wind_speed=(w, w)) for w in (0.0, 2.0, 4.0, 6.0)},
+    **{f'km_{k:g}': _dc.replace(_B2, total_km=(k * 0.9, k * 1.1), time_limit_s=(7200.0, 43200.0)) for k in (50, 100, 200, 300)},
+}
+REAL_BUCKETS = {'boss': BOSS, **DENSITY_SWEEP, **CONDITION_SWEEP}

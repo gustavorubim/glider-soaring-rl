@@ -6,13 +6,13 @@ Loads trained model and generates predictions from weather data.
 
 import logging
 from pathlib import Path
-from typing import Optional, Union
+from typing import Optional
 
 import numpy as np
 import torch
 
-from ..data.era5_config import ERA5_BOUNDS, N_INPUT_CHANNELS, DEFAULT_GRID
 from ..data.dataset import WeatherNormalizer
+from ..data.era5_config import DEFAULT_GRID, N_INPUT_CHANNELS
 from ..models.unet import ThermalUNet
 
 logger = logging.getLogger(__name__)
@@ -176,8 +176,8 @@ class ThermalPredictor:
             raise ImportError("xarray not installed. Run: pip install xarray netCDF4")
 
         from ..data.era5_config import (
-            SURFACE_VARIABLES,
             PRESSURE_VARIABLES,
+            SURFACE_VARIABLES,
             VARIABLE_SHORT_NAMES,
         )
 

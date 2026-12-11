@@ -6,7 +6,7 @@ This module provides additional reward utilities and wrappers.
 """
 
 from dataclasses import dataclass
-from typing import Dict, Optional
+from typing import Dict
 
 import numpy as np
 

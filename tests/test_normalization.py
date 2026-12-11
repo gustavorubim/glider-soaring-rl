@@ -7,13 +7,14 @@ Verifies:
 - RL wrapper produces same output as IL transform
 """
 
+import os
+import tempfile
+
 import numpy as np
 import pytest
-import tempfile
-import os
 
 from soaring_rl.data.preprocessing import StateNormalizer
-from soaring_rl.envs import SoaringEnv, NormalizedObservationWrapper, load_normalizer
+from soaring_rl.envs import NormalizedObservationWrapper, SoaringEnv, load_normalizer
 
 
 class TestNormalizedObservationWrapper:
