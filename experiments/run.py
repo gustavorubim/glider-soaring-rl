@@ -79,6 +79,10 @@ EXTRA_LEVELS = {
 
 
 def level_cfg(name):
+    """Env kwargs for a level: curriculum names, EXTRA_LEVELS, 'gen' (random tasks) or 'test:<bucket>'."""
+    if name == 'gen' or name.startswith('test:'):
+        from soaring_rl.envs.task_generator import TEST_BUCKETS, TRAIN
+        return dict(task_sampler=TRAIN if name == 'gen' else TEST_BUCKETS[name.split(':', 1)[1]])
     if name in EXTRA_LEVELS:
         return dict(EXTRA_LEVELS[name])
     lv = {lvl.name: lvl for lvl in CurriculumManager().levels}[name]
@@ -120,6 +124,7 @@ def evaluate(model, a, normalizer, recurrent, trajectories=False):
         # capture the layout now: the vec env auto-resets to a new task when the episode ends
         env_wps = [(w.x, w.y, w.radius, w.name) for w in env.task.waypoints]
         th = [(t.x, t.y, t.radius, t.strength) for t in env.thermals.thermals]
+        meta = {f'task_{k}': (round(v, 3) if isinstance(v, float) else v) for k, v in getattr(env, 'task_meta', {}).items()}
         while True:
             if recurrent:
                 act, state = model.predict(obs, state=state, episode_start=start, deterministic=True)
@@ -145,6 +150,7 @@ def evaluate(model, a, normalizer, recurrent, trajectories=False):
                    ret=round(ret, 2))
         for k, v in info.get('reward_terms', {}).items():
             row[f'term_{k}'] = round(v, 2)
+        row.update(meta)
         rows.append(row)
         if trajectories:
             trajs.append(dict(eval_seed=a.eval_seed_base + i, track=track, waypoints=env_wps, thermals=th, result=row))
@@ -207,7 +213,7 @@ class EvalCB(BaseCallback):
         te = time.time()
         rows, _ = evaluate(self.model, self.a, self.norm, self.rec)
         self.eval_time += time.time() - te
-        agg = {k: float(np.mean([r[k] for r in rows])) for k in rows[0] if k not in ('episode', 'eval_seed')}
+        agg = {k: float(np.mean([r[k] for r in rows])) for k in rows[0] if k not in ('episode', 'eval_seed') and not isinstance(rows[0][k], str)}
         agg.update(timesteps=self.num_timesteps, train_wallclock_s=round(time.time() - self.t0 - self.eval_time, 1))
         path = self.dir / 'eval.csv'
         new = not path.exists()
@@ -245,7 +251,7 @@ def main():
     commit = subprocess.run(['git', '-C', str(REPO), 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True).stdout.strip()
     dirty = bool(subprocess.run(['git', '-C', str(REPO), 'status', '--porcelain', '--', 'soaring_rl', 'experiments/run.py'],
                                 capture_output=True, text=True).stdout.strip())
-    cfg = dict(vars(a), commit=commit, dirty_tree=dirty, level_config=level_cfg(a.level),
+    cfg = dict(vars(a), commit=commit, dirty_tree=dirty, level_config={k: (repr(v) if k == 'task_sampler' else v) for k, v in level_cfg(a.level).items()},
                torch=torch.__version__, cpu_count=os.cpu_count())
     (run_dir / 'config.json').write_text(json.dumps(cfg, indent=2))
 
@@ -293,7 +299,7 @@ def main():
                 train_wallclock_s=round(wall - cb.eval_time, 1),
                 train_sps=round(model.num_timesteps / max(wall - cb.eval_time, 1e-9), 1),
                 final={k: float(np.mean([r[k] for r in final_rows])) for k in final_rows[0]
-                       if k not in ('episode', 'eval_seed')})
+                       if k not in ('episode', 'eval_seed') and not isinstance(final_rows[0][k], str)})
     (run_dir / 'summary.json').write_text(json.dumps(summ, indent=2))
     print(json.dumps(summ), flush=True)
 

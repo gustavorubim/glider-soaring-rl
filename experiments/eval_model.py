@@ -35,7 +35,7 @@ rows, trajs = R.evaluate(model, ns, norm, rec, trajectories=a.trajectories)
 out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
 with open(out / 'episodes.csv', 'w', newline='') as f:
     keys = sorted({k for r in rows for k in r}); w = csv.DictWriter(f, fieldnames=keys); w.writeheader(); w.writerows(rows)
-summ = {k: float(np.mean([r[k] for r in rows])) for k in rows[0] if k not in ('episode', 'eval_seed')}
+summ = {k: float(np.mean([r[k] for r in rows])) for k in rows[0] if k not in ('episode', 'eval_seed') and not isinstance(rows[0][k], str)}
 (out / 'summary.json').write_text(json.dumps(dict(model=a.model, level=a.level, **summ), indent=2))
 if trajs:
     import pickle
