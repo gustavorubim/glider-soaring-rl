@@ -14,16 +14,14 @@ import numpy as np
 import torch
 import torch.nn as nn
 from gymnasium import spaces
-
 from sb3_contrib import RecurrentPPO
 from sb3_contrib.common.recurrent.policies import RecurrentActorCriticPolicy
-from sb3_contrib.ppo_recurrent.ppo_recurrent import RecurrentRolloutBuffer
-from stable_baselines3.common.torch_layers import BaseFeaturesExtractor
 from stable_baselines3.common.callbacks import BaseCallback, EvalCallback
+from stable_baselines3.common.torch_layers import BaseFeaturesExtractor
 from stable_baselines3.common.vec_env import DummyVecEnv, SubprocVecEnv, VecEnv
 
+from ..envs import NormalizedObservationWrapper, SoaringEnv, load_normalizer
 from ..models.lstm_policy import LSTMPolicy
-from ..envs import SoaringEnv, CurriculumSoaringEnv, NormalizedObservationWrapper, load_normalizer
 from .curriculum import CurriculumManager
 
 
@@ -679,7 +677,7 @@ class UpdateProgressCallback(BaseCallback):
 
     def _on_training_start(self):
         """Show training configuration."""
-        print(f"\n[Detailed Mode] Training started", flush=True)
+        print("\n[Detailed Mode] Training started", flush=True)
         print(f"  Rollout size: {self.rollout_buffer_size:,} ({self.n_steps} steps x {self.n_envs} envs)", flush=True)
         print(f"  Minibatches per epoch: {self.n_minibatches}", flush=True)
         print(f"  Total minibatches per update: {self.n_minibatches * self.n_epochs}", flush=True)
@@ -778,7 +776,7 @@ class RewardLoggingCallback(BaseCallback):
     def _on_training_end(self):
         """Print final statistics."""
         if len(self.episode_rewards) > 0:
-            print(f"\nTraining Summary:")
+            print("\nTraining Summary:")
             print(f"  Total episodes: {len(self.episode_rewards)}")
             print(f"  Mean reward: {np.mean(self.episode_rewards):.2f}")
             print(f"  Max reward: {np.max(self.episode_rewards):.2f}")
@@ -897,7 +895,7 @@ class CurriculumCallback(BaseCallback):
     def _on_training_end(self):
         """Print curriculum statistics."""
         stats = self.curriculum.get_stats()
-        print(f"\nCurriculum Summary:")
+        print("\nCurriculum Summary:")
         print(f"  Final level: {stats['current_level']}")
         print(f"  Total episodes: {stats['total_episodes']}")
         print(f"  Level episodes: {stats['level_episodes']}")

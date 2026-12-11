@@ -971,7 +971,7 @@ def download_and_process(max_flights: int = 200, since_days: int = 30,
         flights = unique_flights
         print(f"Total unique flights: {len(flights)}")
     else:
-        print(f"Fetching flights from WeGlide (global)...")
+        print("Fetching flights from WeGlide (global)...")
         try:
             flights = fetch_flights_from_weglide(sess, limit=max_flights)
         except requests.exceptions.HTTPError as e:

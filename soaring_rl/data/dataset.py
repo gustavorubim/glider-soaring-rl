@@ -10,7 +10,7 @@ import numpy as np
 import torch
 from torch.utils.data import Dataset
 
-from .loader import FlightDataLoader, FlightData
+from .loader import FlightDataLoader
 from .preprocessing import FeatureEngineering, ProcessedFlight, StateNormalizer
 
 

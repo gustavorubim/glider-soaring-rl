@@ -2,7 +2,6 @@
 Environment wrappers for observation normalization.
 """
 
-from typing import Optional
 
 import gymnasium as gym
 import numpy as np
@@ -84,13 +83,17 @@ class EgocentricObservationWrapper(gym.ObservationWrapper):
 
     N_FEATURES = 12
 
-    def __init__(self, env: gym.Env, wind: bool = False):
+    def __init__(self, env: gym.Env, wind: bool = False, cloud_map: bool = False):
         super().__init__(env)
         # wind=True appends the wind at the glider's height in the glider's frame (along, across
         # the heading, /10 m/s), as a pilot would estimate it from drift. Off by default so
         # older models keep their 12 features.
         self.wind = wind
-        n = self.N_FEATURES + (2 if wind else 0)
+        # cloud_map=True appends a coarse 7x7 map of cloud cues around the glider, in its own frame
+        # (soaring_rl/envs/clouds.py): noisy positions and strengths, missing and false clouds.
+        from .clouds import N_MAP
+        self.cloud_map = cloud_map
+        n = self.N_FEATURES + (2 if wind else 0) + (N_MAP if cloud_map else 0)
         self.observation_space = gym.spaces.Box(low=-10.0, high=10.0, shape=(n,), dtype=np.float32)
 
     def observation(self, observation: np.ndarray) -> np.ndarray:
@@ -106,7 +109,7 @@ class EgocentricObservationWrapper(gym.ObservationWrapper):
             task.distance_to_go(s.x, s.y) / total,
             (s.alt - e.min_altitude) / 1000.0,
             s.vz / 3.0,
-            e._current_thermal_lift / 3.0,
+            e.sensed_lift / 3.0,
             s.airspeed / 30.0 - 1.0,
             s.bank / np.radians(60.0),
             s.yaw_rate / 0.3,
@@ -114,7 +117,11 @@ class EgocentricObservationWrapper(gym.ObservationWrapper):
             float(task.started),
         ], dtype=np.float32)
         if self.wind:
-            wx, wy = e.wind.get_wind_at_altitude(max(s.alt, 1.0))
+            wx, wy = e.sensed_wind(s.alt)
             sh, ch = np.sin(s.heading), np.cos(s.heading)
             feats = np.append(feats, np.array([(wx * sh + wy * ch) / 10.0, (wx * ch - wy * sh) / 10.0], np.float32))
+        if self.cloud_map:
+            from .clouds import cloud_map
+            fx, fy = e.field_xy(s.x, s.y)
+            feats = np.append(feats, cloud_map(e.cues, fx, fy, s.heading, e.thermals.bounds if e.thermal_drift else None))
         return feats

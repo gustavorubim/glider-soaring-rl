@@ -9,12 +9,12 @@ Uses Lenschow-Stephens vertical profile and Gaussian radial decay.
 Performance optimized with Numba JIT compilation.
 """
 
+import math
 from dataclasses import dataclass
 from typing import List, Optional, Tuple
-import math
 
-import numpy as np
 import numba
+import numpy as np
 
 
 @numba.jit(nopython=True, cache=True, fastmath=True)
@@ -216,6 +216,7 @@ class ThermalField:
         density: float = 0.3,  # thermals per km²
         seed: Optional[int] = None,
         time_varying: bool = False,
+        radius_mean: Optional[float] = None,
     ):
         """
         Initialize thermal field.
@@ -225,10 +226,15 @@ class ThermalField:
             density: Thermal density (thermals per km²)
             seed: Random seed for reproducibility
             time_varying: Enable thermal lifecycle changes
+            radius_mean: Median thermal radius in metres (default 450, the WeGlide circling
+                radius). The clip range scales with it. ~150 suits the Allen (2006) updraft size.
         """
         self.bounds = bounds
         self.density = density
         self.time_varying = time_varying
+        self.radius_mean = float(radius_mean or self.RADIUS_MEAN)
+        k = self.radius_mean / self.RADIUS_MEAN
+        self.radius_min, self.radius_max = self.RADIUS_MIN * k, self.RADIUS_MAX * k
         self.rng = np.random.default_rng(seed)
 
         self.thermals: List[Thermal] = []
@@ -303,10 +309,10 @@ class ThermalField:
 
         # Radius - lognormal distribution clipped to observed range
         radius = self.rng.lognormal(
-            mean=np.log(self.RADIUS_MEAN),
+            mean=np.log(self.radius_mean),
             sigma=0.4
         )
-        radius = np.clip(radius, self.RADIUS_MIN, self.RADIUS_MAX)
+        radius = np.clip(radius, self.radius_min, self.radius_max)
 
         # Strength - lognormal distribution clipped to observed range
         strength = self.rng.lognormal(

@@ -4,11 +4,9 @@ Curriculum learning manager for soaring training.
 Progressively increases task difficulty based on agent performance.
 """
 
-from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Callable
 from collections import deque
-
-import numpy as np
+from dataclasses import dataclass, field
+from typing import Callable, Dict, List, Optional
 
 
 @dataclass

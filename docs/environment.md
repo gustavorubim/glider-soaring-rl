@@ -66,9 +66,31 @@ glide and never climb. It is kept for comparison.
 
 `soaring_rl/rl/rewards.py` (`SoaringReward`) is not used by the environment.
 
+## Realistic sky and what the agent sees
+
+The 13D vector above is the raw observation of the original pipeline. The current agents wrap the
+env in `EgocentricObservationWrapper(env, wind=True, cloud_map=True)` (`soaring_rl/envs/wrappers.py`):
+12 pilot-centred features (relative bearing as sin/cos, distances, height above the floor, vario,
+sensed lift, airspeed, bank, turn rate, time left), the wind in the glider's frame (2) and a
+7 x 7 cloud map (49), then a 4-frame stack in `experiments/run.py`.
+
+Constructor options (a task sampler can set them per task):
+
+- `lift_sensor`: `'exact'` lift at the glider, `'vario'` (2 s lag, 0.15 m/s noise) or `'off'`
+- `wind_sensor`: `'exact'` mean wind, or `'estimate'` (error of 1 m/s per axis, 5 min correlation)
+- `thermal_drift`: the thermal field and its clouds move with the mean wind at the glider's height
+- `thermal_radius`: median thermal radius in metres (WeGlide default 450)
+
+The cloud cues come from `soaring_rl/envs/clouds.py`: each thermal shows a cloud with probability
+0.7, with a position error of 400 m (std per axis) and a noisy strength, and there are 30% extra clouds with no
+thermal. The `BOSS` and `REAL_BUCKETS` task sets in `soaring_rl/envs/task_generator.py` turn all of
+this on with Allen-model thermals (150 m median radius, 1.5 to 2.5 per km²). The equations are in
+[theory.md](theory.md#4-what-the-pilot-knows).
+
 ## Curriculum levels
 
-Defined in `soaring_rl/rl/curriculum.py` (and mirrored in `CurriculumSoaringEnv`):
+These fixed levels belong to the original pipeline; `experiments/run.py` trains on the task
+distributions in `task_generator.py` instead (`--level curr`, `currwind`, `gen`). Defined in `soaring_rl/rl/curriculum.py` (and mirrored in `CurriculumSoaringEnv`):
 
 | Level | Leg distance | Thermals/km² | Wind | Advance at success rate | Min episodes |
 |-------|--------------|--------------|------|-------------------------|--------------|

@@ -8,11 +8,11 @@ Provides realistic wind conditions for soaring simulation:
 Performance optimized with Numba JIT compilation.
 """
 
-from typing import Tuple, Optional
 import math
+from typing import Optional, Tuple
 
-import numpy as np
 import numba
+import numpy as np
 
 
 @numba.jit(nopython=True, cache=True, fastmath=True)

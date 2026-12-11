@@ -3,7 +3,10 @@
 A thermal counts as used when the glider spends >= MIN_S seconds circling in it
 (bank > 15 deg, climb > 0.3 m/s, within 1.5 radii of its centre) and gains >= MIN_GAIN m there.
 """
-import argparse, json, pickle
+import argparse
+import json
+import pickle
+
 import numpy as np
 
 BANK, VZ = np.deg2rad(15), 0.3
@@ -13,8 +16,11 @@ def thermals_used(ep, min_s=30, min_gain=50.0):
     tr = np.asarray(ep['track'], dtype=float); th = np.asarray([t[:3] for t in ep['thermals']], dtype=float)
     if len(th) == 0: return 0, []
     circ = (np.abs(tr[:, 3]) > BANK) & (tr[:, 4] > VZ)
-    d = np.hypot(tr[:, None, 0] - th[None, :, 0], tr[:, None, 1] - th[None, :, 1])
-    near = d.argmin(1); inside = d[np.arange(len(tr)), near] < 1.5 * th[near, 2]
+    # positions in the thermal field's frame (columns 6-7, when thermals drift), else on the ground
+    pts = tr[:, 6:8] if tr.shape[1] >= 8 else tr[:, :2]
+    from scipy.spatial import cKDTree
+    dist, near = cKDTree(th[:, :2]).query(pts)
+    inside = dist < 1.5 * th[near, 2]
     used = []
     for k in np.unique(near[circ & inside]):
         m = circ & inside & (near == k)

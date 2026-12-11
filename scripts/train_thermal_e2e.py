@@ -29,7 +29,6 @@ Usage:
 import argparse
 import json
 import logging
-import os
 import subprocess
 import sys
 from datetime import datetime
@@ -129,8 +128,8 @@ def step_download_weather(
     logger.info("STEP 3: Downloading ERA5 weather data")
     logger.info("=" * 60)
 
-    from thermal_prediction.data.thermal_loader import ThermalLoader
     from thermal_prediction.data.era5_client import ERA5Client
+    from thermal_prediction.data.thermal_loader import ThermalLoader
 
     # Get dates from database
     loader = ThermalLoader(db_path)
@@ -189,17 +188,16 @@ def step_train_model(
     logger.info("STEP 4: Training thermal prediction model")
     logger.info("=" * 60)
 
-    import torch
     from torch.utils.data import DataLoader
 
-    from thermal_prediction.data.thermal_loader import ThermalLoader
     from thermal_prediction.data.dataset import (
         ThermalPredictionDataset,
         create_splits,
         save_splits,
     )
-    from thermal_prediction.models.unet import ThermalUNet
+    from thermal_prediction.data.thermal_loader import ThermalLoader
     from thermal_prediction.models.losses import CombinedLoss
+    from thermal_prediction.models.unet import ThermalUNet
     from thermal_prediction.training.trainer import ThermalTrainer
 
     # Get available dates
@@ -335,13 +333,12 @@ def step_generate_visualizations(
     logger.info("STEP 5: Generating visualizations")
     logger.info("=" * 60)
 
-    import torch
     import matplotlib.pyplot as plt
     from matplotlib.colors import LinearSegmentedColormap
 
-    from thermal_prediction.inference.predictor import ThermalPredictor
-    from thermal_prediction.data.thermal_loader import ThermalLoader
     from thermal_prediction.data.grid_alignment import GridAligner
+    from thermal_prediction.data.thermal_loader import ThermalLoader
+    from thermal_prediction.inference.predictor import ThermalPredictor
     from thermal_prediction.viz.heatmap_export import export_prediction_heatmap
 
     # Create output directory
@@ -733,7 +730,7 @@ Examples:
         logger.info("  1. View training curves:")
         logger.info(f"     uv run tensorboard --logdir {args.tensorboard_dir}")
         logger.info("  2. Generate predictions:")
-        logger.info(f"     uv run python scripts/predict_thermals.py --date YYYY-MM-DD")
+        logger.info("     uv run python scripts/predict_thermals.py --date YYYY-MM-DD")
         logger.info("  3. View visualizations:")
         logger.info(f"     open {args.viz_dir}/")
 

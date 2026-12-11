@@ -9,7 +9,9 @@ Demos use training seeds (0..N-1); evaluation uses 10000+, so there is no overla
 Writes <out>/model.zip (actor fit by MSE on the pilot's actions, critic fit on the
 discounted energy-reward returns) and <out>/demo_stats.json.
 """
-import argparse, json, sys
+import argparse
+import json
+import sys
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -30,7 +32,7 @@ class ThermalPilot:
         self.mode, self.t, self.weak, self.cool, self.dir = 'cruise', 0, 0, 0, 1.0
 
     def act(self, env):
-        s = env.state; nav = env.task.get_nav_info(s.x, s.y); lift = env._current_thermal_lift
+        s = env.state; nav = env.task.get_nav_info(s.x, s.y); lift = env.sensed_lift
         diff = ((nav['bearing_to_wp'] - s.heading + np.pi) % (2 * np.pi)) - np.pi
         self.cool -= 1
         if self.mode == 'cruise' and self.cool <= 0 and lift > self.lift_on and s.alt < self.ceiling - 200:

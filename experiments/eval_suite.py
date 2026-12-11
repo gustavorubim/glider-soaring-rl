@@ -7,13 +7,21 @@ Writes <out>/<bucket>/{episodes.csv,summary.json,trajectories.pkl} and <out>/sui
   python experiments/eval_suite.py --model m.zip --config config.json --out results/suite/agent
   python experiments/eval_suite.py --pilot --out results/suite/pilot
 """
-import argparse, csv, json, os, pickle, subprocess, sys
+import argparse
+import csv
+import json
+import os
+import pickle
+import subprocess
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent))
-from soaring_rl.envs.task_generator import TEST_BUCKETS  # noqa: E402
+from soaring_rl.envs.task_generator import REAL_BUCKETS, TEST_BUCKETS  # noqa: E402
+
+ALL_BUCKETS = {**TEST_BUCKETS, **REAL_BUCKETS}   # older buckets keep their index, so their seeds
 from thermal_use import thermals_used  # noqa: E402
 
 
@@ -40,7 +48,7 @@ def main():
     p.add_argument('--jobs', type=int, default=4); p.add_argument('--force', action='store_true')
     p.add_argument('--buckets', nargs='*', default=list(TEST_BUCKETS))
     a = p.parse_args()
-    names = list(TEST_BUCKETS)
+    names = list(ALL_BUCKETS)
     with ThreadPoolExecutor(a.jobs) as ex:
         list(ex.map(lambda n: run_bucket(a, names.index(n), n), a.buckets))
     rows = []
