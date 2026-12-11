@@ -64,6 +64,8 @@ class SoaringEnv(gym.Env):
         finish_time_bonus: float = 0.0,
         crash_penalty: float = 100.0,
         task_sampler=None,
+        thermal_radius: Optional[float] = None,
+        lift_sensor: str = 'exact',
     ):
         """
         Initialize soaring environment.
@@ -98,6 +100,14 @@ class SoaringEnv(gym.Env):
         self.crash_penalty = crash_penalty
         # Optional callable rng -> dict(turnpoints, thermal_density, wind_speed, max_time), see task_generator.py
         self.task_sampler = task_sampler
+        # thermal_radius: median thermal radius (m), None = WeGlide default 450.
+        # lift_sensor: what the pilot's lift reading (sensed_lift) is: 'exact' thermal lift at the
+        # glider, 'vario' (2 s lag + 0.15 m/s noise, like a netto vario) or 'off'. A task sampler
+        # may set either per task.
+        self.thermal_radius, self.lift_sensor = thermal_radius, lift_sensor
+        self._radius_kw, self._sensor_kw = thermal_radius, lift_sensor
+        self.sensed_lift, self._vario = 0.0, 0.0
+        self.cues = None
         self.task_meta: Dict[str, Any] = {}
         self._prev_potential = 0.0
         self._prev_height = 0.0
@@ -201,6 +211,8 @@ class SoaringEnv(gym.Env):
             cfg = self.task_sampler(self._np_random)
             self.task = build_task(cfg['turnpoints'])
             self.thermal_density, self.wind_speed, self.max_time = cfg['thermal_density'], cfg['wind_speed'], cfg['max_time']
+            self.thermal_radius = cfg.get('thermal_radius', self._radius_kw)
+            self.lift_sensor = cfg.get('lift_sensor', self._sensor_kw)
             self.task_meta = {k: v for k, v in cfg.items() if k != 'turnpoints'}
             self.task_meta['total_km'] = self.task.total_distance / 1000.0
         else:
@@ -213,11 +225,17 @@ class SoaringEnv(gym.Env):
 
         # Create thermal field
         bounds = self.task.get_bounds(margin=10000)
+        th_seed = int(self._np_random.integers(0, 2**31))
         self.thermals = ThermalField(
             bounds=bounds,
             density=self.thermal_density,
-            seed=int(self._np_random.integers(0, 2**31)),
+            seed=th_seed,
+            radius_mean=self.thermal_radius,
         )
+        # Cloud cues and vario noise use their own stream, so they never change the task, thermals or wind
+        from .clouds import make_cues
+        self._sensor_rng = np.random.default_rng([th_seed, 7])
+        self.cues = make_cues(self.thermals, self._sensor_rng)
 
         # Create wind model
         self.wind = WindModel(
@@ -250,6 +268,7 @@ class SoaringEnv(gym.Env):
         self._total_climb = 0.0
         self._time_in_thermal = 0.0
         self._current_thermal_lift = 0.0
+        self.sensed_lift, self._vario = 0.0, 0.0
         self._cached_nav_info = None  # Clear stale cache from previous episode
 
         # Get initial distance to waypoint
@@ -296,6 +315,15 @@ class SoaringEnv(gym.Env):
             self.state.x, self.state.y, self.state.alt
         )
         self._current_thermal_lift = thermal_lift  # Store for observation
+        if self.lift_sensor == 'exact':
+            self.sensed_lift = thermal_lift
+        elif self.lift_sensor == 'vario':
+            self._vario += (thermal_lift - self._vario) * self.dt / (2.0 + self.dt)
+            self.sensed_lift = self._vario + float(self._sensor_rng.normal(0.0, 0.15))
+        elif self.lift_sensor == 'off':
+            self.sensed_lift = 0.0
+        else:
+            raise ValueError(f'lift_sensor {self.lift_sensor!r}')
 
         # Track thermal time
         if thermal_lift > 0.5:
