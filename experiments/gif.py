@@ -27,11 +27,20 @@ def main():
     p.add_argument('--labels', nargs=2, default=['Baseline', 'Challenger'])
     p.add_argument('--seed', type=int, required=True); p.add_argument('--out', required=True)
     p.add_argument('--speed', type=int, default=20, help='simulated seconds per frame')
-    p.add_argument('--fps', type=int, default=15)
+    p.add_argument('--fps', type=int, default=15); p.add_argument('--level', default='easy')
     a = p.parse_args()
     eps = [pick(pickle.load(open(a.a, 'rb')), a.seed), pick(pickle.load(open(a.b, 'rb')), a.seed)]
     tracks = [np.array(e['track']) for e in eps]  # x, y, alt, bank, vz, lift
-    wps, ths = eps[0]['waypoints'], eps[0]['thermals']
+    # rebuild the task layout from the seed (trajectory files written before the auto-reset fix
+    # stored the next episode's layout)
+    import sys; from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parent)); sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from run import level_cfg
+    from soaring_rl.envs import SoaringEnv
+    env = SoaringEnv(**level_cfg(a.level)); env.reset(seed=a.seed)
+    wps = [(w.x, w.y, w.radius, w.name) for w in env.task.waypoints]
+    ths = [(t.x, t.y, t.radius, t.strength) for t in env.thermals.thermals]
+    assert np.hypot(env.state.x - tracks[0][0, 0], env.state.y - tracks[0][0, 1]) < 1.0, 'seed does not match trajectory'
     allx = np.concatenate([t[:, 0] for t in tracks] + [np.array([w[0] for w in wps])])
     ally = np.concatenate([t[:, 1] for t in tracks] + [np.array([w[1] for w in wps])])
     pad = 3000
@@ -50,7 +59,9 @@ def main():
                 ax.add_patch(Circle((tx, ty), tr, color='#2ca02c', alpha=min(0.08 + 0.12 * ts, 0.4), lw=0))
         for j, (wx, wy, wr, wn) in enumerate(wps):
             ax.add_patch(Circle((wx, wy), wr, fill=False, ls='--', color='k', lw=1))
-            ax.text(wx, wy, wn or f'WP{j}', ha='center', va='center', fontsize=8)
+            if wn == 'Finish' and np.hypot(wx - wps[0][0], wy - wps[0][1]) < 1:
+                continue  # same cylinder as the start, labelled once
+            ax.text(wx, wy, 'Start/Finish' if wn == 'Start' else (wn or f'WP{j}'), ha='center', va='center', fontsize=8)
         ax.plot([w[0] for w in wps], [w[1] for w in wps], color='gray', lw=0.6, ls=':')
         ax.set_xlim(*xl); ax.set_ylim(*yl); ax.set_aspect('equal'); ax.set_xticks([]); ax.set_yticks([])
         res = eps[i]['result']
@@ -76,7 +87,9 @@ def main():
             lines[i].set_data(t[:n, 0], t[:n, 1]); dots[i].set_data([t[n - 1, 0]], [t[n - 1, 1]])
             alines[i].set_data(np.arange(n), t[:n, 2])
             climb = np.clip(np.diff(t[:n, 2]), 0, None).sum() if n > 1 else 0.0
-            state = ' (landed)' if n == len(t) and k >= len(t) - 1 else ''
+            res = eps[i]['result']
+            end = 'finished' if res['success'] else ('crashed' if res['crash'] else 'timed out')
+            state = f' ({end})' if n == len(t) and k >= len(t) - 1 else ''
             texts[i].set_text(f't aloft {n:5d} s{state}\nalt     {t[n-1,2]:5.0f} m\nvario  {t[n-1,4]:+5.1f} m/s\n'
                               f'bank   {np.degrees(t[n-1,3]):+5.0f} deg\nclimbed {climb:5.0f} m')
         return lines + dots + texts + alines
