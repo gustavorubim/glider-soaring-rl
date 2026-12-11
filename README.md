@@ -93,6 +93,7 @@ docs/                   Detailed documentation
 - [Data pipeline: WeGlide download, database schema, thermal detection, viewer](docs/data-pipeline.md)
 - [Thermal prediction from weather data](docs/thermal-prediction.md)
 - [Development: setup, tests, performance, future directions](docs/development.md)
+- [Review of the repo and training pipeline (Dec 2026)](docs/review.md)
 - [Planning notes from earlier phases](docs/history/)
 
 ## License
