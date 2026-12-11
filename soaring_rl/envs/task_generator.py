@@ -123,4 +123,13 @@ CURRICULUM = TaskDistribution(total_km=(30.0, 150.0), wind_speed=(0.0, 4.0), the
 DENSITY_SWEEP = {f'dens_{d:g}': TaskDistribution(total_km=(50.0, 150.0), thermal_density=(d, d), wind_speed=(0.0, 3.0),
                                                   thermal_radius=REAL_RADIUS, lift_sensor='vario', wind_sensor='estimate', thermal_drift=True)
                  for d in (2.0, 1.0, 0.5, 0.25, 0.12)}
-REAL_BUCKETS = {'boss': BOSS, **DENSITY_SWEEP}
+# One condition at a time away from the boss sky (density 2 per km2 where it is fixed). Wind is the
+# 10 m reference speed; the log profile roughly doubles it at 1000 m (wind_4 is about 8 m/s aloft).
+import dataclasses as _dc  # noqa: E402
+_B2 = _dc.replace(BOSS, thermal_density=(2.0, 2.0))
+CONDITION_SWEEP = {
+    **{f'width_{r:g}m': _dc.replace(_B2, thermal_radius=(r, r)) for r in (100.0, 250.0, 450.0)},
+    **{f'wind_{w:g}': _dc.replace(_B2, wind_speed=(w, w)) for w in (0.0, 2.0, 4.0, 6.0)},
+    **{f'km_{k:g}': _dc.replace(_B2, total_km=(k * 0.9, k * 1.1), time_limit_s=(7200.0, 43200.0)) for k in (50, 100, 200, 300)},
+}
+REAL_BUCKETS = {'boss': BOSS, **DENSITY_SWEEP, **CONDITION_SWEEP}
