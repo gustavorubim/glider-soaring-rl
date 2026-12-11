@@ -84,11 +84,14 @@ class EgocentricObservationWrapper(gym.ObservationWrapper):
 
     N_FEATURES = 12
 
-    def __init__(self, env: gym.Env):
+    def __init__(self, env: gym.Env, wind: bool = False):
         super().__init__(env)
-        self.observation_space = gym.spaces.Box(
-            low=-10.0, high=10.0, shape=(self.N_FEATURES,), dtype=np.float32
-        )
+        # wind=True appends the wind at the glider's height in the glider's frame (along, across
+        # the heading, /10 m/s), as a pilot would estimate it from drift. Off by default so
+        # older models keep their 12 features.
+        self.wind = wind
+        n = self.N_FEATURES + (2 if wind else 0)
+        self.observation_space = gym.spaces.Box(low=-10.0, high=10.0, shape=(n,), dtype=np.float32)
 
     def observation(self, observation: np.ndarray) -> np.ndarray:
         e = self.env.unwrapped
@@ -96,7 +99,7 @@ class EgocentricObservationWrapper(gym.ObservationWrapper):
         nav = e._cached_nav_info or task.get_nav_info(s.x, s.y)
         rel = nav['bearing_to_wp'] - s.heading
         total = max(task.total_distance, 1.0)
-        return np.array([
+        feats = np.array([
             np.sin(rel),
             np.cos(rel),
             min(nav['dist_to_wp'] / 10000.0, 10.0),
@@ -110,3 +113,8 @@ class EgocentricObservationWrapper(gym.ObservationWrapper):
             1.0 - e.time / e.max_time,
             float(task.started),
         ], dtype=np.float32)
+        if self.wind:
+            wx, wy = e.wind.get_wind_at_altitude(max(s.alt, 1.0))
+            sh, ch = np.sin(s.heading), np.cos(s.heading)
+            feats = np.append(feats, np.array([(wx * sh + wy * ch) / 10.0, (wx * ch - wy * sh) / 10.0], np.float32))
+        return feats
