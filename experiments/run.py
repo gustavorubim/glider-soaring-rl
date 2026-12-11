@@ -40,7 +40,11 @@ def parse():
     p.add_argument('--crash-penalty', type=float, default=100.0)
     p.add_argument('--obs', choices=['legacy', 'ego'], default='legacy')
     p.add_argument('--frame-stack', type=int, default=1)
+    p.add_argument('--lr-schedule', choices=['const', 'linear'], default='const')
     p.add_argument('--save-evals', action='store_true', help='save a checkpoint at every eval point')
+    p.add_argument('--bc-reg', type=float, default=0.0, help='MLP only: weight of an auxiliary loss pulling the policy mean toward scripted-pilot actions')
+    p.add_argument('--bc-reg-steps', type=int, default=32, help='aux gradient steps per rollout')
+    p.add_argument('--bc-demos', default=str(REPO / 'experiments/results/demos_fs4.npz'))
     p.add_argument('--init-model', help='MLP only: start from this model.zip (e.g. from pretrain_demos.py)')
     p.add_argument('--bc', action='store_true', help='init recurrent policy from checkpoints/bc')
     p.add_argument('--level', default='easy')
@@ -136,6 +140,27 @@ def evaluate(model, a, normalizer, recurrent, trajectories=False):
     return rows, trajs
 
 
+class BCRegCB(BaseCallback):
+    """After each rollout, take a few gradient steps of MSE between the policy mean and the
+    scripted pilot's action on demonstration states (demo-augmented PPO, cf. Rajeswaran 2018)."""
+    def __init__(self, path, coef, steps):
+        super().__init__()
+        d = np.load(path); self.X, self.U = torch.tensor(d['X']), torch.tensor(d['U'])
+        self.coef, self.steps = coef, steps
+
+    def _on_step(self):
+        return True
+
+    def _on_rollout_end(self):
+        pol = self.model.policy; pol.set_training_mode(True)
+        for _ in range(self.steps):
+            idx = torch.randint(0, len(self.X), (256,))
+            mean = pol.action_net(pol.mlp_extractor.forward_actor(pol.extract_features(self.X[idx], pol.pi_features_extractor)))
+            loss = self.coef * ((mean - self.U[idx]) ** 2).mean()
+            pol.optimizer.zero_grad(); loss.backward(); pol.optimizer.step()
+        pol.set_training_mode(False)
+
+
 class EvalCB(BaseCallback):
     def __init__(self, a, normalizer, recurrent, run_dir, t0):
         super().__init__()
@@ -203,7 +228,8 @@ def main():
         model.gae_lambda = a.gae_lambda
     else:
         net = [int(x) for x in a.net.split(',')]
-        model = PPO('MlpPolicy', vec, learning_rate=a.lr, n_steps=a.n_steps, batch_size=a.batch_size,
+        lr = a.lr if a.lr_schedule == 'const' else (lambda f, lr0=a.lr: lr0 * f)
+        model = PPO('MlpPolicy', vec, learning_rate=lr, n_steps=a.n_steps, batch_size=a.batch_size,
                     n_epochs=a.n_epochs, gamma=a.gamma, gae_lambda=a.gae_lambda, clip_range=a.clip_range,
                     ent_coef=a.ent_coef, seed=a.seed, device='cpu', verbose=0,
                     policy_kwargs=dict(net_arch=dict(pi=net, vf=net)))
@@ -212,7 +238,10 @@ def main():
     vec.seed(a.seed)
     t0 = time.time()
     cb = EvalCB(a, normalizer, recurrent, run_dir, t0)
-    model.learn(total_timesteps=a.timesteps, callback=cb)
+    cbs = [cb]
+    if a.bc_reg > 0:
+        cbs.append(BCRegCB(a.bc_demos, a.bc_reg, a.bc_reg_steps))
+    model.learn(total_timesteps=a.timesteps, callback=cbs)
     final_rows = cb._do_eval()
     wall = time.time() - t0
     model.save(str(run_dir / 'model'))
