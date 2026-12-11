@@ -11,7 +11,8 @@
 | [thermal-prediction.md](thermal-prediction.md) | Optional thermal maps from ERA5 weather |
 | [development.md](development.md) | Setup, tests, performance |
 | [review.md](review.md) | December 2026 review of the repo and pipeline |
+| [../models/README.md](../models/README.md) | Trained models (final cloud-map agent, earlier general agent) and how to evaluate them |
 | [../experiments/EXPERIMENTS.md](../experiments/EXPERIMENTS.md) | Experiment log: every run, wins and losses, test protocol |
 | [history/](history/) | Planning notes from earlier phases |
 
-`media/` holds the GIFs used in the README.
+`media/` holds the GIFs used in the README; `media/phase3/` is the final agent's condition sweep, made by `experiments/sweep_gifs.py`.
