@@ -101,6 +101,9 @@ def evaluate(model, a, normalizer, recurrent, trajectories=False):
         env = base_env(vec)
         state, start = None, np.ones((1,), dtype=bool)
         ret, steps, circ_climb, max_alt, track = 0.0, 0, 0, env.state.alt, []
+        # capture the layout now: the vec env auto-resets to a new task when the episode ends
+        env_wps = [(w.x, w.y, w.radius, w.name) for w in env.task.waypoints]
+        th = [(t.x, t.y, t.radius, t.strength) for t in env.thermals.thermals]
         while True:
             if recurrent:
                 act, state = model.predict(obs, state=state, episode_start=start, deterministic=True)
@@ -128,8 +131,6 @@ def evaluate(model, a, normalizer, recurrent, trajectories=False):
             row[f'term_{k}'] = round(v, 2)
         rows.append(row)
         if trajectories:
-            env_wps = [(w.x, w.y, w.radius, w.name) for w in env.task.waypoints]
-            th = [(t.x, t.y, t.radius, t.strength) for t in env.thermals.thermals]
             trajs.append(dict(eval_seed=a.eval_seed_base + i, track=track, waypoints=env_wps, thermals=th, result=row))
     vec.close()
     return rows, trajs
