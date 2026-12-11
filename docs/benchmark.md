@@ -4,6 +4,8 @@ Measured on 2026-12-11 on Gustavo's PC: Intel i7-13700F (8 performance + 8 effic
 24 threads), NVIDIA RTX 4070 12 GB, Windows 11. Throughput is environment steps per second,
 including the PPO update. Scripts are in `experiments/bench/`.
 
+![Throughput by setup](media/benchmark.png)
+
 ## Summary
 
 | Pipeline | Fastest setup | Total steps/s |
