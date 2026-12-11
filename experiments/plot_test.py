@@ -59,11 +59,11 @@ def main():
     ax.set_ylabel('Mean return per flight'); ax.set_title('Energy-reward components on the test set (same reward for every agent)')
     ax.legend(fontsize=8); ax.grid(axis='y', alpha=0.3); fig.tight_layout(); fig.savefig(out / 'test_reward_terms.png', dpi=120); plt.close(fig)
 
-    rows = [dict(agent=l, finished=f"{int(df.success.sum())}/{len(df)}", crashed=f"{int(df.crash.sum())}/{len(df)}",
+    rows = [dict(agent=lab, finished=f"{int(df.success.sum())}/{len(df)}", crashed=f"{int(df.crash.sum())}/{len(df)}",
                  progress=round(df.progress.mean(), 3), climb_m=round(df.total_climb_m.mean()), circling_climb_s=round(df.climb_circling_s.mean()),
                  time_aloft_s=round(df.flight_time_s.mean()),
                  circling_climb_s_finished=round(df.loc[df.success == 1, 'climb_circling_s'].mean()) if df.success.any() else None)
-            for l, df in zip(a.labels, dfs)]
+            for lab, df in zip(a.labels, dfs)]
     pd.DataFrame(rows).to_csv(out / 'test_summary.csv', index=False); print(pd.DataFrame(rows).to_string(index=False))
 
 

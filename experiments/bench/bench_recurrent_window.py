@@ -1,5 +1,10 @@
 """Run PPO training until a shared wall-clock deadline; log (time, timesteps) at each rollout start."""
-import argparse, json, os, sys, time
+import argparse
+import json
+import os
+import sys
+import time
+
 
 def main():
     p = argparse.ArgumentParser()
@@ -12,6 +17,7 @@ def main():
     import torch
     if a.torch_threads: torch.set_num_threads(a.torch_threads)
     from stable_baselines3.common.callbacks import BaseCallback
+
     from soaring_rl.envs import SoaringEnv
     from soaring_rl.rl import PPOTrainer
     log = open(a.out, "w")
