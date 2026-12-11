@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""
+Reproducible training run with fixed-seed evaluation.
+
+Trains one configuration for one seed and evaluates it every --eval-every env steps on a
+fixed set of eval seeds, so different configurations are compared on identical tasks.
+Writes to <out>/<name>/seed<k>/: config.json, eval.csv, train.csv, summary.json, model.zip.
+
+    python experiments/run.py --name baseline --seed 0 --algo recurrent --reward-mode legacy \
+        --obs legacy --bc --timesteps 300000
+"""
+import argparse, csv, json, os, subprocess, sys, time
+from pathlib import Path
+
+import numpy as np
+import torch
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from stable_baselines3 import PPO  # noqa: E402
+from stable_baselines3.common.callbacks import BaseCallback  # noqa: E402
+from stable_baselines3.common.vec_env import DummyVecEnv, VecFrameStack, VecMonitor  # noqa: E402
+
+from soaring_rl.envs import (EgocentricObservationWrapper, NormalizedObservationWrapper,  # noqa: E402
+                             SoaringEnv, load_normalizer)
+from soaring_rl.rl.curriculum import CurriculumManager  # noqa: E402
+
+REPO = Path(__file__).resolve().parent.parent
+
+
+def parse():
+    p = argparse.ArgumentParser()
+    p.add_argument('--name', required=True)
+    p.add_argument('--out', default=str(REPO / 'experiments' / 'results'))
+    p.add_argument('--seed', type=int, default=0)
+    p.add_argument('--algo', choices=['recurrent', 'mlp'], default='recurrent')
+    p.add_argument('--reward-mode', choices=['legacy', 'energy'], default='energy')
+    p.add_argument('--energy-ld', type=float, default=20.0)
+    p.add_argument('--obs', choices=['legacy', 'ego'], default='legacy')
+    p.add_argument('--frame-stack', type=int, default=1)
+    p.add_argument('--bc', action='store_true', help='init recurrent policy from checkpoints/bc')
+    p.add_argument('--level', default='easy')
+    p.add_argument('--n-envs', type=int, default=4)
+    p.add_argument('--n-steps', type=int, default=8192)
+    p.add_argument('--batch-size', type=int, default=256)
+    p.add_argument('--n-epochs', type=int, default=5)
+    p.add_argument('--lr', type=float, default=3e-5)
+    p.add_argument('--gamma', type=float, default=0.995)
+    p.add_argument('--gae-lambda', type=float, default=0.95)
+    p.add_argument('--clip-range', type=float, default=0.1)
+    p.add_argument('--ent-coef', type=float, default=0.005)
+    p.add_argument('--encoder-dropout', type=float, default=0.1)
+    p.add_argument('--net', type=str, default='256,256', help='mlp hidden sizes')
+    p.add_argument('--timesteps', type=int, default=300_000)
+    p.add_argument('--eval-every', type=int, default=50_000)
+    p.add_argument('--eval-episodes', type=int, default=10)
+    p.add_argument('--eval-seed-base', type=int, default=10_000)
+    p.add_argument('--threads', type=int, default=1)
+    p.add_argument('--save-trajectories', action='store_true')
+    return p.parse_args()
+
+
+def level_cfg(name):
+    lv = {lvl.name: lvl for lvl in CurriculumManager().levels}[name]
+    return dict(task_distance_km=lv.task_distance_km, thermal_density=lv.thermal_density,
+                wind_speed=lv.wind_speed, max_time=lv.max_time)
+
+
+def make_vec(a, n, normalizer):
+    def f():
+        e = SoaringEnv(**level_cfg(a.level), reward_mode=a.reward_mode, energy_ld=a.energy_ld)
+        if a.obs == 'ego':
+            e = EgocentricObservationWrapper(e)
+        elif normalizer is not None:
+            e = NormalizedObservationWrapper(e, normalizer)
+        return e
+    v = VecMonitor(DummyVecEnv([f for _ in range(n)]))
+    if a.frame_stack > 1:
+        v = VecFrameStack(v, a.frame_stack)
+    return v
+
+
+def base_env(vec):
+    v = vec
+    while hasattr(v, 'venv'):
+        v = v.venv
+    return v.envs[0].unwrapped
+
+
+def evaluate(model, a, normalizer, recurrent, trajectories=False):
+    vec = make_vec(a, 1, normalizer)
+    rows, trajs = [], []
+    for i in range(a.eval_episodes):
+        vec.seed(a.eval_seed_base + i)
+        obs = vec.reset()
+        env = base_env(vec)
+        state, start = None, np.ones((1,), dtype=bool)
+        ret, steps, circ_climb, max_alt, track = 0.0, 0, 0, env.state.alt, []
+        while True:
+            if recurrent:
+                act, state = model.predict(obs, state=state, episode_start=start, deterministic=True)
+            else:
+                act, _ = model.predict(obs, deterministic=True)
+            if trajectories:
+                s = env.state
+                track.append((s.x, s.y, s.alt, s.bank, s.vz, env._current_thermal_lift))
+            obs, r, done, info = vec.step(act)
+            info = info[0]
+            ret += float(r[0]); steps += 1; start[:] = done
+            max_alt = max(max_alt, info['altitude'])
+            if info['climb_rate'] > 0.3 and abs(info['bank_angle']) > 15:
+                circ_climb += 1
+            if done[0]:
+                break
+        fin = bool(info['task_finished'])
+        crash = (not fin) and info['altitude'] < env.min_altitude + 1.0 and info['time'] < env.max_time
+        prog = 1.0 - info['distance_to_go'] / info['task_distance'] if not fin else 1.0
+        row = dict(episode=i, eval_seed=a.eval_seed_base + i, success=int(fin), crash=int(crash),
+                   progress=round(prog, 4), flight_time_s=info['time'], total_climb_m=round(info['total_climb'], 1),
+                   max_alt_m=round(max_alt, 1), climb_circling_s=circ_climb, time_in_lift_s=info['time_in_thermal'],
+                   ret=round(ret, 2))
+        for k, v in info.get('reward_terms', {}).items():
+            row[f'term_{k}'] = round(v, 2)
+        rows.append(row)
+        if trajectories:
+            env_wps = [(w.x, w.y, w.radius, w.name) for w in env.task.waypoints]
+            th = [(t.x, t.y, t.radius, t.strength) for t in env.thermals.thermals]
+            trajs.append(dict(eval_seed=a.eval_seed_base + i, track=track, waypoints=env_wps, thermals=th, result=row))
+    vec.close()
+    return rows, trajs
+
+
+class EvalCB(BaseCallback):
+    def __init__(self, a, normalizer, recurrent, run_dir, t0):
+        super().__init__()
+        self.a, self.norm, self.rec, self.dir, self.t0 = a, normalizer, recurrent, run_dir, t0
+        self.next_eval, self.train_rows, self.ep_buf = 0, [], []
+        self.eval_time = 0.0
+
+    def _do_eval(self):
+        te = time.time()
+        rows, _ = evaluate(self.model, self.a, self.norm, self.rec)
+        self.eval_time += time.time() - te
+        agg = {k: float(np.mean([r[k] for r in rows])) for k in rows[0] if k not in ('episode', 'eval_seed')}
+        agg.update(timesteps=self.num_timesteps, train_wallclock_s=round(time.time() - self.t0 - self.eval_time, 1))
+        path = self.dir / 'eval.csv'
+        new = not path.exists()
+        with open(path, 'a', newline='') as f:
+            w = csv.DictWriter(f, fieldnames=list(agg.keys()))
+            if new:
+                w.writeheader()
+            w.writerow(agg)
+        print(f"[eval] t={self.num_timesteps} success={agg['success']:.2f} progress={agg['progress']:.3f} "
+              f"climb={agg['total_climb_m']:.0f}m flight={agg['flight_time_s']:.0f}s ret={agg['ret']:.1f}", flush=True)
+        return rows
+
+    def _on_step(self):
+        for info in self.locals['infos']:
+            if 'episode' in info:
+                self.ep_buf.append(info['episode']['r'])
+        if self.num_timesteps >= self.next_eval:
+            self._do_eval()
+            if self.ep_buf:
+                self.train_rows.append(dict(timesteps=self.num_timesteps, ep_rew_mean=float(np.mean(self.ep_buf[-50:])),
+                                            wallclock_s=round(time.time() - self.t0 - self.eval_time, 1)))
+            self.next_eval += self.a.eval_every
+        return True
+
+
+def main():
+    a = parse()
+    torch.set_num_threads(a.threads)
+    run_dir = Path(a.out) / a.name / f'seed{a.seed}'
+    run_dir.mkdir(parents=True, exist_ok=True)
+    for f in ('eval.csv',):
+        (run_dir / f).unlink(missing_ok=True)
+    commit = subprocess.run(['git', '-C', str(REPO), 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True).stdout.strip()
+    dirty = bool(subprocess.run(['git', '-C', str(REPO), 'status', '--porcelain', '--', 'soaring_rl', 'experiments/run.py'],
+                                capture_output=True, text=True).stdout.strip())
+    cfg = dict(vars(a), commit=commit, dirty_tree=dirty, level_config=level_cfg(a.level),
+               torch=torch.__version__, cpu_count=os.cpu_count())
+    (run_dir / 'config.json').write_text(json.dumps(cfg, indent=2))
+
+    normalizer = load_normalizer(str(REPO / 'checkpoints/bc/normalizer.npz')) if a.obs == 'legacy' else None
+    vec = make_vec(a, a.n_envs, normalizer)
+    recurrent = a.algo == 'recurrent'
+    if recurrent:
+        from soaring_rl.rl import PPOTrainer
+        trainer = PPOTrainer(env=vec, bc_checkpoint=str(REPO / 'checkpoints/bc/best_model.pt') if a.bc else None,
+                             encoder_dropout=a.encoder_dropout, learning_rate=a.lr, n_steps=a.n_steps,
+                             batch_size=a.batch_size, n_epochs=a.n_epochs, gamma=a.gamma, clip_range=a.clip_range,
+                             ent_coef=a.ent_coef, n_envs=a.n_envs, device='cpu', tensorboard_log=None,
+                             checkpoint_dir=str(run_dir / 'ckpt'), seed=a.seed, verbose=0)
+        model = trainer.model
+        model.gae_lambda = a.gae_lambda
+    else:
+        net = [int(x) for x in a.net.split(',')]
+        model = PPO('MlpPolicy', vec, learning_rate=a.lr, n_steps=a.n_steps, batch_size=a.batch_size,
+                    n_epochs=a.n_epochs, gamma=a.gamma, gae_lambda=a.gae_lambda, clip_range=a.clip_range,
+                    ent_coef=a.ent_coef, seed=a.seed, device='cpu', verbose=0,
+                    policy_kwargs=dict(net_arch=dict(pi=net, vf=net)))
+    vec.seed(a.seed)
+    t0 = time.time()
+    cb = EvalCB(a, normalizer, recurrent, run_dir, t0)
+    model.learn(total_timesteps=a.timesteps, callback=cb)
+    final_rows = cb._do_eval()
+    wall = time.time() - t0
+    model.save(str(run_dir / 'model'))
+    with open(run_dir / 'train.csv', 'w', newline='') as f:
+        if cb.train_rows:
+            w = csv.DictWriter(f, fieldnames=list(cb.train_rows[0].keys()))
+            w.writeheader(); w.writerows(cb.train_rows)
+    with open(run_dir / 'final_eval_episodes.csv', 'w', newline='') as f:
+        keys = sorted({k for r in final_rows for k in r})
+        w = csv.DictWriter(f, fieldnames=keys); w.writeheader(); w.writerows(final_rows)
+    summ = dict(name=a.name, seed=a.seed, timesteps=model.num_timesteps, wallclock_s=round(wall, 1),
+                train_wallclock_s=round(wall - cb.eval_time, 1),
+                train_sps=round(model.num_timesteps / max(wall - cb.eval_time, 1e-9), 1),
+                final={k: float(np.mean([r[k] for r in final_rows])) for k in final_rows[0]
+                       if k not in ('episode', 'eval_seed')})
+    (run_dir / 'summary.json').write_text(json.dumps(summ, indent=2))
+    print(json.dumps(summ), flush=True)
+
+
+if __name__ == '__main__':
+    main()
