@@ -115,3 +115,10 @@ A hand-coded circle inside a thermal climbs 185 to 300 m in 180 s, so the task i
 4. Hyperparameters: lr about 3e-4, `n_steps` 1024 to 2048, dropout 0.
 5. Then harder levels: add sink between thermals and wind drift so the easy level stops being
    glide-completable.
+
+## Outcome of the improvement loop
+
+See [experiments/EXPERIMENTS.md](../experiments/EXPERIMENTS.md). On 30 fixed easy tasks the original
+settings finish 0/30; energy reward + egocentric observation + MLP PPO + a scripted-pilot warm start, with
+the checkpoint picked on validation tasks, finishes 27/30 and climbs about 700 m per flight. The recipe is
+seed-sensitive (works for 2 of 4 training seeds), which is the next thing to fix.
