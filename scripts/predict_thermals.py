@@ -20,8 +20,8 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from thermal_prediction.inference.predictor import ThermalPredictor
 from thermal_prediction.viz.heatmap_export import (
-    export_prediction_heatmap,
     export_hourly_predictions,
+    export_prediction_heatmap,
 )
 
 logging.basicConfig(
@@ -155,7 +155,7 @@ def main():
         heatmap = predictor.predict_date(args.date, args.weather_dir, args.hour)
 
         # Log statistics
-        logger.info(f"Prediction statistics:")
+        logger.info("Prediction statistics:")
         logger.info(f"  Min probability: {heatmap.min():.4f}")
         logger.info(f"  Max probability: {heatmap.max():.4f}")
         logger.info(f"  Mean probability: {heatmap.mean():.4f}")

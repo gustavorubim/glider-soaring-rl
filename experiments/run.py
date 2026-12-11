@@ -9,7 +9,13 @@ Writes to <out>/<name>/seed<k>/: config.json, eval.csv, train.csv, summary.json,
     python experiments/run.py --name baseline --seed 0 --algo recurrent --reward-mode legacy \
         --obs legacy --bc --timesteps 300000
 """
-import argparse, csv, json, os, subprocess, sys, time
+import argparse
+import csv
+import json
+import os
+import subprocess
+import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -20,8 +26,12 @@ from stable_baselines3 import PPO  # noqa: E402
 from stable_baselines3.common.callbacks import BaseCallback  # noqa: E402
 from stable_baselines3.common.vec_env import DummyVecEnv, VecFrameStack, VecMonitor  # noqa: E402
 
-from soaring_rl.envs import (EgocentricObservationWrapper, NormalizedObservationWrapper,  # noqa: E402
-                             SoaringEnv, load_normalizer)
+from soaring_rl.envs import (  # noqa: E402
+    EgocentricObservationWrapper,
+    NormalizedObservationWrapper,
+    SoaringEnv,
+    load_normalizer,
+)
 from soaring_rl.rl.curriculum import CurriculumManager  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
@@ -88,7 +98,13 @@ EXTRA_LEVELS = {
 def level_cfg(name):
     """Env kwargs for a level: curriculum names, EXTRA_LEVELS, 'gen' (random tasks) or 'test:<bucket>'."""
     if name in ('gen', 'curr', 'currwind') or name.startswith('test:'):
-        from soaring_rl.envs.task_generator import CURRICULUM, CURRICULUM_WIND, REAL_BUCKETS, TEST_BUCKETS, TRAIN
+        from soaring_rl.envs.task_generator import (
+            CURRICULUM,
+            CURRICULUM_WIND,
+            REAL_BUCKETS,
+            TEST_BUCKETS,
+            TRAIN,
+        )
         if name.startswith('test:'):
             b = name.split(':', 1)[1]
             return dict(task_sampler={**TEST_BUCKETS, **REAL_BUCKETS}[b])

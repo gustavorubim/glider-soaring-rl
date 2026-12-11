@@ -6,12 +6,13 @@ Creates plots for IL and PPO training analysis.
 
 import json
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Tuple
+
 import numpy as np
 
 try:
-    import matplotlib.pyplot as plt
     import matplotlib.gridspec as gridspec
+    import matplotlib.pyplot as plt
     from matplotlib.patches import Circle, FancyArrowPatch
     HAS_MATPLOTLIB = True
 except ImportError:

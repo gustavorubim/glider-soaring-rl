@@ -1,165 +1,115 @@
 # AGENTS.md
 
-This file provides guidance to AI coding assistants when working with this repository.
+Guide for coding agents (and people) picking up this repository. Read this first; `CLAUDE.md`
+points here.
 
-## Project Overview
+## What this is
 
-Soaring-DL is a reinforcement learning pipeline for training autonomous glider (sailplane) policies. It downloads real flight data from WeGlide, trains behavioral cloning (BC) policies to imitate expert pilots, then fine-tunes with PPO for cross-country soaring tasks.
+A reinforcement learning agent that flies a simulated ASK-21 glider round cross-country tasks
+(triangles, out-and-returns, multi-turnpoint courses) and uses thermals to stay up. The
+objective is to complete the circuit, using thermals as much as that needs.
 
-**Key Goal**: Train a glider agent to complete triangle cross-country tasks by exploiting thermals for altitude gain.
+The current agent flies a realistic sky: narrow thermals (Allen model, about 2 per km²) that
+drift with the wind, seen only through a lagged, noisy variometer, a rough wind estimate and a
+coarse 7 x 7 map of cloud cues (some clouds have no thermal, some thermals have no cloud). It
+finishes 11 of 30 unseen realistic tasks; a scripted thermalling pilot finishes 4.
 
-## Current pipeline (December 2026)
+## Start here
 
-The best agents are trained with `experiments/run.py` (MLP PPO, egocentric 4-frame observations,
-energy reward), not with `scripts/train_rl.py`:
+| Need | Where |
+|------|-------|
+| The trained agent | `models/cloud_map_agent/` (`model.zip` + `config.json`, results in `sweep.csv`) |
+| How to run, evaluate and retrain it | `models/README.md`, `README.md` (Quick start), `experiments/README.md` |
+| Equations and principles | `docs/theory.md` |
+| Every run, what worked and what did not | `experiments/EXPERIMENTS.md` |
+| Environment API | `docs/environment.md` |
+| Index of all docs | `docs/README.md` |
 
-- `models/cloud_map_agent/`: final agent for the realistic sky (vario, wind estimate, 7 x 7 cloud map,
-  thermals drifting with the wind). `models/general_agent/`: earlier agent with exact sensors.
-  Always pass the model's `config.json` to `experiments/eval_model.py` or `experiments/eval_suite.py`.
-- Task distributions and test buckets: `soaring_rl/envs/task_generator.py` (`BOSS`, `CURRICULUM`,
-  `DENSITY_SWEEP`, `CONDITION_SWEEP`, `TEST_BUCKETS`). Levels in `run.py`: `curr`, `currwind`, `gen`, `test:<bucket>`.
-- Sensors and cues: `SoaringEnv(lift_sensor, wind_sensor, thermal_drift, thermal_radius)`, `soaring_rl/envs/clouds.py`,
-  `EgocentricObservationWrapper(wind=True, cloud_map=True)`.
-- Equations and principles: `docs/theory.md`. Every run and result: `experiments/EXPERIMENTS.md`.
-- `experiments/results/`, `tensorboard_logs/`, `videos/`, `plots/` and periodic checkpoints are git-ignored.
-
-## Quick Start
-
-```bash
-# Install dependencies
-uv sync --dev
-
-# Run tests
-uv run pytest
-
-# End-to-end training (recommended)
-uv run python scripts/train_e2e.py
-
-# Generate evaluation video
-uv run python scripts/diagnostics.py --video-only --video-steps 1000
-```
-
-## Architecture Overview
-
-```
-soaring_rl/
-├── data/           # Data loading from SQLite, feature engineering
-├── models/         # LSTM policy networks
-├── imitation/      # Behavioral cloning trainer
-├── envs/           # Gymnasium environment with physics simulation
-└── rl/             # PPO trainer with curriculum learning
-
-scripts/
-├── train_e2e.py    # End-to-end IL → RL pipeline
-├── train_il.py     # Standalone BC training
-├── train_rl.py     # Standalone PPO training
-└── diagnostics.py  # Evaluation and visualization
-```
-
-## Key Technical Details
-
-### Observation Space
-
-- **IL (Behavioral Cloning)**: 12D state vector from GPS data
-- **RL (PPO)**: 13D state vector (12D + thermal_lift sensor)
-
-The PPOTrainer handles this mismatch by zero-padding the encoder weights.
-
-### Action Space
-
-2D continuous actions: `[bank_cmd, pitch_cmd]` in range [-1, 1]
-- `bank_cmd`: Bank angle, scaled to ±60°
-- `pitch_cmd`: Speed control (negative = faster)
-
-### State Features
-
-```
-[x, y, alt, vx, vy, vz, bank, pitch, roll_rate, pitch_rate, dist_to_wp, bearing_to_wp, thermal_lift]
-```
-
-### Environment
-
-- **Physics**: ASK-21 glider, 3-DoF point-mass model, coordinated turns
-- **Thermals**: Calibrated to WeGlide data (radius 270-1250m, strength 0.2-2.4 m/s)
-- **Wind**: Logarithmic profile with Dryden turbulence
-- **Performance**: Numba JIT-compiled (~4,700 FPS with 16 envs)
-
-### Training Pipeline
-
-1. **Data Collection**: 348 flights from WeGlide Florida airports
-2. **Behavioral Cloning**: LSTM learns expert bank/pitch from trajectories
-3. **PPO Fine-tuning**: Curriculum learning (easy → expert difficulty)
-
-### Curriculum Levels
-
-| Level  | Distance | Thermals/km² | Wind    |
-|--------|----------|--------------|---------|
-| Easy   | 15 km    | 0.5          | 0.5 m/s |
-| Medium | 30 km    | 0.5          | 2.0 m/s |
-| Hard   | 60 km    | 0.35         | 5.0 m/s |
-| Expert | 100 km   | 0.25         | 9.0 m/s |
-
-## Important Files
-
-| File | Purpose |
-|------|---------|
-| `soaring_rl/envs/soaring_env.py` | Main Gymnasium environment |
-| `soaring_rl/envs/glider_dynamics.py` | Physics simulation (JIT) |
-| `soaring_rl/envs/thermal_model.py` | Thermal field model (JIT) |
-| `soaring_rl/rl/ppo_trainer.py` | PPO with BC initialization |
-| `soaring_rl/rl/curriculum.py` | Difficulty progression |
-| `scripts/train_e2e.py` | Full training pipeline |
-
-## Common Tasks
-
-### Add a new reward component
-Edit `soaring_rl/envs/soaring_env.py` in `_compute_reward()` method.
-
-### Modify curriculum progression
-Edit `soaring_rl/rl/curriculum.py` in `CURRICULUM_LEVELS` dict.
-
-### Change glider parameters
-Edit `soaring_rl/envs/glider_dynamics.py` constants (mass, wing area, etc).
-
-### Modify thermal generation
-Edit `soaring_rl/envs/thermal_model.py` class constants.
-
-## Testing
+## Setup
 
 ```bash
-uv run pytest                           # All tests
-uv run pytest tests/test_env.py -v      # Environment tests
-uv run pytest tests/test_normalization.py -v  # Weight transfer tests
+uv sync --dev          # Python 3.10+, PyTorch, SB3, sb3-contrib, Gymnasium, Numba
+uv run pytest          # 41 tests; the first run also compiles the Numba kernels
+uv run ruff check .    # 23 old warnings remain in the original pipeline (unused variables)
 ```
 
-## Output Artifacts
+`uv.lock` is git-ignored, so `uv sync` resolves fresh. `experiments/sweep_gifs.py` also needs
+`ffmpeg` on the system. Training is CPU-bound (about 700 env steps per second per run on 4
+cores); a GPU does not help these small MLPs.
 
-```
-checkpoints/
-├── bc/
-│   ├── best_model.pt      # BC policy weights
-│   └── normalizer.npz     # Observation statistics
-└── ppo/
-    ├── best_model.zip     # PPO policy
-    └── e2e_results.json   # Training metrics
+## Evaluate and reproduce
 
-models/                    # Committed final agents (model.zip + config.json)
-tensorboard_logs/          # Training curves (git-ignored)
+```bash
+# final agent on 30 held-out realistic tasks (expect about 11 finished)
+uv run python experiments/eval_model.py --model models/cloud_map_agent/model.zip \
+    --config models/cloud_map_agent/config.json --level test:boss \
+    --eval-episodes 30 --eval-seed-base 39000 --out results/boss
 ```
 
-## Known Issues
+Always pass the model's `config.json`: it sets the observation layout (egocentric features,
+4-frame stack, wind inputs, 49-cell cloud map). Without it the shapes will not match.
 
-1. **BC→RL pitch semantics differ**: BC learns climb-angle proxy, RL uses speed control. PPO relearns this.
-2. **Thermal lifecycle**: thermals drift with the wind when `thermal_drift=True` (on in the realistic buckets) but do not grow and decay. Time-varying mode exists but is not fully tested.
-3. **Wind**: the final agent finishes few tasks above about 2 m/s of wind at 10 m; see `experiments/EXPERIMENTS.md`.
+Retraining the last two stages (r3 then f1) is in `README.md` under Quick start. The final
+checkpoint is `f1` seed 1 at 250k steps, picked on validation seeds 25000 to 25049.
 
-## Dependencies
+## How the code fits together
 
-- Python 3.10+
-- PyTorch (CPU or CUDA)
-- sb3-contrib (RecurrentPPO)
-- Gymnasium
-- Numba (JIT compilation)
-- NumPy
+```
+soaring_rl/envs/
+  soaring_env.py      SoaringEnv: dynamics, task, reward, sensors (lift_sensor, wind_sensor), thermal_drift
+  task_generator.py   TaskDistribution and the named sets: TRAIN, CURRICULUM, CURRICULUM_WIND, BOSS,
+                      DENSITY_SWEEP, CONDITION_SWEEP, TEST_BUCKETS, REAL_BUCKETS
+  clouds.py           noisy cloud cues and the egocentric 7 x 7 cloud map
+  wrappers.py         EgocentricObservationWrapper(wind=, cloud_map=)
+  glider_dynamics.py, thermal_model.py, wind_model.py   Numba-compiled physics
+experiments/          run.py (training), eval_model.py, eval_suite.py, plots, GIFs (see experiments/README.md)
+models/               committed agents
+scripts/              the original BC then recurrent-PPO pipeline (still works, not the best agent)
+data.py, viz/         WeGlide download, thermal detection, flight viewer
+thermal_prediction/   optional thermal maps from ERA5 weather
+```
 
-See `pyproject.toml` for full list.
+Key facts:
+
+- Reward (`reward_mode='energy'`, default): potential-based shaping on the glide-range surplus,
+  Φ = (34 × height above the floor − distance to go) / 1000, reward 10 ΔΦ − 0.01 per second,
+  plus 10 per turnpoint, 300 on finish and −100 on landing out. The glide ratio in Φ must match
+  the glider (34); with 20 the agent undervalued height and generalised badly (phase 2).
+- Action: `[bank_cmd, pitch_cmd]` in [−1, 1]; bank to ±60°, speed = best-L/D speed + 10 m/s × pitch_cmd.
+- Episodes: dt 1 s, start at 1000 m, land out below 150 m.
+- `experiments/run.py --init-model` with a wider observation copies the old input weights and
+  zero-initialises the new ones (`widen_obs`), so the widened policy starts as the old one.
+
+## Seeds (keep these apart)
+
+Demos 0 to 199; phase 1 test 10000+; validation 20000+ (phase 1) and 25000 to 25049 (phase 3);
+held-out phase 2 buckets 30000 + 1000 k; held-out realistic buckets 39000 + 1000 k. Never select
+a checkpoint on a held-out bucket.
+
+## Open problems
+
+1. **Wind.** Completion falls from 19/30 in calm air to 6/30 at 2 m/s and 0 at 4 m/s. A
+   fine-tune on windier tasks (`--level currwind`) did not fix it.
+2. **Sparse skies.** Below 1 thermal per km² the agent finishes nothing; it has no search
+   strategy when the cloud map is empty.
+3. **Narrow thermals.** 100 m thermals: 0/30. It cannot centre them with the lagged vario.
+4. **PPO fine-tunes are unstable.** Validation peaks within 250k to 500k steps and then falls;
+   results also vary a lot between seeds. Keep every checkpoint and select on validation.
+5. Thermals drift but do not grow and decay; time-varying mode exists but is untested.
+
+## Conventions
+
+- Log every run, including failures, in `experiments/EXPERIMENTS.md` with the command, seeds
+  and numbers; compare on the fixed seeds above.
+- One torch thread per process (`--threads 1`, the default).
+- `experiments/results/`, `tensorboard_logs/`, `videos/`, `plots/` and periodic checkpoints
+  are git-ignored; commit only final agents under `models/` (model.zip + config.json).
+- README media lives in `docs/media/phase{1,2,3}/`.
+
+## Original pipeline (kept for reference)
+
+Behavioural cloning on 348 WeGlide flights (LSTM, 12D state), then recurrent PPO with a
+13D observation via `scripts/train_e2e.py`, `train_il.py`, `train_rl.py`. Its checkpoints are
+in `checkpoints/bc/` and `checkpoints/ppo/best_model.zip`. Known issue: the BC pitch label is a
+climb-angle proxy while the env's pitch is a speed command, so pitch does not transfer. Docs:
+`docs/architecture.md`, `docs/training.md`, `docs/training-guide.md`, `docs/data-pipeline.md`.

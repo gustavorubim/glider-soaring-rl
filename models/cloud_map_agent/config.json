@@ -1,6 +1,6 @@
 {
   "name": "f1_from_r3",
-  "out": "/home/user/glider-soaring-rl/experiments/results",
+  "out": "experiments/results",
   "seed": 1,
   "algo": "mlp",
   "reward_mode": "energy",
@@ -20,8 +20,8 @@
   "save_evals": true,
   "bc_reg": 0.0,
   "bc_reg_steps": 32,
-  "bc_demos": "/home/user/glider-soaring-rl/experiments/results/demos_fs4.npz",
-  "init_model": "experiments/results/r3_map_curr_lr1e4/seed0/ckpt/model_1000000.zip",
+  "bc_demos": null,
+  "init_model": "experiments/results/r3/seed0/ckpt/model_1000000.zip",
   "bc": false,
   "level": "curr",
   "eval_level": "test:boss",

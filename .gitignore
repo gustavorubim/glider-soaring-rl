@@ -48,3 +48,4 @@ videos/
 plots/
 checkpoints/ppo/ppo_soaring_*_steps.zip
 checkpoints/bc/checkpoint_epoch_*.pt
+checkpoints/ppo/eval_logs/

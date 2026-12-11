@@ -9,15 +9,18 @@ Any flights, each with its own seed and level (for example one agent in two skie
          --panel dens_0.5/trajectories.pkl 42000 test:dens_0.5 "0.5 per km2" --cues --out sweep.gif
 Trajectories come from experiments/eval_model.py --trajectories (dt = 1 s per step).
 """
-import argparse, pickle, textwrap
+import argparse
+import pickle
+import textwrap
 
 import matplotlib
+
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+import numpy as np
 from matplotlib.animation import FuncAnimation, PillowWriter
 from matplotlib.collections import EllipseCollection
 from matplotlib.patches import Circle
-import numpy as np
 
 C = ['#4C72B0', '#DD8452']
 
@@ -43,11 +46,13 @@ def main():
     a = p.parse_args()
     panels = [(t, int(sd), lv, lb) for t, sd, lv, lb in a.panel] if a.panel else \
         [(a.a, a.seed, a.level, a.labels[0]), (a.b, a.seed, a.level, a.labels[1])]
-    import sys; from pathlib import Path
+    import sys
+    from pathlib import Path
     sys.path.insert(0, str(Path(__file__).resolve().parent)); sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
     from run import level_cfg
-    from soaring_rl.envs import SoaringEnv
     from thermal_use import thermals_used
+
+    from soaring_rl.envs import SoaringEnv
     eps, tracks, P = [], [], []
     for traj, seed, level, label in panels:
         e = pick(pickle.load(open(traj, 'rb')), seed); t = np.array(e['track'])  # x, y, alt, bank, vz, lift[, field x, y]

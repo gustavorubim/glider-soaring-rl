@@ -1,6 +1,6 @@
 {
   "name": "g4_ld34_wind",
-  "out": "/home/user/glider-soaring-rl/experiments/results",
+  "out": "experiments/results",
   "seed": 0,
   "algo": "mlp",
   "reward_mode": "energy",
@@ -16,7 +16,7 @@
   "save_evals": true,
   "bc_reg": 0.0,
   "bc_reg_steps": 32,
-  "bc_demos": "/home/user/glider-soaring-rl/experiments/results/demos_fs4.npz",
+  "bc_demos": null,
   "init_model": "experiments/results/x1_champ_ft/seed0/ckpt/model_2250000.zip",
   "bc": false,
   "level": "gen",

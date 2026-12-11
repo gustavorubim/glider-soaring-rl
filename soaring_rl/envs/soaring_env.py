@@ -11,14 +11,13 @@ Main training environment that combines:
 from typing import Any, Dict, Optional, Tuple
 
 import gymnasium as gym
-from gymnasium import spaces
 import numpy as np
+from gymnasium import spaces
 
 from .glider_dynamics import GliderDynamics, GliderState
+from .task import TriangleTask
 from .thermal_model import ThermalField
 from .wind_model import WindModel
-from .task import TriangleTask
-
 
 WIND_ERR_STD, WIND_ERR_TAU = 1.0, 300.0
 

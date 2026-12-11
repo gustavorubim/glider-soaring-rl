@@ -50,6 +50,8 @@ Losses (validation, 20 episodes on seeds 20000+, best point during training):
 Champion checkpoint selection (50 validation tasks, seeds 20000 to 20049): 1.5M 42/50, 3.75M 36/50,
 4.0M 37/50, 4.5M 36/50, 5.0M 34/50.
 
+GIFs of the baseline and the champion on the same tasks: `docs/media/phase1/`.
+
 ## Notes per iteration
 
 - **baseline.** Never finishes, never circles in lift. The BC-initialised policy starts by flying away from the

@@ -9,12 +9,12 @@ Uses Lenschow-Stephens vertical profile and Gaussian radial decay.
 Performance optimized with Numba JIT compilation.
 """
 
+import math
 from dataclasses import dataclass
 from typing import List, Optional, Tuple
-import math
 
-import numpy as np
 import numba
+import numpy as np
 
 
 @numba.jit(nopython=True, cache=True, fastmath=True)

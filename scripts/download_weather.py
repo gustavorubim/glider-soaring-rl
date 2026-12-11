@@ -161,7 +161,7 @@ def main():
 
     # Summary
     logger.info("-" * 50)
-    logger.info(f"Download complete!")
+    logger.info("Download complete!")
     logger.info(f"  Success: {success_count}")
     logger.info(f"  Errors: {error_count}")
     logger.info(f"  Output: {args.output_dir}")

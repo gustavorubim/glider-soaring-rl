@@ -5,7 +5,10 @@ Each GIF puts an easier condition (left, a finished flight of typical length) be
 (right, the flight whose progress is the bucket median, so it shows what usually happens there).
   python experiments/sweep_gifs.py --suite experiments/results/suite_real/final --out docs/media/phase3
 """
-import argparse, csv, subprocess, sys
+import argparse
+import csv
+import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np

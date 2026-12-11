@@ -7,19 +7,17 @@ from recorded flight trajectories.
 
 import re
 import time
-from datetime import datetime
 from pathlib import Path
 from typing import Optional
 
 import numpy as np
 import torch
-import torch.nn as nn
 from torch.utils.data import DataLoader
 from torch.utils.tensorboard import SummaryWriter
 
 from ..models.base import BasePolicy
 from .losses import BCLoss
-from .metrics import compute_il_metrics, MetricTracker, ILMetrics
+from .metrics import ILMetrics, MetricTracker, compute_il_metrics
 
 
 def _get_next_run_dir(base_dir: str, prefix: str = "BC") -> Path:

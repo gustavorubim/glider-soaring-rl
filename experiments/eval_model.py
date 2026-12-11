@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Evaluate a saved model on the fixed eval seeds used by experiments/run.py."""
-import argparse, csv, json, sys
+import argparse
+import csv
+import json
+import sys
 from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
 import torch
+
 torch.set_num_threads(1)
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))

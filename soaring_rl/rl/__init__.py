@@ -1,8 +1,8 @@
 """Reinforcement learning training for soaring policies."""
 
+from .curriculum import CurriculumCallback, CurriculumManager
 from .ppo_trainer import PPOTrainer
 from .rewards import SoaringReward
-from .curriculum import CurriculumManager, CurriculumCallback
 
 __all__ = [
     "PPOTrainer",

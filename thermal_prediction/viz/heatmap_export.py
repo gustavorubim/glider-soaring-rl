@@ -10,7 +10,7 @@ from typing import Dict, List, Optional
 
 import numpy as np
 
-from ..data.era5_config import ERA5_BOUNDS, GRID_RESOLUTION
+from ..data.era5_config import ERA5_BOUNDS
 
 
 def export_prediction_heatmap(

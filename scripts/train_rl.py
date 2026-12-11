@@ -17,9 +17,9 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 import torch
 
-from soaring_rl.envs import SoaringEnv, CurriculumSoaringEnv
+from soaring_rl.envs import SoaringEnv
 from soaring_rl.rl import PPOTrainer
-from soaring_rl.rl.curriculum import CurriculumManager, CurriculumLevel
+from soaring_rl.rl.curriculum import CurriculumManager
 
 
 def main():
@@ -269,7 +269,7 @@ def main():
             reward_mode=args.reward_mode,
         )
 
-    print(f"\nEnvironment config:")
+    print("\nEnvironment config:")
     print(f"  Task distance: {env.task_distance_km} km")
     print(f"  Thermal density: {env.thermal_density}")
     print(f"  Wind speed: {env.wind_speed} m/s")
@@ -287,7 +287,7 @@ def main():
             print(f"\nWarning: normalizer not found: {norm_path} (running unnormalized)")
 
     # Create trainer
-    print(f"\nCreating PPO trainer...")
+    print("\nCreating PPO trainer...")
     trainer = PPOTrainer(
         env=env,
         bc_checkpoint=bc_checkpoint,
@@ -311,7 +311,7 @@ def main():
         verbose=args.verbose,
     )
 
-    print(f"\nTraining config:")
+    print("\nTraining config:")
     print(f"  Total timesteps: {args.timesteps:,}")
     print(f"  Parallel environments: {args.n_envs}")
     print(f"  Steps per env: {args.n_steps}")

@@ -268,9 +268,10 @@ def main():
                 print("Loaded PPO model")
             else:
                 # Load BC model and wrap for prediction
-                from soaring_rl.models.lstm_policy import LSTMPolicy
-                import torch
                 import numpy as np
+                import torch
+
+                from soaring_rl.models.lstm_policy import LSTMPolicy
 
                 bc_model = LSTMPolicy.load(model_path)
                 bc_model.eval()
@@ -291,7 +292,7 @@ def main():
                 print("Loaded BC model")
 
             # Import environment components
-            from soaring_rl.envs import SoaringEnv, NormalizedObservationWrapper, load_normalizer
+            from soaring_rl.envs import NormalizedObservationWrapper, SoaringEnv, load_normalizer
 
             # Load normalizer once
             normalizer = None

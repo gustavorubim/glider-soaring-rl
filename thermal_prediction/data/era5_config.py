@@ -6,8 +6,6 @@ downloading and processing ERA5 reanalysis data.
 """
 
 from dataclasses import dataclass
-from typing import List
-
 
 # Geographic bounds covering Central Florida thermal region
 # Slightly larger than the actual flight data coverage (26.3°N-30.3°N, 83.0°W-81.0°W)
