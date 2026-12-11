@@ -129,6 +129,7 @@ DENSITY_SWEEP = {f'dens_{d:g}': TaskDistribution(total_km=(50.0, 150.0), thermal
 # One condition at a time away from the boss sky (density 2 per km2 where it is fixed). Wind is the
 # 10 m reference speed; the log profile roughly doubles it at 1000 m (wind_4 is about 8 m/s aloft).
 import dataclasses as _dc  # noqa: E402
+
 _B2 = _dc.replace(BOSS, thermal_density=(2.0, 2.0))
 CONDITION_SWEEP = {
     **{f'width_{r:g}m': _dc.replace(_B2, thermal_radius=(r, r)) for r in (100.0, 250.0, 450.0)},

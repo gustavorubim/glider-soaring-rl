@@ -5,10 +5,12 @@ final eval metrics and reward-term breakdown.
 Usage: python experiments/plot.py --runs baseline energy --labels Baseline Challenger --out plots/
 Reads experiments/results/<run>/seed*/{eval.csv,train.csv,final_eval_episodes.csv,summary.json}.
 """
-import argparse, json
+import argparse
+import json
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np

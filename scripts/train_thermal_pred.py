@@ -20,19 +20,17 @@ from pathlib import Path
 # Add parent directory to path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-import torch
 from torch.utils.data import DataLoader
 
 from thermal_prediction.data.dataset import (
     ThermalPredictionDataset,
-    WeatherNormalizer,
     create_splits,
-    save_splits,
     load_splits,
+    save_splits,
 )
 from thermal_prediction.data.thermal_loader import ThermalLoader
-from thermal_prediction.models.unet import ThermalUNet, ThermalUNetSmall, SimpleCNN
-from thermal_prediction.models.losses import CombinedLoss, FocalLoss, DiceLoss
+from thermal_prediction.models.losses import CombinedLoss
+from thermal_prediction.models.unet import SimpleCNN, ThermalUNet, ThermalUNetSmall
 from thermal_prediction.training.trainer import ThermalTrainer
 
 logging.basicConfig(

@@ -6,7 +6,7 @@ Generates comparison plots, metrics visualizations, and analysis figures.
 
 import json
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional
 
 import numpy as np
 
@@ -222,7 +222,6 @@ def generate_full_diagnostics(
         checkpoint_dir: Directory containing training results
         output_dir: Output directory for plots
     """
-    import matplotlib.pyplot as plt
 
     checkpoint_path = Path(checkpoint_dir)
     output_path = Path(output_dir)

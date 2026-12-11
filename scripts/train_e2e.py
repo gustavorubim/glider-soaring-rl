@@ -26,12 +26,16 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 import torch
 from torch.utils.data import DataLoader
 
-from soaring_rl.data.loader import FlightDataLoader
-from soaring_rl.data.splits import create_splits_from_db, save_splits, load_splits, get_split_statistics
 from soaring_rl.data.dataset import SoaringSequenceDataset
-from soaring_rl.models.lstm_policy import LSTMPolicy
-from soaring_rl.imitation.bc_trainer import BCTrainer
+from soaring_rl.data.splits import (
+    create_splits_from_db,
+    get_split_statistics,
+    load_splits,
+    save_splits,
+)
 from soaring_rl.envs import SoaringEnv
+from soaring_rl.imitation.bc_trainer import BCTrainer
+from soaring_rl.models.lstm_policy import LSTMPolicy
 from soaring_rl.rl import PPOTrainer
 from soaring_rl.rl.curriculum import CurriculumManager
 
@@ -192,7 +196,7 @@ def train_il(args) -> dict:
     trainer.load_checkpoint(str(best_model_path))
     test_metrics = trainer.evaluate(test_loader)
 
-    print(f"\nIL Test Results:")
+    print("\nIL Test Results:")
     print(test_metrics)
     print(f"\nIL training completed in {il_time / 60:.1f} minutes")
 
@@ -254,7 +258,7 @@ def train_rl(args, bc_model_path: str, normalizer_path: str) -> dict:
         wind_speed=config['wind_speed'],
     )
 
-    print(f"\nEnvironment config:")
+    print("\nEnvironment config:")
     print(f"  Task distance: {config['task_distance_km']} km")
     print(f"  Thermal density: {config['thermal_density']}")
     print(f"  Wind speed: {config['wind_speed']} m/s")
@@ -274,7 +278,7 @@ def train_rl(args, bc_model_path: str, normalizer_path: str) -> dict:
         print(f"Using normalizer: {normalizer_path}")
 
     # Create PPO trainer
-    print(f"\nCreating PPO trainer...")
+    print("\nCreating PPO trainer...")
     trainer = PPOTrainer(
         env=env,
         bc_checkpoint=bc_model_path,
@@ -297,7 +301,7 @@ def train_rl(args, bc_model_path: str, normalizer_path: str) -> dict:
         verbose=args.verbose,
     )
 
-    print(f"\nTraining config:")
+    print("\nTraining config:")
     print(f"  Total timesteps: {args.rl_timesteps:,}")
     print(f"  Parallel environments: {args.rl_n_envs}")
     print(f"  Steps per env: {args.rl_n_steps}")
@@ -458,12 +462,12 @@ def main():
     print("TRAINING COMPLETE!")
     print("=" * 70)
     print(f"Total time: {total_time / 3600:.1f} hours")
-    print(f"\nArtifacts:")
+    print("\nArtifacts:")
     print(f"  BC model: {bc_model_path}")
     print(f"  Normalizer: {normalizer_path}")
     print(f"  PPO best model: {args.rl_checkpoint_dir}/best_model.zip")
     print(f"  PPO final model: {args.rl_checkpoint_dir}/final_model.zip")
-    print(f"\nTensorBoard logs:")
+    print("\nTensorBoard logs:")
     print(f"  IL: {args.il_tensorboard_log}")
     print(f"  RL: {args.rl_tensorboard_log}")
 
@@ -475,9 +479,9 @@ def main():
 
     print("\n" + "=" * 70)
     print("To monitor training:")
-    print(f"  uv run tensorboard --logdir tensorboard_logs")
+    print("  uv run tensorboard --logdir tensorboard_logs")
     print("\nTo evaluate the trained agent:")
-    print(f"  uv run python scripts/diagnostics.py --video-only --video-steps 3000")
+    print("  uv run python scripts/diagnostics.py --video-only --video-steps 3000")
     print("=" * 70)
 
 

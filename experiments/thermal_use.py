@@ -3,7 +3,10 @@
 A thermal counts as used when the glider spends >= MIN_S seconds circling in it
 (bank > 15 deg, climb > 0.3 m/s, within 1.5 radii of its centre) and gains >= MIN_GAIN m there.
 """
-import argparse, json, pickle
+import argparse
+import json
+import pickle
+
 import numpy as np
 
 BANK, VZ = np.deg2rad(15), 0.3

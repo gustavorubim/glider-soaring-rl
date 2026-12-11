@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
 """Score the scripted thermalling pilot on the fixed eval seeds (same metrics as eval_model.py)."""
-import argparse, csv, json, sys
+import argparse
+import csv
+import json
+import sys
 from pathlib import Path
+
 import numpy as np
+
 sys.path.insert(0, str(Path(__file__).resolve().parent)); sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from pretrain_demos import ThermalPilot  # noqa: E402
 from run import _cues_near_course, level_cfg  # noqa: E402
+
 from soaring_rl.envs import SoaringEnv  # noqa: E402
+
 p = argparse.ArgumentParser(); p.add_argument('--out', required=True); p.add_argument('--eval-episodes', type=int, default=30)
 p.add_argument('--eval-seed-base', type=int, default=10_000); p.add_argument('--level', default='easy')
 p.add_argument('--trajectories', action='store_true')

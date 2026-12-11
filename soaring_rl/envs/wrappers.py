@@ -2,7 +2,6 @@
 Environment wrappers for observation normalization.
 """
 
-from typing import Optional
 
 import gymnasium as gym
 import numpy as np

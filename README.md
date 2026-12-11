@@ -207,20 +207,21 @@ checkpoints/            BC checkpoint and normalizer, original PPO best model
 scripts/                Original training, diagnostics, weather and thermal-prediction CLIs
 thermal_prediction/     ERA5-based thermal prediction pipeline
 viz/                    Flight viewer (python viz/server.py)
-tests/                  pytest suite
+tests/                  pytest suite, including the realistic sky and the committed final agent
+AGENTS.md               Guide for coding agents picking up the repo (CLAUDE.md points to it)
 docs/                   Documentation, equations and principles (media/ holds the README GIFs)
 ```
 
 ## Documentation
 
-[docs/README.md](docs/README.md) indexes every page. The main ones:
+[docs/README.md](docs/README.md) indexes every page. A coding agent (or a new contributor) should start with
+[AGENTS.md](AGENTS.md), a one-page guide to the current model, setup, seeds and open problems. The main pages:
 
 - [Equations and principles: dynamics, wind, thermals and their realism, sensors, cloud map, reward, learning](docs/theory.md)
 - [Trained models and how to run them](models/README.md)
 - [Simulation environment and reward](docs/environment.md)
-- [Training reference: all CLI options and outputs](docs/training.md)
-- [Training guide: step-by-step walkthrough](docs/training-guide.md)
-- [Architecture: state, actions, networks, BC to PPO transfer](docs/architecture.md)
+- [Experiment scripts, levels and seeds](experiments/README.md)
+- [Original pipeline: training CLI reference](docs/training.md), [walkthrough](docs/training-guide.md) and [architecture](docs/architecture.md)
 - [Data pipeline: WeGlide download, database schema, thermal detection, viewer](docs/data-pipeline.md)
 - [Thermal prediction from weather data](docs/thermal-prediction.md)
 - [Development: setup, tests, performance, future directions](docs/development.md)

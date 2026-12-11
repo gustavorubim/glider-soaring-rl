@@ -6,12 +6,12 @@ Provides realistic sailplane flight mechanics for RL training.
 Performance optimized with Numba JIT compilation.
 """
 
+import math
 from dataclasses import dataclass
 from typing import Tuple
-import math
 
-import numpy as np
 import numba
+import numpy as np
 
 
 # JIT-compiled core dynamics computation

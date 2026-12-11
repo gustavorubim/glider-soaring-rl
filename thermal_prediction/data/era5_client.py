@@ -15,9 +15,9 @@ from typing import List, Optional
 from .era5_config import (
     ERA5_BOUNDS,
     ERA5_HOURS,
-    SURFACE_VARIABLES,
-    PRESSURE_VARIABLES,
     PRESSURE_LEVELS,
+    PRESSURE_VARIABLES,
+    SURFACE_VARIABLES,
 )
 
 logger = logging.getLogger(__name__)
