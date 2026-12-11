@@ -227,8 +227,10 @@ curriculum.
 ## What changed in the simulator
 
 - **Realistic thermals.** The Allen (2006) model (NASA TM-2006-214382) gives an updraft diameter of
-  about 0.2 zi to 0.4 zi and N = 1.2 / (zi D) updrafts per unit area. For a 1 to 1.5 km boundary layer
-  that is a radius of about 150 m and 1.5 to 2.5 updrafts per km². The phase 2 sky had about the right
+  D = 0.204 (z/zi)^(1/3) (1 - 0.25 z/zi) zi, about 0.13 to 0.15 zi mid-layer, and N = 1.2 / (zi D)
+  updrafts per unit area. For a deep (2 to 2.5 km) boundary layer that is a radius of about 150 m and
+  1.4 to 2.4 updrafts per km². (Corrected after phase 3: an earlier version of this note said 0.2 to 0.4 zi
+  and a 1 to 1.5 km layer, which gives the wrong sizes; see `docs/thermal_realism.md`.) The phase 2 sky had about the right
   count per km of flight but thermals about three times too wide. `ThermalField(radius_mean=...)` now sets
   the width; the strength range is unchanged.
 - **Partial observability.** Before phase 3 every agent read the exact lift at its own position and the
