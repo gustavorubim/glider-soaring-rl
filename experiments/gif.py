@@ -11,6 +11,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation, PillowWriter
+from matplotlib.collections import EllipseCollection
 from matplotlib.patches import Circle
 import numpy as np
 
@@ -28,6 +29,8 @@ def main():
     p.add_argument('--seed', type=int, required=True); p.add_argument('--out', required=True)
     p.add_argument('--speed', type=int, default=20, help='simulated seconds per frame')
     p.add_argument('--fps', type=int, default=15); p.add_argument('--level', default='easy')
+    p.add_argument('--cues', action='store_true', help='draw the cloud cues (what a cloud-map agent sees)')
+    p.add_argument('--title', default=None)
     a = p.parse_args()
     eps = [pick(pickle.load(open(a.a, 'rb')), a.seed), pick(pickle.load(open(a.b, 'rb')), a.seed)]
     tracks = [np.array(e['track']) for e in eps]  # x, y, alt, bank, vz, lift
@@ -52,11 +55,28 @@ def main():
     gs = fig.add_gridspec(2, 2, height_ratios=[3, 1.3])
     maps = [fig.add_subplot(gs[0, i]) for i in range(2)]
     alt_ax = fig.add_subplot(gs[1, :])
-    lines, dots, texts, alines = [], [], [], []
+    lines, dots, texts, alines, th_cols, cue_cols = [], [], [], [], [], []
+    th_arr = np.array(ths, float)
+    th_rgba = np.zeros((len(th_arr), 4)); th_rgba[:, :3] = matplotlib.colors.to_rgb('#2ca02c')
+    th_rgba[:, 3] = np.minimum(0.08 + 0.12 * th_arr[:, 3], 0.4)
+    cue_arr = np.stack([env.cues.x, env.cues.y, env.cues.s], 1) if a.cues else None
+    bx0, by0, bx1, by1 = env.thermals.bounds
+    drift = np.array(env._drift_v) if env.thermal_drift else np.zeros(2)
+
+    def field_to_ground(xy, tsec):
+        # thermals and clouds drift with the wind; the field wraps round its bounds
+        if not drift.any():
+            return xy
+        g = xy + drift * tsec
+        return np.stack([bx0 + (g[:, 0] - bx0) % (bx1 - bx0), by0 + (g[:, 1] - by0) % (by1 - by0)], 1)
     for i, ax in enumerate(maps):
-        for (tx, ty, tr, ts) in ths:
-            if xl[0] - tr < tx < xl[1] + tr and yl[0] - tr < ty < yl[1] + tr:
-                ax.add_patch(Circle((tx, ty), tr, color='#2ca02c', alpha=min(0.08 + 0.12 * ts, 0.4), lw=0))
+        th_col = EllipseCollection(2 * th_arr[:, 2], 2 * th_arr[:, 2], np.zeros(len(th_arr)), units='xy',
+                                   offsets=th_arr[:, :2], offset_transform=ax.transData,
+                                   facecolors=th_rgba, lw=0, zorder=0)
+        ax.add_collection(th_col); th_cols.append(th_col)
+        if a.cues:
+            cue_cols.append(ax.scatter(cue_arr[:, 0], cue_arr[:, 1], s=3 + 5 * np.clip(cue_arr[:, 2], 0, 4), c='#7f7f7f',
+                                       alpha=0.35, lw=0, zorder=1))
         for j, (wx, wy, wr, wn) in enumerate(wps):
             ax.add_patch(Circle((wx, wy), wr, fill=False, ls='--', color='k', lw=1))
             if wn == 'Finish' and np.hypot(wx - wps[0][0], wy - wps[0][1]) < 1:
@@ -68,7 +88,7 @@ def main():
         outcome = 'finished' if res['success'] else ('crashed' if res['crash'] else 'timed out')
         from thermal_use import thermals_used
         nth = thermals_used(eps[i])[0]
-        ax.set_title(f"{a.labels[i]}: {outcome}, progress {res['progress']:.0%}, {nth} thermal{'s' * (nth != 1)} used",
+        ax.set_title(f"{a.labels[i]}: {outcome}, progress {max(res['progress'], 0):.0%}, {nth} thermal{'s' * (nth != 1)} used",
                      color=C[i], fontsize=11)
         lines.append(ax.plot([], [], color=C[i], lw=1.4)[0]); dots.append(ax.plot([], [], 'o', color=C[i], ms=6)[0])
         # put the readout in the map corner farthest from any waypoint, so it never hides one
@@ -83,13 +103,25 @@ def main():
     alt_ax.set_xlim(0, T); alt_ax.set_ylim(0, amax); alt_ax.set_xlabel('Time aloft (s)'); alt_ax.set_ylabel('Altitude (m)')
     alt_ax.legend(loc='upper right'); alt_ax.grid(alpha=0.3)
     green = Circle((0, 0), 1, color='#2ca02c', alpha=0.3)
-    fig.legend([green], ['thermal (darker = stronger)'], loc='lower left', fontsize=8)
-    fig.suptitle(f'Same task, thermals and start (eval seed {a.seed})', fontsize=12)
+    handles, names = [green], ['thermal (darker = stronger)']
+    if a.cues:
+        handles.append(plt.Line2D([], [], marker='o', ls='', color='#7f7f7f', alpha=0.5, ms=5))
+        names.append('cloud cue: noisy position and strength, some missing, some false')
+    if drift.any():
+        names[0] += f', drifting {np.hypot(*drift):.1f} m/s with the wind'
+    fig.legend(handles, names, loc='lower left', fontsize=8, ncol=2)
+    fig.suptitle(a.title or f'Same task, thermals and start (eval seed {a.seed})', fontsize=12)
     fig.tight_layout()
 
     frames = list(range(0, T, a.speed)) + [T - 1] * a.fps  # hold the last frame for a second
 
     def draw(k):
+        if drift.any():
+            tpos, cpos = field_to_ground(th_arr[:, :2], k), (field_to_ground(cue_arr[:, :2], k) if a.cues else None)
+            for c in th_cols:
+                c.set_offsets(tpos)
+            for c in cue_cols:
+                c.set_offsets(cpos)
         for i, t in enumerate(tracks):
             n = min(k + 1, len(t))
             lines[i].set_data(t[:n, 0], t[:n, 1]); dots[i].set_data([t[n - 1, 0]], [t[n - 1, 1]])

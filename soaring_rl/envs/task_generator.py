@@ -30,6 +30,8 @@ class TaskDistribution:
     thermal_radius: Optional[Tuple[float, float]] = None     # median thermal radius (m), None = 450
     encounter_per_km: Optional[Tuple[float, float]] = None   # if set, density = encounters / (2 x radius)
     lift_sensor: Optional[str] = None                         # 'exact', 'vario' or 'off'
+    wind_sensor: Optional[str] = None                         # 'exact' or 'estimate'
+    thermal_drift: Optional[bool] = None                      # thermals and clouds move with the wind
 
     def __call__(self, rng: np.random.Generator) -> Dict:
         n = int(rng.choice(np.asarray(self.n_turnpoints)))
@@ -48,6 +50,10 @@ class TaskDistribution:
             out['thermal_density'] = out['encounter_per_km'] / (2.0 * out.get('thermal_radius', 450.0) / 1000.0)
         if self.lift_sensor is not None:
             out['lift_sensor'] = self.lift_sensor
+        if self.wind_sensor is not None:
+            out['wind_sensor'] = self.wind_sensor
+        if self.thermal_drift is not None:
+            out['thermal_drift'] = self.thermal_drift
         return out
 
 
@@ -103,17 +109,18 @@ TEST_BUCKETS = {
 # Realistic sky (phase 3). Allen (2006, NASA/TM-2006-214382) gives updraft diameter
 # 0.203 (z/zi)^(1/3) (1 - 0.25 z/zi) zi, about 280-350 m mid-boundary-layer for zi 2-2.5 km, and
 # 1.2 / (zi x diameter) updrafts per km2, about 1.5-2.5. So: median radius 150 m, 1.5-2.5 per km2,
-# a vario instead of the exact lift reading. The WeGlide-fitted default (radius 450 m, 0.25-0.7 per
+# a vario instead of the exact lift reading, a rough wind estimate instead of the exact wind, and
+# thermals that drift with the wind. The WeGlide-fitted default (radius 450 m, 0.25-0.7 per
 # km2) has a similar thermal count per km flown, but covers about 3x more ground with lift.
 REAL_RADIUS = (150.0, 150.0)
 BOSS = TaskDistribution(total_km=(50.0, 150.0), thermal_density=(1.5, 2.5), wind_speed=(0.0, 3.0),
-                        thermal_radius=REAL_RADIUS, lift_sensor='vario')
+                        thermal_radius=REAL_RADIUS, lift_sensor='vario', wind_sensor='estimate', thermal_drift=True)
 # Curriculum: thermal width from today's wide thermals down to realistic, encounter rate from busy
-# to sparse, always with the vario.
+# to sparse, always with the vario, the rough wind estimate and drifting thermals.
 CURRICULUM = TaskDistribution(total_km=(30.0, 150.0), wind_speed=(0.0, 4.0), thermal_radius=(150.0, 450.0),
-                              encounter_per_km=(0.1, 0.7), lift_sensor='vario')
+                              encounter_per_km=(0.1, 0.7), lift_sensor='vario', wind_sensor='estimate', thermal_drift=True)
 # Density sweep at realistic width: density per km2 -> thermals met per km of straight flight.
 DENSITY_SWEEP = {f'dens_{d:g}': TaskDistribution(total_km=(50.0, 150.0), thermal_density=(d, d), wind_speed=(0.0, 3.0),
-                                                  thermal_radius=REAL_RADIUS, lift_sensor='vario')
+                                                  thermal_radius=REAL_RADIUS, lift_sensor='vario', wind_sensor='estimate', thermal_drift=True)
                  for d in (2.0, 1.0, 0.5, 0.25, 0.12)}
 REAL_BUCKETS = {'boss': BOSS, **DENSITY_SWEEP}

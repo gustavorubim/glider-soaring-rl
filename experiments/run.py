@@ -44,6 +44,7 @@ def parse():
     p.add_argument('--cloud-map', action='store_true', help='ego obs: add the coarse, noisy 7x7 cloud-cue map')
     p.add_argument('--lift-sensor', choices=['exact', 'vario', 'off'], default=None,
                    help="override the level's lift reading (default: the level's, else exact)")
+    p.add_argument('--wind-sensor', choices=['exact', 'estimate'], default=None, help="override the level's wind reading")
     p.add_argument('--critic-warmup', type=int, default=0, help='MLP only: rollouts during which only the value net is trained')
     p.add_argument('--target-kl', type=float, default=None, help='MLP only: stop an update early past this KL')
     p.add_argument('--lr-schedule', choices=['const', 'linear'], default='const')
@@ -54,6 +55,7 @@ def parse():
     p.add_argument('--init-model', help='MLP only: start from this model.zip (e.g. from pretrain_demos.py)')
     p.add_argument('--bc', action='store_true', help='init recurrent policy from checkpoints/bc')
     p.add_argument('--level', default='easy')
+    p.add_argument('--eval-level', default=None, help='level for the periodic validation (default: --level)')
     p.add_argument('--n-envs', type=int, default=4)
     p.add_argument('--n-steps', type=int, default=8192)
     p.add_argument('--batch-size', type=int, default=256)
@@ -98,18 +100,19 @@ def level_cfg(name):
                 wind_speed=lv.wind_speed, max_time=lv.max_time)
 
 
-def _with_sensor(dist, sensor):
+def _with(dist, **kw):
     import dataclasses
-    return dataclasses.replace(dist, lift_sensor=sensor)
+    return dataclasses.replace(dist, **kw)
 
 
 def make_vec(a, n, normalizer):
     def f():
         kw = level_cfg(a.level)
-        if getattr(a, 'lift_sensor', None):
-            kw['lift_sensor'] = a.lift_sensor
-            if 'task_sampler' in kw:   # the sampler's per-task value would win, so override it there
-                kw['task_sampler'] = _with_sensor(kw['task_sampler'], a.lift_sensor)
+        for f in ('lift_sensor', 'wind_sensor'):
+            if getattr(a, f, None):
+                kw[f] = getattr(a, f)
+                if 'task_sampler' in kw:   # the sampler's per-task value would win, so override it there
+                    kw['task_sampler'] = _with(kw['task_sampler'], **{f: getattr(a, f)})
         e = SoaringEnv(**kw, reward_mode=a.reward_mode, energy_ld=a.energy_ld,
                        finish_bonus=a.finish_bonus, finish_time_bonus=a.finish_time_bonus, crash_penalty=a.crash_penalty)
         if a.obs == 'ego':
@@ -156,6 +159,9 @@ def _cues_near_course(env, margin=12000.0):
 
 
 def evaluate(model, a, normalizer, recurrent, trajectories=False):
+    if getattr(a, 'eval_level', None):
+        import copy
+        a = copy.copy(a); a.level = a.eval_level
     vec = make_vec(a, 1, normalizer)
     rows, trajs = [], []
     for i in range(a.eval_episodes):
@@ -176,7 +182,7 @@ def evaluate(model, a, normalizer, recurrent, trajectories=False):
                 act, _ = model.predict(obs, deterministic=True)
             if trajectories:
                 s = env.state
-                track.append((s.x, s.y, s.alt, s.bank, s.vz, env._current_thermal_lift))
+                track.append((s.x, s.y, s.alt, s.bank, s.vz, env._current_thermal_lift, *env.field_xy(s.x, s.y)))
             obs, r, done, info = vec.step(act)
             info = info[0]
             ret += float(r[0]); steps += 1; start[:] = done

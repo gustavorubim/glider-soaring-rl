@@ -118,10 +118,11 @@ class EgocentricObservationWrapper(gym.ObservationWrapper):
             float(task.started),
         ], dtype=np.float32)
         if self.wind:
-            wx, wy = e.wind.get_wind_at_altitude(max(s.alt, 1.0))
+            wx, wy = e.sensed_wind(s.alt)
             sh, ch = np.sin(s.heading), np.cos(s.heading)
             feats = np.append(feats, np.array([(wx * sh + wy * ch) / 10.0, (wx * ch - wy * sh) / 10.0], np.float32))
         if self.cloud_map:
             from .clouds import cloud_map
-            feats = np.append(feats, cloud_map(e.cues, s.x, s.y, s.heading))
+            fx, fy = e.field_xy(s.x, s.y)
+            feats = np.append(feats, cloud_map(e.cues, fx, fy, s.heading, e.thermals.bounds if e.thermal_drift else None))
         return feats

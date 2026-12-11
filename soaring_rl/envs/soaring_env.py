@@ -20,6 +20,9 @@ from .wind_model import WindModel
 from .task import TriangleTask
 
 
+WIND_ERR_STD, WIND_ERR_TAU = 1.0, 300.0
+
+
 class SoaringEnv(gym.Env):
     """
     Cross-country soaring environment.
@@ -66,6 +69,8 @@ class SoaringEnv(gym.Env):
         task_sampler=None,
         thermal_radius: Optional[float] = None,
         lift_sensor: str = 'exact',
+        wind_sensor: str = 'exact',
+        thermal_drift: bool = False,
     ):
         """
         Initialize soaring environment.
@@ -106,6 +111,14 @@ class SoaringEnv(gym.Env):
         # may set either per task.
         self.thermal_radius, self.lift_sensor = thermal_radius, lift_sensor
         self._radius_kw, self._sensor_kw = thermal_radius, lift_sensor
+        # wind_sensor: what sensed_wind() returns: 'exact' mean wind, or 'estimate' = mean wind plus
+        # a slowly wandering error (1 m/s std per axis, 5 min correlation), like a pilot's drift estimate.
+        self.wind_sensor, self._wind_sensor_kw = wind_sensor, wind_sensor
+        self._wind_err = np.zeros(2)
+        # thermal_drift: the thermal field (and its clouds) moves with the wind at 1000 m, as rising air
+        # and cumulus do; the field wraps round its bounds so it never runs out upwind.
+        self.thermal_drift, self._drift_kw = thermal_drift, thermal_drift
+        self._drift_v = (0.0, 0.0)
         self.sensed_lift, self._vario = 0.0, 0.0
         self.cues = None
         self.task_meta: Dict[str, Any] = {}
@@ -213,6 +226,8 @@ class SoaringEnv(gym.Env):
             self.thermal_density, self.wind_speed, self.max_time = cfg['thermal_density'], cfg['wind_speed'], cfg['max_time']
             self.thermal_radius = cfg.get('thermal_radius', self._radius_kw)
             self.lift_sensor = cfg.get('lift_sensor', self._sensor_kw)
+            self.wind_sensor = cfg.get('wind_sensor', self._wind_sensor_kw)
+            self.thermal_drift = cfg.get('thermal_drift', self._drift_kw)
             self.task_meta = {k: v for k, v in cfg.items() if k != 'turnpoints'}
             self.task_meta['total_km'] = self.task.total_distance / 1000.0
         else:
@@ -236,6 +251,7 @@ class SoaringEnv(gym.Env):
         from .clouds import make_cues
         self._sensor_rng = np.random.default_rng([th_seed, 7])
         self.cues = make_cues(self.thermals, self._sensor_rng)
+        self._wind_err = self._sensor_rng.normal(0.0, WIND_ERR_STD, 2) if self.wind_sensor == 'estimate' else np.zeros(2)
 
         # Create wind model
         self.wind = WindModel(
@@ -244,6 +260,8 @@ class SoaringEnv(gym.Env):
             turbulence_intensity=0.1,
             seed=int(self._np_random.integers(0, 2**31)),
         )
+
+        self._drift_v = self.wind.get_wind_at_altitude(1000.0) if self.thermal_drift else (0.0, 0.0)
 
         # Initialize glider state at start waypoint
         start_wp = self.task.waypoints[0]
@@ -284,6 +302,20 @@ class SoaringEnv(gym.Env):
 
         return obs, info
 
+    def field_xy(self, x: float, y: float) -> Tuple[float, float]:
+        """Ground position -> position in the (possibly drifting, wrapped) thermal field's own frame."""
+        if not self.thermal_drift:
+            return x, y
+        x0, y0, x1, y1 = self.thermals.bounds
+        fx = x - self._drift_v[0] * self.time
+        fy = y - self._drift_v[1] * self.time
+        return x0 + (fx - x0) % (x1 - x0), y0 + (fy - y0) % (y1 - y0)
+
+    def sensed_wind(self, alt: float) -> Tuple[float, float]:
+        """Wind at this height as the pilot knows it (exact, or with the estimate's error)."""
+        wx, wy = self.wind.get_wind_at_altitude(max(alt, 1.0))
+        return wx + self._wind_err[0], wy + self._wind_err[1]
+
     def step(
         self,
         action: np.ndarray,
@@ -311,9 +343,8 @@ class SoaringEnv(gym.Env):
         )
 
         # Get thermal lift at current position
-        thermal_lift = self.thermals.get_lift(
-            self.state.x, self.state.y, self.state.alt
-        )
+        fx, fy = self.field_xy(self.state.x, self.state.y)
+        thermal_lift = self.thermals.get_lift(fx, fy, self.state.alt)
         self._current_thermal_lift = thermal_lift  # Store for observation
         if self.lift_sensor == 'exact':
             self.sensed_lift = thermal_lift
@@ -324,6 +355,9 @@ class SoaringEnv(gym.Env):
             self.sensed_lift = 0.0
         else:
             raise ValueError(f'lift_sensor {self.lift_sensor!r}')
+        if self.wind_sensor == 'estimate':   # AR(1) error, stationary std WIND_ERR_STD
+            a = np.exp(-self.dt / WIND_ERR_TAU)
+            self._wind_err = a * self._wind_err + np.sqrt(1 - a * a) * WIND_ERR_STD * self._sensor_rng.normal(0.0, 1.0, 2)
 
         # Track thermal time
         if thermal_lift > 0.5:
