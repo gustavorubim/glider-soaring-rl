@@ -41,3 +41,10 @@ Thumbs.db
 # Build artifacts
 *.egg-info/
 experiments/results/
+
+# Generated outputs (recreate with scripts/diagnostics.py, scripts/train_*.py)
+tensorboard_logs/
+videos/
+plots/
+checkpoints/ppo/ppo_soaring_*_steps.zip
+checkpoints/bc/checkpoint_epoch_*.pt

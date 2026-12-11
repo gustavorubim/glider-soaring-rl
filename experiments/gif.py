@@ -61,13 +61,13 @@ def main():
     th_rgba[:, 3] = np.minimum(0.08 + 0.12 * th_arr[:, 3], 0.4)
     cue_arr = np.stack([env.cues.x, env.cues.y, env.cues.s], 1) if a.cues else None
     bx0, by0, bx1, by1 = env.thermals.bounds
-    drift = np.array(env._drift_v) if env.thermal_drift else np.zeros(2)
+    drifting = bool(env.thermal_drift) and all(t.shape[1] >= 8 for t in tracks)
+    # field offset seen by each glider at each step (ground minus field-frame position, up to the wrap)
+    offs = [t[:, 0:2] - t[:, 6:8] for t in tracks] if drifting else None
 
-    def field_to_ground(xy, tsec):
-        # thermals and clouds drift with the wind; the field wraps round its bounds
-        if not drift.any():
-            return xy
-        g = xy + drift * tsec
+    def field_to_ground(xy, off):
+        # thermals and clouds drift with the air mass; the field wraps round its bounds
+        g = xy + off
         return np.stack([bx0 + (g[:, 0] - bx0) % (bx1 - bx0), by0 + (g[:, 1] - by0) % (by1 - by0)], 1)
     for i, ax in enumerate(maps):
         th_col = EllipseCollection(2 * th_arr[:, 2], 2 * th_arr[:, 2], np.zeros(len(th_arr)), units='xy',
@@ -107,8 +107,8 @@ def main():
     if a.cues:
         handles.append(plt.Line2D([], [], marker='o', ls='', color='#7f7f7f', alpha=0.5, ms=5))
         names.append('cloud cue: noisy position and strength, some missing, some false')
-    if drift.any():
-        names[0] += f', drifting {np.hypot(*drift):.1f} m/s with the wind'
+    if drifting:
+        names[0] += ', drifting with the wind'
     fig.legend(handles, names, loc='lower left', fontsize=8, ncol=2)
     fig.suptitle(a.title or f'Same task, thermals and start (eval seed {a.seed})', fontsize=12)
     fig.tight_layout()
@@ -116,12 +116,12 @@ def main():
     frames = list(range(0, T, a.speed)) + [T - 1] * a.fps  # hold the last frame for a second
 
     def draw(k):
-        if drift.any():
-            tpos, cpos = field_to_ground(th_arr[:, :2], k), (field_to_ground(cue_arr[:, :2], k) if a.cues else None)
-            for c in th_cols:
-                c.set_offsets(tpos)
-            for c in cue_cols:
-                c.set_offsets(cpos)
+        if drifting:
+            for i in range(2):
+                off = offs[i][min(k, len(offs[i]) - 1)]
+                th_cols[i].set_offsets(field_to_ground(th_arr[:, :2], off))
+                if a.cues:
+                    cue_cols[i].set_offsets(field_to_ground(cue_arr[:, :2], off))
         for i, t in enumerate(tracks):
             n = min(k + 1, len(t))
             lines[i].set_data(t[:n, 0], t[:n, 1]); dots[i].set_data([t[n - 1, 0]], [t[n - 1, 1]])

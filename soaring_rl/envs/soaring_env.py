@@ -115,10 +115,12 @@ class SoaringEnv(gym.Env):
         # a slowly wandering error (1 m/s std per axis, 5 min correlation), like a pilot's drift estimate.
         self.wind_sensor, self._wind_sensor_kw = wind_sensor, wind_sensor
         self._wind_err = np.zeros(2)
-        # thermal_drift: the thermal field (and its clouds) moves with the wind at 1000 m, as rising air
-        # and cumulus do; the field wraps round its bounds so it never runs out upwind.
+        # thermal_drift: the thermal field (and its clouds) moves with the air mass the glider is in:
+        # each step it shifts by the mean wind at the glider's height, so a glider circling in a
+        # thermal drifts with it, as in a real (leaning) thermal. The field wraps round its bounds
+        # so it never runs out upwind.
         self.thermal_drift, self._drift_kw = thermal_drift, thermal_drift
-        self._drift_v = (0.0, 0.0)
+        self._drift_off = np.zeros(2)
         self.sensed_lift, self._vario = 0.0, 0.0
         self.cues = None
         self.task_meta: Dict[str, Any] = {}
@@ -261,7 +263,7 @@ class SoaringEnv(gym.Env):
             seed=int(self._np_random.integers(0, 2**31)),
         )
 
-        self._drift_v = self.wind.get_wind_at_altitude(1000.0) if self.thermal_drift else (0.0, 0.0)
+        self._drift_off = np.zeros(2)
 
         # Initialize glider state at start waypoint
         start_wp = self.task.waypoints[0]
@@ -307,8 +309,8 @@ class SoaringEnv(gym.Env):
         if not self.thermal_drift:
             return x, y
         x0, y0, x1, y1 = self.thermals.bounds
-        fx = x - self._drift_v[0] * self.time
-        fy = y - self._drift_v[1] * self.time
+        fx = x - self._drift_off[0]
+        fy = y - self._drift_off[1]
         return x0 + (fx - x0) % (x1 - x0), y0 + (fy - y0) % (y1 - y0)
 
     def sensed_wind(self, alt: float) -> Tuple[float, float]:
@@ -355,6 +357,9 @@ class SoaringEnv(gym.Env):
             self.sensed_lift = 0.0
         else:
             raise ValueError(f'lift_sensor {self.lift_sensor!r}')
+        if self.thermal_drift:
+            mwx, mwy = self.wind.get_wind_at_altitude(max(self.state.alt, 1.0))
+            self._drift_off += (mwx * self.dt, mwy * self.dt)
         if self.wind_sensor == 'estimate':   # AR(1) error, stationary std WIND_ERR_STD
             a = np.exp(-self.dt / WIND_ERR_TAU)
             self._wind_err = a * self._wind_err + np.sqrt(1 - a * a) * WIND_ERR_STD * self._sensor_rng.normal(0.0, 1.0, 2)
