@@ -180,25 +180,32 @@ uv run python experiments/eval_suite.py --model models/cloud_map_agent_cap/model
     --config models/cloud_map_agent_cap/config.json --episodes 30 --jobs 6 --set stress --out results/sweep
 ```
 
-[models/README.md](models/README.md) lists every bucket and the GIF command. To train the last two
-stages again (CPU is enough: about 700 steps per second per run on 4 cores):
+[models/README.md](models/README.md) lists every bucket and the GIF command. From a clean
+output directory, these commands train through the three historical checkpoint milestones.
+All stages use four environments, 2,048 steps per rollout per environment, ten PPO epochs
+and clipping at 0.2. Scores and weights depend on the simulator revision and runtime.
+On this branch the checkpoints fly with the revised dynamics and deadline.
 
 ```bash
-# realistic-sky curriculum from the general agent; the cloud-map inputs start at zero weight
-uv run python experiments/run.py --name r3 --algo mlp --obs ego --frame-stack 4 --ego-wind --cloud-map \
+out=experiments/results/retrain
+uv run python experiments/run.py --out "$out" --name r3 --seed 0 --algo mlp --obs ego --frame-stack 4 --ego-wind --cloud-map \
     --energy-ld 34 --init-model models/general_agent/model.zip --level curr --eval-level test:boss \
-    --lr 1e-4 --timesteps 1000000 --eval-every 250000 --eval-episodes 20 --eval-seed-base 25000
-# fine-tune, then pick the checkpoint on 50 validation tasks (seeds 25000 to 25049)
-uv run python experiments/run.py --name f1 --seed 1 --algo mlp --obs ego --frame-stack 4 --ego-wind --cloud-map \
-    --energy-ld 34 --init-model experiments/results/r3/seed0/ckpt/model_1000000.zip --level curr \
-    --eval-level test:boss --lr 1e-4 --timesteps 1000000 --eval-every 250000 --eval-episodes 20 --eval-seed-base 25000
-# current agent: course-frame wind, harder curriculum, wind-aware potential capped at final glide;
-# the agent is ckpt/model_750000.zip of seed 1, picked with experiments/val_queue.py on 8 validation buckets
-uv run python experiments/run.py --name cap --seed 1 --algo mlp --obs ego --frame-stack 4 --ego-wind --cloud-map \
-    --wind-frame course --energy-ld 34 --energy-wind --phi-cap 0 --level currhard \
-    --init-model models/cloud_map_agent/model.zip --lr 1e-5 --ent-coef 0 --n-epochs 10 \
-    --eval-level test:boss --timesteps 1000000 --eval-every 250000 --eval-episodes 4 --eval-seed-base 25000 --save-evals
+    --n-envs 4 --n-steps 2048 --n-epochs 10 --clip-range 0.2 --batch-size 256 --ent-coef 0.005 \
+    --lr 1e-4 --timesteps 1000000 --eval-every 250000 --eval-episodes 20 --eval-seed-base 25000 --save-evals
+uv run python experiments/run.py --out "$out" --name f1 --seed 1 --algo mlp --obs ego --frame-stack 4 --ego-wind --cloud-map \
+    --energy-ld 34 --init-model "$out/r3/seed0/ckpt/model_1000000.zip" --level curr --eval-level test:boss \
+    --n-envs 4 --n-steps 2048 --n-epochs 10 --clip-range 0.2 --batch-size 256 --ent-coef 0.005 \
+    --lr 1e-4 --timesteps 250000 --eval-every 250000 --eval-episodes 20 --eval-seed-base 25000 --save-evals
+uv run python experiments/run.py --out "$out" --name cap --seed 1 --algo mlp --obs ego --frame-stack 4 --ego-wind --cloud-map \
+    --wind-frame course --energy-ld 34 --energy-wind --phi-cap 0 --level currhard --eval-level test:boss \
+    --init-model "$out/f1/seed1/ckpt/model_250000.zip" --n-envs 4 --n-steps 2048 --n-epochs 10 \
+    --clip-range 0.2 --batch-size 256 --lr 1e-5 --ent-coef 0 --timesteps 750000 \
+    --eval-every 250000 --eval-episodes 4 --eval-seed-base 25000 --save-evals
 ```
+
+The last selected checkpoint is `$out/cap/seed1/ckpt/model_750000.zip`. To repeat
+only the capped stage from the published parent, use `models/cloud_map_agent/model.zip`
+as its initialization. The saved configurations record the optimizer and reward settings.
 
 PPO here is not stable over long fine-tunes: validation peaked early and then fell in every
 fine-tune tried, so keep every checkpoint and select on validation.
