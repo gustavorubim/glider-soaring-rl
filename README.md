@@ -83,6 +83,16 @@ What this says:
   calming the same tasks did; so it is the wind itself. Each climb carries the glider downwind, and
   its windy flights end far off the course line.
 
+### Wind inputs in the course frame
+
+Reading the wind relative to the course to the next turnpoint instead of the heading (same weights,
+no retraining; `models/cloud_map_agent_course/`) keeps the wind inputs steady while circling. On the
+held-out sweep it finishes 171 of 510 tasks against 140 (both run on the same machine), with the largest
+gains in wind (2 m/s: 7 to 13 of 30) and on long tasks. Details in
+[experiments/EXPERIMENTS.md](experiments/EXPERIMENTS.md#phase-4-wind-inputs-in-the-course-frame-december-2026).
+
+![Held-out sweep, final agent against course-frame wind](docs/media/wind_course/sweep.png)
+
 ### How the final policy is built
 
 Only the first step is imitation learning. Everything after it is PPO, each stage starting from the
