@@ -12,13 +12,15 @@ objective is to complete the circuit, using thermals as much as that needs.
 The current agent flies a realistic sky: narrow thermals (Allen model, about 2 per km²) that
 drift with the wind, seen only through a lagged, noisy variometer, a rough wind estimate and a
 coarse 7 x 7 map of cloud cues (some clouds have no thermal, some thermals have no cloud). It
-finishes 11 of 30 unseen realistic tasks; a scripted thermalling pilot finishes 4.
+finishes 23 of 30 unseen realistic (boss) tasks and 211 of 360 tasks on the 12 realistic
+held-out buckets (the core set); a scripted thermalling pilot finishes 4 and 91.
 
 ## Start here
 
 | Need | Where |
 |------|-------|
-| The trained agent | `models/cloud_map_agent/` (`model.zip` + `config.json`, results in `sweep.csv`); `models/cloud_map_agent_course/` reads the same weights with course-frame wind inputs and does better in wind (phase 4 in `experiments/EXPERIMENTS.md`) |
+| The trained agent | `models/cloud_map_agent_cap/` (`model.zip` + `config.json`, results in `sweep.csv`). The earlier agents (`cloud_map_agent`, `_course`, `_ft`) are kept for comparison; `models/README.md` lists them |
+| Which test tasks count, and why | `docs/task_review.md` (core and stress sets) |
 | How to run, evaluate and retrain it | `models/README.md`, `README.md` (Quick start), `experiments/README.md` |
 | Equations and principles | `docs/theory.md` |
 | Every run, what worked and what did not | `experiments/EXPERIMENTS.md` |
@@ -29,7 +31,7 @@ finishes 11 of 30 unseen realistic tasks; a scripted thermalling pilot finishes 
 
 ```bash
 uv sync --dev          # Python 3.10+, PyTorch, SB3, sb3-contrib, Gymnasium, Numba
-uv run pytest          # 41 tests; the first run also compiles the Numba kernels
+uv run pytest          # 52 tests; the first run also compiles the Numba kernels
 uv run ruff check .    # clean
 ```
 
@@ -41,17 +43,23 @@ i7-13700F workstation; a GPU does not help these small MLPs. See `docs/benchmark
 ## Evaluate and reproduce
 
 ```bash
-# final agent on 30 held-out realistic tasks (expect about 11 finished)
-uv run python experiments/eval_model.py --model models/cloud_map_agent/model.zip \
-    --config models/cloud_map_agent/config.json --level test:boss \
-    --eval-episodes 30 --eval-seed-base 39000 --out results/boss
+# current agent on the held-out benchmark: 12 realistic buckets (expect about 211 of 360),
+# then the 5 stress buckets (expect about 16 of 150)
+uv run python experiments/eval_suite.py --model models/cloud_map_agent_cap/model.zip \
+    --config models/cloud_map_agent_cap/config.json --episodes 30 --set core --out results/core
+uv run python experiments/eval_suite.py --model models/cloud_map_agent_cap/model.zip \
+    --config models/cloud_map_agent_cap/config.json --episodes 30 --set stress --out results/stress
 ```
 
 Always pass the model's `config.json`: it sets the observation layout (egocentric features,
 4-frame stack, wind inputs, 49-cell cloud map). Without it the shapes will not match.
 
-Retraining the last two stages (r3 then f1) is in `README.md` under Quick start. The final
-checkpoint is `f1` seed 1 at 250k steps, picked on validation seeds 25000 to 25049.
+Retraining is in `README.md` under Quick start. The current agent is run `o25_cap0` seed 1 at
+750k steps, a fine-tune of `cloud_map_agent` with `--wind-frame course --energy-wind --phi-cap 0
+--level currhard`. It was picked with `experiments/val_queue.py` on 8 validation buckets (the six
+hard ones plus width_450m and km_200, 20 tasks each, seeds 100000 + 1000 k); every checkpoint of
+every run was scored the same way. Report results as core / stress (`docs/task_review.md`):
+core is the 12 realistic buckets, stress is dens_0.25, dens_0.12, width_100m, wind_6 and km_300.
 
 ## How the code fits together
 
@@ -83,17 +91,20 @@ Key facts:
 
 ## Seeds (keep these apart)
 
-Demos 0 to 199; phase 1 test 10000+; validation 20000+ (phase 1) and 25000 to 25049 (phase 3);
-held-out phase 2 buckets 30000 + 1000 k; held-out realistic buckets 39000 + 1000 k. Never select
-a checkpoint on a held-out bucket.
+Demos 0 to 199; phase 1 test 10000+; validation 20000+ (phase 1), 25000 to 25049 (phase 3),
+100000 + 1000 k and 200000 + 1000 k (8-bucket validation, phase 4 on); held-out sweep buckets
+30000 + 1000 k; held-out realistic boss 39000 + 1000 k. Never select a checkpoint on a held-out
+bucket.
 
 ## Open problems
 
-1. **Wind.** Completion falls from 19/30 in calm air to 6/30 at 2 m/s and 0 at 4 m/s. A
-   fine-tune on windier tasks (`--level currwind`) did not fix it.
-2. **Sparse skies.** Below 1 thermal per km² the agent finishes nothing; it has no search
-   strategy when the cloud map is empty.
-3. **Narrow thermals.** 100 m thermals: 0/30. It cannot centre them with the lagged vario.
+1. **Strong wind.** Course-frame wind inputs and the wind-aware potential lifted 2 m/s wind
+   from 7/30 to 19/30, but 4 m/s (about 8 m/s aloft) is still 1/30.
+2. **Sparse skies.** At 0.5 thermals per km² the agent finishes 1/30, and nothing below; it has
+   no search strategy when the cloud map is empty. The thinnest densities are in the stress set
+   because the task is not shortened for a weak day.
+3. **Narrow thermals.** 100 m thermals: 4/30. It cannot centre them with the lagged vario.
+   (Stress set: 100 m thermals at 2 per km² is not a realistic pairing.)
 4. **PPO fine-tunes are unstable.** Validation peaks within 250k to 500k steps and then falls;
    results also vary a lot between seeds. Keep every checkpoint and select on validation.
 5. Thermals drift but do not grow and decay; time-varying mode exists but is untested.
