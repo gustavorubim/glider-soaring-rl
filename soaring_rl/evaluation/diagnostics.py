@@ -13,7 +13,7 @@ import numpy as np
 try:
     import matplotlib.gridspec as gridspec
     import matplotlib.pyplot as plt
-    from matplotlib.patches import Circle, FancyArrowPatch
+    from matplotlib.patches import Circle
     HAS_MATPLOTLIB = True
 except ImportError:
     HAS_MATPLOTLIB = False
@@ -59,7 +59,7 @@ class DiagnosticsPlotter:
 
         try:
             plt.style.use(style)
-        except:
+        except (OSError, ValueError):
             pass  # Use default if style not available
 
     def plot_il_training(
@@ -238,10 +238,6 @@ class DiagnosticsPlotter:
     def _plot_action_accuracy(self, ax: plt.Axes, metrics: dict):
         """Plot action prediction accuracy visualization."""
         correlation = metrics.get('action_correlation', 0)
-
-        # Create a correlation visualization
-        theta = np.linspace(0, 2*np.pi, 100)
-        r = correlation
 
         ax.set_xlim(-1.2, 1.2)
         ax.set_ylim(-1.2, 1.2)

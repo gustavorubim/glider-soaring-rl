@@ -44,5 +44,6 @@ with open(out / 'episodes.csv', 'w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
 summ = {k: float(np.mean([r[k] for r in rows])) for k in rows[0] if k not in ('episode', 'eval_seed') and not isinstance(rows[0][k], str)}
 if a.trajectories:
-    import pickle; pickle.dump(trajs, open(out / 'trajectories.pkl', 'wb'))
+    import pickle
+    pickle.dump(trajs, open(out / 'trajectories.pkl', 'wb'))
 (out / 'summary.json').write_text(json.dumps(dict(model='scripted pilot', level=a.level, ceiling=a.ceiling, lift_on=a.lift_on, max_climb=a.max_climb, **summ), indent=2)); print(summ)
