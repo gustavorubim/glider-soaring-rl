@@ -465,3 +465,63 @@ the same loitering drift seen in the longer fine-tunes, already present at 500k.
 **Speed and energy** on finished flights (`docs/media/course_finetune/quality.png`): speed is similar to
 slightly lower (boss 34 to 31 km/h, km_50 38 to 34), and climb per km flown is similar to slightly higher
 (boss 36 to 39 m/km). It buys more completions with more height, not with faster flying.
+
+## Capped potential (`models/cloud_map_agent_cap/`)
+
+The course-frame fine-tune above gains in hard skies but times out in easy wide-thermal ones, and longer
+fine-tunes lose more. Two changes fix that.
+
+**1. Cap the potential at final-glide height** (`--phi-cap 0`). The per-step shaping 10 (Phi' - Phi) contains a
+standing term 10 (1 - gamma) Phi', which pays for every second spent with a glide surplus. Capping Phi at 0 km makes
+height beyond what is needed to glide home worth nothing, so that term can no longer pay for loitering high.
+Without the cap, validation falls from 34 to 8 of 120 between 500k and 2M steps (o14 seed 1). With it, the
+same recipe holds 43 at 2M (o25 seed 1).
+
+**2. Select on easy skies too.** The six validation buckets (boss, wind_2, wind_4, dens_1, dens_0.5, width_100m) are
+all hard. On them, caution looks like progress: an agent that stays up and times out scores the same as one that
+crashes. Two easy buckets were added to validation, width_450m and km_200 (20 tasks each, validation seeds 100000 +
+1000 k), and checkpoints are now picked on all eight (160 tasks, `val_queue.py --buckets ... width_450m km_200`):
+
+| Checkpoint | Hard 6 (of 120) | width_450m (timeouts) | km_200 (timeouts) | All 8 (of 160) |
+|---|---|---|---|---|
+| main (`cloud_map_agent`) | 18 | 16 (4) | 5 (2) | 39 |
+| o22 at 500k (`cloud_map_agent_ft`) | 37 | 9 (11) | 16 (0) | 62 |
+| **o25 seed 1 at 750k (`cloud_map_agent_cap`)** | **46** | **19 (1)** | 11 (0) | **76** |
+| o25 seed 1 at 2M | 43 | 10 (10) | 13 (3) | 66 |
+| o36 seed 1 at 2M (timeout penalty 100) | 39 | 0 (20) | 13 (1) | 52 |
+
+Longer training makes the agent more cautious even with the cap (750k against 2M). Making the time limit a terminal
+state with a penalty (`timeout_penalty`, runs o35 to o37) made it much worse in wide thermals, so it is not used.
+
+**Recipe** (run o25, seed 1, checkpoint at 750k): the o22 command above with `--phi-cap 0 --seed 1`.
+
+**Held-out sweep** (30 tasks per bucket, seeds 30000 + 1000 k, all agents on the same machine):
+
+| Bucket | main | course frame | fine-tune (o22) | **capped (o25)** |
+|---|---|---|---|---|
+| boss | 13 | 12 | 20 | **23** |
+| dens_2 | 12 | 15 | 18 | **20** |
+| dens_1 | 3 | 2 | 6 | **7** |
+| dens_0.5 | 0 | 0 | **3** | 1 |
+| dens_0.25, 0.12 | 0, 0 | 0, 0 | 0, 0 | 1, 0 |
+| width_100m | 1 | 2 | **4** | **4** |
+| width_250m | 23 | 29 | 18 | 28 |
+| width_450m | 24 | 27 | 17 | **28** |
+| wind_0 | 17 | 13 | 25 | **27** |
+| wind_2 | 7 | 13 | 16 | **19** |
+| wind_4 | 1 | **3** | **3** | 1 |
+| wind_6 | 0 | 0 | 0 | 1 |
+| km_50 | 15 | 18 | 19 | **22** |
+| km_100 | 9 | 15 | **22** | **22** |
+| km_200 | 8 | 11 | **18** | 13 |
+| km_300 | 7 | 11 | **15** | 10 |
+| **total (510)** | **140** | **171** | **204** | **227** |
+
+Paired on the same tasks (only the baseline finished / only the capped agent finished): against main 27 / 114
+(two-sided sign test p = 6e-14), against the course frame 44 / 100 (p = 4e-6), against the fine-tune 58 / 81
+(p = 0.06). Timeouts: main 31, fine-tune 47, capped 19. Crashes: main 339, fine-tune 259, capped 264. On finished
+flights it is as fast as main or faster (boss 34 to 35 km/h, wind_2 28 to 33) and climbs no more per km.
+
+What it does not fix: long tasks (km_200 and km_300 lose 5 each against the fine-tune), strong wind (wind_4 1 of 30,
+wind_6 1) and sparse skies (dens_0.5 and below, 2 of 90). One seed: o25 seed 0 peaks at 58 of 160, and seed 2 at 33 of 120 on the hard buckets,
+so the recipe's spread between seeds is large and this is the best of several.
