@@ -61,7 +61,7 @@ def main():
         env = SoaringEnv(**level_cfg(level)); env.reset(seed=seed)
         assert np.hypot(env.state.x - t[0, 0], env.state.y - t[0, 1]) < 1.0, f'seed {seed} does not match {traj}'
         wps = [(w.x, w.y, w.radius, w.name) for w in env.task.waypoints]
-        th = np.array([(h.x, h.y, h.radius, h.strength) for h in env.thermals.thermals], float)
+        th = np.array([(h.x, h.y, h.radius, h.strength) for h in env.thermals.thermals], float).reshape(-1, 4)
         allx = np.concatenate([t[:, 0], [w[0] for w in wps]]); ally = np.concatenate([t[:, 1], [w[1] for w in wps]])
         drifting = bool(env.thermal_drift) and t.shape[1] >= 8
         P.append(dict(label=label, wps=wps, th=th, bounds=env.thermals.bounds, drifting=drifting,
@@ -79,10 +79,11 @@ def main():
     T = max(len(t) for t in tracks)
     amax = max(t[:, 2].max() for t in tracks) + 100
 
-    def field_to_ground(xy, off, bounds):
+    def field_to_ground(xy, off, panel):
         # thermals and clouds drift with the air mass; the field wraps round its bounds
-        bx0, by0, bx1, by1 = bounds; g = xy + off
-        return np.stack([bx0 + (g[:, 0] - bx0) % (bx1 - bx0), by0 + (g[:, 1] - by0) % (by1 - by0)], 1)
+        bx0, by0, bx1, by1 = panel['bounds']; g = xy + off
+        primary = np.stack([bx0 + (g[:, 0] - bx0) % (bx1 - bx0), by0 + (g[:, 1] - by0) % (by1 - by0)], 1)
+        return (primary[None, :, :] + panel['tiles'][:, None, :]).reshape(-1, 2)
 
     fig = plt.figure(figsize=(12 if n == 2 else 9, 7.5))
     gs = fig.add_gridspec(2, n, height_ratios=[3, 1.3])
@@ -91,6 +92,16 @@ def main():
     lines, dots, texts, alines, th_cols, cue_cols = [], [], [], [], [], []
     for i, ax in enumerate(maps):
         q, wps = P[i], P[i]['wps']; th_arr = q['th']
+        # A drifting field repeats beyond the original task box. Draw every copy
+        # in view so a flight far downwind still shows the thermals it encountered.
+        q['tiles'] = np.zeros((1, 2))
+        if q['drifting']:
+            x0, y0, x1, y1 = q['bounds']
+            w, h = x1 - x0, y1 - y0
+            pad = th_arr[:, 2].max() if len(th_arr) else 0.0
+            lo = np.floor([(q['xl'][0]-pad-x0)/w, (q['yl'][0]-pad-y0)/h]).astype(int)
+            hi = np.floor([(q['xl'][1]+pad-x0)/w, (q['yl'][1]+pad-y0)/h]).astype(int)
+            q['tiles'] = np.array([(i*w, j*h) for i in range(lo[0], hi[0]+1) for j in range(lo[1], hi[1]+1)])
         th_rgba = np.zeros((len(th_arr), 4)); th_rgba[:, :3] = matplotlib.colors.to_rgb('#2ca02c')
         th_rgba[:, 3] = np.minimum(0.08 + 0.12 * th_arr[:, 3], 0.4)
         th_col = EllipseCollection(2 * th_arr[:, 2], 2 * th_arr[:, 2], np.zeros(len(th_arr)), units='xy',
@@ -144,9 +155,9 @@ def main():
         for i, q in enumerate(P):
             if q['drifting'] and (fi[k] % a.bg_every == 0 or k == frames[-1]):
                 off = q['off'][min(k, len(q['off']) - 1)]
-                th_cols[i].set_offsets(field_to_ground(q['th'][:, :2], off, q['bounds']))
+                th_cols[i].set_offsets(field_to_ground(q['th'][:, :2], off, q))
                 if a.cues:
-                    cue_cols[i].set_offsets(field_to_ground(q['cue'][:, :2], off, q['bounds']))
+                    cue_cols[i].set_offsets(field_to_ground(q['cue'][:, :2], off, q))
         for i, t in enumerate(tracks):
             n = min(k + 1, len(t))
             lines[i].set_data(t[:n, 0], t[:n, 1]); dots[i].set_data([t[n - 1, 0]], [t[n - 1, 1]])
