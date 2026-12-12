@@ -144,3 +144,15 @@ CONDITION_SWEEP = {
     **{f'km_{k:g}': _dc.replace(_B2, total_km=(k * 0.9, k * 1.1), time_limit_s=(7200.0, 43200.0)) for k in (50, 100, 200, 300)},
 }
 REAL_BUCKETS = {'boss': BOSS, **DENSITY_SWEEP, **CONDITION_SWEEP}
+
+# The held-out benchmark is split in two (docs/task_review.md). CORE_BUCKETS are conditions a pilot would
+# fly a 50 to 200 km task in: a realistic thermal size and spacing for a good to average day, wind up to
+# about 8 m/s aloft, and a time limit inside a soaring day. Report the core total as the headline number.
+# STRESS_BUCKETS pair a task with a day it does not fit, or combine settings that do not occur together:
+# 50 to 150 km at 25 km/h on a weak or blue day (dens_0.25, dens_0.12), 100 m thermals at 2 per km^2
+# (narrow thermals come from shallow layers, where they are about 4x as dense), 12 m/s aloft with thermals
+# drifting as intact columns (wind_6), and 300 km needing about 12 h of lift (km_300). They measure the open
+# problems; report them separately. Bucket names and seeds are unchanged.
+CORE_BUCKETS = ['boss', 'dens_2', 'dens_1', 'dens_0.5', 'width_250m', 'width_450m',
+                'wind_0', 'wind_2', 'wind_4', 'km_50', 'km_100', 'km_200']
+STRESS_BUCKETS = ['dens_0.25', 'dens_0.12', 'width_100m', 'wind_6', 'km_300']
