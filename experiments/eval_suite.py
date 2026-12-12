@@ -29,7 +29,7 @@ def run_bucket(a, k, name):
     out = Path(a.out) / name
     if (out / 'summary.json').exists() and not a.force:
         return
-    base = ['--level', f'test:{name}', '--eval-episodes', str(a.episodes), '--eval-seed-base', str(30000 + 1000 * k),
+    base = ['--level', f'test:{name}', '--eval-episodes', str(a.episodes), '--eval-seed-base', str(a.seed_base + 1000 * k),
             '--out', str(out), '--trajectories']
     if a.pilot:
         cmd = [sys.executable, str(HERE / 'pilot_eval.py'), '--ceiling', str(a.ceiling), '--lift-on', str(a.lift_on),
@@ -45,7 +45,8 @@ def main():
     p.add_argument('--ceiling', type=float, default=1600.0); p.add_argument('--lift-on', type=float, default=0.8)
     p.add_argument('--max-climb', type=int, default=400)
     p.add_argument('--episodes', type=int, default=20); p.add_argument('--out', required=True)
-    p.add_argument('--jobs', type=int, default=4); p.add_argument('--force', action='store_true')
+    p.add_argument('--jobs', type=int, default=4)
+    p.add_argument('--seed-base', type=int, default=30000, help='30000 = held-out test; 100000 = validation'); p.add_argument('--force', action='store_true')
     p.add_argument('--buckets', nargs='*', default=list(TEST_BUCKETS))
     a = p.parse_args()
     names = list(ALL_BUCKETS)

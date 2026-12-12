@@ -71,3 +71,19 @@ def test_committed_model_runs():
         act, _ = model.predict(obs, deterministic=True)
         assert np.all(np.abs(act) <= 1.0)
         obs, *_ = v.step(act)
+
+
+def test_course_frame_wind_is_steady_while_circling():
+    """Heading-frame wind inputs swing on every turn; course-frame ones stay put while circling."""
+    import dataclasses
+
+    from soaring_rl.envs.task_generator import BOSS
+    from soaring_rl.envs.wrappers import EgocentricObservationWrapper
+    spread = {}
+    for frame in ('heading', 'course'):
+        e = EgocentricObservationWrapper(SoaringEnv(task_sampler=dataclasses.replace(BOSS, wind_speed=(4.0, 4.0)), energy_ld=34),
+                                         wind=True, cloud_map=True, wind_frame=frame)
+        e.reset(seed=1)
+        w = np.array([e.step(np.array([0.7, 0.0]))[0][12:14] for _ in range(120)])
+        spread[frame] = float(np.ptp(w[:, 0]))
+    assert spread['heading'] > 0.8 and spread['course'] < 0.3

@@ -83,12 +83,20 @@ class EgocentricObservationWrapper(gym.ObservationWrapper):
 
     N_FEATURES = 12
 
-    def __init__(self, env: gym.Env, wind: bool = False, cloud_map: bool = False):
+    def __init__(self, env: gym.Env, wind: bool = False, cloud_map: bool = False, wind_frame: str = 'heading'):
         super().__init__(env)
         # wind=True appends the wind at the glider's height in the glider's frame (along, across
         # the heading, /10 m/s), as a pilot would estimate it from drift. Off by default so
         # older models keep their 12 features.
         self.wind = wind
+        # wind_frame: 'heading' gives the wind along / across the glider's heading, which swings by
+        # twice the wind speed on every turn while circling; in strong wind those inputs leave the
+        # training range and spoil centring. 'course' gives it along / across the line to the next
+        # turnpoint (positive along = tailwind), which stays steady while circling. In straight flight
+        # towards the turnpoint the two are the same, so a heading-frame policy can read either.
+        if wind_frame not in ('heading', 'course'):
+            raise ValueError(f'wind_frame {wind_frame!r}')
+        self.wind_frame = wind_frame
         # cloud_map=True appends a coarse 7x7 map of cloud cues around the glider, in its own frame
         # (soaring_rl/envs/clouds.py): noisy positions and strengths, missing and false clouds.
         from .clouds import N_MAP
@@ -118,7 +126,8 @@ class EgocentricObservationWrapper(gym.ObservationWrapper):
         ], dtype=np.float32)
         if self.wind:
             wx, wy = e.sensed_wind(s.alt)
-            sh, ch = np.sin(s.heading), np.cos(s.heading)
+            ref = s.heading if self.wind_frame == 'heading' else nav['bearing_to_wp']
+            sh, ch = np.sin(ref), np.cos(ref)
             feats = np.append(feats, np.array([(wx * sh + wy * ch) / 10.0, (wx * ch - wy * sh) / 10.0], np.float32))
         if self.cloud_map:
             from .clouds import cloud_map

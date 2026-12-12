@@ -51,6 +51,7 @@ def parse():
     p.add_argument('--obs', choices=['legacy', 'ego'], default='legacy')
     p.add_argument('--frame-stack', type=int, default=1)
     p.add_argument('--ego-wind', action='store_true', help='ego obs: add wind along/across the heading')
+    p.add_argument('--wind-frame', choices=['heading', 'course'], default='heading', help="ego wind inputs relative to the heading or to the course to the next turnpoint")
     p.add_argument('--cloud-map', action='store_true', help='ego obs: add the coarse, noisy 7x7 cloud-cue map')
     p.add_argument('--lift-sensor', choices=['exact', 'vario', 'off'], default=None,
                    help="override the level's lift reading (default: the level's, else exact)")
@@ -132,7 +133,8 @@ def make_vec(a, n, normalizer):
         e = SoaringEnv(**kw, reward_mode=a.reward_mode, energy_ld=a.energy_ld,
                        finish_bonus=a.finish_bonus, finish_time_bonus=a.finish_time_bonus, crash_penalty=a.crash_penalty)
         if a.obs == 'ego':
-            e = EgocentricObservationWrapper(e, wind=getattr(a, 'ego_wind', False), cloud_map=getattr(a, 'cloud_map', False))
+            e = EgocentricObservationWrapper(e, wind=getattr(a, 'ego_wind', False), cloud_map=getattr(a, 'cloud_map', False),
+                                            wind_frame=getattr(a, 'wind_frame', 'heading'))
         elif normalizer is not None:
             e = NormalizedObservationWrapper(e, normalizer)
         return e
