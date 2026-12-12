@@ -525,3 +525,32 @@ flights it is as fast as main or faster (boss 34 to 35 km/h, wind_2 28 to 33) an
 What it does not fix: long tasks (km_200 and km_300 lose 5 each against the fine-tune), strong wind (wind_4 1 of 30,
 wind_6 1) and sparse skies (dens_0.5 and below, 2 of 90). One seed: o25 seed 0 peaks at 58 of 160, and seed 2 at 33 of 120 on the hard buckets,
 so the recipe's spread between seeds is large and this is the best of several.
+
+## Task review: core and stress sets
+
+Asked whether every test bucket is a realistic task, we checked each of the 17 held-out buckets
+against soaring meteorology (Allen's thermal size and spacing for a given boundary-layer depth,
+typical winds aloft) and against what the simulator makes feasible. The full review, with the
+sources and a per-bucket table, is `docs/task_review.md`. No bucket has zero thermals; the
+thinnest is 0.12 per km².
+
+- **Core (12 buckets, 360 tasks):** boss, dens_2, dens_1, dens_0.5, width_250m, width_450m,
+  wind_0, wind_2, wind_4, km_50, km_100, km_200. Realistic skies and tasks.
+- **Stress (5 buckets, 150 tasks):** dens_0.25 and dens_0.12 (the task is not shortened for such
+  a weak day), width_100m (100 m thermals belong to shallow days with 4 to 9 per km², not 2),
+  wind_6 (about 12 m/s aloft with intact columns), km_300 (needs about 12 h of lift with no
+  diurnal cycle).
+
+The bucket definitions and seeds do not change, so earlier numbers still compare. Results:
+
+| Agent | Core (of 360) | Stress (of 150) |
+|-------|---------------|-----------------|
+| scripted pilot | 91 | 1 |
+| `cloud_map_agent` | 132 | 8 |
+| `cloud_map_agent_course` (PR 9) | 158 | 13 |
+| `cloud_map_agent_ft` (PR 10) | 185 | 19 |
+| `cloud_map_agent_cap` (PR 12) | 211 | 16 |
+
+`experiments/eval_suite.py --set core|stress` runs each set. This also supersedes the
+conclusion of PR 11 (keep #9 as the deployed agent): PR 12's capped potential beats #9 on the
+held-out sweep (227 against 171 of 510) and on validation.
