@@ -23,6 +23,8 @@ def main():
     parser.add_argument('--seed-base', type=int)
     parser.add_argument('--ground-speed-feature', action='store_true',
                         help='diagnostic control: use the historical speed feature on revised dynamics')
+    parser.add_argument('--audit-lift', action='store_true',
+                        help='record required lift on the revised simulator using its air-relative speed')
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
     root = args.sim_root.resolve()
@@ -55,9 +57,25 @@ def main():
             env = run.base_env(vec)
             meta = dict(env.task_meta)
             floor = env.min_altitude
+            audited_steps = over_limit = climbing_steps = climbing_over_limit = 0
+            peak_cl = 0.0
+            if args.audit_lift and not hasattr(env.glider, 'supported_bank'):
+                raise ValueError('--audit-lift requires the revised airspeed and turn model')
             while True:
                 action, _ = model.predict(obs, deterministic=True)
                 obs, _, done, (info,) = vec.step(action)
+                if args.audit_lift:
+                    g = env.glider
+                    bank = math.radians(info['bank_angle'])
+                    pressure = 0.5 * g.RHO * info['airspeed']**2
+                    required = g.MASS*g.G / (pressure * g.WING_AREA * math.cos(bank))
+                    exceeded = required > g.CL_MAX + 1e-9
+                    climbing = abs(info['bank_angle']) > 15 and info['climb_rate'] > 0.3
+                    audited_steps += 1
+                    over_limit += int(exceeded)
+                    climbing_steps += int(climbing)
+                    climbing_over_limit += int(climbing and exceeded)
+                    peak_cl = max(peak_cl, required)
                 if done[0]:
                     break
             outcome = info.get('outcome')
@@ -76,6 +94,9 @@ def main():
                                 seconds=info['time'], climb_m=round(info['total_climb'], 2),
                                 task_km=meta['total_km'], max_time=meta['max_time'],
                                 density=meta['thermal_density'], wind=meta['wind_speed'], radius=meta['thermal_radius']))
+            if args.audit_lift:
+                records[-1].update(steps=audited_steps, over_limit=over_limit, climbing_steps=climbing_steps,
+                                   climbing_over_limit=climbing_over_limit, peak_cl=peak_cl)
     finally:
         vec.close()
     with (args.out / 'episodes.csv').open('w', newline='') as stream:
@@ -86,7 +107,7 @@ def main():
                     model_sha256=hashlib.sha256(args.model.read_bytes()).hexdigest(),
                     config_sha256=hashlib.sha256(args.config.read_bytes()).hexdigest(),
                     bucket=args.bucket, first_seed=seed_base, episodes=args.episodes,
-                    ground_speed_feature=args.ground_speed_feature)
+                    ground_speed_feature=args.ground_speed_feature, audit_lift=args.audit_lift)
     (args.out / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
 
 

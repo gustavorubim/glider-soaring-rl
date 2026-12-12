@@ -69,6 +69,12 @@ def main():
                       cue=np.stack([env.cues.x, env.cues.y, env.cues.s], 1) if a.cues else None,
                       xl=(allx.min() - 3000, allx.max() + 3000), yl=(ally.min() - 3000, ally.max() + 3000)))
         eps.append(e); tracks.append(t)
+    # Matched tasks share a map scale so that apparent distance and turn size agree.
+    if len(P) == 2 and panels[0][1:3] == panels[1][1:3]:
+        for key in ('xl', 'yl'):
+            low, high = zip(*(q[key] for q in P))
+            for q in P:
+                q[key] = min(low), max(high)
     n = len(P)
     T = max(len(t) for t in tracks)
     amax = max(t[:, 2].max() for t in tracks) + 100
@@ -103,7 +109,7 @@ def main():
         xl, yl = q['xl'], q['yl']
         ax.set_xlim(*xl); ax.set_ylim(*yl); ax.set_aspect('equal'); ax.set_xticks([]); ax.set_yticks([])
         res = eps[i]['result']
-        outcome = 'finished' if res['success'] else ('crashed' if res['crash'] else 'timed out')
+        outcome = 'finished' if res['success'] else ('landed out' if res['crash'] else 'timed out')
         nth = thermals_used(eps[i])[0]
         ax.set_title(f"{q['label']}: {outcome}, progress {max(res['progress'], 0):.0%}, {nth} thermal{'s' * (nth != 1)} used",
                      color=C[i], fontsize=11)
@@ -117,7 +123,7 @@ def main():
                              ha='left' if cx < 0.5 else 'right', fontsize=9, family='monospace',
                              bbox=dict(facecolor='white', alpha=0.8, lw=0)))
         alines.append(alt_ax.plot([], [], color=C[i], lw=1.6, label=q['label'])[0])
-    alt_ax.axhline(150, color='r', lw=0.8, ls='--'); alt_ax.text(5, 160, 'crash floor 150 m', color='r', fontsize=8)
+    alt_ax.axhline(150, color='r', lw=0.8, ls='--'); alt_ax.text(5, 160, 'landout floor 150 m', color='r', fontsize=8)
     alt_ax.set_xlim(0, T); alt_ax.set_ylim(0, amax); alt_ax.set_xlabel('Time aloft (s)'); alt_ax.set_ylabel('Altitude (m)')
     alt_ax.legend(loc='upper right'); alt_ax.grid(alpha=0.3)
     green = Circle((0, 0), 1, color='#2ca02c', alpha=0.3)
@@ -131,7 +137,7 @@ def main():
     fig.suptitle(textwrap.fill(a.title or f'Same task, thermals and start (eval seed {panels[0][1]})', 95 if n == 2 else 70), fontsize=12)
     fig.tight_layout(rect=(0, 0.04, 1, 1))  # leave room for the legend under the time axis
 
-    frames = list(range(0, T, a.speed)) + [T - 1] * a.fps  # hold the last frame for a second
+    frames = list(range(0, T, a.speed)) + [T] * a.fps  # hold the last frame for a second
     fi = {k: j for j, k in enumerate(frames)}
 
     def draw(k):
@@ -147,10 +153,18 @@ def main():
             alines[i].set_data(np.arange(n), t[:n, 2])
             climb = np.clip(np.diff(t[:n, 2]), 0, None).sum() if n > 1 else 0.0
             res = eps[i]['result']
-            end = 'finished' if res['success'] else ('crashed' if res['crash'] else 'timed out')
-            state = f' ({end})' if n == len(t) and k >= len(t) - 1 else ''
-            texts[i].set_text(f't aloft {n:5d} s{state}\nalt     {t[n-1,2]:5.0f} m\nvario  {t[n-1,4]:+5.1f} m/s\n'
-                              f'bank   {np.degrees(t[n-1,3]):+5.0f} deg\nclimbed {climb:5.0f} m')
+            end = 'finished' if res['success'] else ('landed out' if res['crash'] else 'timed out')
+            if k >= len(t):
+                # Tracks store the state before each action. For a completed flight
+                # use the episode summary rather than presenting the penultimate
+                # altitude as the terminal altitude.
+                readout = (f"{end}\nt aloft {res['flight_time_s']:5.0f} s\n"
+                           f"progress {res['progress']:5.0%}\nclimbed {res['total_climb_m']:5.0f} m")
+            else:
+                readout = (f't aloft {n-1:5d} s\nalt     {t[n-1,2]:5.0f} m\n'
+                           f'climb   {t[n-1,4]:+5.1f} m/s\nbank    {np.degrees(t[n-1,3]):+5.0f} deg\n'
+                           f'climbed {climb:5.0f} m')
+            texts[i].set_text(readout)
         return lines + dots + texts + alines
 
     FuncAnimation(fig, draw, frames=frames, blit=False).save(a.out, writer=PillowWriter(fps=a.fps), dpi=72)
