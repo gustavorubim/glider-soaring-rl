@@ -18,7 +18,7 @@ finishes 11 of 30 unseen realistic tasks; a scripted thermalling pilot finishes 
 
 | Need | Where |
 |------|-------|
-| The trained agent | `models/cloud_map_agent/` (`model.zip` + `config.json`, results in `sweep.csv`) |
+| The trained agent | `models/cloud_map_agent/` (`model.zip` + `config.json`, results in `sweep.csv`); `models/cloud_map_agent_course/` reads the same weights with course-frame wind inputs and does better in wind (phase 4 in `experiments/EXPERIMENTS.md`) |
 | How to run, evaluate and retrain it | `models/README.md`, `README.md` (Quick start), `experiments/README.md` |
 | Equations and principles | `docs/theory.md` |
 | Every run, what worked and what did not | `experiments/EXPERIMENTS.md` |

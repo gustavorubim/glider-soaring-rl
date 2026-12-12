@@ -319,3 +319,62 @@ in place of exact values); the pilot uses the vario.
 GIFs: `docs/media/phase3/` (made by `experiments/sweep_gifs.py`). Model: `models/cloud_map_agent/`.
 Raw results: `experiments/results/suite_real/` (git-ignored); the final agent's table is also in
 `models/cloud_map_agent/sweep.csv`.
+
+# Phase 4: wind inputs in the course frame (December 2026)
+
+## Diagnosis
+
+On the held-out sweep the final agent climbs well in calm air and badly in wind: mean climb rate
+while circling +0.22 m/s at wind_0, +0.11 at wind_2 and -0.20 at wind_4, with 577, 454 and 124 s
+spent in lift over 1 m/s while not circling. Its two wind inputs are the wind along and across the
+**heading**. While circling they swing by twice the wind speed every turn (about -0.7 to +0.7 at
+wind_4), mostly outside what the policy saw in training, and the policy reacts to them.
+
+Diagnostic on 20 validation tasks per bucket (seeds 100000 + 1000 k, matched), wind inputs zeroed:
+
+| Bucket | Finished (wind in / zeroed) | Climb per flight | Progress |
+|---|---|---|---|
+| boss | 8 / 6 | 2458 / 2504 m | |
+| wind_2 | 6 / 3 | 2716 / 3714 m | 0.72 / 0.52 |
+| wind_4 | 0 / 0 | 649 / 3514 m | 0.33 / -0.11 |
+
+Without wind inputs it climbs five times more at wind_4, but drifts downwind with its thermals and
+makes no headway. So the wind information is needed for navigation and harmful for centring.
+
+## Fix: wind in the course frame
+
+`EgocentricObservationWrapper(wind_frame='course')` (`--wind-frame course`) gives the wind along and
+across the line to the next turnpoint (positive along = tailwind). It is steady while circling (0.45
+to 0.55 at wind_4) and, in straight flight towards the turnpoint, equal to the heading-frame value, so
+the trained policy reads it without retraining. `models/cloud_map_agent_course/` is the final agent's
+weights with this setting.
+
+## Held-out sweep (30 tasks per bucket, seeds 30000 + 1000 k, both on the same machine)
+
+The simulator is not bit-identical across machines (the final agent finishes 13 of 30 boss tasks on
+the i7-13700F workstation, 11 where it was trained), so both columns were run on the workstation.
+
+| Bucket | Final agent | Course-frame wind | Only final / only course |
+|---|---|---|---|
+| boss | 13 | 12 | 6 / 5 |
+| dens_2 | 12 | **15** | 5 / 8 |
+| dens_1 | 3 | 2 | 2 / 1 |
+| dens_0.5, 0.25, 0.12 | 0, 0, 0 | 0, 0, 0 | |
+| width_100m | 1 | **2** | 1 / 2 |
+| width_250m | 23 | **29** | 1 / 7 |
+| width_450m | 24 | **27** | 1 / 4 |
+| wind_0 | 17 | 13 | 9 / 5 |
+| wind_2 | 7 | **13** | 3 / 9 |
+| wind_4 | 1 | **3** | 1 / 3 |
+| wind_6 | 0 | 0 | |
+| km_50 | 15 | **18** | 3 / 6 |
+| km_100 | 9 | **15** | 4 / 10 |
+| km_200 | 8 | **11** | 2 / 5 |
+| km_300 | 7 | **11** | 2 / 6 |
+| **total (510)** | **140** | **171** | **40 / 71** |
+
+On the same tasks the course-frame agent finishes 71 that the final agent does not, and the final agent
+40 that it does not (two-sided sign test p = 0.004). The calm-air bucket is the one clear loss (17 to 13);
+with no wind the two frames differ only by the wind estimate's error (about 1 m/s), so this is most likely
+the chaotic sensitivity of a deterministic policy to small input changes rather than a systematic effect.
+Speed and climb per km on finished flights are unchanged (`docs/media/wind_course/quality.png`).
