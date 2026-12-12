@@ -18,6 +18,7 @@ Current pipeline first; the pages marked *original* describe the first BC then r
 | [thermal_realism.md](thermal_realism.md) | Are the simulated thermal sizes and spacing realistic? Sources and numbers |
 | [task_review.md](task_review.md) | Which held-out test tasks are realistic: the core and stress sets, with scores |
 | [long-course-study.md](long-course-study.md) | PR 11: long-course curriculum experiment (no promotion) |
+| [PR 14 scorecard](flight-review-data/scorecard.md) | Matched simulator and policy comparisons, flight videos and per-seed outcomes |
 | [benchmark.md](benchmark.md) | Training throughput on the workstation: fastest setup for each pipeline |
 | [history/](history/) | Planning notes from earlier phases |
 

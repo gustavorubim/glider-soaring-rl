@@ -47,3 +47,15 @@ comparison: `--lift-sensor exact --wind-sensor exact`.
 
 Training checkpoints, logs and evaluation outputs live under `experiments/results/`, which
 git ignores.
+
+## PR 14 performance candidates
+
+| Folder | Weights | Evaluation |
+|---|---|---|
+| `flight_review_warmstart/` | Published capped policy fine-tuned for 250k steps with the revised aircraft, capped reward and terminal deadlines (seed 1) | Highest completion count among four warm starts on 80 separate validation flights |
+| `flight_review_clean/` | The clean README chain from the phase-2 general agent through r3, f1 and the 750k capped checkpoint | Step counts fixed before the benchmark |
+
+Both folders contain the exact policy archives used for the full PR sweeps. The packaged configs
+record the selected step and use repository-relative output paths. Each policy takes the same
+four-frame egocentric input as the incumbent. Use separate results directories when comparing
+checkpoints and simulator revisions. [Paired performance scorecard](../docs/flight-review-data/scorecard.md)

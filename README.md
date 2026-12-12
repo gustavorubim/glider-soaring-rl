@@ -24,7 +24,8 @@ turnpoints) in a realistic sky: thermals about 150 m in radius and about 2 per k
 Allen (2006) updraft model and drifting with the wind. It does not know where the thermals are. Like a
 pilot, it has:
 
-- **A vario:** the climb rate where it is, 2 s behind and with 0.15 m/s of noise.
+- **Vertical motion and airspeed.** The netto lift estimate has a 2 s filter and 0.15 m/s of
+  noise. The policy also receives instantaneous vertical velocity and horizontal air-relative speed.
 - **A cloud map:** a coarse 7 x 7 grid around it (1.5 km cells, centres from 1.5 km behind to 7.5 km
   ahead and up to 4.5 km to each side) built from cloud cues. 30% of thermals have no cloud, each
   cloud is placed with about 400 m of error, its strength is a rough guess, and 30% more clouds mark
@@ -45,7 +46,10 @@ The held-out benchmark is 17 conditions of 30 unseen tasks each. It is split int
   reported separately. They are 0.25 and 0.12 thermals per km², 100 m thermals at 2 per km², 12 m/s of
   wind aloft and 300 km tasks.
 
-All agents below were run on the same machine with the same seeds.
+The table below records the pre-PR-14 simulator on the original workstation. The
+[PR 14 experiment](experiments/EXPERIMENTS.md#pr-14-lift-limited-turns-airspeed-and-finite-deadlines)
+replays the incumbent and revised policies on the same Mac, with matched seeds and explicit
+finish, landout and timeout outcomes.
 
 | Agent | Core, of 360 | Stress, of 150 | Notes |
 |---|---|---|---|

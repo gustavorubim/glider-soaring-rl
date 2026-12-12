@@ -11,8 +11,8 @@ objective is to complete the circuit, using thermals as much as that needs.
 
 The current agent flies a realistic sky: narrow thermals (Allen model, about 2 per km²) that
 drift with the wind, seen only through a lagged, noisy variometer, a rough wind estimate and a
-coarse 7 x 7 map of cloud cues (some clouds have no thermal, some thermals have no cloud). It
-finishes 23 of 30 unseen realistic (boss) tasks and 211 of 360 tasks on the 12 realistic
+coarse 7 x 7 map of cloud cues (some clouds have no thermal, some thermals have no cloud). On the original simulator it
+finished 23 of 30 unseen realistic (boss) tasks and 211 of 360 tasks on the 12 realistic
 held-out buckets (the core set); a scripted thermalling pilot finishes 4 and 91.
 
 ## Start here
@@ -43,8 +43,8 @@ i7-13700F workstation; a GPU does not help these small MLPs. See `docs/benchmark
 ## Evaluate and reproduce
 
 ```bash
-# current agent on the held-out benchmark: 12 realistic buckets (expect about 211 of 360),
-# then the 5 stress buckets (expect about 16 of 150)
+# Current agent on the 12 core and 5 stress buckets. The PR 14 experiment log records
+# same-machine completion counts for both the original and revised simulators.
 uv run python experiments/eval_suite.py --model models/cloud_map_agent_cap/model.zip \
     --config models/cloud_map_agent_cap/config.json --episodes 30 --set core --out results/core
 uv run python experiments/eval_suite.py --model models/cloud_map_agent_cap/model.zip \
