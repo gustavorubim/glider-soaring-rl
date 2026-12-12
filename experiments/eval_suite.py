@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Evaluate one agent on every held-out test bucket (soaring_rl/envs/task_generator.TEST_BUCKETS).
 
-Bucket k uses env seeds 30000 + 1000*k + i, which training and validation never use.
+Bucket k uses env seeds 30000 + 1000*k + i, which training and validation never use. Validation
+uses --seed-base 100000 (seeds 100000 + 1000*k + i) for checkpoint selection across conditions.
 Writes <out>/<bucket>/{episodes.csv,summary.json,trajectories.pkl} and <out>/suite.csv.
 
   python experiments/eval_suite.py --model m.zip --config config.json --out results/suite/agent

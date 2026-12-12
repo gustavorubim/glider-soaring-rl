@@ -378,3 +378,88 @@ On the same tasks the course-frame agent finishes 71 that the final agent does n
 with no wind the two frames differ only by the wind estimate's error (about 1 m/s), so this is most likely
 the chaotic sensitivity of a deterministic policy to small input changes rather than a systematic effect.
 Speed and climb per km on finished flights are unchanged (`docs/media/wind_course/quality.png`).
+
+## Fine-tuning in the course frame (`models/cloud_map_agent_ft/`)
+
+The course frame removes the swinging wind inputs, so the policy can now be trained on wind without
+learning to react to them while circling. Fine-tunes start from `cloud_map_agent` with every weight
+kept, including the wind input weights (zeroing them, `--reset-wind-weights`, lost: 3 to 13 of 120 on
+validation).
+
+**Selection protocol.** No checkpoint was ever picked on a held-out bucket. Every checkpoint (each 250k
+steps) of every run was scored on 120 validation tasks: 20 each from boss, wind_2, wind_4, dens_1,
+dens_0.5 and width_100m, seeds 100000 + 1000 k + i, where k is the bucket's index in the test list.
+The few best were re-scored on a second validation set (seeds 200000 + 1000 k + i) to check for a
+winner's curse. Only the selected checkpoint was then run on the held-out sweep.
+
+**Recipe** (run o22, seed 0, 500k steps):
+
+```bash
+uv run python experiments/run.py --name o22_ent0 --seed 0 --level currhard --lr 1e-5 --n-epochs 10 \
+    --ent-coef 0 --timesteps 3000000 --algo mlp --obs ego --frame-stack 4 --ego-wind --cloud-map \
+    --energy-ld 34 --eval-level test:boss --n-steps 2048 --clip-range 0.2 --eval-every 250000 \
+    --eval-episodes 4 --eval-seed-base 25000 --save-evals --out experiments/results/overnight \
+    --init-model models/cloud_map_agent/model.zip --wind-frame course --energy-wind
+# the agent is ckpt/model_500000.zip; validate every checkpoint with experiments/val_queue.py
+```
+
+- `--level currhard`: a new curriculum with wind 0 to 6 m/s, thermal radius 100 to 450 m, and 0.05 to
+  0.7 thermals met per km, so training sees the conditions that the condition sweep found hardest.
+- `--energy-wind`: the potential counts the distance to go in still-air metres. Each remaining leg is
+  scaled by best-glide airspeed / ground speed in the mean wind, so an upwind leg needs more height
+  than a downwind one.
+- lr 1e-5 and no entropy bonus: the policy is already good, and larger steps (lr 3e-5, o16) peaked
+  lower and fell sooner.
+
+**Validation, finished of 120:**
+
+| Checkpoint | Validation | Second validation |
+|---|---|---|
+| main (`cloud_map_agent`) | 18 | 19 |
+| course frame, zero-shot (`cloud_map_agent_course`) | 20 | 24 |
+| o14 (currhard, energy-wind) seed 1, 500k | 34 | 30 |
+| o15 (curr, plain potential) seed 1, 500k | 35 | 33 |
+| **o22 (currhard, energy-wind, ent 0) seed 0, 500k** | **37** | **36** |
+
+Across 12 seeds and variants, course-frame fine-tunes reach 21 to 37 at 250k to 500k steps.
+Every one beats both baselines (`docs/media/course_finetune/val_curves.png`). They then decline. o14
+seed 1 goes from 34 finished and 11 timeouts at 500k, to 19 and 40 at 1M, to 8 and 63 at 2M. The
+cause is the shaping: the per-step reward 10 (Phi' - Phi) contains a standing term 10 (1 - gamma) Phi'
+that pays for being high, and long fine-tunes learn to loiter high near the goal instead of finishing.
+`--phi-cap` (no value for height beyond final glide) is being tested as a fix.
+
+**Held-out sweep** (30 tasks per bucket, seeds 30000 + 1000 k, all on the same machine):
+
+| Bucket | Final agent | Course frame | Fine-tuned | Only final / only fine-tuned |
+|---|---|---|---|---|
+| boss | 13 | 12 | **20** | 3 / 10 |
+| dens_2 | 12 | 15 | **18** | 3 / 9 |
+| dens_1 | 3 | 2 | **6** | 1 / 4 |
+| dens_0.5 | 0 | 0 | **3** | 0 / 3 |
+| dens_0.25, 0.12 | 0, 0 | 0, 0 | 0, 0 | |
+| width_100m | 1 | 2 | **4** | 0 / 3 |
+| width_250m | 23 | **29** | 18 | 8 / 3 |
+| width_450m | 24 | **27** | 17 | 8 / 1 |
+| wind_0 | 17 | 13 | **25** | 3 / 11 |
+| wind_2 | 7 | 13 | **16** | 2 / 11 |
+| wind_4 | 1 | **3** | **3** | 0 / 2 |
+| wind_6 | 0 | 0 | 0 | |
+| km_50 | 15 | 18 | **19** | 3 / 7 |
+| km_100 | 9 | 15 | **22** | 3 / 16 |
+| km_200 | 8 | 11 | **18** | 0 / 10 |
+| km_300 | 7 | 11 | **15** | 2 / 10 |
+| **total (510)** | **140** | **171** | **204** | **36 / 100** |
+
+Paired on the same tasks, the fine-tuned agent finishes 100 that the final agent does not and loses 36
+(two-sided sign test p = 4e-8). Against the course frame alone it is 86 against 53 (p = 0.006). Crashes
+fall in every bucket (boss 14 to 6, km_100 21 to 7, wind_0 11 to 2).
+
+**Regression: wide thermals.** On width_250m and width_450m it finishes 18 and 17, against 23 and 24 for
+the final agent and 29 and 27 for the course frame. None of those failures crash. Every one times
+out with 80 to 98 % of the course flown and 3300 to 7100 m climbed: in easy skies it flies too
+cautiously and runs out of time (`docs/media/course_finetune/gif_width_450m_loss.gif`). This is
+the same loitering drift seen in the longer fine-tunes, already present at 500k.
+
+**Speed and energy** on finished flights (`docs/media/course_finetune/quality.png`): speed is similar to
+slightly lower (boss 34 to 31 km/h, km_50 38 to 34), and climb per km flown is similar to slightly higher
+(boss 36 to 39 m/km). It buys more completions with more height, not with faster flying.
