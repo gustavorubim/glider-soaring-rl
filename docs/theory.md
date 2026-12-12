@@ -159,6 +159,11 @@ The shaping is $\Phi_t - \Phi_{t-1}$ rather than $\gamma \Phi_t - \Phi_{t-1}$ (N
 Russell, 1999). With $\gamma = 0.995$ the difference is small, but it is not exactly policy
 invariant.
 
+The capped policy uses the difference form with a ceiling of zero on glide surplus.
+With `--pbrs`, the implementation instead applies the PPO discount to the next
+potential and sets that potential to zero on a finish, landout or scored deadline.
+All three outcomes end the finite task and SB3 stops the value estimate there.
+
 ## 6. Learning
 
 `experiments/run.py`, `experiments/pretrain_demos.py`

@@ -554,3 +554,65 @@ The bucket definitions and seeds do not change, so earlier numbers still compare
 `experiments/eval_suite.py --set core|stress` runs each set. This also supersedes the
 conclusion of PR 11 (keep #9 as the deployed agent): PR 12's capped potential beats #9 on the
 held-out sweep (227 against 171 of 510) and on validation.
+
+## PR 14. Lift-limited turns, airspeed and finite deadlines
+
+The reference is main at `b036790` and its published capped agent,
+`models/cloud_map_agent_cap`. The comparison uses deterministic CPU inference on the same
+Mac and the same task seeds. The archived checkpoint in each fine-tune is fixed in advance
+at 250,000 steps. The last PPO rollout can extend to 253,952 steps. The comparisons use
+`ckpt/model_250000.zip`. Neither simulator nor checkpoint was selected on the test sweep.
+
+**Frozen replay.** Fly the capped agent on both revisions on all 360 core and 150 stress
+tasks. Replay the preceding `cloud_map_agent_ft` on the original review seeds 730000–730029
+in the boss sky. To isolate the policy input, also fly the capped agent on revised dynamics
+with its old ground-relative speed feature in boss, wind_2, wind_4 and width_100m
+(30 each). Only the speed feature in each of the four stacked frames is replaced.
+
+**Matched fine-tunes.** Start every arm from the same capped weights and use the same PPO
+settings, seeds 0 and 1, four environments, one PyTorch thread and capped wind-aware
+potential. The control trains on main. The revised arm trains on this branch. A third arm
+uses the revised physics and the historical deadline bootstrap. A fourth uses the revised
+physics, terminal deadlines and discounted potential shaping (`--pbrs`). Every trained
+policy flies on the revised simulator on the first ten standard test seeds of all 17
+buckets (120 core and 50 stress per training seed). The two training seeds share test tasks.
+
+From the revised checkout, set `base` to a clean checkout of `b036790` and `out` to an
+absolute empty results directory. These commands reproduce the matched training settings.
+
+```bash
+candidate=$PWD
+train_arm() {
+    local root=$1 script=$2 name=$3 seed=$4
+    shift 4
+    (cd "$root" && uv run python "experiments/$script" --out "$out" --name "$name" --seed "$seed" \
+        --algo mlp --obs ego --frame-stack 4 --ego-wind --cloud-map --wind-frame course \
+        --energy-ld 34 --energy-wind --phi-cap 0 --level currhard \
+        --init-model models/cloud_map_agent_cap/model.zip --lr 1e-5 --ent-coef 0 \
+        --n-epochs 10 --n-steps 2048 --clip-range 0.2 --eval-level test:boss --timesteps 250000 \
+        --eval-every 250000 --eval-episodes 1 --eval-seed-base 25000 --save-evals "$@")
+}
+for seed in 0 1; do
+    train_arm "$base" run.py control "$seed"
+    train_arm "$candidate" run.py corrected "$seed"
+    train_arm "$candidate" flight_review_deadline_control.py deadline_control "$seed"
+    train_arm "$candidate" run.py corrected_pbrs "$seed" --pbrs
+done
+```
+
+The evaluation driver uses the simulator from `--sim-root`, the policy from `--model`
+and the observation/reward config from `--config`. Each bucket defaults to its published
+seed block. For example, to reproduce the 30 boss flights of the frozen reference on main:
+
+```bash
+uv run python experiments/flight_review_eval.py --sim-root "$base" \
+    --model models/cloud_map_agent_cap/model.zip --config models/cloud_map_agent_cap/config.json \
+    --bucket boss --episodes 30 --out "$out/eval/base_frozen/boss"
+```
+
+Use `--sim-root "$candidate"` for the revised runs, `--ground-speed-feature` for the
+input control and `--seed-base 730000` for the review replay. For the matched fine-tunes
+use the specified checkpoint, its run directory's `config.json` and `--episodes 10`.
+The longer clean retraining comparison runs the README recipe from the general agent
+through r3 (1M), f1 (250k) and cap (750k), then evaluates the predetermined cap checkpoint
+on the same 510 tasks as the frozen main and revised references.

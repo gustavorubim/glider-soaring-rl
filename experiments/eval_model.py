@@ -30,7 +30,7 @@ def parse_args():
 
 
 def evaluation_args(a):
-    cfg = dict(algo=a.algo, obs=a.obs, reward_mode=a.reward_mode, frame_stack=a.frame_stack, energy_ld=20.0,
+    cfg = dict(algo=a.algo, obs=a.obs, reward_mode=a.reward_mode, frame_stack=a.frame_stack, energy_ld=20.0, gamma=0.995,
                finish_bonus=300.0, finish_time_bonus=0.0, crash_penalty=100.0, ego_wind=False, cloud_map=False)
     if a.config:
         cfg.update(json.loads(Path(a.config).read_text()))

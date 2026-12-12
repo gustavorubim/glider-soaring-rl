@@ -71,6 +71,19 @@ def test_deadline_terminal_outcome_and_discounted_shaping(height, at_finish, exp
     assert terms['distance'] + terms['height'] == pytest.approx(-10*phi)
 
 
+def test_scored_deadline_stops_sb3_value_bootstrap():
+    vec = DummyVecEnv([lambda: SoaringEnv(max_time=1.0)])
+    try:
+        vec.seed(4)
+        vec.reset()
+        _, _, done, (info,) = vec.step(np.zeros((1, 2)))
+        assert done[0] and info['outcome'] == 'timeout'
+        assert 'terminal_observation' in info
+        assert not info['TimeLimit.truncated']
+    finally:
+        vec.close()
+
+
 def test_landout_classification_survives_auto_reset(monkeypatch):
     class ShortSecondTask(SoaringEnv):
         def reset(self, **kw):
