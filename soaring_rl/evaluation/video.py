@@ -15,11 +15,9 @@ import numpy as np
 
 try:
     import matplotlib.animation as animation
-    import matplotlib.patches as mpatches
     import matplotlib.pyplot as plt
     from matplotlib.backends.backend_agg import FigureCanvasAgg
-    from matplotlib.collections import PatchCollection
-    from matplotlib.patches import Circle, FancyArrow, Polygon
+    from matplotlib.patches import Circle
     HAS_MATPLOTLIB = True
 except ImportError:
     HAS_MATPLOTLIB = False
@@ -866,7 +864,6 @@ class VideoRenderer:
         ax_side = axes[1]
         times = [f.time for f in self.frames]
         alts = [f.alt for f in self.frames]
-        climbs = [f.climb_rate for f in self.frames]
 
         ax_side.fill_between(times, alts, alpha=0.3, color='#3498db')
         ax_side.plot(times, alts, color='#2980b9', linewidth=2, label='Altitude')

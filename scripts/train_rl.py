@@ -331,7 +331,7 @@ def main():
     print("\n" + "=" * 60)
     print("Final Evaluation")
     print("=" * 60)
-    metrics = trainer.evaluate(n_episodes=50)
+    trainer.evaluate(n_episodes=50)
 
     print("\n" + "=" * 60)
     print("Training complete!")

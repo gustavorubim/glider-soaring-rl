@@ -30,12 +30,13 @@ finishes 11 of 30 unseen realistic tasks; a scripted thermalling pilot finishes 
 ```bash
 uv sync --dev          # Python 3.10+, PyTorch, SB3, sb3-contrib, Gymnasium, Numba
 uv run pytest          # 41 tests; the first run also compiles the Numba kernels
-uv run ruff check .    # 23 old warnings remain in the original pipeline (unused variables)
+uv run ruff check .    # clean
 ```
 
 `uv.lock` is git-ignored, so `uv sync` resolves fresh. `experiments/sweep_gifs.py` also needs
-`ffmpeg` on the system. Training is CPU-bound (about 700 env steps per second per run on 4
-cores); a GPU does not help these small MLPs.
+`ffmpeg` on the system. Training is CPU-bound: one `run.py` process does about 1,000 env steps per second, and
+8 processes side by side (one per performance core) give about 6,700 in total on the
+i7-13700F workstation; a GPU does not help these small MLPs. See `docs/benchmark.md`.
 
 ## Evaluate and reproduce
 

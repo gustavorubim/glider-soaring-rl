@@ -56,9 +56,6 @@ class BCLoss(nn.Module):
         if mask is None:
             mask = torch.ones_like(pred_actions[:, :, 0])
 
-        # Expand mask for action dimensions
-        mask_expanded = mask.unsqueeze(-1)  # [batch, seq_len, 1]
-
         # Bank angle loss (first action dimension)
         bank_pred = pred_actions[:, :, 0]
         bank_target = target_actions[:, :, 0]
