@@ -42,3 +42,28 @@ The experiment evaluator records actual termination and ordered turnpoints befor
 environment resets, saves the seed lists and checkpoint hashes, and refuses existing output
 directories. The report rejects mismatched/duplicate seeds and mismatched realized conditions.
 Training episode returns are not directly comparable across the two curricula.
+
+## Result: December 12, 2026
+
+| Development bucket | Frozen #9 | Stock fine-tune | Long-mix fine-tune |
+|---|---:|---:|---:|
+| km_200 | 1/4 | 1/4 | 1/4 |
+| km_300 | 1/4 | 1/4 | 0/4 |
+| boss | 1/4 | 1/4 | 2/4 |
+| width_250m | 4/4 | 2/4 | 3/4 |
+| width_450m | 4/4 | 3/4 | 2/4 |
+| overall | 11/20 | 8/20 | 8/20 |
+
+No finish gain for the curriculum intervention relative to the equal-budget control (four
+discordant wins each), and both fine-tunes lose three finishes to the frozen initializer. On
+200–300 km tasks combined, long-mix finishes 1/8 versus 2/8 for both references. Wide-thermal
+timeouts return in both fine-tunes even though this study made no reward changes: 0 for frozen
+and 3 for each fine-tune across eight wide-thermal tasks. Long-mix has 8 land-outs and 4 timeouts
+across 20, versus 9 and 3 for the stock fine-tune. The favorable 218 km replay (seed 820310) is
+illustrative, not representative. Do not promote either checkpoint or extrapolate to 3M steps.
+
+CPU runtime: 90.75 s for the stock arm and 98.2 s for long-mix; 131,072 transitions each.
+Python 3.12.16, PyTorch 2.9.1+cpu, Stable-Baselines3 2.7.1, NumPy 2.5.5, Gymnasium 1.2.3.
+The first evaluation processes hit the wall cap; only missing seed rows were rerun with the
+same frozen models and settings. The resulting paired set is complete (20 per arm). Seed rows,
+model and config hashes, and training rollout logs are in [long-course-data](long-course-data/).
