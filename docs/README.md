@@ -15,6 +15,7 @@ Current pipeline first; the pages marked *original* describe the first BC then r
 | [review.md](review.md) | December 2026 review of the original repo and pipeline, and what came of it |
 | [../models/README.md](../models/README.md) | Trained models (final cloud-map agent, earlier general agent) and how to evaluate them |
 | [../experiments/EXPERIMENTS.md](../experiments/EXPERIMENTS.md) | Experiment log: every run, wins and losses, test protocol |
+| [thermal_realism.md](thermal_realism.md) | Are the simulated thermal sizes and spacing realistic? Sources and numbers |
 | [benchmark.md](benchmark.md) | Training throughput on the workstation: fastest setup for each pipeline |
 | [history/](history/) | Planning notes from earlier phases |
 
