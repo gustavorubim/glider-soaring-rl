@@ -87,3 +87,10 @@ def test_course_frame_wind_is_steady_while_circling():
         w = np.array([e.step(np.array([0.7, 0.0]))[0][12:14] for _ in range(120)])
         spread[frame] = float(np.ptp(w[:, 0]))
     assert spread['heading'] > 0.8 and spread['course'] < 0.3
+
+
+def test_core_and_stress_split_the_realistic_buckets():
+    from soaring_rl.envs.task_generator import CORE_BUCKETS, REAL_BUCKETS, STRESS_BUCKETS
+    assert not set(CORE_BUCKETS) & set(STRESS_BUCKETS)
+    assert set(CORE_BUCKETS) | set(STRESS_BUCKETS) == set(REAL_BUCKETS)
+    assert len(CORE_BUCKETS) == 12 and len(STRESS_BUCKETS) == 5
