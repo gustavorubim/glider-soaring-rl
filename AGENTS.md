@@ -31,7 +31,7 @@ held-out buckets (the core set); a scripted thermalling pilot finishes 4 and 91.
 
 ```bash
 uv sync --dev          # Python 3.10+, PyTorch, SB3, sb3-contrib, Gymnasium, Numba
-uv run pytest          # 46 tests; the first run also compiles the Numba kernels
+uv run pytest          # 52 tests; the first run also compiles the Numba kernels
 uv run ruff check .    # clean
 ```
 
