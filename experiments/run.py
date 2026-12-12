@@ -45,6 +45,10 @@ def parse():
     p.add_argument('--algo', choices=['recurrent', 'mlp'], default='recurrent')
     p.add_argument('--reward-mode', choices=['legacy', 'energy'], default='energy')
     p.add_argument('--energy-ld', type=float, default=20.0)
+    p.add_argument('--time-penalty', type=float, default=0.01, help='energy reward: cost per second aloft')
+    p.add_argument('--phi-cap', type=float, default=None, help='energy reward: cap the glide-surplus potential at this many km (no value for height beyond final glide)')
+    p.add_argument('--pbrs', action='store_true', help='energy reward: exact potential-based shaping, gamma Phi\' - Phi, Phi = 0 at the end')
+    p.add_argument('--energy-wind', action='store_true', help='energy reward: count distance to go in still-air metres (wind-aware)')
     p.add_argument('--finish-bonus', type=float, default=300.0)
     p.add_argument('--finish-time-bonus', type=float, default=0.0)
     p.add_argument('--crash-penalty', type=float, default=100.0)
@@ -52,6 +56,7 @@ def parse():
     p.add_argument('--frame-stack', type=int, default=1)
     p.add_argument('--ego-wind', action='store_true', help='ego obs: add wind along/across the heading')
     p.add_argument('--wind-frame', choices=['heading', 'course'], default='heading', help="ego wind inputs relative to the heading or to the course to the next turnpoint")
+    p.add_argument('--reset-wind-weights', action='store_true', help='with --init-model: zero the input weights of the 2 ego wind features')
     p.add_argument('--cloud-map', action='store_true', help='ego obs: add the coarse, noisy 7x7 cloud-cue map')
     p.add_argument('--lift-sensor', choices=['exact', 'vario', 'off'], default=None,
                    help="override the level's lift reading (default: the level's, else exact)")
@@ -98,9 +103,11 @@ EXTRA_LEVELS = {
 
 def level_cfg(name):
     """Env kwargs for a level: curriculum names, EXTRA_LEVELS, 'gen' (random tasks) or 'test:<bucket>'."""
-    if name in ('gen', 'curr', 'currwind') or name.startswith('test:'):
+    if name in ('gen', 'curr', 'currwind', 'currhard', 'currsparse') or name.startswith('test:'):
         from soaring_rl.envs.task_generator import (
             CURRICULUM,
+            CURRICULUM_HARD,
+            CURRICULUM_SPARSE,
             CURRICULUM_WIND,
             REAL_BUCKETS,
             TEST_BUCKETS,
@@ -109,7 +116,7 @@ def level_cfg(name):
         if name.startswith('test:'):
             b = name.split(':', 1)[1]
             return dict(task_sampler={**TEST_BUCKETS, **REAL_BUCKETS}[b])
-        return dict(task_sampler={'gen': TRAIN, 'curr': CURRICULUM, 'currwind': CURRICULUM_WIND}[name])
+        return dict(task_sampler={'gen': TRAIN, 'curr': CURRICULUM, 'currwind': CURRICULUM_WIND, 'currhard': CURRICULUM_HARD, 'currsparse': CURRICULUM_SPARSE}[name])
     if name in EXTRA_LEVELS:
         return dict(EXTRA_LEVELS[name])
     lv = {lvl.name: lvl for lvl in CurriculumManager().levels}[name]
@@ -131,7 +138,10 @@ def make_vec(a, n, normalizer):
                 if 'task_sampler' in kw:   # the sampler's per-task value would win, so override it there
                     kw['task_sampler'] = _with(kw['task_sampler'], **{f: getattr(a, f)})
         e = SoaringEnv(**kw, reward_mode=a.reward_mode, energy_ld=a.energy_ld,
-                       finish_bonus=a.finish_bonus, finish_time_bonus=a.finish_time_bonus, crash_penalty=a.crash_penalty)
+                       finish_bonus=a.finish_bonus, finish_time_bonus=a.finish_time_bonus, crash_penalty=a.crash_penalty,
+                       energy_wind=getattr(a, 'energy_wind', False),
+                       shaping_gamma=a.gamma if getattr(a, 'pbrs', False) else None,
+                       time_penalty=getattr(a, 'time_penalty', 0.01), phi_cap=getattr(a, 'phi_cap', None))
         if a.obs == 'ego':
             e = EgocentricObservationWrapper(e, wind=getattr(a, 'ego_wind', False), cloud_map=getattr(a, 'cloud_map', False),
                                             wind_frame=getattr(a, 'wind_frame', 'heading'))
@@ -344,7 +354,15 @@ def main():
                     policy_kwargs=dict(net_arch=dict(pi=net, vf=net)))
         if a.init_model:
             src = PPO.load(a.init_model, device='cpu').policy.state_dict()
-            model.policy.load_state_dict(widen_obs(src, model.policy.state_dict(), a.frame_stack))
+            sd = widen_obs(src, model.policy.state_dict(), a.frame_stack)
+            if a.reset_wind_weights:
+                from soaring_rl.envs.wrappers import EgocentricObservationWrapper as _E
+                per = model.observation_space.shape[0] // a.frame_stack
+                cols = [f * per + _E.N_FEATURES + j for f in range(a.frame_stack) for j in (0, 1)]
+                for k, w in sd.items():
+                    if w.ndim == 2 and w.shape[1] == model.observation_space.shape[0]:
+                        w = w.clone(); w[:, cols] = 0.0; sd[k] = w
+            model.policy.load_state_dict(sd)
     vec.seed(a.seed)
     t0 = time.time()
     cb = EvalCB(a, normalizer, recurrent, run_dir, t0)

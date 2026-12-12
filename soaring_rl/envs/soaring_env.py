@@ -8,6 +8,7 @@ Main training environment that combines:
 - Triangle task with waypoints
 """
 
+import math
 from typing import Any, Dict, Optional, Tuple
 
 import gymnasium as gym
@@ -70,6 +71,10 @@ class SoaringEnv(gym.Env):
         lift_sensor: str = 'exact',
         wind_sensor: str = 'exact',
         thermal_drift: bool = False,
+        energy_wind: bool = False,
+        shaping_gamma: Optional[float] = None,
+        time_penalty: float = 0.01,
+        phi_cap: Optional[float] = None,
     ):
         """
         Initialize soaring environment.
@@ -97,6 +102,23 @@ class SoaringEnv(gym.Env):
             raise ValueError(f"Unknown reward_mode: {reward_mode}")
         self.reward_mode = reward_mode
         self.energy_ld = energy_ld
+        # energy_wind: the potential counts the distance to go in still-air metres, each remaining leg
+        # scaled by best-glide airspeed / ground speed along it in the mean wind at 1000 m. An upwind
+        # leg then costs more height than a downwind one, as it does for a real pilot.
+        self.energy_wind = energy_wind
+        # shaping_gamma: None keeps the original shaping, 10 (Phi' - Phi) per step. Set it to the PPO
+        # discount for exact potential-based shaping (Ng et al. 1999): 10 (gamma Phi' - Phi), with
+        # Phi = 0 once the episode ends by finishing or landing out. The shaping then sums to a constant
+        # over any episode, so the return differs from the task reward (finish, turnpoints, landing out,
+        # time) only by -10 Phi(start): nothing is paid for loitering high, or for finishing high.
+        # The original form adds 10 (1 - gamma) Phi' each step, a standing reward for a high glide surplus.
+        self.shaping_gamma = shaping_gamma
+        self.time_penalty = time_penalty   # energy reward: cost per second aloft
+        # phi_cap (km): the potential never exceeds this, i.e. height beyond what is needed to glide
+        # home (plus phi_cap km of margin) is worth nothing. The per-step reward 10 (Phi' - Phi) contains
+        # a standing term 10 (1 - gamma) Phi', which paid fine-tuned agents to loiter high near the goal
+        # instead of finishing; with the cap that term is at most 10 (1 - gamma) phi_cap.
+        self.phi_cap = phi_cap
         # Energy-mode sparse terms. Completion dominates; no reward for finishing fast, so
         # time spent climbing in lift costs only the small per-step time penalty.
         self.finish_bonus = finish_bonus
@@ -456,7 +478,35 @@ class SoaringEnv(gym.Env):
     def _potential(self, remaining_distance: float) -> float:
         """Glide-range surplus in km: distance reachable on current height minus distance left."""
         height = max(self.state.alt - self.min_altitude, 0.0)
-        return (height * self.energy_ld - remaining_distance) / 1000.0
+        if self.energy_wind:
+            remaining_distance = self._air_distance_to_go()
+        phi = (height * self.energy_ld - remaining_distance) / 1000.0
+        return phi if self.phi_cap is None else min(phi, self.phi_cap)
+
+    def _air_distance_to_go(self) -> float:
+        """distance_to_go in still-air metres: each remaining leg x V / ground speed in the mean wind."""
+        t = self.task
+        if t.finished or t.current_waypoint is None:
+            return 0.0
+        wx, wy = self.wind.get_wind_at_altitude(1000.0)
+        v = float(self.glider.V_BEST_LD)
+        pts = [(self.state.x, self.state.y)] + [(w.x, w.y) for w in t.waypoints[t.current_waypoint_idx:]]
+        total = 0.0
+        for i in range(len(pts) - 1):
+            dx, dy = pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]
+            d = math.hypot(dx, dy)
+            if i == 0:
+                seg = max(d - t.current_waypoint.radius, 0.0)
+            else:
+                seg = d
+            if d < 1e-6:
+                continue
+            ux, uy = dx / d, dy / d
+            along = wx * ux + wy * uy
+            cross = abs(-wx * uy + wy * ux)
+            g = math.sqrt(max(v * v - cross * cross, 1.0)) + along
+            total += seg * v / max(g, 3.0)
+        return total
 
     def _compute_energy_reward(self, wp_reached: bool, task_finished: bool, crashed: bool) -> float:
         """
@@ -471,6 +521,12 @@ class SoaringEnv(gym.Env):
         # Split the potential change into its distance and height parts for logging
         d_height = 10.0 * (height - self._prev_height) * self.energy_ld / 1000.0
         d_dist = 10.0 * (potential - self._prev_potential) - d_height
+        if self.shaping_gamma is not None:
+            g = self.shaping_gamma
+            nxt = 0.0 if (task_finished or crashed) else potential
+            shaped = 10.0 * (g * nxt - self._prev_potential)
+            d_height = g * d_height if nxt else -10.0 * self._prev_height * self.energy_ld / 1000.0
+            d_dist = shaped - d_height
         self._prev_potential = potential
         self._prev_height = height
         bonus = 0.0
@@ -480,10 +536,10 @@ class SoaringEnv(gym.Env):
             bonus += self.finish_bonus + self.finish_time_bonus * max(0.0, 1.0 - self.time / self.max_time)
         if crashed:
             bonus -= self.crash_penalty
-        terms = {'distance': d_dist, 'height': d_height, 'time': -0.01, 'bonus': bonus}
+        terms = {'distance': d_dist, 'height': d_height, 'time': -self.time_penalty * self.dt, 'bonus': bonus}
         for k, v in terms.items():
             self._reward_terms[k] = self._reward_terms.get(k, 0.0) + v
-        return float(d_dist + d_height - 0.01 + bonus)
+        return float(d_dist + d_height - self.time_penalty * self.dt + bonus)
 
     def _compute_reward(
         self,
