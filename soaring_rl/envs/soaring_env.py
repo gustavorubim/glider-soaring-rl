@@ -108,7 +108,7 @@ class SoaringEnv(gym.Env):
         self.energy_wind = energy_wind
         # shaping_gamma: None keeps the original shaping, 10 (Phi' - Phi) per step. Set it to the PPO
         # discount for exact potential-based shaping (Ng et al. 1999): 10 (gamma Phi' - Phi), with
-        # Phi = 0 once the episode ends by finishing or landing out. The shaping then sums to a constant
+        # Phi = 0 at a finish, landout or deadline. The shaping then sums to a constant
         # over any episode, so the return differs from the task reward (finish, turnpoints, landing out,
         # time) only by -10 Phi(start): nothing is paid for loitering high, or for finishing high.
         # The original form adds 10 (1 - gamma) Phi' each step, a standing reward for a high glide surplus.
