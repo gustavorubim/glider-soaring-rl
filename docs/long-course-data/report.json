@@ -1,0 +1,182 @@
+{
+  "km_200": {
+    "init": {
+      "n": 4,
+      "outcomes": {
+        "landed_out": 3,
+        "finished": 1
+      },
+      "progress": 0.5797
+    },
+    "control": {
+      "n": 4,
+      "outcomes": {
+        "landed_out": 3,
+        "finished": 1
+      },
+      "progress": 0.6669
+    },
+    "longmix": {
+      "n": 4,
+      "outcomes": {
+        "finished": 1,
+        "landed_out": 3
+      },
+      "progress": 0.7557
+    },
+    "discordant_control_only_mix_only": [
+      1,
+      1
+    ]
+  },
+  "km_300": {
+    "init": {
+      "n": 4,
+      "outcomes": {
+        "landed_out": 3,
+        "finished": 1
+      },
+      "progress": 0.5857
+    },
+    "control": {
+      "n": 4,
+      "outcomes": {
+        "landed_out": 3,
+        "finished": 1
+      },
+      "progress": 0.6034
+    },
+    "longmix": {
+      "n": 4,
+      "outcomes": {
+        "landed_out": 4
+      },
+      "progress": 0.4143
+    },
+    "discordant_control_only_mix_only": [
+      1,
+      0
+    ]
+  },
+  "boss": {
+    "init": {
+      "n": 4,
+      "outcomes": {
+        "landed_out": 3,
+        "finished": 1
+      },
+      "progress": 0.4991
+    },
+    "control": {
+      "n": 4,
+      "outcomes": {
+        "landed_out": 3,
+        "finished": 1
+      },
+      "progress": 0.4659
+    },
+    "longmix": {
+      "n": 4,
+      "outcomes": {
+        "finished": 2,
+        "timeout": 1,
+        "landed_out": 1
+      },
+      "progress": 0.698
+    },
+    "discordant_control_only_mix_only": [
+      0,
+      1
+    ]
+  },
+  "width_250m": {
+    "init": {
+      "n": 4,
+      "outcomes": {
+        "finished": 4
+      },
+      "progress": 1.0
+    },
+    "control": {
+      "n": 4,
+      "outcomes": {
+        "finished": 2,
+        "timeout": 2
+      },
+      "progress": 0.9361
+    },
+    "longmix": {
+      "n": 4,
+      "outcomes": {
+        "timeout": 1,
+        "finished": 3
+      },
+      "progress": 0.9855
+    },
+    "discordant_control_only_mix_only": [
+      1,
+      2
+    ]
+  },
+  "width_450m": {
+    "init": {
+      "n": 4,
+      "outcomes": {
+        "finished": 4
+      },
+      "progress": 1.0
+    },
+    "control": {
+      "n": 4,
+      "outcomes": {
+        "finished": 3,
+        "timeout": 1
+      },
+      "progress": 0.9082
+    },
+    "longmix": {
+      "n": 4,
+      "outcomes": {
+        "finished": 2,
+        "timeout": 2
+      },
+      "progress": 0.8502
+    },
+    "discordant_control_only_mix_only": [
+      1,
+      0
+    ]
+  },
+  "overall": {
+    "init": {
+      "n": 20,
+      "outcomes": {
+        "landed_out": 9,
+        "finished": 11
+      },
+      "progress": 0.7329
+    },
+    "control": {
+      "n": 20,
+      "outcomes": {
+        "landed_out": 9,
+        "finished": 8,
+        "timeout": 3
+      },
+      "progress": 0.7161
+    },
+    "longmix": {
+      "n": 20,
+      "outcomes": {
+        "finished": 8,
+        "landed_out": 8,
+        "timeout": 4
+      },
+      "progress": 0.7407
+    },
+    "discordant_control_only_mix_only": [
+      4,
+      4
+    ]
+  }
+}
