@@ -8,6 +8,7 @@ cloud map), so pass it to every evaluation script.
 |--------|------------|--------|------|
 | `cloud_map_agent/` | Final agent, trained for the realistic sky | vario, rough wind estimate, 7 x 7 cloud map | 3.2 MB |
 | `cloud_map_agent_course/` | Same weights as `cloud_map_agent`, wind inputs read in the course frame (no retraining); 171 of 510 held-out sweep tasks against 140 | vario, rough wind estimate along / across the course, 7 x 7 cloud map | 3.2 MB |
+| `cloud_map_agent_ft/` | `cloud_map_agent_course` fine-tuned for 500k steps on harder skies with a wind-aware potential (run o22 seed 0); 204 of 510 held-out sweep tasks against 140, but slower in wide thermals | as `cloud_map_agent_course` | 3.2 MB |
 | `general_agent/` | Earlier general agent (phase 2, run g4 at 3.5M steps) | exact lift at the glider, exact wind | 2.0 MB |
 
 Both are MLP policies (256, 256) over 4 stacked egocentric frames. `cloud_map_agent` is run

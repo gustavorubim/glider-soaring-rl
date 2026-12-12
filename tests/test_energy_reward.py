@@ -41,3 +41,29 @@ def test_distance_to_go_is_continuous():
         env.step(np.array([0.0, 0.0], np.float32))
     d1 = env.task.distance_to_go(env.state.x, env.state.y)
     assert d0 != d1 and 0 < d1 < 2 * env.task.total_distance
+
+
+def test_wind_aware_potential_matches_plain_in_calm_air():
+    plain = _env()
+    windy = SoaringEnv(task_distance_km=15, thermal_density=0.5, wind_speed=0.0, reward_mode="energy", energy_wind=True)
+    windy.reset(seed=3)
+    d = plain.task.distance_to_go(plain.state.x, plain.state.y)
+    assert abs(windy._air_distance_to_go() - d) < 1.0
+
+
+def test_wind_aware_potential_charges_headwind_legs():
+    env = SoaringEnv(task_distance_km=15, thermal_density=0.5, wind_speed=5.0, reward_mode="energy", energy_wind=True)
+    env.reset(seed=3)
+    d = env.task.distance_to_go(env.state.x, env.state.y)
+    # a closed course flies some legs into wind, which costs more than the downwind legs save
+    assert env._air_distance_to_go() > d
+
+
+def test_phi_cap_limits_the_potential():
+    env = SoaringEnv(task_distance_km=15, thermal_density=0.5, wind_speed=0.0, reward_mode="energy",
+                     energy_ld=34.0, phi_cap=0.0)
+    env.reset(seed=3)
+    env.state.alt = 3000.0   # 2850 m x 34 = 97 km of glide, far more than the 15 km task
+    assert env._potential(env.task.distance_to_go(env.state.x, env.state.y)) == 0.0
+    env.state.alt = 200.0
+    assert env._potential(env.task.distance_to_go(env.state.x, env.state.y)) < 0.0
