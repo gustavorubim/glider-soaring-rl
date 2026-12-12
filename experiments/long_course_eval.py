@@ -16,23 +16,11 @@ from stable_baselines3 import PPO
 BUCKETS = ('km_200', 'km_300', 'boss', 'width_250m', 'width_450m')
 
 
-def terminal_outcome(terminated, truncated, finished, altitude, floor):
-    if terminated and altitude < floor:
-        return 'landed_out'
-    if terminated and finished:
-        return 'finished'
-    if truncated:
-        return 'timeout'
-    raise ValueError('unexpected episode ending')
-
-
 class TerminalInfo(gym.Wrapper):
     def step(self, action):
         obs, reward, terminated, truncated, info = self.env.step(action)
         if terminated or truncated:
             e = self.unwrapped
-            info['outcome'] = terminal_outcome(terminated, truncated, info['task_finished'],
-                                              info['altitude'], e.min_altitude)
             info['turnpoints'] = max(0, min(len(e.task.waypoints)-2, e.task.current_waypoint_idx-1))
         return obs, reward, terminated, truncated, info
 
