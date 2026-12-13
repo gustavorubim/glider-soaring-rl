@@ -845,3 +845,44 @@ block with seed shift 45000000. The parent is `weather_memory.s711.k125000`.
 python experiments/overnight/thermal_choice.py --model "$PARENT_MODEL" \
   --config "$PARENT_CONFIG" --out "$RUN/thermal-decisions/seed7701" --seed 7701 --tasks 96
 ```
+
+### Wave three, safety tradeoffs and scripted controls
+
+The 500k-step slow-discount pilot (seed 1030) completed 48/80 with 32 landouts.
+Its time ratio on 30 finishes shared with the capped pilot was 0.983, but its
+mean time below 300 m per launch rose from 132.7 to 148.8 seconds. On its
+successful flights, 37/48 stayed above reserve throughout. The lower-exposure
+seed-5310 control finished 46/80, kept 43 above reserve, and averaged 105.9 low
+seconds per launch. Its 1.05037 shared-finish time ratio narrowly missed the
+1.05 gate. Both have a failed gate against the capped reference. The earlier
+46/80 seed-711 memory pilot still clears both reference gates on ranking.
+[Paired results and uncertainty](../docs/overnight-data/wave-three-comparison.json)
+
+The scripted pilot with its usual climb rule finished 30/80, with 27 finishes
+above reserve. Disabling only deliberate climbing turns produced 0/80 finishes
+and 80 landouts, averaging 37.3% of the course completed. Both versions used
+the same final-glide controller, instruments, wind and thermal fields as the
+learned pilots. On the 21 courses the thermalling script and capped PPO both
+finished, the script averaged 49.1 more minutes circling.
+[All scripted flights](../docs/overnight-data/scripted-controls.csv)
+
+At the fixed 500k training budget, the two seeds training on audited terminal
+payoffs finished 17 and 15 of 24 screening tasks, against 15 and 14 for the
+matched energy-reward controls. The telescoping potential variants finished
+14 and 15. The parent finished 16. The potential variant reached 18 at 125k
+for seed 7301 before falling to 14. [Every checkpoint and control](../docs/overnight-data/mission-objectives.csv)
+
+Two follow-ups start from the fast, low-clearance checkpoint. One measures a
+blend of the two wave-three pilots on 72 new training flights per seed, 7801
+and 7802. The fast policy controls the glider above 850 m of indicated clearance
+over the floor. The low-exposure policy takes over below 450 m, with a continuous
+blend between. Its fixed-teacher performance is assessed before distillation.
+Only a blend meeting the training-only completion, landout, reserve and clock
+criteria is distilled and fine-tuned against an equal-budget fast-parent control.
+
+The other follow-up compares terminal clearance weights 0, 0.35 and 0.70, with
+two seeds (7901, 7902), 500k training steps and matched learning settings.
+Only a completed course can incur this terminal clearance adjustment. It scales
+with seconds below 300 m, up to 180 seconds. Every failure scores −1 and every
+finish scores at least 0.25 even at the allowed maximum weight of 0.75. Terminal
+potential is zero and the environment checks the full payoff identity every flight.

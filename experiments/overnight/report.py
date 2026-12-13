@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 import shlex
+import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -22,6 +23,17 @@ def write(path, rows):
         w.writerows(rows)
 
 
+def command_argument(value, root):
+    """Keep RUN relocatable while preserving every literal character of the argument."""
+    if value == sys.executable:
+        return "python"
+    if value == str(root):
+        return '"${RUN}"'
+    if value.startswith(str(root) + "/"):
+        return '"${RUN}"' + shlex.quote(value[len(str(root)) :])
+    return shlex.quote(value)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", type=Path, required=True)
@@ -37,12 +49,19 @@ def main():
         if line.strip()
     ]
     commands = {
-        event["job"]: event["command"]
+        event["job"]: event
         for event in events
         if event["status"] == "started" and "command" in event
     }
     training = []
     curves = []
+    sources = {}
+    for checkout in sorted((root / "snapshots").iterdir()):
+        if checkout.is_dir():
+            commit = subprocess.check_output(
+                ["git", "rev-parse", "HEAD"], cwd=checkout, text=True
+            ).strip()
+            sources.setdefault(commit[:7], checkout)
 
     def clean(s):
         return str(s).replace(str(root), "$RUN").replace(sys.executable, "python")
@@ -53,11 +72,12 @@ def main():
         seed = cfg["seed"]
         summary = path.parent / "summary.json"
         job = f"{run}-{seed}"
-        command = commands.get(job)
+        receipt = commands.get(job, {})
+        command = receipt.get("command")
         if command is None:
             log = root / "logs" / (job + ".log")
             first = log.open().readline().strip() if log.exists() else ""
-            command = shlex.split(first) if first and not first.startswith("[") else []
+            command = json.loads(first) if first.startswith("[") else shlex.split(first)
         summ = json.loads(summary.read_text()) if summary.exists() else {}
         ev = path.parent / "eval.csv"
         vals = read_rows(ev) if ev.exists() else []
@@ -87,7 +107,8 @@ def main():
                 memory=cfg.get("pilot_memory", False),
                 init=clean(cfg["init_model"]),
                 last_periodic_success=vals[-1]["success"] if vals else "",
-                command=" ".join(shlex.quote(clean(x)) for x in command),
+                working_directory=clean(receipt.get("cwd") or sources.get(cfg["commit"][:7], "")),
+                command=" ".join(command_argument(x, root) for x in command),
             )
         )
     write(out / "training.csv", training)
@@ -132,9 +153,17 @@ def main():
     for local, public in (
         ("observed-wind-development.json", "observed-wind-development.json"),
         ("development_guidance_ablation.json", "guidance-ablation.json"),
+        ("terminal-clearance-development.json", "terminal-clearance-development.json"),
     ):
         if (root / local).exists():
             (out / public).write_text((root / local).read_text())
+    controls = []
+    for path in sorted((root / "scripted-pilots").glob("*/scores.json")):
+        controls.extend(
+            dict(panel=path.parent.name, **flight)
+            for flight in read_rows(path.with_name("episodes.csv"))
+        )
+    write(out / "scripted-controls.csv", controls)
     # Keep the current snapshot finite and self-contained, without copying local command paths or weights.
     selected = state.get("locked", {})
     status = dict(
