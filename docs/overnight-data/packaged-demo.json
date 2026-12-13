@@ -1,0 +1,65 @@
+{
+  "cloud_map_agent_cap": {
+    "archive_sha256": "75927b4b67aaa46d0db849ac5cd1245161aaeaf3e062cf24e240dbf31302969a",
+    "deployment_config_sha256": "ffd6f3228d4f3ec1526bd2624bb63ede55570da9b0f3961d597613556e06a0d4",
+    "episodes": [
+      {
+        "seed": 91000000,
+        "outcome": "finished",
+        "seconds": 8324.0
+      },
+      {
+        "seed": 91000001,
+        "outcome": "finished",
+        "seconds": 11610.0
+      },
+      {
+        "seed": 91000002,
+        "outcome": "finished",
+        "seconds": 14581.0
+      }
+    ]
+  },
+  "overnight_general_candidate": {
+    "archive_sha256": "981caf29aed496492a916f92636d5d9db6ff7a4ce5d426bf307cfdb8aa91dc43",
+    "deployment_config_sha256": "89a7454ceec19fa6cc80c5878cef03b4e711e3ac6c3ceb03f9a613b6e0172456",
+    "episodes": [
+      {
+        "seed": 91000000,
+        "outcome": "finished",
+        "seconds": 8782.0
+      },
+      {
+        "seed": 91000001,
+        "outcome": "finished",
+        "seconds": 10121.0
+      },
+      {
+        "seed": 91000002,
+        "outcome": "finished",
+        "seconds": 12121.0
+      }
+    ]
+  },
+  "overnight_speed_candidate": {
+    "archive_sha256": "abe265e0a25ca931644f5f4a48fb68de8ddf8a765899d7a2f7b25e0574757992",
+    "deployment_config_sha256": "ff95457193699f69f74027ec8302a68e9a6691fd5a7460d77967eb9112455871",
+    "episodes": [
+      {
+        "seed": 91000000,
+        "outcome": "finished",
+        "seconds": 10287.0
+      },
+      {
+        "seed": 91000001,
+        "outcome": "landed_out",
+        "seconds": 7260.0
+      },
+      {
+        "seed": 91000002,
+        "outcome": "landed_out",
+        "seconds": 11703.0
+      }
+    ]
+  }
+}

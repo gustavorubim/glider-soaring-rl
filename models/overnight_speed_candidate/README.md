@@ -6,6 +6,8 @@ On sealed tasks this checkpoint finished **193/360 core** courses and **89/210 s
 
 On the 80 development ranking flights it finished 45, landed out 35 times, and completed 38 flights while remaining above 300 m throughout. Capped PPO with the same guidance finished 38 and preserved reserve on 34. On their 32 shared finishes the speed candidate took 4.2% less time and circled 5.9 fewer minutes on average. The two predeclared training repeats finished 45 and 37. Their shared-finish time ratios to the capped reference were 1.032 and 0.993. Neither repeat reproduced both the selected checkpoint’s higher completion and shorter time. [All four training seeds](../../docs/overnight-data/speed-repetition-ranking.json) [Nomination and hashes](../../docs/overnight-data/speed-nomination.json)
 
+The final assessment is **research candidate only**. [Decision and complete flight comparisons](../../docs/overnight-data/decision.md)
+
 ## Fly the checkpoint
 
 From the repository root, run the packaged model on three development flights.

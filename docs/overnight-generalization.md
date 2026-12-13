@@ -1,5 +1,9 @@
 # Overnight glider generalization campaign
 
+## Completed study
+
+The study finished its overnight search and sealed evaluations. The original plan follows below. [Decision and benchmarks](overnight-data/decision.md) · [Downloadable checkpoints](../models/README.md) · [Scripted and learned flight paths](overnight-data/straight-course.md)
+
 The campaign starts from the speed experiment at `cb6f476` and uses the lift-limited polar, air-relative speed and floor-first finite-task scoring from `ed8c29a`. The two reference policies are the published capped PPO and #14's validation-selected warm start. Both use #15's whole-route glide controller with the same 300 m AGL reserve. The primary question is whether **newly trained weights complete more full circuits than these references** while preserving clearance and efficiency.
 
 The Mac campaign began on December 12, 2026, New York time. New search waves may start until 04:38 EST on December 13. Confirmation, locked tests, independent training-seed replications and additional fresh challenge flights occupy the remainder of the window through 07:00 EST. This is an experimental branch.

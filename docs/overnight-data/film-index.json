@@ -1,0 +1,58 @@
+[
+  {
+    "file": "core-gain.gif",
+    "panel": "core",
+    "condition": "boss",
+    "seed": 39002,
+    "left": "landed_out",
+    "right": "finished"
+  },
+  {
+    "file": "core-loss.gif",
+    "panel": "core",
+    "condition": "boss",
+    "seed": 39004,
+    "left": "finished",
+    "right": "landed_out"
+  },
+  {
+    "file": "general-gain.gif",
+    "panel": "general",
+    "condition": "night:combined@shifted",
+    "seed": 4905019,
+    "left": "landed_out",
+    "right": "finished"
+  },
+  {
+    "file": "general-loss.gif",
+    "panel": "general",
+    "condition": "night:combined@shifted",
+    "seed": 4905021,
+    "left": "finished",
+    "right": "landed_out"
+  },
+  {
+    "file": "streets-gain.gif",
+    "panel": "streets",
+    "condition": "night:many@streets",
+    "seed": 5503003,
+    "left": "landed_out",
+    "right": "finished"
+  },
+  {
+    "file": "typical-core-finish.gif",
+    "panel": "core",
+    "condition": "width_450m",
+    "seed": 47004,
+    "left": "finished",
+    "right": "finished"
+  },
+  {
+    "file": "first-transfer-sounding.gif",
+    "panel": "soundings",
+    "condition": "night:ordinary@sonde_test",
+    "seed": 7500000,
+    "left": "landed_out",
+    "right": "landed_out"
+  }
+]

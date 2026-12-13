@@ -11,6 +11,8 @@ cloud map), so pass it to every evaluation script.
 | `cloud_map_agent_ft/` | `cloud_map_agent_course` fine-tuned for 500k steps on harder skies with a wind-aware potential (run o22 seed 0); 204 of 510 held-out sweep tasks against 140, but slower in wide thermals (185 core / 19 stress) | as `cloud_map_agent_course` | 3.2 MB |
 | `cloud_map_agent_cap/` | **Current agent.** Course-frame fine-tune with the potential capped at final glide (run o25 seed 1, 750k steps), picked on hard and easy validation skies; 227 of 510 held-out sweep tasks against 140, and no wide-thermal timeouts (211 core / 16 stress) | as `cloud_map_agent_course` | 3.2 MB |
 | `general_agent/` | Earlier general agent (phase 2, run g4 at 3.5M steps) | exact lift at the glider, exact wind | 2.0 MB |
+| [Overnight general nominee](overnight_general_candidate/README.md) | Research checkpoint with whole-route glide guidance. Finished 220/360 core courses and 92/210 shifted courses | Four 71-feature frames with lift memory | 3.4 MB |
+| [Overnight speed nominee](overnight_speed_candidate/README.md) | Research checkpoint with whole-route glide guidance. Finished 193/360 core courses and 89/210 shifted courses | Four 63-feature frames | 3.2 MB |
 
 Core is the 12 realistic held-out buckets (360 tasks) and stress the other 5 (150 tasks); see
 [docs/task_review.md](../docs/task_review.md). A scripted thermalling pilot scores 91 / 1.

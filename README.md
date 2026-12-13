@@ -175,6 +175,10 @@ uses the current height, remaining waypoints, estimated wind and sailplane polar
 when to stop climbing. Set `--speed-guidance route` in `eval_model.py` or `eval_suite.py`.
 The default experimental reserve is 300 m AGL. [Performance, clearance and flight replays](docs/speed-reserve-data/scorecard.md)
 
+### Overnight PPO comparison
+
+With the same guidance and lift-limited aircraft, the general nominee completed 220/360 core courses against 210 for capped PPO and took 2.9% less time on shared finishes. On 210 shifted tasks it completed 92 against 93 for the warm reference. Both downloadable nominees remain research checkpoints. [Sealed results and flight replays](docs/overnight-data/decision.md) · [Straight flight and thermal use](docs/overnight-data/straight-course.md)
+
 ## Quick start
 
 Run the current agent on 30 unseen tasks in the realistic sky, then on the core and stress sets:

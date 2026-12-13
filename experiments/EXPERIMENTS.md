@@ -1618,3 +1618,7 @@ and took 4.2 fewer minutes overall, but flew 2.4 km farther. Its mean straight,
 on-course share was 29.7% versus 54.2% for the script. On a representative 60 km
 course the agent's reduced circling came with an extra 24 km and a longer task
 time. [Definitions, both panels and matched flight replay](../docs/overnight-data/straight-course.md)
+
+### End of the overnight window
+
+The campaign completed ten search waves and 208 PPO runs with 90,718,208 PPO environment steps, including repetitions. All four frozen pilots flew 1,014 scored flights apiece across six registered panels. The general and speed promotion assessments are **research candidate only** and **research candidate only** respectively. The timed post-lock set contributed 52 additional blocks. The general pilot completed 774/1248 starts, capped completed 726 and warm completed 735 on the same courses. [Final decision](../docs/overnight-data/decision.md) · [Complete training commands](../docs/overnight-data/training.csv) · [Verification and exceptions](../docs/overnight-data/qualification.json)
