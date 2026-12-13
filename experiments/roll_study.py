@@ -145,6 +145,8 @@ class Control(gym.Wrapper):
         )
         if term or trunc:
             self.trace = np.asarray(self.rows, dtype=np.float64)
+            # DummyVecEnv resets wrappers before returning the terminal step.
+            self.auxiliary = self.extra_trace() if hasattr(type(self), "extra_trace") else {}
         return obs, r, term, trunc, info
 
 
@@ -227,7 +229,7 @@ def flight(job, control=Control, sky="shifted", levels=LEVELS, load=policy):
             thermals=thermals,
             bounds=bounds,
             meta=json.dumps(meta),
-            **(logger.extra_trace() if hasattr(type(logger), "extra_trace") else {}),
+            **logger.auxiliary,
         )
     os.replace(tmp, dest)
     return row

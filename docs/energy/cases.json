@@ -1,0 +1,57 @@
+{
+  "course": {
+    "panel": "changing",
+    "seed": 96150025,
+    "arms": [
+      "hybrid",
+      "route",
+      "both"
+    ],
+    "start": 0,
+    "end": 7967
+  },
+  "release": {
+    "panel": "changing",
+    "seed": 96130009,
+    "arms": [
+      "hybrid",
+      "leave",
+      "cloud"
+    ],
+    "start": 448,
+    "end": 568
+  },
+  "route-fast": {
+    "panel": "changing",
+    "seed": 96120017,
+    "arms": [
+      "hybrid",
+      "route",
+      "both"
+    ],
+    "start": 0,
+    "end": 6119
+  },
+  "loss": {
+    "panel": "changing",
+    "seed": 96120023,
+    "arms": [
+      "hybrid",
+      "route",
+      "both"
+    ],
+    "start": 0,
+    "end": 5591
+  },
+  "gain": {
+    "panel": "shifted",
+    "seed": 97130011,
+    "arms": [
+      "hybrid",
+      "route",
+      "both"
+    ],
+    "start": 0,
+    "end": 9001
+  }
+}
