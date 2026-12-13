@@ -31,6 +31,8 @@ A fresh checkout also ran `uv sync --dev` and this exact model-card command.
 All three demonstration CSV rows matched the original run. In a wider comparison
 using four pilots and 20 development starts each, all 80 starting fingerprints
 matched and 79 terminal outcomes matched across the two software environments.
+An isolated installation of the recorded dependency versions matched endpoint
+measurements on all 80 flights.
 [Versions, cases and numerical comparison](../../docs/overnight-data/runtime-replay.md)
 
 ## Training provenance

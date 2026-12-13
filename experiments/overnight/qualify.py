@@ -14,28 +14,112 @@ EXP = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(EXP), str(EXP.parent)]
 from overnight.lab import digest, gate, measure, paired, read_rows, save  # noqa: E402
 from overnight.panels import cases  # noqa: E402
+from overnight.source_revisions import PANEL_ENGINES, REVISIONS, verified_scorer  # noqa: E402
+
+
+def scoring_revisions():
+    return {
+        panel: dict(checkout=name, commit=REVISIONS[name]) for panel, name in PANEL_ENGINES.items()
+    }
+
+
+def checked_chunk(command, receipt, identity, archive, candidate, panel, engine, rows, seeds):
+    def argument(key, default=None):
+        return command[command.index(key) + 1] if key in command else default
+
+    offset, count = int(identity["offset"]), int(identity["count"])
+    expected = [str(s) for s in seeds[offset : offset + count]]
+    exact_args = {
+        "--mode": "route",
+        "--panel": panel,
+        "--model": candidate["model"],
+        "--config": candidate["config"],
+        "--out": str(archive),
+        "--condition": identity["condition"],
+        "--offset": str(offset),
+        "--count": str(count),
+    }
+    if (
+        identity["engine"] != str(engine)
+        or str(engine / "experiments/overnight/bench.py") not in command
+        or any(argument(k) != v for k, v in exact_args.items())
+        or argument("--seed-shift", "0") != "0"
+        or "--neutral" in command
+    ):
+        raise ValueError(f"scoring command differs from registered panel at {archive}")
+    if (
+        offset < 0
+        or count <= 0
+        or len(expected) != count
+        or len(rows) != count
+        or [r["seed"] for r in rows] != expected
+        or any(r["condition"] != identity["condition"] for r in rows)
+    ):
+        raise ValueError(
+            f"flight records differ from declared condition or seed slice at {archive}"
+        )
+    if (
+        receipt.get("model") != candidate["sha256"]
+        or receipt.get("panel") != panel
+        or receipt.get("episodes") != count
+        or receipt.get("finished") != sum(r["outcome"] == "finished" for r in rows)
+    ):
+        raise ValueError(f"execution receipt differs from physical rows at {archive}")
 
 
 def table(root, panel, cand):
+    engine = verified_scorer(root, panel)
+    groups = {}
+    for condition, _, _, seed in cases(panel):
+        groups.setdefault(condition, []).append(seed)
     rows = []
     for meta in sorted((root / "bench").glob(f"{panel}-*/{cand['name']}.json")):
         m = json.loads(meta.read_text())
         identity = m["identity"]
-        if identity["panel"] != panel or identity.get("neutral") or not identity.get("condition"):
+        condition = identity.get("condition")
+        if (
+            identity["panel"] != panel
+            or not condition
+            or identity.get("neutral")
+            or identity.get("shift", 0) != 0
+        ):
+            continue
+        slug = condition.replace(":", "_").replace("@", "-")
+        if meta.parent.name != f"{panel}-{slug}-{identity['offset']}-{identity['count']}":
             continue
         actual = meta.with_suffix(".csv")
         if (
-            identity["model"] != cand["sha256"]
+            condition not in groups
+            or identity["model"] != cand["sha256"]
             or identity["config"] != cand["config_sha256"]
             or digest(actual) != m["result_sha256"]
+            or m["episodes"] != identity["count"]
         ):
             raise ValueError(f"input or result identity mismatch at {meta}")
-        logfile = root / "logs" / (meta.parent.name + "-" + cand["name"] + ".log")
-        receipt = json.loads(logfile.read_text().splitlines()[-1])
-        if receipt["model"] != cand["sha256"] or receipt["episodes"] != m["episodes"]:
-            raise ValueError(f"missing matching execution receipt for {actual}")
-        rows.extend(read_rows(actual))
-    expected = {(n, str(seed)) for n, _, _, seed in cases(panel)}
+        log = (
+            (root / "logs" / (meta.parent.name + "-" + cand["name"] + ".log"))
+            .read_text()
+            .splitlines()
+        )
+        command = next(
+            (json.loads(line) for line in reversed(log[:-1]) if line.startswith('["')), None
+        )
+        if not command:
+            raise ValueError(f"no execution command for {actual}")
+        chunk = read_rows(actual)
+        checked_chunk(
+            command,
+            json.loads(log[-1]),
+            identity,
+            actual,
+            cand,
+            panel,
+            engine,
+            chunk,
+            groups[condition],
+        )
+        rows.extend(chunk)
+    expected = {(label, str(seed)) for label, seeds in groups.items() for seed in seeds}
     if len(rows) != len(expected) or {(r["condition"], r["seed"]) for r in rows} != expected:
         raise ValueError(f"incomplete or repeated sealed tasks in {panel}, {cand['name']}")
     return sorted(rows, key=lambda r: (r["condition"], int(r["seed"])))
@@ -249,6 +333,7 @@ def main():
         dict(
             decision=qualification,
             provenance=provenance,
+            scoring_revisions=scoring_revisions(),
             panels=report,
             independent_integrity=integrity,
             replication_rank=repeat_stats,

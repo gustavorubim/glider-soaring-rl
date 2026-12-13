@@ -38,3 +38,15 @@ For each endpoint discrepancy, both environments were rerun with separate empty 
 | divert_ppo.s2602.k250000 | 3308001 | True | True | 16505/16505 | 1.25851e-09 | 0 |
 
 These measurements distinguish inference changes on identical inputs from physical trajectory differences with identical delivered controls. Differences after feedback diverges can grow substantially. [Per-case trace diagnostics](runtime-trace-check.json)
+
+### Replaying with the recorded versions
+
+A separate clean macOS arm64 environment installed the recorded versions of the principal training and evaluation libraries. It matched the canonical endpoint measurements on **80/80** of the same development flights. The three model-card examples also ran in this environment. The following commands create this optional flight-scoring environment from the repository root.
+
+```bash
+uv venv --python 3.13.5 experiments/results/replay-venv
+uv pip install --python experiments/results/replay-venv/bin/python -r docs/overnight-data/replay-versions-macos-arm64.txt
+experiments/results/replay-venv/bin/python experiments/eval_model.py --model models/overnight_speed_candidate/model.zip --config models/overnight_speed_candidate/config.json --level test:boss --eval-episodes 3 --eval-seed-base 91000000 --out experiments/results/versioned-replay
+```
+
+[Exact tested versions](replay-versions-macos-arm64.txt) · [All paired replays](versioned-environment-replays.csv) · [Version-matched summary](versioned-environment.json)

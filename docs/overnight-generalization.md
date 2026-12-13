@@ -129,6 +129,13 @@ statistics. [Instrument diagnostics](overnight-data/contact-diagnostics.csv)
 materializes the archived source worktrees, trains both matched seeds of the first
 four arms, scores the three specified checkpoints per run and prepares the recovery
 and route-guided runs. Use `--prepare-only` to verify the source revisions and inputs.
+For a supplemental study, `--sources-only` creates or verifies exactly the named
+archived checkouts without repeating a training stage. For example, add the
+sounding source to an existing campaign with
+`python experiments/overnight/initialize.py --root "$RUN" --sources-only sounding_v1`.
+The revision catalogue includes every clean training and scoring snapshot used by
+the branch. The mutable cache diagnostic is outside that catalogue.
+[Full source identities](../experiments/overnight/source_revisions.py)
 Run `experiments/overnight/campaign.py --help` for the search and end-time arguments.
 The local run used overlapping initial training and screening. The frozen weights,
 seeds and episode definitions are the units of comparison.

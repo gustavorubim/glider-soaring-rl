@@ -10,30 +10,27 @@ from pathlib import Path
 EXP = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(EXP), str(EXP.parent)]
 from overnight.lab import candidate, execute, save, score, train  # noqa: E402
+from overnight.source_revisions import REVISIONS, verified_checkout  # noqa: E402
 
-REVISIONS = {
-    "control": "d198b4c",
-    "sky_v1": "b4518a6",
-    "audit_v1": "e7b5f05",
-    "learn_v2": "21cbaa6",
-    "supervisor_v1": "6331873",
-    "imitation_v1": "bdb5665",
-    "reflection_v1": "66b6b87",
-    "streets_v1": "d687476",
-    "kinematics_v1": "27529ea",
-    "polar_v1": "5eb6561",
-}
+INITIAL_SOURCES = (
+    "control",
+    "sky_v1",
+    "audit_v1",
+    "learn_v2",
+    "supervisor_v1",
+    "imitation_v1",
+    "reflection_v1",
+    "streets_v1",
+    "kinematics_v1",
+    "polar_v1",
+)
 
 
-def prepare(root, warm):
-    root.mkdir(parents=True, exist_ok=True)
-    (root / "logs").mkdir(exist_ok=True)
+def prepare_sources(root, names):
     snaps = root / "snapshots"
-    snaps.mkdir(exist_ok=True)
-    for name, short in REVISIONS.items():
-        full = subprocess.check_output(
-            ["git", "rev-parse", "--verify", short + "^{commit}"], cwd=EXP.parent, text=True
-        ).strip()
+    snaps.mkdir(parents=True, exist_ok=True)
+    for name in dict.fromkeys(names):
+        full = REVISIONS[name]
         target = snaps / name
         if not target.exists():
             subprocess.run(
@@ -41,11 +38,12 @@ def prepare(root, warm):
                 cwd=EXP.parent,
                 check=True,
             )
-        actual = subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], cwd=target, text=True
-        ).strip()
-        if actual != full:
-            raise ValueError(f"wrong revision at {target}")
+        verified_checkout(root, name)
+
+
+def prepare(root, warm):
+    prepare_sources(root, INITIAL_SOURCES)
+    (root / "logs").mkdir(exist_ok=True)
     dest = root / "inputs/warm"
     dest.mkdir(parents=True, exist_ok=True)
     for name in ("model.zip", "config.json"):
@@ -68,8 +66,17 @@ def main():
     p.add_argument("--warm-dir", type=Path, help="the original PR 14 warm-start model directory")
     p.add_argument("--jobs", type=int, default=6)
     p.add_argument("--prepare-only", action="store_true")
+    p.add_argument(
+        "--sources-only",
+        nargs="+",
+        choices=sorted(REVISIONS),
+        help="materialize or verify only the named archived source revisions",
+    )
     a = p.parse_args()
     r = a.root.resolve()
+    if a.sources_only:
+        prepare_sources(r, a.sources_only)
+        return
     prepare(r, a.warm_dir)
     if a.prepare_only:
         return

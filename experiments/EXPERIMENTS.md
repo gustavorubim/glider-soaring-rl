@@ -1199,6 +1199,21 @@ and 7/29 and 11/29 on July. This weakens a claim that the 51/80 result establish
 a general benefit from changing the wind-training distribution.
 [Every treatment, training seed and checkpoint](../docs/overnight-data/july-wind.md)
 
+In the clean-install follow-up, the original applied controls reproduced all
+four discrepant flight endpoints under the fresh runtime, with less than a
+micrometre of position difference at any replayed step. The new runtime predicted
+identical clipped commands on all 50,800 saved original observations tested.
+A second clean virtual environment pinned to the recorded library versions
+reproduced all 80 endpoint measurements and the three model-card demonstration
+rows. [Pinned replay instructions and evidence](../docs/overnight-data/runtime-replay.md)
+
+The sealed score reader checks the immutable source commit and scientific
+working tree, the recorded model and configuration, the actual command's
+controller, its exact condition and seed slice, and the completion count in
+the execution receipt. A real July evaluation chunk passed this verification
+before lock. The six sealed panel source paths were also checked before any
+final scores were opened.
+
 ### Pressure to finish and deployment reproducibility
 
 All four ranking timeouts of the 53-finish pilot ended aloft at 1,249–1,673 m,
