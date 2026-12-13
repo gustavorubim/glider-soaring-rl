@@ -104,7 +104,7 @@ class SoaringEnv(gym.Env):
         super().__init__()
         if reward_mode not in ("energy", "legacy"):
             raise ValueError(f"Unknown reward_mode: {reward_mode}")
-        if sky_profile not in ("reference", "mixed", "changing", "shifted", "streets", "polar"):
+        if sky_profile not in ("reference", "mixed", "changing", "shifted", "streets", "polar", "sonde_train", "sonde_mix", "sonde_log_mix", "sonde_dev", "sonde_log_dev", "sonde_test", "sonde_log_test"):
             raise ValueError(f"unknown sky profile {sky_profile}")
         self.sky_profile = sky_profile
         self.changing_sky = False
@@ -280,8 +280,10 @@ class SoaringEnv(gym.Env):
         bounds = self.task.get_bounds(margin=10000)
         th_seed = int(self._np_random.integers(0, 2**31))
         self._weather_rng = np.random.default_rng([th_seed, 2301])
-        self.changing_sky = self.sky_profile in ("changing","shifted","streets","polar") or (
-            self.sky_profile == "mixed" and self._weather_rng.random() < .65)
+        sounding = self.sky_profile.startswith("sonde_") and (self.sky_profile not in ("sonde_mix","sonde_log_mix") or
+                    np.random.default_rng([th_seed,4863]).random()<.50)
+        self.changing_sky = sounding or self.sky_profile in ("changing","shifted","streets","polar") or (
+            self.sky_profile in ("mixed","sonde_mix","sonde_log_mix") and self._weather_rng.random()<.65)
         self.glider.energy_exchange = self.changing_sky
         self.glider.CD0, self.glider.K = GliderDynamics.CD0, GliderDynamics.K
         if self.sky_profile=="polar":self.glider.use_headline_polar()
@@ -329,6 +331,12 @@ class SoaringEnv(gym.Env):
             seed=int(self._np_random.integers(0, 2**31)),
         )
 
+        if sounding:
+            from .observed_wind import apply_sounding
+            day=apply_sounding(self.wind,self.sky_profile,seed,th_seed)
+            self.wind_speed=self.wind.mean_speed
+            self.task_meta.update(sounding_day=day, wind_speed=self.wind.mean_speed,
+                                  wind_speed_1000m=math.hypot(*self.wind.get_wind_at_altitude(1000.)))
         if self.sky_profile=='streets':
             # An independent weather stream leaves the task, launch, wind and
             # instrument errors unchanged relative to the paired shifted case.

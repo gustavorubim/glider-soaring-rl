@@ -63,6 +63,8 @@ def main():
             "streets",
             "null",
             "polar",
+            "soundings",
+            "sonde_dev",
         ],
         required=True,
     )

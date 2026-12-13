@@ -32,6 +32,23 @@ PANELS = {
 
 
 def cases(panel):
+    if panel in ("soundings", "sonde_dev"):
+        from soaring_rl.envs.observed_wind import catalogue
+
+        test = panel == "soundings"
+        n = len(catalogue()[1]["transfer" if test else "development"])
+        profiles = ("sonde_test", "sonde_log_test") if test else ("sonde_dev", "sonde_log_dev")
+        names = ("ordinary", "sparse", "long")
+        return [
+            (
+                f"night:{names[i % 3]}@{prof}",
+                f"night:{names[i % 3]}",
+                prof,
+                (7500000 if test else 7400000) + i,
+            )
+            for i in range(n)
+            for prof in profiles
+        ]
     if panel == "polar":
         return [
             (f"night:{name}@{profile}", f"night:{name}", profile, 6500000 + 1000 * k + i)

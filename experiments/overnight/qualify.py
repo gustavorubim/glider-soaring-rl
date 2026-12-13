@@ -96,6 +96,7 @@ def main():
     required = (
         "street_challenge.json",
         "polar_challenge.json",
+        "sounding_challenge.json",
         "integrity_challenge.json",
         "replications.json",
     )
@@ -111,7 +112,7 @@ def main():
     all_rows = []
     report = {}
     by_condition = []
-    for panel in ("core", "stress", "general", "streets", "polar"):
+    for panel in ("core", "stress", "general", "streets", "polar", "soundings"):
         data = {c["name"]: table(root, panel, c) for c in all_c}
         from overnight.figures import draw
 
@@ -157,7 +158,9 @@ def main():
 
     def write(name, rs):
         with (out / name).open("w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=rs[0].keys(), lineterminator="\n")
+            w = csv.DictWriter(
+                f, fieldnames=list(dict.fromkeys(k for row in rs for k in row)), lineterminator="\n"
+            )
             w.writeheader()
             w.writerows(rs)
 
@@ -200,6 +203,7 @@ def main():
     for variant, filename in (
         ("streets", "street_challenge.json"),
         ("polar", "polar_challenge.json"),
+        ("sonde_test", "sounding_challenge.json"),
     ):
         stats = json.loads((root / filename).read_text())[variant]
         a, b = stats["cap"], stats[pick["name"]]

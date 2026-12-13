@@ -137,3 +137,34 @@ comparison between zero interim rewards and bounded telescoping shaping preserve
 the exact same completed-episode objective. The source also verifies replicated
 training settings against the original command and parent hash. The scorer, physical
 conditions, and test selection are unchanged by each candidate's training objective.
+
+### Observed Florida wind profiles
+
+The additional wind-transfer experiment uses NOAA IGRA soundings from the Tampa Bay
+area, station USM00072210 (13.1 m station elevation), at nominal 00 UTC. Each observed
+wind direction and speed was converted to east/north vector components. Duplicate
+heights were averaged, and components were interpolated to a fixed 0–3,000 m AGL
+grid. The lowest retained wind level must be within 150 m of the station, the
+sounding must extend to 3,000 m AGL and the low-level vertical gap must not exceed
+750 m. The lowest sample is held down to ground, and the top grid value is held
+above 3,000 m. Original archive hash, reduced vectors, and per-launch quality decisions
+are retained. [NOAA IGRA data and format](https://www.ncei.noaa.gov/pub/data/igra/data/) ·
+[Station list](https://www.ncei.noaa.gov/pub/data/igra/igra2-station-list.txt) ·
+[Archived data used](../soaring_rl/envs/data/tampa-winds-2026.json)
+
+All accepted nominal 00 UTC launches in the specified months are used: March–June
+2026 for training (121 dates), July for development (29 dates), September–October for
+transfer (57 dates). August separates development and transfer. Only the vertical
+wind profile is measured. Thermal fields, turbulence, courses and flight outcomes
+are simulated. A sounding represents a single launch time and a balloon trajectory,
+not the complete wind over a multi-hour cross-country flight.
+
+Before lock, the optimization interface can use training dates only. After lock, each
+reference and the selected policy replay one new simulated course per transfer date,
+both with the measured vector profile and with a log-profile control matched at 1 km
+AGL. The two versions share task geometry, launch altitude, cloud cues, thermal
+layout, gust scaling and initial wind estimate errors. No dates or future wind
+profiles are inputs to the actor or glide controller. Per-pair coverage and physical
+fingerprints are verified. A recommendation to replace the general policy also
+requires no observed completion loss or extra landouts against the capped incumbent
+on the measured-profile half of this challenge.

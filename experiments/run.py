@@ -83,7 +83,7 @@ def parse():
     p.add_argument('--reflection-steps',type=int,default=0,help='auxiliary reflection-consistency updates per PPO rollout')
     p.add_argument('--reflection-weight',type=float,default=.35)
     p.add_argument('--pilot-memory', action='store_true', help='append causal lift and drift history to each ego frame')
-    p.add_argument('--sky-profile', choices=['reference','mixed','changing','shifted'], default='reference')
+    p.add_argument('--sky-profile', choices=['reference','mixed','changing','shifted','sonde_train','sonde_mix','sonde_log_mix'], default='reference')
     p.add_argument('--level', default='easy')
     p.add_argument('--eval-level', default=None, help='level for the periodic validation (default: --level)')
     p.add_argument('--n-envs', type=int, default=4)

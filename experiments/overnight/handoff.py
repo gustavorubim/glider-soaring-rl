@@ -27,6 +27,7 @@ def ready(root):
             "integrity_challenge.json",
             "street_challenge.json",
             "polar_challenge.json",
+            "sounding_challenge.json",
         )
     )
 

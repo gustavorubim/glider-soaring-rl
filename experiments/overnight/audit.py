@@ -7,7 +7,7 @@ import gymnasium as gym
 import numpy as np
 
 
-def fingerprint(e):
+def fingerprint(e, include_wind_profile=True):
     h = hashlib.sha256()
     blocks = [
         [(p.x, p.y, p.radius) for p in e.task.waypoints],
@@ -37,6 +37,10 @@ def fingerprint(e):
         blocks.append([e.glider.CD0, e.glider.K])
     if e.sky_profile == "streets":
         blocks.extend([e.thermals.wave, [e.thermals.contrast, e.thermals.amplitude]])
+    if include_wind_profile and getattr(e.wind, "sounding_day", None):
+        h.update(e.wind.sounding_day.encode())
+        if e.wind.measured_wind is not None:
+            blocks.extend(e.wind.measured_wind)
     for x in blocks:
         h.update(np.asarray(x, dtype="<f8").tobytes())
     return h.hexdigest()
@@ -55,6 +59,7 @@ class AuditedFlight(gym.Wrapper):
         self.waypoints = [(p.x, p.y, p.radius) for p in e.task.waypoints]
         self.idx = self.steps = 0
         self.fp = fingerprint(e)
+        self.twin_fp = fingerprint(e, False) if getattr(e.wind, "sounding_day", None) else None
         self.metrics = FlightMetrics(e.state, e.min_altitude + 150.0)
         self.max_cl = self.residual = self.motion = 0.0
         self.launch_alt = e.state.alt
@@ -157,4 +162,8 @@ class AuditedFlight(gym.Wrapper):
                 changing=int(e.changing_sky),
                 score_time=min(now / e.max_time, 1.0) if outcome == "finished" else 1.0,
             )
+        if outcome and getattr(e.wind, "sounding_day", None):
+            info["audit"]["sounding_day"] = e.wind.sounding_day
+            info["audit"]["wind_twin_fingerprint"] = self.twin_fp
+            info["audit"]["wind_1000_mps"] = e.task_meta["wind_speed_1000m"]
         return obs, 0.0 if self.zero_reward else reward, term, trunc, info
