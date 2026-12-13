@@ -104,7 +104,7 @@ class SoaringEnv(gym.Env):
         super().__init__()
         if reward_mode not in ("energy", "legacy"):
             raise ValueError(f"Unknown reward_mode: {reward_mode}")
-        if sky_profile not in ("reference", "mixed", "changing", "shifted"):
+        if sky_profile not in ("reference", "mixed", "changing", "shifted", "streets"):
             raise ValueError(f"unknown sky profile {sky_profile}")
         self.sky_profile = sky_profile
         self.changing_sky = False
@@ -280,11 +280,15 @@ class SoaringEnv(gym.Env):
         bounds = self.task.get_bounds(margin=10000)
         th_seed = int(self._np_random.integers(0, 2**31))
         self._weather_rng = np.random.default_rng([th_seed, 2301])
-        self.changing_sky = self.sky_profile in ("changing","shifted") or (
+        self.changing_sky = self.sky_profile in ("changing","shifted","streets") or (
             self.sky_profile == "mixed" and self._weather_rng.random() < .65)
         self.glider.energy_exchange = self.changing_sky
         self.glider.MASS = GliderDynamics.MASS
-        self.thermals = ThermalField(
+        field_cls=ThermalField
+        if self.sky_profile=='streets':
+            from .street_field import StreetField
+            field_cls=StreetField
+        self.thermals = field_cls(
             bounds=bounds,
             density=self.thermal_density,
             seed=th_seed,
@@ -295,7 +299,7 @@ class SoaringEnv(gym.Env):
         self._sensor_rng = np.random.default_rng([th_seed, 7])
         launch_alt = self.start_altitude
         if self.changing_sky:
-            shifted = self.sky_profile == 'shifted'
+            shifted = self.sky_profile in ('shifted','streets')
             wr = self._weather_rng
             launch_alt = float(wr.uniform(650 if shifted else 750, 1250))
             self.glider.MASS *= float(wr.uniform(.90,1.10))
@@ -307,9 +311,9 @@ class SoaringEnv(gym.Env):
             count = len(self._mean_strength)
             self._phase = wr.uniform(0, 2*math.pi, count)
             self._frequency = 2*math.pi/wr.uniform(360 if shifted else 600, 1260 if shifted else 1800, count)
-            self.cues = make_cues(self.thermals,self._sensor_rng,
-                                  p_detect=wr.uniform(.40,.65) if shifted else wr.uniform(.55,.85),
-                                  jitter=wr.uniform(350,650), false_frac=wr.uniform(.18,.46))
+            cue_options=dict(p_detect=wr.uniform(.40,.65) if shifted else wr.uniform(.55,.85),
+                             jitter=wr.uniform(350,650), false_frac=wr.uniform(.18,.46))
+            self.cues = make_cues(self.thermals,self._sensor_rng,**cue_options)
             self._age_thermals(0.)
         else:
             self.cues = make_cues(self.thermals, self._sensor_rng)
@@ -323,6 +327,13 @@ class SoaringEnv(gym.Env):
             seed=int(self._np_random.integers(0, 2**31)),
         )
 
+        if self.sky_profile=='streets':
+            # An independent weather stream leaves the task, launch, wind and
+            # instrument errors unchanged relative to the paired shifted case.
+            streets_rng=np.random.default_rng([th_seed,613])
+            self.thermals.organize(self.wind.mean_direction,streets_rng)
+            self.cues=make_cues(self.thermals,np.random.default_rng([th_seed,7]),
+                                reference_strengths=self._mean_strength,**cue_options)
         self._drift_off = np.zeros(2)
 
         drill = self.task_meta.get('recovery_launch', False)
@@ -440,6 +451,7 @@ class SoaringEnv(gym.Env):
         # Get thermal lift at current position
         if self.changing_sky and self.step_count % 5 == 0:
             self._age_thermals(self.time)
+            if self.sky_profile=='streets':self.thermals.refresh_sink()
         fx, fy = self.field_xy(self.state.x, self.state.y)
         thermal_lift = self.thermals.get_lift(fx, fy, self.state.alt)
         self._current_thermal_lift = thermal_lift  # Store for observation

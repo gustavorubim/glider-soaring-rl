@@ -31,6 +31,13 @@ PANELS = {
 
 
 def cases(panel):
+    if panel == "streets":
+        return [
+            (f"night:{name}@{profile}", f"night:{name}", profile, 5500000 + 1000 * k + i)
+            for k, name in enumerate(("ordinary", "sparse", "wind", "many"))
+            for profile in ("shifted", "streets")
+            for i in range(15)
+        ]
     if panel in ("core", "stress"):
         names = CORE_BUCKETS if panel == "core" else STRESS_BUCKETS
         return [

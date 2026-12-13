@@ -52,7 +52,9 @@ def main():
     p.add_argument("--config", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument(
-        "--panel", choices=["screen", "rank", "confirm", "general", "core", "stress"], required=True
+        "--panel",
+        choices=["screen", "rank", "confirm", "general", "core", "stress", "streets"],
+        required=True,
     )
     p.add_argument("--mode", choices=["off", "route"], default="route")
     p.add_argument("--condition")

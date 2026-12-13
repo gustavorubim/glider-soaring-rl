@@ -69,3 +69,36 @@ def test_reflecting_twice_restores_all_stacked_instruments_and_cloud_cells():
             obs[off + 14 : off + 63].reshape(7, 7)[:, ::-1],
         )
         assert reflected[off + 4] == obs[off + 4]
+
+
+def test_periodic_street_weather_preserves_task_and_sensor_uncertainty():
+    envs = [
+        SoaringEnv(task_sampler=NIGHT_LEVELS["ordinary"], sky_profile=p)
+        for p in ("shifted", "streets")
+    ]
+    for e in envs:
+        e.reset(seed=9121)
+    a, b = envs
+    assert a.task.total_distance == b.task.total_distance
+    assert a.state.alt == b.state.alt and a.glider.MASS == b.glider.MASS
+    np.testing.assert_array_equal(a.cues.s, b.cues.s)
+    np.testing.assert_array_equal(a.cues.real, b.cues.real)
+    np.testing.assert_array_equal(a._wind_err, b._wind_err)
+    assert not np.array_equal(a.thermals._thermal_x, b.thermals._thermal_x)
+    assert a._climb_lag == b._climb_lag and a._drift_height == b._drift_height
+    f = b.thermals
+    x, y = f._thermal_x[0], f._thermal_y[0]
+    assert np.isfinite(f.mean_profile).all()
+    width, height = f.period
+    assert f.get_lift(x, y, 900) == pytest.approx(f.get_lift(x + width, y - height, 900), abs=1e-8)
+
+
+def test_street_field_has_near_zero_plane_mean_including_sink_rings():
+    from soaring_rl.envs.street_field import StreetField
+
+    f = StreetField((0.0, 0.0, 6000.0, 6000.0), density=0.65, seed=2, radius_mean=175)
+    f.organize(0.45, np.random.default_rng(3))
+    coords = (np.arange(150) + 0.5) * 40
+    vals = np.array([f.get_lift(x, y, 900.0) for x in coords for y in coords])
+    assert abs(vals.mean()) < 0.012
+    assert vals.min() < -0.1 and vals.max() > 0.5
