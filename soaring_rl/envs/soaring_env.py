@@ -79,6 +79,7 @@ class SoaringEnv(gym.Env):
         reserve_margin: float = 150.0,
         reserve_cost: float = 0.0,
         sky_profile: str = "reference",
+        altimeter_bias_m: float = 0.0,
     ):
         """
         Initialize soaring environment.
@@ -107,6 +108,9 @@ class SoaringEnv(gym.Env):
         if sky_profile not in ("reference", "mixed", "changing", "shifted", "streets", "polar", "sonde_train", "sonde_mix", "sonde_log_mix", "sonde_dev", "sonde_log_dev", "sonde_test", "sonde_log_test"):
             raise ValueError(f"unknown sky profile {sky_profile}")
         self.sky_profile = sky_profile
+        if not math.isfinite(altimeter_bias_m):
+            raise ValueError("altimeter bias must be finite")
+        self.altimeter_bias_m = float(altimeter_bias_m)
         self.changing_sky = False
         self.reward_mode = reward_mode
         self.energy_ld = energy_ld
@@ -405,7 +409,8 @@ class SoaringEnv(gym.Env):
 
     @property
     def pilot_altitude(self):
-        return self._sensed_alt if self.changing_sky else self.state.alt
+        indicated = self._sensed_alt if self.changing_sky else self.state.alt
+        return indicated + self.altimeter_bias_m
 
     @property
     def pilot_climb(self):

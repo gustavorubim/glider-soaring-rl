@@ -182,7 +182,7 @@ def make_vec(a, n, normalizer, training=False):
                        shaping_gamma=a.gamma if getattr(a, 'pbrs', False) else None,
                        time_penalty=getattr(a, 'time_penalty', 0.01), phi_cap=getattr(a, 'phi_cap', None),
                        race_clock=getattr(a, 'race_clock', 0.), reserve_margin=getattr(a, 'reserve_margin', 150.),
-                       reserve_cost=getattr(a, 'reserve_cost', 0.))
+                       reserve_cost=getattr(a, 'reserve_cost', 0.),altimeter_bias_m=getattr(a,'altimeter_bias_m',0.))
         if getattr(a,'mission_objective','off')!='off':
             from overnight.mission import MissionReward
             e = MissionReward(e,a.mission_objective,getattr(a,'mission_clearance_weight',0.),getattr(a,'mission_clearance_mode','capped'))
