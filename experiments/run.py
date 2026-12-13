@@ -78,6 +78,7 @@ def parse():
     p.add_argument('--group-sampling',choices=['off','uniform','failure','frontier'],default='off',help='sample training families using previous audited training outcomes')
     p.add_argument('--mission-objective',choices=['off','terminal','potential'],default='off',help='independently scored full-episode objective; requires gamma=1')
     p.add_argument('--mission-clearance-weight',type=float,default=0.,help='terminal cost for time below the 300 m reserve on completed tasks, capped at this weight')
+    p.add_argument('--mission-clearance-mode',choices=['capped','time_depth'],default='capped',help='use capped low duration or a smooth duration and maximum-depth cost')
     p.add_argument('--fresh-critic',action='store_true',help='retain actor weights but reinitialize critic for a changed return scale')
     p.add_argument('--replay-bank', help='training-only matched successful-recovery scenario bank')
     p.add_argument('--replay-fraction',type=float,default=0.)
@@ -115,6 +116,8 @@ def parse():
         p.error("cloudless probability requires a cloud-map observation and must be in [0,1]")
     if not 0 <= a.mission_clearance_weight <= .75 or (a.mission_clearance_weight and a.mission_objective=="off"):
         p.error("a positive mission clearance weight requires the full-episode objective and cannot exceed 0.75")
+    if a.mission_clearance_mode!='capped' and a.mission_clearance_weight<=0:
+        p.error("the duration/depth cost requires a positive mission clearance weight")
     return a
 
 
@@ -182,7 +185,7 @@ def make_vec(a, n, normalizer, training=False):
                        reserve_cost=getattr(a, 'reserve_cost', 0.))
         if getattr(a,'mission_objective','off')!='off':
             from overnight.mission import MissionReward
-            e = MissionReward(e,a.mission_objective,getattr(a,'mission_clearance_weight',0.))
+            e = MissionReward(e,a.mission_objective,getattr(a,'mission_clearance_weight',0.),getattr(a,'mission_clearance_mode','capped'))
         if curriculum is not None:
             from overnight.group_curriculum import ObserveTrainingGroup
             if getattr(a,'mission_objective','off')=='off':

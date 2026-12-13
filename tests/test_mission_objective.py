@@ -48,3 +48,15 @@ def test_clearance_cost_keeps_every_finish_above_every_failure():
     )
     with pytest.raises(ValueError, match="clearance weight"):
         MissionReward(SoaringEnv(), "potential", 0.751)
+
+
+def test_time_depth_cost_distinguishes_prolonged_breaches_and_keeps_terminal_order():
+    flight = dict(outcome="finished", seconds=10000, limit=10000, safe=0, low_s=180, min_alt=285)
+
+    def score(**kw):
+        return utility(dict(flight, **kw), 0.75, "time_depth")
+
+    assert score(low_s=974) < score(low_s=300) < score(low_s=180)
+    assert score(min_alt=171) < score(min_alt=250) < score(min_alt=285)
+    assert score(low_s=10000, min_alt=150) > 0.25
+    assert utility(dict(outcome="landed_out"), 0.75, "time_depth") == -1.0

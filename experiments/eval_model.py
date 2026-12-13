@@ -30,7 +30,7 @@ a = p.parse_args()
 cfg = dict(algo=a.algo, obs=a.obs, reward_mode=a.reward_mode, frame_stack=a.frame_stack, energy_ld=20.0,
            finish_bonus=300.0, finish_time_bonus=0.0, crash_penalty=100.0, ego_wind=False, cloud_map=False)
 if a.config:
-    cfg.update({k: v for k, v in json.load(open(a.config)).items() if k in ('algo', 'obs', 'reward_mode', 'frame_stack', 'energy_ld', 'finish_bonus', 'finish_time_bonus', 'crash_penalty', 'ego_wind', 'cloud_map', 'wind_frame', 'energy_wind', 'phi_cap', 'pbrs', 'gamma', 'time_penalty', 'race_clock', 'reserve_margin', 'reserve_cost', 'speed_guidance', 'sky_profile', 'pilot_memory', 'mission_objective', 'mission_clearance_weight')})
+    cfg.update({k: v for k, v in json.load(open(a.config)).items() if k in ('algo', 'obs', 'reward_mode', 'frame_stack', 'energy_ld', 'finish_bonus', 'finish_time_bonus', 'crash_penalty', 'ego_wind', 'cloud_map', 'wind_frame', 'energy_wind', 'phi_cap', 'pbrs', 'gamma', 'time_penalty', 'race_clock', 'reserve_margin', 'reserve_cost', 'speed_guidance', 'sky_profile', 'pilot_memory', 'mission_objective', 'mission_clearance_weight', 'mission_clearance_mode')})
 if a.reserve_margin is not None:
     cfg['reserve_margin'] = a.reserve_margin
 if a.speed_guidance is not None:
