@@ -36,3 +36,15 @@ def test_full_episode_payoff_is_fixed_by_physical_outcome(mode):
     assert total + start == pytest.approx(-1.0)
     assert utility(dict(outcome="finished", seconds=600, limit=1200, safe=1)) == 1.375
     assert utility(dict(outcome="landed_out")) == -1.0
+
+
+def test_clearance_cost_keeps_every_finish_above_every_failure():
+    low = dict(outcome="finished", seconds=600, limit=600, safe=0, low_s=180)
+    assert utility(low, 0.75) == 0.25
+    assert utility(dict(low, low_s=500), 0.75) == 0.25
+    assert utility(dict(low, low_s=90), 0.75) == 0.625
+    assert (
+        utility(dict(outcome="landed_out"), 0.75) == utility(dict(outcome="timeout"), 0.75) == -1.0
+    )
+    with pytest.raises(ValueError, match="clearance weight"):
+        MissionReward(SoaringEnv(), "potential", 0.751)
