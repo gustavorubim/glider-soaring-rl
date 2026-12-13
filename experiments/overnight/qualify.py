@@ -109,8 +109,8 @@ def main():
         for x in rr:
             key = (x["condition"], x["seed"])
             sampler = run.level_cfg(specs[key])["task_sampler"]
-            draw = sampler(np.random.default_rng(int(x["seed"])))
-            geom = geometry(build_task(draw["turnpoints"]))
+            sampled = sampler(np.random.default_rng(int(x["seed"])))
+            geom = geometry(build_task(sampled["turnpoints"]))
             if abs(geom["km"] - float(x["km"])) > 1e-8:
                 raise ValueError("independent course-length reconstruction differs")
             geometries.append(dict(panel=panel, condition=key[0], seed=key[1], **geom))
@@ -120,10 +120,18 @@ def main():
             scores={name: measure(rows) for name, rows in data.items()},
             paired={ref["name"]: compare(data[ref["name"]], rr) for ref in refs},
         )
-        report[panel]["geometry_sensitivity"] = {
-            name: measure([x for x in rows if (x["condition"], x["seed"]) in clean_ids])
-            for name, rows in data.items()
+        clean = {
+            n: [x for x in rows if (x["condition"], x["seed"]) in clean_ids]
+            for n, rows in data.items()
         }
+        report[panel]["geometry_sensitivity"] = {
+            n: measure(rows) if rows else {"n": 0} for n, rows in clean.items()
+        }
+        report[panel]["overlap_free_courses"] = len(clean_ids)
+        if panel in ("core", "general") and clean_ids:
+            report[panel]["overlap_free_paired"] = {
+                ref["name"]: compare(clean[ref["name"]], clean[pick["name"]]) for ref in refs
+            }
         for name, rows in data.items():
             for r in rows:
                 all_rows.append(dict(panel=panel, policy=name, **r))

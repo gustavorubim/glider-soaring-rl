@@ -28,6 +28,8 @@ def paired_completion_uncertainty(reference, candidate):
                     float(b["score_time"]) - float(a["score_time"]),
                     float(b["low_s"]) - float(a["low_s"]),
                     int(b["safe"]) - int(a["safe"]),
+                    (float(b["score_time"]) if int(b["safe"]) else 1.0)
+                    - (float(a["score_time"]) if int(a["safe"]) else 1.0),
                 )
             )
         label, seed = key
@@ -36,7 +38,7 @@ def paired_completion_uncertainty(reference, candidate):
     for twins in seeds.values():
         strata[tuple(sorted(twins))].append(np.sum(list(twins.values()), axis=0))
     rng = np.random.default_rng(7122026)
-    sample = np.zeros((6000, 7 if full else 1))
+    sample = np.zeros((6000, 8 if full else 1))
     pmf = {0: 1}
     delta = 0
     for clusters in strata.values():
@@ -73,5 +75,6 @@ def paired_completion_uncertainty(reference, candidate):
             all_launch_deadline_cost_delta=interval(sample[:, 4] / len(right)),
             all_launch_low_seconds_delta=interval(sample[:, 5] / len(right)),
             all_launch_reserve_finish_delta_pp=interval(100 * sample[:, 6] / len(right)),
+            reserve_deadline_cost_delta=interval(sample[:, 7] / len(right)),
         )
     return result

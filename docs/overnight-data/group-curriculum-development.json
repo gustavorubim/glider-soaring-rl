@@ -1,0 +1,753 @@
+{
+  "screen": {
+    "group_uniform.s7501.k125000": {
+      "scores": {
+        "n": 24,
+        "finished": 17,
+        "safe": 14,
+        "landouts": 7,
+        "timeouts": 0,
+        "low_s": 102.54166666666667,
+        "cost": 0.7091210789580222,
+        "progress": 0.8772384274992616,
+        "max_cl": 1.5000000000000016,
+        "max_energy_error": 4.4231285301066237e-13
+      },
+      "vs_parent": {
+        "wins": 6,
+        "losses": 4,
+        "common": 11,
+        "elapsed_ratio": 1.0529012071620323,
+        "circle_minutes_delta": 3.8454545454545452
+      },
+      "vs_uniform": {
+        "wins": 0,
+        "losses": 0,
+        "common": 17,
+        "elapsed_ratio": 1.0,
+        "circle_minutes_delta": 0.0
+      },
+      "policy_sha256": "2fb1a0db9e056b3820e016467a682c32cd44999a13107363283832329a229a2a"
+    },
+    "group_uniform.s7501.k750000": {
+      "scores": {
+        "n": 24,
+        "finished": 14,
+        "safe": 13,
+        "landouts": 9,
+        "timeouts": 1,
+        "low_s": 111.0,
+        "cost": 0.8192409535985979,
+        "progress": 0.8294830302544531,
+        "max_cl": 1.5000000000000013,
+        "max_energy_error": 4.434230760352875e-13
+      },
+      "vs_parent": {
+        "wins": 2,
+        "losses": 3,
+        "common": 12,
+        "elapsed_ratio": 1.1199005252349983,
+        "circle_minutes_delta": 15.0375
+      },
+      "vs_uniform": {
+        "wins": 0,
+        "losses": 0,
+        "common": 14,
+        "elapsed_ratio": 1.0,
+        "circle_minutes_delta": 0.0
+      },
+      "policy_sha256": "521caa483940b21573474a71560dc21b0b0e627ca32f1281773d6650f460ec7d"
+    },
+    "group_failure.s7501.k125000": {
+      "scores": {
+        "n": 24,
+        "finished": 14,
+        "safe": 12,
+        "landouts": 10,
+        "timeouts": 0,
+        "low_s": 139.41666666666666,
+        "cost": 0.7513455081649058,
+        "progress": 0.8419380630132466,
+        "max_cl": 1.5000000000000013,
+        "max_energy_error": 4.4941828036826337e-13
+      },
+      "vs_parent": {
+        "wins": 2,
+        "losses": 3,
+        "common": 12,
+        "elapsed_ratio": 0.9498462965007639,
+        "circle_minutes_delta": -0.37916666666666665
+      },
+      "vs_uniform": {
+        "wins": 3,
+        "losses": 6,
+        "common": 11,
+        "elapsed_ratio": 0.8935117185886958,
+        "circle_minutes_delta": 0.013636363636363967
+      },
+      "policy_sha256": "3dda17554d466f16d0c606e39148accab3fa4f18d04e37c8517d05fa57e00f1f"
+    },
+    "group_failure.s7501.k750000": {
+      "scores": {
+        "n": 24,
+        "finished": 18,
+        "safe": 18,
+        "landouts": 6,
+        "timeouts": 0,
+        "low_s": 83.41666666666667,
+        "cost": 0.7168485840448495,
+        "progress": 0.9307498263360935,
+        "max_cl": 1.5000000000000013,
+        "max_energy_error": 4.455324997820753e-13
+      },
+      "vs_parent": {
+        "wins": 5,
+        "losses": 2,
+        "common": 13,
+        "elapsed_ratio": 1.071775454096864,
+        "circle_minutes_delta": 15.73846153846154
+      },
+      "vs_uniform": {
+        "wins": 6,
+        "losses": 2,
+        "common": 12,
+        "elapsed_ratio": 0.9635614216169908,
+        "circle_minutes_delta": 5.879166666666666
+      },
+      "policy_sha256": "bee73ec46820e6b53435580637a3cc8698acd6ca5dd59caae70019663d54f638"
+    },
+    "group_frontier.s7501.k125000": {
+      "scores": {
+        "n": 24,
+        "finished": 20,
+        "safe": 17,
+        "landouts": 4,
+        "timeouts": 0,
+        "low_s": 93.95833333333333,
+        "cost": 0.6150687867227309,
+        "progress": 0.9365031260164737,
+        "max_cl": 1.5000000000000013,
+        "max_energy_error": 4.490852134608758e-13
+      },
+      "vs_parent": {
+        "wins": 6,
+        "losses": 1,
+        "common": 14,
+        "elapsed_ratio": 0.912207361266859,
+        "circle_minutes_delta": -1.4154761904761906
+      },
+      "vs_uniform": {
+        "wins": 5,
+        "losses": 2,
+        "common": 15,
+        "elapsed_ratio": 0.9043295935358707,
+        "circle_minutes_delta": -4.267777777777778
+      },
+      "policy_sha256": "9dacfcf2b2c4f72622393c5a55ae967581460fbdfdd6ee04955f8cd7b2e59538"
+    },
+    "group_frontier.s7501.k750000": {
+      "scores": {
+        "n": 24,
+        "finished": 13,
+        "safe": 12,
+        "landouts": 11,
+        "timeouts": 0,
+        "low_s": 166.58333333333334,
+        "cost": 0.7594210234866301,
+        "progress": 0.7875920736990414,
+        "max_cl": 1.5000000000000013,
+        "max_energy_error": 4.554134847012392e-13
+      },
+      "vs_parent": {
+        "wins": 3,
+        "losses": 5,
+        "common": 10,
+        "elapsed_ratio": 0.9618264259922316,
+        "circle_minutes_delta": 1.2016666666666669
+      },
+      "vs_uniform": {
+        "wins": 4,
+        "losses": 5,
+        "common": 9,
+        "elapsed_ratio": 0.8326639882540025,
+        "circle_minutes_delta": -16.942592592592593
+      },
+      "policy_sha256": "f572abb9cd63c57bc9a47002f6fc46a946c48ebf2e53405ba7afa2f85c4a50d0"
+    },
+    "group_uniform.s7502.k125000": {
+      "scores": {
+        "n": 24,
+        "finished": 15,
+        "safe": 12,
+        "landouts": 9,
+        "timeouts": 0,
+        "low_s": 198.95833333333334,
+        "cost": 0.7672696533071997,
+        "progress": 0.8832316953051371,
+        "max_cl": 1.5000000000000013,
+        "max_energy_error": 4.424238753131249e-13
+      },
+      "vs_parent": {
+        "wins": 4,
+        "losses": 4,
+        "common": 11,
+        "elapsed_ratio": 1.1237367468398192,
+        "circle_minutes_delta": 7.586363636363636
+      },
+      "vs_uniform": {
+        "wins": 0,
+        "losses": 0,
+        "common": 15,
+        "elapsed_ratio": 1.0,
+        "circle_minutes_delta": 0.0
+      },
+      "policy_sha256": "cf5183fce12469f749edb17ae7133be88dd37f01912dd61971c9e3c1dc2e98aa"
+    },
+    "group_uniform.s7502.k750000": {
+      "scores": {
+        "n": 24,
+        "finished": 15,
+        "safe": 13,
+        "landouts": 9,
+        "timeouts": 0,
+        "low_s": 140.79166666666666,
+        "cost": 0.7785374979797157,
+        "progress": 0.9055434838781211,
+        "max_cl": 1.5000000000000016,
+        "max_energy_error": 4.556355293061642e-13
+      },
+      "vs_parent": {
+        "wins": 5,
+        "losses": 5,
+        "common": 10,
+        "elapsed_ratio": 1.2118924869213579,
+        "circle_minutes_delta": 19.191666666666666
+      },
+      "vs_uniform": {
+        "wins": 0,
+        "losses": 0,
+        "common": 15,
+        "elapsed_ratio": 1.0,
+        "circle_minutes_delta": 0.0
+      },
+      "policy_sha256": "48c88af3021a7c16de1330d0760a6e896456f74dcf34a33fef323d6d3be334d3"
+    },
+    "group_failure.s7502.k125000": {
+      "scores": {
+        "n": 24,
+        "finished": 14,
+        "safe": 11,
+        "landouts": 10,
+        "timeouts": 0,
+        "low_s": 118.75,
+        "cost": 0.7920719596330881,
+        "progress": 0.8777172322867853,
+        "max_cl": 1.5000000000000013,
+        "max_energy_error": 4.4583781111384724e-13
+      },
+      "vs_parent": {
+        "wins": 4,
+        "losses": 5,
+        "common": 10,
+        "elapsed_ratio": 1.106889133293972,
+        "circle_minutes_delta": 7.04
+      },
+      "vs_uniform": {
+        "wins": 2,
+        "losses": 3,
+        "common": 12,
+        "elapsed_ratio": 1.030901014688353,
+        "circle_minutes_delta": -5.184722222222223
+      },
+      "policy_sha256": "4d27e6025941ff72a8b549c18fa40d6d906ebbfc4c7f3395cade9e7d01628f02"
+    },
+    "group_failure.s7502.k750000": {
+      "scores": {
+        "n": 24,
+        "finished": 13,
+        "safe": 11,
+        "landouts": 10,
+        "timeouts": 1,
+        "low_s": 141.04166666666666,
+        "cost": 0.7952287274281902,
+        "progress": 0.7848713501982234,
+        "max_cl": 1.5000000000000013,
+        "max_energy_error": 4.545253062815391e-13
+      },
+      "vs_parent": {
+        "wins": 2,
+        "losses": 4,
+        "common": 11,
+        "elapsed_ratio": 1.0817584771635533,
+        "circle_minutes_delta": 10.645454545454545
+      },
+      "vs_uniform": {
+        "wins": 4,
+        "losses": 6,
+        "common": 9,
+        "elapsed_ratio": 0.9397990287764583,
+        "circle_minutes_delta": -4.774074074074074
+      },
+      "policy_sha256": "a891e72b96bc38b76645da9f606a454ec8d501e03d33af862eb1df2a17b20964"
+    },
+    "group_frontier.s7502.k125000": {
+      "scores": {
+        "n": 24,
+        "finished": 15,
+        "safe": 12,
+        "landouts": 9,
+        "timeouts": 0,
+        "low_s": 198.95833333333334,
+        "cost": 0.7672696533071997,
+        "progress": 0.8832316953051371,
+        "max_cl": 1.5000000000000013,
+        "max_energy_error": 4.424238753131249e-13
+      },
+      "vs_parent": {
+        "wins": 4,
+        "losses": 4,
+        "common": 11,
+        "elapsed_ratio": 1.1237367468398192,
+        "circle_minutes_delta": 7.586363636363636
+      },
+      "vs_uniform": {
+        "wins": 0,
+        "losses": 0,
+        "common": 15,
+        "elapsed_ratio": 1.0,
+        "circle_minutes_delta": 0.0
+      },
+      "policy_sha256": "cf5183fce12469f749edb17ae7133be88dd37f01912dd61971c9e3c1dc2e98aa"
+    },
+    "group_frontier.s7502.k750000": {
+      "scores": {
+        "n": 24,
+        "finished": 13,
+        "safe": 10,
+        "landouts": 7,
+        "timeouts": 4,
+        "low_s": 144.33333333333334,
+        "cost": 0.8191055924630483,
+        "progress": 0.8178678497851369,
+        "max_cl": 1.5000000000000013,
+        "max_energy_error": 4.4231285301066237e-13
+      },
+      "vs_parent": {
+        "wins": 3,
+        "losses": 5,
+        "common": 10,
+        "elapsed_ratio": 1.123827389543782,
+        "circle_minutes_delta": 20.21
+      },
+      "vs_uniform": {
+        "wins": 5,
+        "losses": 7,
+        "common": 8,
+        "elapsed_ratio": 1.0031283241959277,
+        "circle_minutes_delta": -1.5854166666666667
+      },
+      "policy_sha256": "d9fc7844a593048c8c4357726a7d1635c4df0015b1f53d03218aff06aaef522e"
+    },
+    "cap": {
+      "scores": {
+        "n": 24,
+        "finished": 13,
+        "safe": 10,
+        "landouts": 11,
+        "timeouts": 0,
+        "low_s": 141.04166666666666,
+        "cost": 0.768083188830772,
+        "progress": 0.858132373397207,
+        "max_cl": 1.5000000000000013,
+        "max_energy_error": 4.4730885662147557e-13
+      },
+      "vs_parent": {
+        "wins": 3,
+        "losses": 5,
+        "common": 10,
+        "elapsed_ratio": 0.9639944538565014,
+        "circle_minutes_delta": -4.673333333333333
+      }
+    },
+    "warm": {
+      "scores": {
+        "n": 24,
+        "finished": 8,
+        "safe": 7,
+        "landouts": 16,
+        "timeouts": 0,
+        "low_s": 180.08333333333334,
+        "cost": 0.8458828170317977,
+        "progress": 0.7548451985749303,
+        "max_cl": 1.5000000000000016,
+        "max_energy_error": 4.4708681201655054e-13
+      },
+      "vs_parent": {
+        "wins": 1,
+        "losses": 8,
+        "common": 7,
+        "elapsed_ratio": 0.9440647143029821,
+        "circle_minutes_delta": 2.357142857142857
+      }
+    },
+    "weather_memory.s711.k125000": {
+      "scores": {
+        "n": 24,
+        "finished": 15,
+        "safe": 12,
+        "landouts": 8,
+        "timeouts": 1,
+        "low_s": 159.45833333333334,
+        "cost": 0.7457123755116417,
+        "progress": 0.8659380301812967,
+        "max_cl": 1.5000000000000016,
+        "max_energy_error": 4.3720582709738665e-13
+      },
+      "vs_parent": {
+        "wins": 0,
+        "losses": 0,
+        "common": 15,
+        "elapsed_ratio": 1.0,
+        "circle_minutes_delta": 0.0
+      }
+    }
+  },
+  "training_family_counts": [
+    {
+      "training_seed": 7501,
+      "arm": "failure",
+      "family": "combined",
+      "completed_training_episodes": 29,
+      "finishes": 3,
+      "reserve_finishes": 3
+    },
+    {
+      "training_seed": 7501,
+      "arm": "failure",
+      "family": "easy",
+      "completed_training_episodes": 14,
+      "finishes": 14,
+      "reserve_finishes": 14
+    },
+    {
+      "training_seed": 7501,
+      "arm": "failure",
+      "family": "long",
+      "completed_training_episodes": 14,
+      "finishes": 10,
+      "reserve_finishes": 9
+    },
+    {
+      "training_seed": 7501,
+      "arm": "failure",
+      "family": "many",
+      "completed_training_episodes": 22,
+      "finishes": 11,
+      "reserve_finishes": 9
+    },
+    {
+      "training_seed": 7501,
+      "arm": "failure",
+      "family": "ordinary",
+      "completed_training_episodes": 13,
+      "finishes": 8,
+      "reserve_finishes": 8
+    },
+    {
+      "training_seed": 7501,
+      "arm": "failure",
+      "family": "sparse",
+      "completed_training_episodes": 15,
+      "finishes": 6,
+      "reserve_finishes": 5
+    },
+    {
+      "training_seed": 7501,
+      "arm": "failure",
+      "family": "wind",
+      "completed_training_episodes": 18,
+      "finishes": 14,
+      "reserve_finishes": 13
+    },
+    {
+      "training_seed": 7501,
+      "arm": "frontier",
+      "family": "combined",
+      "completed_training_episodes": 19,
+      "finishes": 1,
+      "reserve_finishes": 1
+    },
+    {
+      "training_seed": 7501,
+      "arm": "frontier",
+      "family": "easy",
+      "completed_training_episodes": 17,
+      "finishes": 17,
+      "reserve_finishes": 17
+    },
+    {
+      "training_seed": 7501,
+      "arm": "frontier",
+      "family": "long",
+      "completed_training_episodes": 17,
+      "finishes": 12,
+      "reserve_finishes": 11
+    },
+    {
+      "training_seed": 7501,
+      "arm": "frontier",
+      "family": "many",
+      "completed_training_episodes": 9,
+      "finishes": 6,
+      "reserve_finishes": 6
+    },
+    {
+      "training_seed": 7501,
+      "arm": "frontier",
+      "family": "ordinary",
+      "completed_training_episodes": 16,
+      "finishes": 12,
+      "reserve_finishes": 12
+    },
+    {
+      "training_seed": 7501,
+      "arm": "frontier",
+      "family": "sparse",
+      "completed_training_episodes": 22,
+      "finishes": 9,
+      "reserve_finishes": 7
+    },
+    {
+      "training_seed": 7501,
+      "arm": "frontier",
+      "family": "wind",
+      "completed_training_episodes": 20,
+      "finishes": 6,
+      "reserve_finishes": 6
+    },
+    {
+      "training_seed": 7501,
+      "arm": "uniform",
+      "family": "combined",
+      "completed_training_episodes": 20,
+      "finishes": 3,
+      "reserve_finishes": 3
+    },
+    {
+      "training_seed": 7501,
+      "arm": "uniform",
+      "family": "easy",
+      "completed_training_episodes": 18,
+      "finishes": 17,
+      "reserve_finishes": 17
+    },
+    {
+      "training_seed": 7501,
+      "arm": "uniform",
+      "family": "long",
+      "completed_training_episodes": 17,
+      "finishes": 12,
+      "reserve_finishes": 12
+    },
+    {
+      "training_seed": 7501,
+      "arm": "uniform",
+      "family": "many",
+      "completed_training_episodes": 14,
+      "finishes": 12,
+      "reserve_finishes": 12
+    },
+    {
+      "training_seed": 7501,
+      "arm": "uniform",
+      "family": "ordinary",
+      "completed_training_episodes": 19,
+      "finishes": 12,
+      "reserve_finishes": 11
+    },
+    {
+      "training_seed": 7501,
+      "arm": "uniform",
+      "family": "sparse",
+      "completed_training_episodes": 18,
+      "finishes": 5,
+      "reserve_finishes": 5
+    },
+    {
+      "training_seed": 7501,
+      "arm": "uniform",
+      "family": "wind",
+      "completed_training_episodes": 19,
+      "finishes": 7,
+      "reserve_finishes": 7
+    },
+    {
+      "training_seed": 7502,
+      "arm": "failure",
+      "family": "combined",
+      "completed_training_episodes": 33,
+      "finishes": 6,
+      "reserve_finishes": 5
+    },
+    {
+      "training_seed": 7502,
+      "arm": "failure",
+      "family": "easy",
+      "completed_training_episodes": 8,
+      "finishes": 8,
+      "reserve_finishes": 8
+    },
+    {
+      "training_seed": 7502,
+      "arm": "failure",
+      "family": "long",
+      "completed_training_episodes": 14,
+      "finishes": 10,
+      "reserve_finishes": 9
+    },
+    {
+      "training_seed": 7502,
+      "arm": "failure",
+      "family": "many",
+      "completed_training_episodes": 11,
+      "finishes": 8,
+      "reserve_finishes": 8
+    },
+    {
+      "training_seed": 7502,
+      "arm": "failure",
+      "family": "ordinary",
+      "completed_training_episodes": 15,
+      "finishes": 14,
+      "reserve_finishes": 11
+    },
+    {
+      "training_seed": 7502,
+      "arm": "failure",
+      "family": "sparse",
+      "completed_training_episodes": 18,
+      "finishes": 8,
+      "reserve_finishes": 6
+    },
+    {
+      "training_seed": 7502,
+      "arm": "failure",
+      "family": "wind",
+      "completed_training_episodes": 18,
+      "finishes": 12,
+      "reserve_finishes": 11
+    },
+    {
+      "training_seed": 7502,
+      "arm": "frontier",
+      "family": "combined",
+      "completed_training_episodes": 21,
+      "finishes": 3,
+      "reserve_finishes": 1
+    },
+    {
+      "training_seed": 7502,
+      "arm": "frontier",
+      "family": "easy",
+      "completed_training_episodes": 12,
+      "finishes": 12,
+      "reserve_finishes": 12
+    },
+    {
+      "training_seed": 7502,
+      "arm": "frontier",
+      "family": "long",
+      "completed_training_episodes": 11,
+      "finishes": 8,
+      "reserve_finishes": 8
+    },
+    {
+      "training_seed": 7502,
+      "arm": "frontier",
+      "family": "many",
+      "completed_training_episodes": 18,
+      "finishes": 9,
+      "reserve_finishes": 9
+    },
+    {
+      "training_seed": 7502,
+      "arm": "frontier",
+      "family": "ordinary",
+      "completed_training_episodes": 9,
+      "finishes": 9,
+      "reserve_finishes": 8
+    },
+    {
+      "training_seed": 7502,
+      "arm": "frontier",
+      "family": "sparse",
+      "completed_training_episodes": 19,
+      "finishes": 10,
+      "reserve_finishes": 8
+    },
+    {
+      "training_seed": 7502,
+      "arm": "frontier",
+      "family": "wind",
+      "completed_training_episodes": 17,
+      "finishes": 11,
+      "reserve_finishes": 10
+    },
+    {
+      "training_seed": 7502,
+      "arm": "uniform",
+      "family": "combined",
+      "completed_training_episodes": 21,
+      "finishes": 2,
+      "reserve_finishes": 1
+    },
+    {
+      "training_seed": 7502,
+      "arm": "uniform",
+      "family": "easy",
+      "completed_training_episodes": 20,
+      "finishes": 20,
+      "reserve_finishes": 20
+    },
+    {
+      "training_seed": 7502,
+      "arm": "uniform",
+      "family": "long",
+      "completed_training_episodes": 15,
+      "finishes": 14,
+      "reserve_finishes": 11
+    },
+    {
+      "training_seed": 7502,
+      "arm": "uniform",
+      "family": "many",
+      "completed_training_episodes": 8,
+      "finishes": 4,
+      "reserve_finishes": 4
+    },
+    {
+      "training_seed": 7502,
+      "arm": "uniform",
+      "family": "ordinary",
+      "completed_training_episodes": 17,
+      "finishes": 14,
+      "reserve_finishes": 12
+    },
+    {
+      "training_seed": 7502,
+      "arm": "uniform",
+      "family": "sparse",
+      "completed_training_episodes": 21,
+      "finishes": 8,
+      "reserve_finishes": 7
+    },
+    {
+      "training_seed": 7502,
+      "arm": "uniform",
+      "family": "wind",
+      "completed_training_episodes": 16,
+      "finishes": 9,
+      "reserve_finishes": 7
+    }
+  ]
+}

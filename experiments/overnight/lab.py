@@ -163,6 +163,7 @@ def measure(rows):
         timeouts=sum(r["outcome"] == "timeout" for r in rows),
         low_s=mean(float(r["low_s"]) for r in rows),
         cost=mean(float(r["score_time"]) for r in rows),
+        reserve_deadline_cost=mean(float(r["score_time"]) if int(r["safe"]) else 1.0 for r in rows),
         progress=mean(float(r["progress"]) for r in rows),
         max_cl=max(float(r["max_cl"]) for r in rows),
         max_energy_error=max(

@@ -5,6 +5,7 @@ import csv
 import json
 import sys
 import time
+from bisect import bisect_right
 from collections import defaultdict
 from pathlib import Path
 from statistics import mean
@@ -97,6 +98,7 @@ def main():
     all_panels = {}
     primary_pairs = []
     conditions = []
+    transfer_slices = []
     for panel in ("core", "general", "stress", "streets", "polar", "soundings"):
         by = {n: {k: r for k, r in indexed[n].items() if k[0] == panel} for n in labels}
         for n, rows in by.items():
@@ -106,6 +108,22 @@ def main():
                     dict(panel=panel, condition=condition, pilot=n, **measure(subset))
                 )
         data = {n: list(rows.values()) for n, rows in by.items()}
+        if panel == "general":
+            for n, rows in data.items():
+                for axis, edges in (("start_alt", (850.0, 1050.0)), ("km", (75.0, 125.0))):
+                    bins = [[], [], []]
+                    for row in rows:
+                        value = float(row[axis])
+                        bins[bisect_right(edges, value)].append(row)
+                    for label, part in zip(
+                        (f"<{edges[0]:g}", f"{edges[0]:g}–<{edges[1]:g}", f"≥{edges[1]:g}"),
+                        bins,
+                        strict=True,
+                    ):
+                        if part:
+                            transfer_slices.append(
+                                dict(pilot=n, variable=axis, interval=label, **measure(part))
+                            )
         all_panels[panel] = dict(
             starts={n: measure(v) for n, v in data.items()}, common=common_flights(by)
         )
@@ -147,6 +165,10 @@ def main():
         w = csv.DictWriter(f, fieldnames=list(conditions[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(conditions)
+    with (out / "shifted-launch-and-distance.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(transfer_slices[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(transfer_slices)
     lines = [
         "# Which pilot to promote?",
         "",
@@ -154,15 +176,17 @@ def main():
         "",
         "### Outcomes on every start",
         "",
-        "| Panel | Pilot | Finished | Landouts | Timeouts | Finishes always ≥300 m | Low seconds per launch | Failure-charged deadline cost |",
-        "|---|---|---:|---:|---:|---:|---:|---:|",
+        "| Panel | Pilot | Finished | Landouts | Timeouts | Finishes always ≥300 m | Low seconds per launch | Deadline cost | Reserve-qualified deadline cost |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for panel, values in all_panels.items():
         for n, v in values["starts"].items():
             lines.append(
-                f"| {panel} | {labels[n]} | {v['finished']}/{v['n']} | {v['landouts']} | {v['timeouts']} | {v['safe']} | {v['low_s']:.1f} | {v['cost']:.3f} |"
+                f"| {panel} | {labels[n]} | {v['finished']}/{v['n']} | {v['landouts']} | {v['timeouts']} | {v['safe']} | {v['low_s']:.1f} | {v['cost']:.3f} | {v['reserve_deadline_cost']:.3f} |"
             )
     lines += [
+        "",
+        "Deadline cost is the elapsed fraction on a completed course and one on any failure. The reserve-qualified version also charges one for any finish that crossed below 300 m. Lower values are better.",
         "",
         "### Elapsed time and circling on exactly the same finishes",
         "",
@@ -222,7 +246,7 @@ def main():
                 f"| {v['panel']} | {labels[v['policy']]} | {labels[v['reference']]} | {v['completion_sign_p']:.3g} | {v['shared_finishes']} | {timing} |\n"
             )
         f.write(
-            "\n[Locked-pilot flight behaviour and recorder-matched comparison](locked-flight-behaviour.md)\n"
+            "\n[Locked-pilot flight behaviour](locked-flight-behaviour.md) · [Shifted flights by launch altitude and task distance](shifted-launch-and-distance.csv)\n"
         )
     if (out / "reproduce-selected.md").exists():
         with (out / "decision.md").open("a") as f:

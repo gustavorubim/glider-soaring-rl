@@ -1129,3 +1129,40 @@ in the sparse family. These are lower bounds on the number of solvable tasks.
 Pooling different policies' results does not produce a deployable 73-finish
 pilot. The final report computes the same overlap for the precommitted pilots
 on matched sealed flights. [Ranking witnesses and missed opportunities](../docs/overnight-data/ranking-witnesses.json)
+
+### Paired intervention results
+
+At 250k PPO steps, both cue-diversion students gained finishes against their
+same-seed controls: 46 versus 44 for seed 2601, and 53 versus 45 for seed 2602.
+The corresponding reserve-preserving finishes were 45 versus 42 and 51 versus
+41. Both students took longer on their shared finishes, by 1.8% and 11.0%.
+These 80 ranking cases were used in development. [Fixed-budget paired results](../docs/overnight-data/diversion-fixed-validation.json)
+
+Training-family sampling did not produce a consistent winner. On 24 matched
+discovery flights at 750k, sampling families in proportion to past failures
+finished 18 and 13 for seeds 7501 and 7502, against 14 and 15 for uniform sampling.
+The learning-frontier arms finished 13 for each seed. At 125k the frontier and
+uniform policies for seed 7502 had byte-identical learned parameters. The early
+comparison for this seed supplies no evidence of different flight behaviour.
+[All checkpoints and training family counts](../docs/overnight-data/group-curriculum-development.json)
+
+### No-lift controls with measured wind shear
+
+The four development pilots and a controller alternating opposing pitch commands
+every 15 seconds each flew 29 thermal-free courses with measured July horizontal
+wind profiles. Vertical gusts were disabled. All 145 flights landed out. The
+largest net horizontal-wind contribution was 15.8 m of energy height, while mean
+drag losses ranged from 867 to 890 m across pilots. The wind-shear and drag accounting
+closed to within 0.000001 m on every step. Another 32 changing-sky development
+flights reproduced their original scored endpoints while separating thermal lift,
+vertical gusts, wind shear and drag. The final two nominated policies and capped
+reference undergo the same check after lock. [Physical ledger and individual flights](../docs/overnight-data/development-wind-energy.md)
+
+The reserve-qualified deadline cost charges a full deadline for a failure or
+for a completed flight that dipped below 300 m. A reserve-preserving finish costs
+its elapsed fraction of the task deadline. On ranking, these averages were 0.820
+for capped PPO, 0.818 for the warm start, 0.784 for the frozen speed pilot, 0.762
+for the 51-finish pilot and 0.778 for the 53-finish pilot. The final comparison
+reports it alongside actual outcomes, shared finish times and prolonged low spells.
+The original selection gates remain the ones used to nominate the candidates.
+[Both deadline measures](../docs/overnight-data/validation-deadline-cost.csv)

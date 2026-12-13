@@ -56,3 +56,7 @@ def test_flight_intervals_separate_shared_finishes_from_all_launches():
     assert results["shared_elapsed_ratio"] is None and results[
         "all_launch_deadline_cost_delta"
     ] == [0.5, 0.5]
+    unsafe = dict(b, safe=0, low_s=15, score_time=0.2)
+    results = paired_completion_uncertainty([a], [unsafe])["flight_bootstrap_ci95"]
+    assert results["all_launch_deadline_cost_delta"] == pytest.approx([-0.3, -0.3])
+    assert results["reserve_deadline_cost_delta"] == pytest.approx([0.5, 0.5])

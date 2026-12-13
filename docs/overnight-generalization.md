@@ -60,6 +60,13 @@ The bootstrap resamples entire seeds within their course family and the exact
 two-sided test swaps candidate/reference labels for both versions together.
 The core and shifted panels have one launch per seed.
 
+The shifted scorecard also breaks out launch altitudes below 850 m, 850–1,050 m
+and at least 1,050 m, and course lengths below 75 km, 75–125 km and at least
+125 km. These ranges are fixed before test access. The reserve-qualified deadline
+cost counts only time saved by finishes that stayed above 300 m; other starts
+cost one complete deadline. The overlap-free geometry subset is reported with
+its own paired primary-panel results.
+
 There is also a no-lift negative control: a 100–140 km course, no thermal or wind, and a
 finite initial height. The locked policy must not complete it by cycling its speed or bank.
 Additional instrumented replays independently check integrated ground displacement,
