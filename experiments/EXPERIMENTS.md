@@ -756,3 +756,20 @@ and SB3 2.7.1. All six trained policies were evaluated at the fixed 250k snapsho
 The recommended experiment reuses the published weights with opt-in `--speed-guidance route`.
 [Complete scorecard](../docs/speed-reserve-data/scorecard.md) ·
 [Per-flight data](../docs/speed-reserve-data) · [Flight GIFs](../docs/media/speed_reserve)
+
+## Route glide guidance on the 8-frame agent
+
+PR 15's whole-route glide guidance (`--speed-guidance route`, evaluation time, no retraining) applied
+to `cloud_map_agent_fs8` on the full held-out sweep (seeds 30000 + 1000 k), on one machine:
+
+| | Core, of 360 | Stress, of 150 | Core crashed / timed out |
+|---|---|---|---|
+| `cloud_map_agent_fs8`, this code, guidance off (control) | 231 | 20 | 102 / 27 |
+| `cloud_map_agent_fs8` + route guidance | **241** | 20 | 102 / 17 |
+
+The control reproduces the PR 17 run flight for flight. With guidance, 10 core tasks become finishes
+and none is lost (p = 0.002); every condition gains or ties and crashes are identical in each. On the
+231 shared core finishes: 13.5% less time (183.3 to 158.5 min, 32.8 to 38.0 km/h), 12.1 minutes less
+circling, median arrival 1,147 m to 542 m, median minimum height 674 m to 517 m, seconds below 300 m
+unchanged (2,605). Stress: 20 shared finishes, 4.2% less time. Against `cloud_map_agent_cap` alone:
+241 against 211 core, 64 / 34 paired (p = 0.003). Table and GIFs: `docs/media/route_glide/`.

@@ -49,6 +49,9 @@ uv run python experiments/eval_suite.py --model models/cloud_map_agent_fs8/model
     --config models/cloud_map_agent_fs8/config.json --episodes 30 --set core --out results/core
 uv run python experiments/eval_suite.py --model models/cloud_map_agent_fs8/model.zip \
     --config models/cloud_map_agent_fs8/config.json --episodes 30 --set stress --out results/stress
+# with whole-route glide guidance (expect about 241 of 360 core, 20 of 150 stress)
+uv run python experiments/eval_suite.py --model models/cloud_map_agent_fs8/model.zip \
+    --config models/cloud_map_agent_fs8/config.json --episodes 30 --set core --speed-guidance route --out results/core_route
 ```
 
 Always pass the model's `config.json`: it sets the observation layout (egocentric features,
