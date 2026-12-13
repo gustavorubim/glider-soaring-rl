@@ -74,6 +74,8 @@ def parse():
     p.add_argument('--init-model', help='MLP only: start from this model.zip (e.g. from pretrain_demos.py)')
     p.add_argument('--bc', action='store_true', help='init recurrent policy from checkpoints/bc')
     p.add_argument('--speed-guidance',choices=['off','route'],default='off', help='optional glide controller during rollouts')
+    p.add_argument('--replay-bank', help='training-only matched successful-recovery scenario bank')
+    p.add_argument('--replay-fraction',type=float,default=0.)
     p.add_argument('--mirror-presentation',action='store_true',help='reflect ego observations and bank commands in training only')
     p.add_argument('--reflection-steps',type=int,default=0,help='auxiliary reflection-consistency updates per PPO rollout')
     p.add_argument('--reflection-weight',type=float,default=.35)
@@ -168,6 +170,9 @@ def make_vec(a, n, normalizer, training=False):
                 e = PilotMemory(e)
         elif normalizer is not None:
             e = NormalizedObservationWrapper(e, normalizer)
+        if training and getattr(a,'replay_bank',None):
+            from overnight.replay import TrainingReplay
+            e = TrainingReplay(e,a.replay_bank,a.replay_fraction,a.level,getattr(a,'sky_profile','reference'))
         if training and getattr(a,'mirror_presentation',False):
             from soaring_rl.envs.reflection import MirroredCockpit
             e = MirroredCockpit(e)
