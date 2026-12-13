@@ -1610,3 +1610,11 @@ out, while capped circled for 16.6 minutes and finished with 494 m minimum
 altitude. On the shared finish nearest the median time ratio, seed 47004
 (107 km), the general pilot finished in 119.2 minutes versus 124.7 and spent
 28.6 versus 28.0 minutes circling. [Scored episodes and GIF hashes](../docs/overnight-data/core-replay-cases.json)
+
+Against the original scripted thermal pilot with the same final-glide controller,
+the general nominee completed 220 versus 104 core tasks and 92 versus 92 shifted
+tasks. On the 68 shifted courses both finished, PPO circled 21.0 fewer minutes
+and took 4.2 fewer minutes overall, but flew 2.4 km farther. Its mean straight,
+on-course share was 29.7% versus 54.2% for the script. On a representative 60 km
+course the agent's reduced circling came with an extra 24 km and a longer task
+time. [Definitions, both panels and matched flight replay](../docs/overnight-data/straight-course.md)

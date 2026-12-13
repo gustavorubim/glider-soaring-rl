@@ -1,0 +1,53 @@
+{
+  "core": {
+    "shared": 93,
+    "pilots": {
+      "thermal_rule": {
+        "average_straight_fraction_pct": 47.83830590255446,
+        "average_circle_fraction_pct": 51.56472619308179
+      },
+      "general": {
+        "average_straight_fraction_pct": 25.022156458178046,
+        "average_circle_fraction_pct": 19.82459770712016
+      }
+    }
+  },
+  "general": {
+    "shared": 68,
+    "pilots": {
+      "thermal_rule": {
+        "average_straight_fraction_pct": 54.1552306729781,
+        "average_circle_fraction_pct": 43.16147021787028
+      },
+      "general": {
+        "average_straight_fraction_pct": 29.746045205986853,
+        "average_circle_fraction_pct": 22.067849192665395
+      }
+    }
+  },
+  "film": {
+    "selection": "nearest median difference in straight-on-course time fraction among shared shifted finishes",
+    "condition": "night:easy@shifted",
+    "seed": 4906017,
+    "km": 59.96710999937015,
+    "sha256": "3a53f71f60d625c68e7728352134fbb8990dd82adcf07ca3b48c3a1449049bf0",
+    "pilots": {
+      "thermal_rule": {
+        "seconds": 3654.0,
+        "circle_s": 1612.0,
+        "straight_s": 2006.0,
+        "low_s": 0.0,
+        "min_alt": 667.1391709119721,
+        "path_km": 86.716122742908
+      },
+      "general": {
+        "seconds": 4635.0,
+        "circle_s": 524.0,
+        "straight_s": 1353.0,
+        "low_s": 0.0,
+        "min_alt": 669.9945715014159,
+        "path_km": 110.69319767023511
+      }
+    }
+  }
+}

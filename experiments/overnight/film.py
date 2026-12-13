@@ -41,7 +41,21 @@ class Trace(gym.Wrapper):
         return obs, r, t, h, info
 
 
-def record(run, audit, cand, level, sky, seed, expected, mode="route", *, energy_exchange=False):
+def record(
+    run,
+    audit,
+    cand,
+    level,
+    sky,
+    seed,
+    expected,
+    mode="route",
+    *,
+    energy_exchange=False,
+    pilot_kind="ppo",
+):
+    if pilot_kind not in ("ppo", "thermal", "direct"):
+        raise ValueError("unrecognized replay pilot")
     cfg = json.loads(Path(cand["config"]).read_text())
     args = SimpleNamespace(**{**cfg, "level": level, "sky_profile": sky, "speed_guidance": mode})
     vec = (
@@ -55,19 +69,27 @@ def record(run, audit, cand, level, sky, seed, expected, mode="route", *, energy
     trace = Trace(audit(raw.envs[0]))
     raw.envs[0] = trace
     try:
-        model = PPO.load(cand["model"], device="cpu")
+        if pilot_kind == "ppo":
+            model = PPO.load(cand["model"], device="cpu")
+        else:
+            from pretrain_demos import ThermalPilot
+            from scripted_controls import cockpit_action
+
+            pilot = ThermalPilot(lift_on=0.8 if pilot_kind == "thermal" else math.inf)
         vec.seed(seed)
         obs = vec.reset()
         while True:
-            act, _ = model.predict(obs, deterministic=True)
+            if pilot_kind == "ppo":
+                act, _ = model.predict(obs, deterministic=True)
+            else:
+                act = cockpit_action(pilot, trace.unwrapped)
             obs, _, done, _ = vec.step(act)
             if done[0]:
                 break
         track, wps, result = trace.completed
-        if any(
-            str(result[k]) != expected[k]
-            for k in ("fingerprint", "outcome", "seconds", "points", "low_s")
-        ):
+        keys = ["fingerprint", "outcome", "seconds", "points", "low_s"]
+        keys.extend(k for k in ("circle_s", "straight_s") if k in expected)
+        if any(str(result[k]) != expected[k] for k in keys):
             raise ValueError("video differs from scored episode")
         return track, wps, result
     finally:
@@ -84,6 +106,9 @@ def main():
     p.add_argument("--engine", type=Path, required=True)
     p.add_argument(
         "--scores", type=Path, required=True, help="directory of one scored CSV per policy"
+    )
+    p.add_argument(
+        "--policy-kinds", nargs=2, choices=("ppo", "thermal", "direct"), default=("ppo", "ppo")
     )
     p.add_argument("--policies", nargs=2, required=True)
     p.add_argument("--labels", nargs=2, required=True)
@@ -103,7 +128,9 @@ def main():
         a.condition.split("@") if "@" in a.condition else ("test:" + a.condition, "reference")
     )
     flights = []
-    for n, mode, aircraft in zip(a.policies, a.modes, a.aircraft, strict=True):
+    for n, mode, aircraft, kind in zip(
+        a.policies, a.modes, a.aircraft, a.policy_kinds, strict=True
+    ):
         rows = csv.DictReader((a.scores / (n + ".csv")).open())
         expected = next(
             x for x in rows if x["seed"] == str(a.seed) and x["condition"] == a.condition
@@ -119,6 +146,7 @@ def main():
                 expected,
                 mode,
                 energy_exchange=aircraft == "coupled",
+                pilot_kind=kind,
             )
         )
     if flights[0][2]["fingerprint"] != flights[1][2]["fingerprint"]:

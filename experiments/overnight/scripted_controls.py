@@ -12,6 +12,18 @@ from types import SimpleNamespace
 import torch
 
 
+def cockpit_action(pilot, env):
+    state = env.state
+    signals = SimpleNamespace(
+        state=SimpleNamespace(
+            x=state.x, y=state.y, heading=state.heading, alt=env.pilot_altitude, vz=env.pilot_climb
+        ),
+        task=env.task,
+        sensed_lift=env.sensed_lift,
+    )
+    return pilot.act(signals)[None]
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", type=Path, required=True)
@@ -64,19 +76,7 @@ def main():
                     vec.reset()
                     pilot = ThermalPilot(lift_on=0.8 if role == "thermal" else math.inf)
                     while True:
-                        state = e.state
-                        signals = SimpleNamespace(
-                            state=SimpleNamespace(
-                                x=state.x,
-                                y=state.y,
-                                heading=state.heading,
-                                alt=e.pilot_altitude,
-                                vz=e.pilot_climb,
-                            ),
-                            task=e.task,
-                            sensed_lift=e.sensed_lift,
-                        )
-                        _, _, done, (info,) = vec.step(pilot.act(signals)[None])
+                        _, _, done, (info,) = vec.step(cockpit_action(pilot, e))
                         if done[0]:
                             break
                     rows.append(dict(role=role, condition=cond, seed=str(seed), **info["audit"]))
