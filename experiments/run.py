@@ -90,6 +90,7 @@ def parse():
     p.add_argument('--pilot-memory', action='store_true', help='append causal lift and drift history to each ego frame')
     p.add_argument('--train-cloudless-probability',type=float,default=0.,help="fraction of training flights with all cloud cues absent")
     p.add_argument('--train-altimeter-range-m',type=float,default=0.,help='independent uniform indicated-altitude error per training flight, plus or minus this many metres')
+    p.add_argument('--train-deadline-floor',type=float,default=1.,help='half of training tasks draw their true deadline fraction between this floor and 1')
     p.add_argument('--sky-profile', choices=['reference','mixed','changing','shifted','sonde_train','sonde_mix','sonde_log_mix'], default='reference')
     p.add_argument('--level', default='easy')
     p.add_argument('--eval-level', default=None, help='level for the periodic validation (default: --level)')
@@ -117,6 +118,8 @@ def parse():
         p.error("actor anchoring requires a warm-started MLP and a fraction in [0,1]")
     if not 0 <= a.train_cloudless_probability <= 1 or (a.train_cloudless_probability and (a.obs != 'ego' or not a.cloud_map)):
         p.error("cloudless probability requires a cloud-map observation and must be in [0,1]")
+    if not 0<a.train_deadline_floor<=1 or (a.train_deadline_floor<1 and a.obs!='ego'):
+        p.error("a shortened budget requires egocentric clock input and a fraction in (0,1]")
     if not 0 <= a.mission_clearance_weight <= .75 or (a.mission_clearance_weight and a.mission_objective=="off"):
         p.error("a positive mission clearance weight requires the full-episode objective and cannot exceed 0.75")
     if a.mission_clearance_mode!='capped' and a.mission_clearance_weight<=0:
@@ -215,6 +218,11 @@ def make_vec(a, n, normalizer, training=False):
                 e = PilotMemory(e)
         elif normalizer is not None:
             e = NormalizedObservationWrapper(e, normalizer)
+        clock_fraction=getattr(a,'train_deadline_floor',1.) if training else getattr(a,'deadline_fraction',1.)
+        if clock_fraction!=1.:
+            if a.obs!='ego':raise ValueError("a changed task budget requires egocentric clock input")
+            from overnight.task_clock import TaskClock
+            e=TaskClock(e,clock_fraction,randomize=training)
         if training and getattr(a,'replay_bank',None):
             from overnight.replay import TrainingReplay
             e = TrainingReplay(e,a.replay_bank,a.replay_fraction,a.level,getattr(a,'sky_profile','reference'))
