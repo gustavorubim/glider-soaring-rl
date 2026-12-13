@@ -18,7 +18,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", type=Path, required=True)
     p.add_argument("--engine", type=Path, required=True)
-    p.add_argument("--policy", choices=NAMES)
+    p.add_argument("--policy", help="One registered checkpoint with a verified ranking replay.")
     p.add_argument("--bias", type=int, choices=BIASES)
     p.add_argument("--jobs", type=int, default=2)
     a = p.parse_args()
@@ -39,7 +39,10 @@ def main():
         torch.set_num_threads(1)
         if a.bias is None:
             p.error("one bias required with a policy")
-        reg = json.loads((root / "state.json").read_text())["registry"][a.policy]
+        registry = json.loads((root / "state.json").read_text())["registry"]
+        if a.policy not in registry:
+            p.error("policy must be a registered checkpoint")
+        reg = registry[a.policy]
         cfg = json.loads(Path(reg["config"]).read_text())
         cfg["altimeter_bias_m"] = a.bias
         model = PPO.load(reg["model"], device="cpu")

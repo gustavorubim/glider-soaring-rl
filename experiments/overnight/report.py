@@ -77,6 +77,8 @@ def main():
         "thermal_choice.py",
         "clearance_teacher.py",
         "whole_flight.py",
+        "channel_transfer.py",
+        "orbit_departure_trial.py",
     }
     for event in events:
         command = event.get("command", [])
@@ -183,6 +185,10 @@ def main():
     for local, public in (
         ("observed-wind-development.json", "observed-wind-development.json"),
         ("development_guidance_ablation.json", "guidance-ablation.json"),
+        ("terminal-clearance-fixed-ranking.json", "terminal-clearance-fixed-ranking.json"),
+        ("clearance-recipe-repetitions.json", "clearance-recipe-repetitions.json"),
+        ("clearance-cockpit-development.json", "clearance-cockpit-development.json"),
+        ("action-channel-development.json", "action-channel-development.json"),
         ("terminal-clearance-development.json", "terminal-clearance-development.json"),
         ("instrument-availability.json", "instrument-availability.json"),
         ("cloudless-development.json", "cloudless-development.json"),

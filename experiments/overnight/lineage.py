@@ -115,7 +115,17 @@ def describe(root, selection):
             cwd = Path(event["cwd"])
             info.update(kind="auxiliary training", source=revision(cwd))
             for i, arg in enumerate(command[:-1]):
-                if arg in ("--model", "--expert-model", "--source", "--fast", "--safe", "--data"):
+                if arg in (
+                    "--model",
+                    "--expert-model",
+                    "--source",
+                    "--fast",
+                    "--safe",
+                    "--data",
+                    "--recipient",
+                    "--donor",
+                    "--validation-data",
+                ):
                     info["parents"].append(track(cwd / Path(command[i + 1])))
         elif path.suffix == ".json" and path.stat().st_size < 2000000:
             # A literal replay seed bank is sufficient to reconstruct the input. Retain its hash.

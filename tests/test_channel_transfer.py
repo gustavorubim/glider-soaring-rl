@@ -18,6 +18,11 @@ def test_channel_projection_recovers_a_known_adjustment_and_intercept():
     assert b == pytest.approx(0.7, abs=1e-6)
 
 
+def test_channel_projection_rejects_nonfinite_examples():
+    with pytest.raises(ValueError, match="non-finite"):
+        ridge_adjustment([[1.0], [np.nan]], [0.0, 1.0], 0.01)
+
+
 def test_channel_training_entrypoint_imports_from_outside_the_checkout(tmp_path):
     script = Path(__file__).resolve().parents[1] / "experiments/overnight/channel_transfer.py"
     result = subprocess.run(

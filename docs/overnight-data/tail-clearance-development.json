@@ -1,0 +1,301 @@
+{
+  "windtrial_sonde_log_mix.s7601.k125000": {
+    "scores": {
+      "n": 48,
+      "finished": 28,
+      "safe": 25,
+      "landouts": 20,
+      "timeouts": 0,
+      "low_s": 129.79166666666666,
+      "cost": 0.7593673886036286,
+      "progress": 0.8563426369419285,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.4575454438700035e-13
+    },
+    "clearance": {
+      "starts": 48,
+      "starts_below_reserve": 23,
+      "finishes": 28,
+      "finishes_below_reserve": 3,
+      "finishes_over_one_minute_low": 1,
+      "finishes_over_five_minutes_low": 0,
+      "mean_low_s_on_finishes": 6.464285714285714,
+      "max_low_s_on_finish": 123.0,
+      "worst_low_finish": {
+        "condition": "night:long@changing",
+        "seed": "71105003",
+        "min_agl_m": 213.65189270463446
+      }
+    }
+  },
+  "tail_zero.s8601.k125000": {
+    "scores": {
+      "n": 48,
+      "finished": 30,
+      "safe": 28,
+      "landouts": 18,
+      "timeouts": 0,
+      "low_s": 113.02083333333333,
+      "cost": 0.732448642085287,
+      "progress": 0.8843185614089547,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.5341508325691393e-13
+    },
+    "clearance": {
+      "starts": 48,
+      "starts_below_reserve": 20,
+      "finishes": 30,
+      "finishes_below_reserve": 2,
+      "finishes_over_one_minute_low": 1,
+      "finishes_over_five_minutes_low": 1,
+      "mean_low_s_on_finishes": 11.166666666666666,
+      "max_low_s_on_finish": 328.0,
+      "worst_low_finish": {
+        "condition": "test:boss@reference",
+        "seed": "71100001",
+        "min_agl_m": 179.92340617100479
+      }
+    },
+    "vs_parent": {
+      "wins": 8,
+      "losses": 6,
+      "common": 22,
+      "elapsed_ratio": 0.9823265714075431,
+      "circle_minutes_delta": -5.174242424242425
+    },
+    "reserve_vs_parent": {
+      "shared": 22,
+      "new_breaches": 1,
+      "recovered_reserve": 3,
+      "shared_mean_low_s_delta": 6.681818181818182,
+      "shared_largest_low_s_increase": 328.0,
+      "rescued": 8,
+      "rescued_after_breach": 1
+    }
+  },
+  "tail_zero.s8601.k500000": {
+    "scores": {
+      "n": 48,
+      "finished": 30,
+      "safe": 27,
+      "landouts": 18,
+      "timeouts": 0,
+      "low_s": 122.72916666666667,
+      "cost": 0.7269136331377392,
+      "progress": 0.795950365958468,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.556355293061642e-13
+    },
+    "clearance": {
+      "starts": 48,
+      "starts_below_reserve": 21,
+      "finishes": 30,
+      "finishes_below_reserve": 3,
+      "finishes_over_one_minute_low": 2,
+      "finishes_over_five_minutes_low": 1,
+      "mean_low_s_on_finishes": 21.166666666666668,
+      "max_low_s_on_finish": 447.0,
+      "worst_low_finish": {
+        "condition": "night:sparse@changing",
+        "seed": "71101002",
+        "min_agl_m": 165.0533476080819
+      }
+    },
+    "vs_parent": {
+      "wins": 7,
+      "losses": 5,
+      "common": 23,
+      "elapsed_ratio": 0.9849727444642241,
+      "circle_minutes_delta": -0.21376811594202869
+    },
+    "reserve_vs_parent": {
+      "shared": 23,
+      "new_breaches": 0,
+      "recovered_reserve": 1,
+      "shared_mean_low_s_delta": 19.391304347826086,
+      "shared_largest_low_s_increase": 439.0,
+      "rescued": 7,
+      "rescued_after_breach": 1
+    }
+  },
+  "tail_capped.s8601.k125000": {
+    "scores": {
+      "n": 48,
+      "finished": 30,
+      "safe": 28,
+      "landouts": 18,
+      "timeouts": 0,
+      "low_s": 113.02083333333333,
+      "cost": 0.732448642085287,
+      "progress": 0.8843185614089547,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.5341508325691393e-13
+    },
+    "clearance": {
+      "starts": 48,
+      "starts_below_reserve": 20,
+      "finishes": 30,
+      "finishes_below_reserve": 2,
+      "finishes_over_one_minute_low": 1,
+      "finishes_over_five_minutes_low": 1,
+      "mean_low_s_on_finishes": 11.166666666666666,
+      "max_low_s_on_finish": 328.0,
+      "worst_low_finish": {
+        "condition": "test:boss@reference",
+        "seed": "71100001",
+        "min_agl_m": 179.92340617100479
+      }
+    },
+    "vs_parent": {
+      "wins": 8,
+      "losses": 6,
+      "common": 22,
+      "elapsed_ratio": 0.9823265714075431,
+      "circle_minutes_delta": -5.174242424242425
+    },
+    "reserve_vs_parent": {
+      "shared": 22,
+      "new_breaches": 1,
+      "recovered_reserve": 3,
+      "shared_mean_low_s_delta": 6.681818181818182,
+      "shared_largest_low_s_increase": 328.0,
+      "rescued": 8,
+      "rescued_after_breach": 1
+    }
+  },
+  "tail_capped.s8601.k500000": {
+    "scores": {
+      "n": 48,
+      "finished": 24,
+      "safe": 19,
+      "landouts": 24,
+      "timeouts": 0,
+      "low_s": 145.04166666666666,
+      "cost": 0.7879139429656018,
+      "progress": 0.8093237426514384,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.4353409833775004e-13
+    },
+    "clearance": {
+      "starts": 48,
+      "starts_below_reserve": 29,
+      "finishes": 24,
+      "finishes_below_reserve": 5,
+      "finishes_over_one_minute_low": 5,
+      "finishes_over_five_minutes_low": 3,
+      "mean_low_s_on_finishes": 61.25,
+      "max_low_s_on_finish": 488.0,
+      "worst_low_finish": {
+        "condition": "test:wind_2@reference",
+        "seed": "71204002",
+        "min_agl_m": 208.62516404924685
+      }
+    },
+    "vs_parent": {
+      "wins": 8,
+      "losses": 12,
+      "common": 16,
+      "elapsed_ratio": 1.0089275435600076,
+      "circle_minutes_delta": 0.20937499999999987
+    },
+    "reserve_vs_parent": {
+      "shared": 16,
+      "new_breaches": 3,
+      "recovered_reserve": 2,
+      "shared_mean_low_s_delta": 55.5625,
+      "shared_largest_low_s_increase": 488.0,
+      "rescued": 8,
+      "rescued_after_breach": 2
+    }
+  },
+  "tail_time_depth.s8601.k125000": {
+    "scores": {
+      "n": 48,
+      "finished": 30,
+      "safe": 28,
+      "landouts": 18,
+      "timeouts": 0,
+      "low_s": 113.02083333333333,
+      "cost": 0.732448642085287,
+      "progress": 0.8843185614089547,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.5341508325691393e-13
+    },
+    "clearance": {
+      "starts": 48,
+      "starts_below_reserve": 20,
+      "finishes": 30,
+      "finishes_below_reserve": 2,
+      "finishes_over_one_minute_low": 1,
+      "finishes_over_five_minutes_low": 1,
+      "mean_low_s_on_finishes": 11.166666666666666,
+      "max_low_s_on_finish": 328.0,
+      "worst_low_finish": {
+        "condition": "test:boss@reference",
+        "seed": "71100001",
+        "min_agl_m": 179.92340617100479
+      }
+    },
+    "vs_parent": {
+      "wins": 8,
+      "losses": 6,
+      "common": 22,
+      "elapsed_ratio": 0.9823265714075431,
+      "circle_minutes_delta": -5.174242424242425
+    },
+    "reserve_vs_parent": {
+      "shared": 22,
+      "new_breaches": 1,
+      "recovered_reserve": 3,
+      "shared_mean_low_s_delta": 6.681818181818182,
+      "shared_largest_low_s_increase": 328.0,
+      "rescued": 8,
+      "rescued_after_breach": 1
+    }
+  },
+  "tail_time_depth.s8601.k500000": {
+    "scores": {
+      "n": 48,
+      "finished": 29,
+      "safe": 26,
+      "landouts": 19,
+      "timeouts": 0,
+      "low_s": 172.1875,
+      "cost": 0.735119735109254,
+      "progress": 0.8211722841485288,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.413136522884997e-13
+    },
+    "clearance": {
+      "starts": 48,
+      "starts_below_reserve": 22,
+      "finishes": 29,
+      "finishes_below_reserve": 3,
+      "finishes_over_one_minute_low": 3,
+      "finishes_over_five_minutes_low": 0,
+      "mean_low_s_on_finishes": 13.206896551724139,
+      "max_low_s_on_finish": 181.0,
+      "worst_low_finish": {
+        "condition": "night:sparse@changing",
+        "seed": "71201003",
+        "min_agl_m": 223.6549022110709
+      }
+    },
+    "vs_parent": {
+      "wins": 10,
+      "losses": 9,
+      "common": 19,
+      "elapsed_ratio": 0.9789580696286379,
+      "circle_minutes_delta": -8.48157894736842
+    },
+    "reserve_vs_parent": {
+      "shared": 19,
+      "new_breaches": 0,
+      "recovered_reserve": 2,
+      "shared_mean_low_s_delta": -6.894736842105263,
+      "shared_largest_low_s_increase": 0.0,
+      "rescued": 10,
+      "rescued_after_breach": 3
+    }
+  }
+}

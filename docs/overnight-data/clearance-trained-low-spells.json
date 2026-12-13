@@ -1,0 +1,66 @@
+[
+  {
+    "policy": "terminal_clearance_strong.s7902.k500000",
+    "condition": "night:wind@changing",
+    "seed": "3302000",
+    "min_alt_m": 203.56043164355876,
+    "low_s": 119.0,
+    "longest_low_s": 118.0,
+    "spells": [
+      [
+        3693.0,
+        3694.0
+      ],
+      [
+        3695.0,
+        3813.0
+      ]
+    ]
+  },
+  {
+    "policy": "terminal_clearance_strong.s7902.k500000",
+    "condition": "night:ordinary@changing",
+    "seed": "3303004",
+    "min_alt_m": 266.61681531384073,
+    "low_s": 171.0,
+    "longest_low_s": 171.0,
+    "spells": [
+      [
+        1964.0,
+        2135.0
+      ]
+    ]
+  },
+  {
+    "policy": "terminal_clearance_strong.s7902.k500000",
+    "condition": "night:ordinary@changing",
+    "seed": "3303006",
+    "min_alt_m": 294.3432173283592,
+    "low_s": 8.0,
+    "longest_low_s": 5.0,
+    "spells": [
+      [
+        990.0,
+        993.0
+      ],
+      [
+        995.0,
+        1000.0
+      ]
+    ]
+  },
+  {
+    "policy": "terminal_clearance_strong.s7902.k500000",
+    "condition": "night:combined@changing",
+    "seed": "3307000",
+    "min_alt_m": 169.78825049640258,
+    "low_s": 123.0,
+    "longest_low_s": 123.0,
+    "spells": [
+      [
+        9268.0,
+        9391.0
+      ]
+    ]
+  }
+]

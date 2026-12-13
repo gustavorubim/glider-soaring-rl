@@ -1237,3 +1237,48 @@ the full flight length in the fresh environment. The same clipped policy actions
 were returned for every one of 50,800 original input observations. Small numerical
 differences can still change the subsequent closed-loop decisions. [Per-case
 runtime comparison, open-loop controls and dependency versions](../docs/overnight-data/runtime-replay.md)
+
+### Faster finishes after training on ground clearance
+
+At 500k steps, the seed 7902 strong-clearance checkpoint completed 51/80
+development courses, including 47 that stayed at or above 300 m. The capped
+reference completed 38 with 34 above reserve. The new pilot gained 18 courses
+and lost five. On the 33 courses both finished, it averaged 7.5 fewer minutes
+in flight, 5.7 fewer minutes circling and 9.9 fewer kilometres flown. The mean
+paired elapsed-time ratio was 0.966. On the 37 finishes shared with the warm
+start, it took 5.6% less time and circled 10.4 minutes less. The similar
+completion count of the earlier wind-trained policy hides quite different
+flights. Each pilot completed nine courses the other missed.
+
+The four successful reserve breaches lasted up to 171 s continuously. The
+lowest true altitude on any of the four was 170 m, only 20 m above landout.
+All five courses the capped pilot completed and this pilot missed count as
+failures. The paired GIFs reuse the already illustrated 134 km low-clearance
+flight and 103 km windy regression. The first took 180 minutes at a minimum of
+591 m for the new pilot, versus 251 minutes and 171 m for the wind-trained
+pilot. On the second the new pilot landed out at 96 minutes after reaching
+three of five points. The capped pilot finished at 146 minutes.
+[Matched comparisons](../docs/overnight-data/clearance-candidate-ranking.json) ·
+[Every low spell on successful flights](../docs/overnight-data/clearance-trained-low-spells.json)
+
+All three clearance weights used the same 500k-step PPO continuation, starting
+from seed 1030 at 500k. These runs used unit discount and fresh critics, with a
+clearance deduction from the terminal payoff on successful flights. Fixed-budget
+screening on 24 other courses gave 15 vs 15 finishes for strong vs zero weight
+at seed 7901, and 16 vs 12 at seed 7902. The 80-course results above were used
+in checkpoint selection. Two new training seeds, 9301 and 9302, repeat both
+weights without entering the candidate pool. [Training commands](../docs/overnight-data/training.csv) ·
+[Screening results](../docs/overnight-data/terminal-clearance-development.json)
+
+### Bank or target speed in the slower diversion pilot
+
+The 53-finish diversion policy and the separately frozen 45-finish speed policy
+can be flown with their bank and target-speed outputs exchanged. Matched
+development flights compare both originals, exact swaps and single-policy
+approximations on the same 48 courses. The approximations fit one output row
+on 8,192 training observations and check another 8,192 observations from a
+different seed. The other output stayed bitwise identical on those observations.
+The initial training command failed at import before producing a checkpoint
+or a flight. The corrected entry point ran from its pinned checkout. A numeric
+cross-check reproduced both fitted parameter sets and their clipped outputs
+exactly on all check observations. [Auxiliary training commands](../docs/overnight-data/auxiliary-training-commands.csv)

@@ -18,15 +18,29 @@ from overnight.outcome_imitation import project  # noqa: E402
 def ridge_adjustment(latent, residual, penalty):
     x = np.asarray(latent, dtype=np.float64)
     y = np.asarray(residual, dtype=np.float64)
-    if len(x) != len(y) or len(y) < 2 or penalty <= 0:
+    if (
+        x.ndim != 2
+        or y.shape != (len(x),)
+        or len(y) < 2
+        or not np.isfinite(penalty)
+        or penalty <= 0
+    ):
         raise ValueError("invalid ridge data or penalty")
+    if not np.isfinite(x).all() or not np.isfinite(y).all():
+        raise ValueError("non-finite action projection inputs")
     mx = x.mean(axis=0)
     my = y.mean()
     centered = x - mx
-    cov = centered.T @ centered / len(x)
+    cov = np.einsum("ij,ik->jk", centered, centered, optimize=False) / len(x)
     cov.flat[:: len(cov) + 1] += penalty
-    delta = np.linalg.solve(cov, centered.T @ (y - my) / len(x))
-    return delta, float(my - mx @ delta)
+    rhs = np.einsum("ij,i->j", centered, y - my, optimize=False) / len(x)
+    delta = np.linalg.solve(cov, rhs)
+    residual = np.einsum("ij,j->i", cov, delta, optimize=False) - rhs
+    if not np.isfinite(delta).all() or np.max(np.abs(residual)) > 1e-9 * max(
+        1.0, np.max(np.abs(rhs))
+    ):
+        raise ValueError("action projection failed the normal-equation check")
+    return delta, float(my - np.dot(mx, delta))
 
 
 def observations(path, seed):
