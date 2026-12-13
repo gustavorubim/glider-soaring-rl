@@ -84,6 +84,7 @@ def parse():
     p.add_argument('--reflection-steps',type=int,default=0,help='auxiliary reflection-consistency updates per PPO rollout')
     p.add_argument('--reflection-weight',type=float,default=.35)
     p.add_argument('--pilot-memory', action='store_true', help='append causal lift and drift history to each ego frame')
+    p.add_argument('--train-cloudless-probability',type=float,default=0.,help="fraction of training flights with all cloud cues absent")
     p.add_argument('--sky-profile', choices=['reference','mixed','changing','shifted','sonde_train','sonde_mix','sonde_log_mix'], default='reference')
     p.add_argument('--level', default='easy')
     p.add_argument('--eval-level', default=None, help='level for the periodic validation (default: --level)')
@@ -107,6 +108,8 @@ def parse():
     a = p.parse_args()
     if a.mission_objective!="off" and a.gamma!=1.:
         p.error("the full-episode mission objective uses gamma=1")
+    if not 0 <= a.train_cloudless_probability <= 1 or (a.train_cloudless_probability and (a.obs != 'ego' or not a.cloud_map)):
+        p.error("cloudless probability requires a cloud-map observation and must be in [0,1]")
     if not 0 <= a.mission_clearance_weight <= .75 or (a.mission_clearance_weight and a.mission_objective=="off"):
         p.error("a positive mission clearance weight requires the full-episode objective and cannot exceed 0.75")
     return a
@@ -190,6 +193,9 @@ def make_vec(a, n, normalizer, training=False):
         if a.obs == 'ego':
             e = EgocentricObservationWrapper(e, wind=getattr(a, 'ego_wind', False), cloud_map=getattr(a, 'cloud_map', False),
                                             wind_frame=getattr(a, 'wind_frame', 'heading'))
+            if training and getattr(a,'train_cloudless_probability',0.):
+                from overnight.cloud_visibility import CloudVisibility
+                e=CloudVisibility(e,a.train_cloudless_probability)
             if getattr(a,'pilot_memory',False):
                 from soaring_rl.envs.pilot_memory import PilotMemory
                 e = PilotMemory(e)
