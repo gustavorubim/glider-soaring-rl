@@ -274,6 +274,11 @@ added memory of encountered lift, and trained for completion, time and clearance
 benchmark evaluates the frozen checkpoints with route guidance. [PPO training commands](experiments/README.md) ·
 [Clearance checkpoint lineage](models/overnight_general_candidate/reproduce-selected.md)
 
+Retraining from scratch does not reliably reproduce these agents: the chain is very sensitive to
+the seed and the runtime, and clean reruns of it scored far below the shipped checkpoints. Treat the
+committed checkpoints under `models/` as the reference and fine-tune from them
+([details](experiments/README.md#earlier-r3-f1-and-capped-stages)).
+
 ### Original human-flight imitation pipeline
 
 The original baseline learns from the recorded WeGlide flights. It trains an LSTM on flight
