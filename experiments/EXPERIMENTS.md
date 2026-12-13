@@ -554,3 +554,219 @@ The bucket definitions and seeds do not change, so earlier numbers still compare
 `experiments/eval_suite.py --set core|stress` runs each set. This also supersedes the
 conclusion of PR 11 (keep #9 as the deployed agent): PR 12's capped potential beats #9 on the
 held-out sweep (227 against 171 of 510) and on validation.
+
+
+
+## PR 14. Lift-limited turns, airspeed and finite deadlines
+
+The reference is main at `b036790` and its published capped agent,
+`models/cloud_map_agent_cap`. The comparison uses deterministic CPU inference on the same
+Mac and the same task seeds. The archived checkpoint in each fine-tune is fixed in advance
+at 250,000 steps. The last PPO rollout can extend to 253,952 steps. The comparisons use
+`ckpt/model_250000.zip`. Neither simulator nor checkpoint was selected on the test sweep.
+
+**Frozen replay.** Fly the capped agent on both revisions on all 360 core and 150 stress
+tasks. Replay the preceding `cloud_map_agent_ft` on the original review seeds 730000–730029
+in the boss sky. To isolate the policy input, also fly the capped agent on revised dynamics
+with its old ground-relative speed feature in boss, wind_2, wind_4 and width_100m
+(30 each). Only the speed feature in each of the four stacked frames is replaced.
+
+**Matched fine-tunes.** Start every arm from the same capped weights and use the same PPO
+settings, seeds 0 and 1, four environments, one PyTorch thread and capped wind-aware
+potential. The control trains on main. The revised arm trains on this branch. A third arm
+uses the revised physics and the historical deadline bootstrap. A fourth uses the revised
+physics, terminal deadlines and discounted potential shaping (`--pbrs`). Every trained
+policy flies on the revised simulator on the first ten standard test seeds of all 17
+buckets (120 core and 50 stress per training seed). The two training seeds share test tasks.
+
+From the revised checkout, set `base` to a clean checkout of `b036790` and `out` to an
+absolute empty results directory. These commands reproduce the matched training settings.
+
+```bash
+candidate=$PWD
+train_arm() {
+    local root=$1 script=$2 name=$3 seed=$4
+    shift 4
+    (cd "$root" && uv run python "experiments/$script" --out "$out" --name "$name" --seed "$seed" \
+        --algo mlp --obs ego --frame-stack 4 --ego-wind --cloud-map --wind-frame course \
+        --energy-ld 34 --energy-wind --phi-cap 0 --level currhard \
+        --init-model models/cloud_map_agent_cap/model.zip --lr 1e-5 --ent-coef 0 \
+        --n-epochs 10 --n-steps 2048 --clip-range 0.2 --eval-level test:boss --timesteps 250000 \
+        --eval-every 250000 --eval-episodes 1 --eval-seed-base 25000 --save-evals "$@")
+}
+for seed in 0 1; do
+    train_arm "$base" run.py control "$seed"
+    train_arm "$candidate" run.py corrected "$seed"
+    train_arm "$candidate" flight_review_deadline_control.py deadline_control "$seed"
+    train_arm "$candidate" run.py corrected_pbrs "$seed" --pbrs
+done
+```
+
+The evaluation driver uses the simulator from `--sim-root`, the policy from `--model`
+and the observation/reward config from `--config`. Each bucket defaults to its published
+seed block. For example, to reproduce the 30 boss flights of the frozen reference on main:
+
+```bash
+uv run python experiments/flight_review_eval.py --sim-root "$base" \
+    --model models/cloud_map_agent_cap/model.zip --config models/cloud_map_agent_cap/config.json \
+    --bucket boss --episodes 30 --out "$out/eval/base_frozen/boss"
+```
+
+Use `--sim-root "$candidate"` for the revised runs, `--ground-speed-feature` for the
+input control and `--seed-base 730000` for the review replay. For the matched fine-tunes
+use the specified checkpoint, its run directory's `config.json` and `--episodes 10`.
+The longer clean retraining comparison runs the README recipe from the general agent
+through r3 (1M), f1 (250k) and cap (750k), then evaluates the predetermined cap checkpoint
+on the same 510 tasks as the frozen main and revised references.
+
+**Performance selection.** The four revised capped/PBRS warm starts already fixed at
+250k were ranked by finishes on 80 validation tasks, with mean progress as the tiebreak.
+These were the first ten seeds of each of the eight #12 validation buckets, starting at
+100000 + 1000 times the original bucket index. The selected policy was replayed on all
+510 test tasks. The ten test tasks per bucket shared with the all-arm comparison also
+provide a repeatability check. The controls are included in the performance tables.
+The full clean recipe's checkpoint was fixed separately at 750k.
+
+**Flight videos.** Each pair shares the task seed, initial weather layout, map scale
+and elapsed-time axis. Green patches are the simulator's thermals. Both panels show
+the actual flight until its own finish, landout or deadline. The initial wind and task
+match across policies. Subsequent drift depends on altitude history. For each illustrated
+case we checked the replay outcome, duration and progress against the scored episode.
+Seeds 39016 and 49002 are the lowest revised-only nominal finish and main-only 2 m/s
+wind finish respectively. Seed 47002 is the wide-thermal case illustrated in #12.
+To regenerate a pair, run `experiments/eval_model.py --trajectories --eval-episodes 1`
+on the two specified revisions with that seed, config and level, then run
+`experiments/gif.py --a <left-pickle> --b <right-pickle> --seed <seed> --level test:<bucket>
+--labels <left> <right> --fps 8 --speed <seconds-per-frame> --bg-every 5 --out <file.gif>`.
+The media uses approximately 100 time samples and an end hold.
+
+### Results on the Apple M4
+
+| Fixed policy | Simulator | Core / 360 | Stress / 150 | Core landouts | Core timeouts |
+|---|---|---:|---:|---:|---:|
+| Published capped policy | Main | 213 | 17 | 136 | 11 |
+| Same weights | Revised | 203 | 15 | 147 | 10 |
+| Validation-selected warm start | Revised | 208 | 14 | 145 | 7 |
+| Clean r3 → f1 → cap chain | Revised | 2 | 3 | 79 | 279 |
+
+On core tasks the warm start gains 54 finishes and loses 49 relative to the frozen policy
+on the revised simulator (two-sided exact paired p = 0.694). Relative to the incumbent on
+main it gains 49 and loses 54. In 2 m/s wind it recovers from 13/30 to 23/30, while
+at one thermal/km² it falls from 8/30 to 3/30 and on the 200 km tasks from 16/30 to 13/30.
+On the 154 core tasks both policies finished on the revised simulator, mean task speed
+was 34.6 vs 34.4 km/h and positive climb was 35.7 vs 35.8 m per course km.
+
+| Frozen capped policy | Nominal | 2 m/s wind | 4 m/s wind | 100 m thermals |
+|---|---:|---:|---:|---:|
+| Main | 21 | 23 | 4 | 6 |
+| Revised dynamics with historical speed input | 24 | 24 | 3 | 5 |
+| Revised dynamics and air-relative speed input | 18 | 13 | 1 | 4 |
+
+The earlier fine-tuned policy went from 20/30 to 16/30 on seeds 730000–730029. The
+original review recorded 7,075 above-limit climbing-turn seconds out of 98,603.
+This Mac replay exactly reproduced the original flight durations and outcomes on main.
+With the corrected controller the same weights exceeded the lift limit on zero of 88,728
+climbing-turn seconds and zero of 282,676 total seconds (numerical tolerance 1e−9).
+The revised audit used `flight_review_eval.py --audit-lift` with the review seeds.
+
+On the 120 core tasks of the matched training panel, seeds 0 and 1 respectively finished
+68 and 63 after main training, 65 and 69 after revised capped training, and 73 and 65
+with discounted shaping. The historical-deadline control on revised dynamics produced
+the same serialized policy tensors as terminal-deadline training for each seed.
+The validation-selected checkpoint was capped seed 1 at 36/80, ahead of capped seed 0 at 34
+and the two discounted-shaping seeds at 30 and 31. These are small training-seed samples.
+
+The README chain ran from an empty results directory. Each stage loaded the specified
+parent. We verified the archived SB3 timestep at 1M, 250k and 750k. On the same 20 boss
+validation tasks, r3 finished 6 at 1M and f1 finished zero at 250k. The final cap checkpoint
+finished zero of four periodic validation tasks and 5/510 on the full sweep. This is one
+clean training chain on the revised simulator. The matched two-seed main controls above
+measure warm-start training. The clean three-stage chain was not repeated on main.
+
+The Mac had an Apple M4, 32 GB of memory, Python 3.13.5, PyTorch 2.9.1, SB3 2.7.1,
+Gymnasium 0.29.1, NumPy 2.1.3 and Numba 0.61.0. Training and evaluation used one Torch
+thread per process. The clean run used the installed Python interpreter with the README
+arguments. Ordinary CLI smoke checks covered both packaged policies, the scripted pilot,
+the suite and the long-course evaluator. On boss seed 39000 the packaged warm start
+finished in 13,590 seconds and the clean policy landed out at 6,960 seconds, exactly
+matching their scored rows.
+
+[All bucket results, paired tests and selection scores](../docs/flight-review-data/scorecard.md) ·
+[Episode outcomes](../docs/flight-review-data/episodes.csv) ·
+[Matched flight videos](../docs/media/flight_review) ·
+[Weights and configs](../models/README.md#pr-14-performance-candidates)
+
+## Frozen-policy generalization review, December 12, 2026
+
+On commit `52083fc`, the fine-tuned checkpoint (`cloud_map_agent_ft`, o22 seed 0 at 500k)
+finished 20/30 fresh boss tasks. The default scripted pilot finished 3/30 on the same seeds.
+The agent alone finished 18, the script alone finished one, and both finished two. The
+agent landed out seven times and timed out three times, using the terminal state and the
+vector environment's timeout flag. Mean progress was 87.0% for the agent and 56.5% for the
+script. The Wilson 95% interval for the agent's completion rate on this distribution is
+49–81%. The existing workstation sweep also recorded 20/30 on its separate boss seeds.
+
+All comparisons below used seeds 730000–730029 and deterministic actions. Each intervention
+started from the published policy and changed one input or task setting. Model selection
+was complete before this evaluation. A smoke replay on the original seeds 39000–39001
+finished 2/2. Runtime was macOS arm64, Python 3.13.5, PyTorch 2.9.1, SB3 2.7.1 and NumPy 2.1.3.
+
+| Boss condition | Finished | Mean progress | Only standard / only variant |
+|---|---:|---:|---:|
+| Published observation and task | 20/30 | 87.0% | — |
+| Filter and add noise to the climb-rate input | 16/30 | 83.4% | 11 / 7 |
+| Shift all cloud cues by half the field width | 25/30 | 93.2% | 1 / 6 |
+| Reverse the order of the turnpoints | 21/30 | 90.7% | 5 / 6 |
+
+The climb-rate probe replaced the raw vertical velocity in all four policy frames. It
+used the same first-order filter coefficient as the simulated netto vario (`1/3` per
+second) and independent Gaussian noise (0.15 m/s, NumPy seed `[episode_seed, 734]`).
+Height, netto vario and physics followed the published configuration. The cloud probe
+translated every cue in the wrapped field while preserving the weather, cue strengths,
+count and spacing. Correct cloud locations showed no completion advantage on this
+dense-sky sample. The paired two-sided exact tests give p = 0.48 for the climb sensor
+and p = 0.125 for the cloud shift. The direction and size of either effect are uncertain.
+Reversing the task changed 25 courses with multiple turnpoints. The standard policy
+finished 16 of those and finished 17 in reverse order.
+
+The flight-envelope diagnostic recorded the inputs of every dynamics step and returned
+the original step result. Required lift coefficient was computed before clamping, using
+the kernel's airspeed, density, wing area, mass and updated bank. Required lift exceeded
+`CL_MAX = 1.5` on 10,198 of 291,553 seconds (3.5%), including 7,075 of 98,603 climbing-turn
+seconds (7.2%, using the suite's 15° bank and 0.3 m/s climb thresholds). All 30 flights
+crossed the limit at least once. Peak required lift coefficient was 2.23. The completion
+cost of enforcing the limit remains unmeasured.
+
+From the repository root, equivalent replay commands are:
+
+```bash
+out=experiments/results/review_2026_12_12
+python experiments/eval_model.py --model models/cloud_map_agent_ft/model.zip \
+    --config models/cloud_map_agent_ft/config.json --level test:boss \
+    --eval-episodes 2 --eval-seed-base 39000 --out "$out/ft-replay"
+python experiments/eval_model.py --model models/cloud_map_agent_ft/model.zip \
+    --config models/cloud_map_agent_ft/config.json --level test:boss \
+    --eval-episodes 30 --eval-seed-base 730000 --out "$out/standard"
+python experiments/pilot_eval.py --level test:boss --eval-episodes 30 \
+    --eval-seed-base 730000 --out "$out/pilot-fresh"
+```
+
+The local results directory holds the per-seed comparison in `episodes.csv` and the
+four diagnostic drivers. Run each with `python "$out/<driver>.py" 730000 30`. The review
+ran the same seeds in four batches starting at 730000, 730008, 730016 and 730023 with
+8, 8, 7 and 7 episodes respectively. The drivers are `check_policy` (published policy
+with lift instrumentation), `sensor_probe`, `cloud_probe` and `course_probe`.
+
+## Consolidated aircraft and paired release benchmark
+
+The completion profile uses the eight-frame checkpoint from PR 17 and route guidance from PR 15.
+PR 14 supplies the lift-limited turn, airspeed, terminal deadline, explicit terminal outcome and reward-config fixes.
+The clearance-trained four-frame alternative and independent flight scorer come from PR 16.
+PR 18 combined the eight-frame weights and guidance on the earlier aircraft. Its 241/360 score
+belongs to that simulator revision.
+
+The release smoke run used a clean Python 3.13.5 environment on macOS arm64. The full suite passed
+96 tests. A 16-step PPO smoke run widened the capped parent to eight frames and saved reloadable
+checkpoints. The paired runner completed 38 launches (first seed of each core and shifted condition,
+completion and cruise). The full-run command is in the project README. Training and held-out
+selection blocks from the original studies remain distinct.

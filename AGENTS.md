@@ -1,122 +1,24 @@
-# AGENTS.md
+# Working on Glider Soaring RL
 
-Guide for coding agents (and people) picking up this repository. Read this first; `CLAUDE.md`
-points here.
-
-## What this is
-
-A reinforcement learning agent that flies a simulated ASK-21 glider round cross-country tasks
-(triangles, out-and-returns, multi-turnpoint courses) and uses thermals to stay up. The
-objective is to complete the circuit, using thermals as much as that needs.
-
-The current agent flies a realistic sky: narrow thermals (Allen model, about 2 per km²) that
-drift with the wind, seen only through a lagged, noisy variometer, a rough wind estimate and a
-coarse 7 x 7 map of cloud cues (some clouds have no thermal, some thermals have no cloud). It
-finishes 23 of 30 unseen realistic (boss) tasks and 211 of 360 tasks on the 12 realistic
-held-out buckets (the core set); a scripted thermalling pilot finishes 4 and 91.
-
-## Start here
-
-| Need | Where |
-|------|-------|
-| The trained agent | `models/cloud_map_agent_cap/` (`model.zip` + `config.json`, results in `sweep.csv`). The earlier agents (`cloud_map_agent`, `_course`, `_ft`) are kept for comparison; `models/README.md` lists them |
-| Which test tasks count, and why | `docs/task_review.md` (core and stress sets) |
-| How to run, evaluate and retrain it | `models/README.md`, `README.md` (Quick start), `experiments/README.md` |
-| Equations and principles | `docs/theory.md` |
-| Every run, what worked and what did not | `experiments/EXPERIMENTS.md` |
-| Environment API | `docs/environment.md` |
-| Index of all docs | `docs/README.md` |
-
-## Setup
+Start with the [README](README.md) for the current aircraft, agents and benchmark. The default
+`completion` profile uses eight stacked frames and whole-route glide guidance. The `cruise`
+profile uses the clearance-trained checkpoint. Both fly the same corrected lift-limited aircraft.
 
 ```bash
-uv sync --dev          # Python 3.10+, PyTorch, SB3, sb3-contrib, Gymnasium, Numba
-uv run pytest          # 52 tests; the first run also compiles the Numba kernels
-uv run ruff check .    # clean
+uv sync --dev
+uv run pytest
+uv run ruff check .
+uv run python experiments/eval_model.py --agent completion --level test:boss --eval-episodes 3 --out experiments/results/demo
 ```
 
-`uv.lock` is git-ignored, so `uv sync` resolves fresh. `experiments/sweep_gifs.py` also needs
-`ffmpeg` on the system. Training is CPU-bound: one `run.py` process does about 1,000 env steps per second, and
-8 processes side by side (one per performance core) give about 6,700 in total on the
-i7-13700F workstation; a GPU does not help these small MLPs. See `docs/benchmark.md`.
-
-## Evaluate and reproduce
-
-```bash
-# current agent on the held-out benchmark: 12 realistic buckets (expect about 211 of 360),
-# then the 5 stress buckets (expect about 16 of 150)
-uv run python experiments/eval_suite.py --model models/cloud_map_agent_cap/model.zip \
-    --config models/cloud_map_agent_cap/config.json --episodes 30 --set core --out results/core
-uv run python experiments/eval_suite.py --model models/cloud_map_agent_cap/model.zip \
-    --config models/cloud_map_agent_cap/config.json --episodes 30 --set stress --out results/stress
-```
-
-Always pass the model's `config.json`: it sets the observation layout (egocentric features,
-4-frame stack, wind inputs, 49-cell cloud map). Without it the shapes will not match.
-
-Retraining is in `README.md` under Quick start. The current agent is run `o25_cap0` seed 1 at
-750k steps, a fine-tune of `cloud_map_agent` with `--wind-frame course --energy-wind --phi-cap 0
---level currhard`. It was picked with `experiments/val_queue.py` on 8 validation buckets (the six
-hard ones plus width_450m and km_200, 20 tasks each, seeds 100000 + 1000 k); every checkpoint of
-every run was scored the same way. Report results as core / stress (`docs/task_review.md`):
-core is the 12 realistic buckets, stress is dens_0.25, dens_0.12, width_100m, wind_6 and km_300.
-
-## How the code fits together
-
-```
-soaring_rl/envs/
-  soaring_env.py      SoaringEnv: dynamics, task, reward, sensors (lift_sensor, wind_sensor), thermal_drift
-  task_generator.py   TaskDistribution and the named sets: TRAIN, CURRICULUM, CURRICULUM_WIND, BOSS,
-                      DENSITY_SWEEP, CONDITION_SWEEP, TEST_BUCKETS, REAL_BUCKETS
-  clouds.py           noisy cloud cues and the egocentric 7 x 7 cloud map
-  wrappers.py         EgocentricObservationWrapper(wind=, cloud_map=)
-  glider_dynamics.py, thermal_model.py, wind_model.py   Numba-compiled physics
-experiments/          run.py (training), eval_model.py, eval_suite.py, plots, GIFs (see experiments/README.md)
-models/               committed agents
-scripts/              the original BC then recurrent-PPO pipeline (still works, not the best agent)
-data.py, viz/         WeGlide download, thermal detection, flight viewer
-thermal_prediction/   optional thermal maps from ERA5 weather
-```
-
-Key facts:
-
-- Reward (`reward_mode='energy'`, default): potential-based shaping on the glide-range surplus,
-  Φ = (34 × height above the floor − distance to go) / 1000, reward 10 ΔΦ − 0.01 per second,
-  plus 10 per turnpoint, 300 on finish and −100 on landing out. The glide ratio in Φ must match
-  the glider (34); with 20 the agent undervalued height and generalised badly (phase 2).
-- Action: `[bank_cmd, pitch_cmd]` in [−1, 1]; bank to ±60°, speed = best-L/D speed + 10 m/s × pitch_cmd.
-- Episodes: dt 1 s, start at 1000 m, land out below 150 m.
-- `experiments/run.py --init-model` with a wider observation copies the old input weights and
-  zero-initialises the new ones (`widen_obs`), so the widened policy starts as the old one.
-
-## Seeds (keep these apart)
-
-Demos 0 to 199; phase 1 test 10000+; validation 20000+ (phase 1), 25000 to 25049 (phase 3),
-100000 + 1000 k and 200000 + 1000 k (8-bucket validation, phase 4 on); held-out sweep buckets
-30000 + 1000 k; held-out realistic boss 39000 + 1000 k. Never select a checkpoint on a held-out
-bucket.
-
-## Open problems
-
-1. **Strong wind.** Course-frame wind inputs and the wind-aware potential lifted 2 m/s wind
-   from 7/30 to 19/30, but 4 m/s (about 8 m/s aloft) is still 1/30.
-2. **Sparse skies.** At 0.5 thermals per km² the agent finishes 1/30, and nothing below; it has
-   no search strategy when the cloud map is empty. The thinnest densities are in the stress set
-   because the task is not shortened for a weak day.
-3. **Narrow thermals.** 100 m thermals: 4/30. It cannot centre them with the lagged vario.
-   (Stress set: 100 m thermals at 2 per km² is not a realistic pairing.)
-4. **PPO fine-tunes are unstable.** Validation peaks within 250k to 500k steps and then falls;
-   results also vary a lot between seeds. Keep every checkpoint and select on validation.
-5. Thermals drift but do not grow and decay; time-varying mode exists but is untested.
-
-## Conventions
-
-- Log every run, including failures, in `experiments/EXPERIMENTS.md` with the command, seeds
-  and numbers; compare on the fixed seeds above.
-- One torch thread per process (`--threads 1`, the default).
-- `experiments/results/`, `tensorboard_logs/`, `videos/`, `plots/` and periodic checkpoints
-  are git-ignored; commit only final agents under `models/` (model.zip + config.json).
-- README media lives in `docs/media/phase{1,2,3}/`.
+- Agent profiles live in `experiments/profiles.py`. Each pairs exact weights with its observation and guidance settings.
+- Training runs through `experiments/run.py`. The [experiment guide](experiments/README.md) includes the checkpoint-producing recipes.
+- Physics, sensors, weather, routes and cockpit-only guidance live in `soaring_rl/envs/`. Audit and scenario panels live in `experiments/overnight/`.
+- Use `experiments/benchmark.py` for same-seed comparisons. Freeze a checkpoint before scoring. Count physical completions and report the 300 m reserve, landouts and timeouts alongside paired cruise performance.
+- Keep demonstration, checkpoint selection, confirmation and test seeds separate. The 17 historical sweep buckets use 30 starts each; the expanded release panels are defined in `experiments/overnight/panels.py` and `experiments/benchmark.py`.
+- Log commands, seeds and unsuccessful experiments in [EXPERIMENTS.md](experiments/EXPERIMENTS.md). Keep periodic checkpoints and raw working outputs under ignored `experiments/results/`. Use one torch thread per worker.
+- README flight animations come from scored trajectories. Keep their case IDs and benchmark manifest with the published scorecard. Earlier simulator scores and media in the experiment log describe their recorded revisions.
+- Sparse lift, strong winds and centring narrow thermals remain important failure modes. Improving shaped return alone is insufficient evidence of better flying.
 
 ## Original pipeline (kept for reference)
 

@@ -46,6 +46,9 @@ def parse():
     p.add_argument('--reward-mode', choices=['legacy', 'energy'], default='energy')
     p.add_argument('--energy-ld', type=float, default=20.0)
     p.add_argument('--time-penalty', type=float, default=0.01, help='energy reward: cost per second aloft')
+    p.add_argument('--race-clock', type=float, default=0., help='cost per full deadline budget, failures charged in full')
+    p.add_argument('--reserve-margin', type=float, default=150., help='target clearance above the landout floor (m)')
+    p.add_argument('--reserve-cost', type=float, default=0., help='maximum per-second cost for a clearance deficit')
     p.add_argument('--phi-cap', type=float, default=None, help='energy reward: cap the glide-surplus potential at this many km (no value for height beyond final glide)')
     p.add_argument('--pbrs', action='store_true', help='energy reward: exact potential-based shaping, gamma Phi\' - Phi, Phi = 0 at the end')
     p.add_argument('--energy-wind', action='store_true', help='energy reward: count distance to go in still-air metres (wind-aware)')
@@ -68,6 +71,9 @@ def parse():
     p.add_argument('--bc-reg', type=float, default=0.0, help='MLP only: weight of an auxiliary loss pulling the policy mean toward scripted-pilot actions')
     p.add_argument('--bc-reg-steps', type=int, default=32, help='aux gradient steps per rollout')
     p.add_argument('--bc-demos', default=str(REPO / 'experiments/results/demos_fs4.npz'))
+    p.add_argument('--init-frame-stack', type=int, default=0,
+                   help='with --init-model: frame stack of the source model, when it is shorter than --frame-stack; '
+                        'its weights go to the newest frames and the older frames start at zero weight')
     p.add_argument('--init-model', help='MLP only: start from this model.zip (e.g. from pretrain_demos.py)')
     p.add_argument('--bc', action='store_true', help='init recurrent policy from checkpoints/bc')
     p.add_argument('--level', default='easy')
@@ -89,7 +95,22 @@ def parse():
     p.add_argument('--eval-seed-base', type=int, default=10_000)
     p.add_argument('--threads', type=int, default=1)
     p.add_argument('--save-trajectories', action='store_true')
-    return p.parse_args()
+    p.add_argument('--sky-profile', default='reference',
+                   choices=('reference', 'mixed', 'changing', 'shifted', 'streets', 'polar', 'sonde_mix', 'sonde_train', 'sonde_log_mix'))
+    p.add_argument('--pilot-memory', action='store_true', help='append causal lift-memory features')
+    p.add_argument('--speed-guidance', choices=('off', 'route'), default='off')
+    p.add_argument('--mission-objective', choices=('off', 'terminal', 'potential'), default='off')
+    p.add_argument('--mission-clearance-weight', type=float, default=0.)
+    p.add_argument('--fresh-critic', action='store_true', help='warm-start the actor and initialize a new critic')
+    p.add_argument('--train-energy-exchange', action='store_true', help='couple airspeed and altitude in all training skies')
+    args = p.parse_args()
+    if args.mission_objective != 'off' and args.gamma != 1:
+        p.error('the full-flight mission objective requires --gamma 1')
+    if not 0 <= args.mission_clearance_weight <= 0.75 or (args.mission_clearance_weight and args.mission_objective == 'off'):
+        p.error('mission clearance cost requires the full-flight objective and a weight in [0, 0.75]')
+    if args.frame_stack < 1 or args.init_frame_stack < 0:
+        p.error('frame counts must be positive')
+    return args
 
 
 # Extra task sizes for the large-triangle study. Same thermals and wind as 'easy', longer legs
@@ -103,6 +124,9 @@ EXTRA_LEVELS = {
 
 def level_cfg(name):
     """Env kwargs for a level: curriculum names, EXTRA_LEVELS, 'gen' (random tasks) or 'test:<bucket>'."""
+    if name.startswith('night:'):
+        from soaring_rl.envs.night_scenarios import NIGHT_LEVELS
+        return dict(task_sampler=NIGHT_LEVELS[name.split(':', 1)[1]])
     if name in ('gen', 'curr', 'currwind', 'currhard', 'currsparse') or name.startswith('test:'):
         from soaring_rl.envs.task_generator import (
             CURRICULUM,
@@ -129,7 +153,7 @@ def _with(dist, **kw):
     return dataclasses.replace(dist, **kw)
 
 
-def make_vec(a, n, normalizer):
+def make_vec(a, n, normalizer, training=False, *, energy_exchange=False, command_acceleration=None):
     def f():
         kw = level_cfg(a.level)
         for f in ('lift_sensor', 'wind_sensor'):
@@ -137,14 +161,33 @@ def make_vec(a, n, normalizer):
                 kw[f] = getattr(a, f)
                 if 'task_sampler' in kw:   # the sampler's per-task value would win, so override it there
                     kw['task_sampler'] = _with(kw['task_sampler'], **{f: getattr(a, f)})
-        e = SoaringEnv(**kw, reward_mode=a.reward_mode, energy_ld=a.energy_ld,
+        e = SoaringEnv(**kw, sky_profile=getattr(a, 'sky_profile', 'reference'),
+                       energy_exchange=energy_exchange or (training and getattr(a, 'train_energy_exchange', False)),
+                       altimeter_bias_m=getattr(a, 'altimeter_bias_m', 0.),
+                       reward_mode=a.reward_mode, energy_ld=a.energy_ld,
                        finish_bonus=a.finish_bonus, finish_time_bonus=a.finish_time_bonus, crash_penalty=a.crash_penalty,
                        energy_wind=getattr(a, 'energy_wind', False),
                        shaping_gamma=a.gamma if getattr(a, 'pbrs', False) else None,
-                       time_penalty=getattr(a, 'time_penalty', 0.01), phi_cap=getattr(a, 'phi_cap', None))
+                       time_penalty=getattr(a, 'time_penalty', 0.01), phi_cap=getattr(a, 'phi_cap', None),
+                       race_clock=getattr(a, 'race_clock', 0.), reserve_margin=getattr(a, 'reserve_margin', 150.),
+                       reserve_cost=getattr(a, 'reserve_cost', 0.))
+        if command_acceleration is not None:
+            if not np.isfinite(command_acceleration) or command_acceleration <= 0:
+                raise ValueError('command acceleration must be finite and positive')
+            e.glider.acceleration_override = float(command_acceleration)
+        if getattr(a, 'mission_objective', 'off') != 'off':
+            from overnight.mission import MissionReward
+            e = MissionReward(e, a.mission_objective, getattr(a, 'mission_clearance_weight', 0.))
+        guidance = getattr(a, 'speed_guidance', 'off')
+        if guidance != 'off':
+            from soaring_rl.envs.speed_guidance import SpeedGuidance
+            e = SpeedGuidance(e, guidance, getattr(a, 'reserve_margin', 150.))
         if a.obs == 'ego':
             e = EgocentricObservationWrapper(e, wind=getattr(a, 'ego_wind', False), cloud_map=getattr(a, 'cloud_map', False),
                                             wind_frame=getattr(a, 'wind_frame', 'heading'))
+            if getattr(a, 'pilot_memory', False):
+                from soaring_rl.envs.pilot_memory import PilotMemory
+                e = PilotMemory(e)
         elif normalizer is not None:
             e = NormalizedObservationWrapper(e, normalizer)
         return e
@@ -161,12 +204,44 @@ def widen_obs(src, dst, frame_stack):
     out = dict(src)
     for k, w in src.items():
         if w.ndim == 2 and dst[k].shape != w.shape and dst[k].shape[0] == w.shape[0]:
+            if w.shape[1] % frame_stack or dst[k].shape[1] % frame_stack or dst[k].shape[1] < w.shape[1]:
+                raise ValueError(f'incompatible per-frame input widths for {k}')
             old, new = w.shape[1] // frame_stack, dst[k].shape[1] // frame_stack
             W = torch.zeros_like(dst[k])
             for f in range(frame_stack):
                 W[:, f * new:f * new + old] = w[:, f * old:(f + 1) * old]
             out[k] = W
     return out
+
+
+def deepen_stack(src, dst, old_stack, new_stack):
+    """Copy a state_dict into a policy that sees more stacked frames. VecFrameStack puts the
+    newest frame last, so the source weights go to the last old_stack frames and the extra
+    (older) frames start at zero weight: the deeper policy acts exactly like the source."""
+    if old_stack < 1 or new_stack < old_stack:
+        raise ValueError('target frame stack must be at least as deep as the positive source stack')
+    out = dict(src)
+    for k, w in src.items():
+        if w.ndim == 2 and dst[k].shape != w.shape and dst[k].shape[0] == w.shape[0]:
+            per = w.shape[1] // old_stack
+            if w.shape[1] % old_stack or dst[k].shape[1] != per * new_stack:
+                raise ValueError(f'{k}: frame deepening requires the same features per frame')
+            W = torch.zeros_like(dst[k])
+            W[:, (new_stack - old_stack) * per:] = w
+            out[k] = W
+    return out
+
+
+def source_stack(model_path, explicit, old_width, new_width, target_stack):
+    """Resolve the training layout before copying any encoder weights."""
+    parent = Path(model_path).parent
+    config = parent.parent / 'config.json' if parent.name == 'ckpt' else parent / 'config.json'
+    recorded = json.loads(config.read_text()).get('frame_stack') if config.is_file() else None
+    if explicit and recorded is not None and explicit != recorded:
+        raise ValueError(f'--init-frame-stack {explicit} conflicts with saved frame_stack {recorded}')
+    if not explicit and recorded is None and old_width != new_width:
+        raise ValueError('input width changed: supply --init-frame-stack for this checkpoint')
+    return explicit or recorded or target_stack
 
 
 def base_env(vec):
@@ -219,10 +294,11 @@ def evaluate(model, a, normalizer, recurrent, trajectories=False):
                 circ_climb += 1
             if done[0]:
                 break
-        fin = bool(info['task_finished'])
-        crash = (not fin) and info['altitude'] < env.min_altitude + 1.0 and info['time'] < env.max_time
+        fin = info['outcome'] == 'finished'
+        crash = info['outcome'] == 'landed_out'
         prog = 1.0 - info['distance_to_go'] / info['task_distance'] if not fin else 1.0
         row = dict(episode=i, eval_seed=a.eval_seed_base + i, success=int(fin), crash=int(crash),
+                   outcome=info['outcome'], timeout=int(info['outcome'] == 'timeout'),
                    progress=round(prog, 4), flight_time_s=info['time'], total_climb_m=round(info['total_climb'], 1),
                    max_alt_m=round(max_alt, 1), climb_circling_s=circ_climb, time_in_lift_s=info['time_in_thermal'],
                    ret=round(ret, 2))
@@ -334,7 +410,7 @@ def main():
     (run_dir / 'config.json').write_text(json.dumps(cfg, indent=2))
 
     normalizer = load_normalizer(str(REPO / 'checkpoints/bc/normalizer.npz')) if a.obs == 'legacy' else None
-    vec = make_vec(a, a.n_envs, normalizer)
+    vec = make_vec(a, a.n_envs, normalizer, training=True)
     recurrent = a.algo == 'recurrent'
     if recurrent:
         from soaring_rl.rl import PPOTrainer
@@ -353,8 +429,20 @@ def main():
                     ent_coef=a.ent_coef, seed=a.seed, device='cpu', verbose=0,
                     policy_kwargs=dict(net_arch=dict(pi=net, vf=net)))
         if a.init_model:
-            src = PPO.load(a.init_model, device='cpu').policy.state_dict()
-            sd = widen_obs(src, model.policy.state_dict(), a.frame_stack)
+            parent = PPO.load(a.init_model, device='cpu')
+            src = parent.policy.state_dict()
+            old_stack = source_stack(a.init_model, a.init_frame_stack, parent.observation_space.shape[0],
+                                     model.observation_space.shape[0], a.frame_stack)
+            if old_stack != a.frame_stack:
+                sd = deepen_stack(src, model.policy.state_dict(), old_stack, a.frame_stack)
+            else:
+                sd = widen_obs(src, model.policy.state_dict(), a.frame_stack)
+            if a.fresh_critic:
+                for key, value in model.policy.state_dict().items():
+                    if key.startswith('mlp_extractor.value_net.'):
+                        sd[key] = value
+                    elif key.startswith('value_net.'):
+                        sd[key] = torch.zeros_like(value)
             if a.reset_wind_weights:
                 from soaring_rl.envs.wrappers import EgocentricObservationWrapper as _E
                 per = model.observation_space.shape[0] // a.frame_stack

@@ -17,8 +17,10 @@ obs, reward, terminated, truncated, info = env.step(env.action_space.sample())
   dist_to_wp, bearing_to_wp, thermal_lift`
 - **Action (2D, [-1, 1]):** `bank_cmd` (scaled to ±60°) and `pitch_cmd`, a speed command:
   target airspeed = best-L/D speed + 10 m/s × `pitch_cmd` (positive is faster)
-- **Termination:** finish reached, or altitude below `min_altitude` (150 m); truncation at
-  `max_time` (7200 s)
+- **Termination.** The scored deadline is part of the task. At each step the floor takes
+  precedence, followed by a valid finish, then deadline expiry. All three terminate the
+  episode. Terminal `info["outcome"]` is `landed_out`, `finished` or `timeout`. An external
+  wrapper can still truncate a flight early.
 - **Task:** start cylinder 3000 m, turnpoints 500 m, finish 3000 m; start needs 300 m altitude
 - **Info:** includes `distance_to_go` (continuous remaining task distance) and `task_distance`
 
@@ -52,6 +54,14 @@ no crash); then loiter use, measured as seconds spent circling (bank over 15°) 
 climbing over 0.3 m/s and as total metres climbed; then course progress and time aloft.
 A challenger beats the baseline if its completion rate is higher, or equal with more
 circling climb.
+
+**Optional speed experiment.** With `race_clock=C`, each step charges `C × elapsed / deadline`
+for the time used in that step, and a landout also pays for the unused time. With
+`reserve_cost=K`, each second costs an additional `K × deficit²`, where `deficit` is
+the fraction of `reserve_margin` missing above the landout floor, clipped to [0,1].
+Both costs default to zero. For example, a 150 m margin above a 150 m landout floor
+targets 300 m AGL. The separate inference-time glide controller uses this margin in its
+arrival budget. [Experiment and replay commands](../experiments/README.md#speed-and-reserve-experiment)
 
 ### `legacy`
 

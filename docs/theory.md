@@ -28,6 +28,12 @@ $0.5 (V^* - V)$ m/s², at most 2 m/s².
 
 $$\dot\psi = \frac{g \tan\phi}{V}, \qquad R_{turn} = \frac{V^2}{g \tan\phi}$$
 
+The coordinated-flight controller limits the achieved bank so its load factor fits
+the available lift at the updated airspeed. Its maximum sustainable load is
+$q S C_{L,max}/(mg)$. When this falls to one or below the controller levels the wings.
+The polar and turn rate both use the achieved bank. This approximates an envelope-protected
+controller. Stall and spin transients are outside the point-mass model.
+
 At 25 m/s and 45° bank, $R_{turn} \approx 64$ m, which is why 150 m thermals can still be climbed.
 
 **Sink from the polar.** Load factor $n = 1/\cos\phi$. With dynamic pressure $q = \tfrac12 \rho V^2$,
@@ -40,6 +46,9 @@ Best glide ratio is about 34. Below stall the sink is $5 + 2 (V_s - V)$ m/s.
 
 $$v_x = V \sin\psi + w_x, \quad v_y = V \cos\psi + w_y, \quad v_z = w_{th} + w_z - w_{sink}$$
 
+Here $V$ is horizontal speed through the air. The egocentric observation uses the same
+speed, while the legacy observation retains its GPS groundspeed feature. At reset, 25 m/s
+through the air is added to the local mean wind to obtain the initial ground velocity.
 Positions advance with the trapezoid rule.
 
 ## 2. Wind
@@ -149,6 +158,11 @@ Setting $L$ to the polar's value removed that loophole and was the key fix of ph
 The shaping is $\Phi_t - \Phi_{t-1}$ rather than $\gamma \Phi_t - \Phi_{t-1}$ (Ng, Harada and
 Russell, 1999). With $\gamma = 0.995$ the difference is small, but it is not exactly policy
 invariant.
+
+The capped policy uses the difference form with a ceiling of zero on glide surplus.
+With `--pbrs`, the implementation instead applies the PPO discount to the next
+potential and sets that potential to zero on a finish, landout or scored deadline.
+All three outcomes end the finite task and SB3 stops the value estimate there.
 
 ## 6. Learning
 
