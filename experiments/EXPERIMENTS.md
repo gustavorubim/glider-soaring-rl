@@ -571,7 +571,7 @@ Same recipe as `cloud_map_agent_cap` otherwise: `--level currhard --phi-cap 0 --
 
 | Run | Seeds | Best validation (of 160, seeds 100000 + 1000 k) |
 |---|---|---|
-| o55: 8 frames, lr 1e-5 | 0 to 7 | **82** (seed 0 at 1M); other seeds 63 to 77 (seeds 4 to 7 scored up to 500k or 750k so far) |
+| o55: 8 frames, lr 1e-5 | 0 to 7 | **82** (seed 0 at 1M); the other 7 seeds peak at 65 to 77 |
 | o56: 16 frames, lr 1e-5 | 0, 1 | 77 (seed 1 at 750k) |
 | o57: 8 frames, lr 3e-5 | 0 to 3 | 71 |
 | o58: 16 frames, lr 3e-5 | 0, 1 | 65 |
