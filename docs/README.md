@@ -4,6 +4,7 @@ Current pipeline first; the pages marked *original* describe the first BC then r
 
 | Page | What it covers |
 |---|---|
+| [Release scorecard](benchmark/latest/README.md) | Four packaged profiles on identical starts, including elapsed time, circling, reserve and failure breakdowns |
 | [theory.md](theory.md) | Equations and principles: glider dynamics, wind, thermal model and its realism, sensors and cloud map, reward, learning pipeline, thermal detection |
 | [environment.md](environment.md) | The Gymnasium environment: spaces, episode rules, reward modes |
 | [architecture.md](architecture.md) | *Original.* Code structure, state and action spaces, networks, BC to PPO transfer |

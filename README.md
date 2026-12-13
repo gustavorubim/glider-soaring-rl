@@ -19,11 +19,67 @@ uv run python experiments/eval_model.py --agent completion --level test:boss \
 | `unassisted` | Same eight-frame weights, route guidance disabled | Isolate what the controller contributes |
 | `baseline` | The capped four-frame parent with route guidance | Measure gains over the earlier policy |
 
+## Flight results
+
+**Comparison with the previous simulator.** PR 18 published **241/360** core finishes for these same
+weights and guidance. The current result is **14 fewer**. Replaying PR 18 on this Mac produced
+248/360 physically valid finishes, versus 227/360 on the corrected aircraft. Across identical
+starts, the release gained 35 finishes and lost 56. The speed and completion benefit from
+guidance below is a separate comparison within the current aircraft.
+[Same-machine comparison and changed flights](docs/benchmark/latest/README.md#why-the-previous-release-scored-higher)
+
+The default pilot finished **227/360 core tasks (63.1%)**. On **205** of those flights
+it stayed at or above 300 m AGL from launch to finish. The other 133 starts ended in
+133 landouts and 0 timeouts. In shifted skies it completed
+**95/210** tasks, including 88 above the reserve throughout. On its completed core flights,
+median cross-country speed was **39.6 km/h**, median elapsed time was 153 minutes and
+the median fraction of the flight spent circling was 27%.
+
+| Panel | Completion | Cruise | Baseline | Unassisted |
+|---|---:|---:|---:|---:|
+| Core | 227/360 | 220/360 | 210/360 | 220/360 |
+| Stress | 15/150 | 13/150 | 14/150 | 15/150 |
+| Shifted skies | 95/210 | 92/210 | 88/210 | 95/210 |
+| Familiar families | 749/1248 | 774/1248 | 726/1248 | 735/1248 |
+| Measured wind | 12/57 | 18/57 | 15/57 | 12/57 |
+
+On the 220 core courses both versions finished, route guidance cut elapsed time by
+**15.9%** on average and cut circling by **6.6 minutes** per flight.
+It gained 7 completions and lost 0 against the same weights flying unassisted.
+The clearance-trained pilot finished 774 of 1,248 familiar-family starts and
+18 of 57 measured-wind starts. It remains an alternative for those conditions. Strong wind and
+sparse lift still cause frequent landouts. [Full scorecard, failure breakdowns and per-flight data](docs/benchmark/latest/README.md)
+
+## Watch the pilots fly
+
+Each animation replays a scored pair. The core example is the shared finish closest to the median
+guided/unguided time ratio. The two shifted-sky examples are the lowest seeds where only one of
+the two trained pilots finished, one in each direction.
+
+**Whole-route guidance on a typical shared finish**
+
+width_250m, seed 46014. unassisted finished at 192.8 min (minimum 801 m). completion finished at 165.2 min (minimum 750 m).
+
+![Whole-route guidance on a typical shared finish, showing both ground tracks and altitude over time](docs/media/release/core-guidance.gif)
+
+**Shifted sky · eight-frame pilot finishes**
+
+night:ordinary@shifted, seed 4900001. cruise landed out at 26.9 min (minimum 149 m). completion finished at 158.3 min (minimum 301 m).
+
+![Shifted sky · eight-frame pilot finishes, showing both ground tracks and altitude over time](docs/media/release/shifted-completion.gif)
+
+**Shifted sky · clearance-trained pilot finishes**
+
+night:ordinary@shifted, seed 4900009. cruise finished at 123.7 min (minimum 466 m). completion landed out at 61.8 min (minimum 148 m).
+
+![Shifted sky · clearance-trained pilot finishes, showing both ground tracks and altitude over time](docs/media/release/shifted-cruise.gif)
+
 ## Technical setup
 
 **Aircraft and controls.** The one-second simulator uses a point-mass ASK-21, a drag polar and a
 coordinated turn limited by the lift the wing can produce. The pilot commands bank up to 60° and
 target airspeed. Wind changes the ground track. The policy reads air-relative speed.
+The nominal best-glide target is 24 m/s. The historical core aircraft changes speed without an explicit kinetic-energy debit. Changing-sky trials also exchange speed and height, and a separate paired test isolates that difference.
 The standard aircraft starts at 1,000 m over flat ground and lands out below 150 m.
 The score also tracks whether the aircraft stayed at or above 300 m for the whole flight.
 

@@ -118,10 +118,10 @@ The agent never sees the thermal list. Its per-step observation is egocentric:
 | Lift reading | /3 m/s |
 | Airspeed, bank, turn rate | $V/30 - 1$, $\phi/60°$, $\dot\psi/0.3$ |
 | Time left, task started | fraction, 0/1 |
-| Wind along and across the heading | /10 m/s |
+| Estimated wind along and across the course (heading-relative in older profiles) | /10 m/s |
 | Cloud map (optional) | 7 × 7 grid, below |
 
-Four consecutive observations are stacked, so rates and trends are visible.
+The completion pilot stacks eight consecutive observations. The clearance-trained pilot uses four frames and a short memory of lift encountered along its own track.
 
 **Sensors in the realistic sky.**
 
@@ -146,7 +146,7 @@ The reward is shaped with a potential, the glide-range surplus in km:
 
 $$\Phi = \frac{L \cdot \max(h - h_{min}, 0) - d_{togo}}{1000}, \qquad r_t = 10\,(\Phi_t - \Phi_{t-1}) - 0.01 + b_t$$
 
-with $L = 34$, the glider's best glide ratio. Gaining height in lift and closing on the goal both
+The eight-frame policy uses wind-adjusted remaining distance and caps this potential at zero. It sets $L = 34$, the nominal best glide ratio. Gaining height in lift and closing on the goal both
 raise $\Phi$; gliding at best L/D in still air leaves it unchanged; circling in sink lowers it.
 Sparse terms $b_t$: +10 per turnpoint, +300 for finishing, −100 for hitting the floor. The time
 cost of 0.01 per second rewards speed.
