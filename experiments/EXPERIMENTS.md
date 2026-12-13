@@ -1365,3 +1365,10 @@ finished 27, including 25 above reserve. Fitting the bank command into one
 action-head row recovered 30 finishes, 25 above reserve, and took 15.4% less
 time on shared finishes. Both projected students missed the preset criteria
 for a PPO continuation. [Originals, direct swaps and projections](../docs/overnight-data/action-channel-development.json)
+
+The first sparse discovery scoring command requested a shifted ranking panel.
+The frozen evaluator rejected the invocation before running a flight because
+it accepts shifted seeds only on its discovery screen. The dedicated
+`sparse_discovery.py` entry point runs the originally specified 32 fresh
+starts against the same archived flight engine with reward hidden and leaves
+the official panel definitions intact.
