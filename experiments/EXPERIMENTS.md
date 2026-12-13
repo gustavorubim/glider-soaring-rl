@@ -756,3 +756,17 @@ four diagnostic drivers. Run each with `python "$out/<driver>.py" 730000 30`. Th
 ran the same seeds in four batches starting at 730000, 730008, 730016 and 730023 with
 8, 8, 7 and 7 episodes respectively. The drivers are `check_policy` (published policy
 with lift instrumentation), `sensor_probe`, `cloud_probe` and `course_probe`.
+
+## Consolidated aircraft and paired release benchmark
+
+The completion profile uses the eight-frame checkpoint from PR 17 and route guidance from PR 15.
+PR 14 supplies the lift-limited turn, airspeed, terminal deadline, explicit terminal outcome and reward-config fixes.
+The clearance-trained four-frame alternative and independent flight scorer come from PR 16.
+PR 18 combined the eight-frame weights and guidance on the earlier aircraft. Its 241/360 score
+belongs to that simulator revision.
+
+The release smoke run used a clean Python 3.13.5 environment on macOS arm64. The full suite passed
+96 tests. A 16-step PPO smoke run widened the capped parent to eight frames and saved reloadable
+checkpoints. The paired runner completed 38 launches (first seed of each core and shifted condition,
+completion and cruise). The full-run command is in the project README. Training and held-out
+selection blocks from the original studies remain distinct.

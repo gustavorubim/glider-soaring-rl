@@ -49,7 +49,7 @@ class SpeedGuidance(gym.ActionWrapper):
         wp = task.current_waypoint
         if not task.started or wp is None:
             return action
-        reserve = state.alt - self.reserve_alt
+        reserve = getattr(e, "pilot_altitude", state.alt) - self.reserve_alt
         # Hysteresis leaves the RL pilot in charge of low-altitude recovery.
         if self.mode == "cruise":
             self.cruise_active = reserve >= (600.0 if self.cruise_active else 950.0)

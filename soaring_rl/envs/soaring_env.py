@@ -78,6 +78,10 @@ class SoaringEnv(gym.Env):
         race_clock: float = 0.0,
         reserve_margin: float = 150.0,
         reserve_cost: float = 0.0,
+        sky_profile: str = "reference",
+        altimeter_bias_m: float = 0.0,
+        altimeter_bias_range_m: float = 0.0,
+        energy_exchange: bool = False,
     ):
         """
         Initialize soaring environment.
@@ -103,6 +107,18 @@ class SoaringEnv(gym.Env):
         super().__init__()
         if reward_mode not in ("energy", "legacy"):
             raise ValueError(f"Unknown reward_mode: {reward_mode}")
+        if sky_profile not in ("reference", "mixed", "changing", "shifted", "streets", "polar", "sonde_train", "sonde_mix", "sonde_log_mix", "sonde_dev", "sonde_log_dev", "sonde_test", "sonde_log_test"):
+            raise ValueError(f"unknown sky profile {sky_profile}")
+        self.sky_profile = sky_profile
+        self.force_energy_exchange = energy_exchange
+        if not math.isfinite(altimeter_bias_m):
+            raise ValueError("altimeter bias must be finite")
+        self.altimeter_bias_m = float(altimeter_bias_m)
+        if not math.isfinite(altimeter_bias_range_m) or altimeter_bias_range_m < 0:
+            raise ValueError("altimeter error range must be finite and nonnegative")
+        self.altimeter_bias_range_m = float(altimeter_bias_range_m)
+        self._episode_altimeter_offset = 0.0
+        self.changing_sky = False
         self.reward_mode = reward_mode
         self.energy_ld = energy_ld
         # energy_wind: the potential counts the distance to go in still-air metres, each remaining leg
@@ -264,6 +280,7 @@ class SoaringEnv(gym.Env):
             self.task_meta = {k: v for k, v in cfg.items() if k != 'turnpoints'}
             self.task_meta['total_km'] = self.task.total_distance / 1000.0
         else:
+            self.task_meta = {}
             self.task = TriangleTask.create_triangle(
                 center_x=0.0,
                 center_y=0.0,
@@ -274,7 +291,25 @@ class SoaringEnv(gym.Env):
         # Create thermal field
         bounds = self.task.get_bounds(margin=10000)
         th_seed = int(self._np_random.integers(0, 2**31))
-        self.thermals = ThermalField(
+        if self.altimeter_bias_range_m:
+            baro_rng = np.random.default_rng([th_seed, 83177])
+            self._episode_altimeter_offset = baro_rng.uniform(-self.altimeter_bias_range_m, self.altimeter_bias_range_m)
+        else:
+            self._episode_altimeter_offset = 0.0
+        self._weather_rng = np.random.default_rng([th_seed, 2301])
+        sounding = self.sky_profile.startswith("sonde_") and (self.sky_profile not in ("sonde_mix","sonde_log_mix") or
+                    np.random.default_rng([th_seed,4863]).random()<.50)
+        self.changing_sky = sounding or self.sky_profile in ("changing","shifted","streets","polar") or (
+            self.sky_profile in ("mixed","sonde_mix","sonde_log_mix") and self._weather_rng.random()<.65)
+        self.glider.energy_exchange = self.changing_sky or self.force_energy_exchange
+        self.glider.CD0, self.glider.K = GliderDynamics.CD0, GliderDynamics.K
+        if self.sky_profile=="polar":self.glider.use_headline_polar()
+        self.glider.MASS = GliderDynamics.MASS
+        field_cls=ThermalField
+        if self.sky_profile=='streets':
+            from .street_field import StreetField
+            field_cls=StreetField
+        self.thermals = field_cls(
             bounds=bounds,
             density=self.thermal_density,
             seed=th_seed,
@@ -283,7 +318,26 @@ class SoaringEnv(gym.Env):
         # Cloud cues and vario noise use their own stream, so they never change the task, thermals or wind
         from .clouds import make_cues
         self._sensor_rng = np.random.default_rng([th_seed, 7])
-        self.cues = make_cues(self.thermals, self._sensor_rng)
+        launch_alt = self.start_altitude
+        if self.changing_sky:
+            shifted = self.sky_profile in ('shifted','streets','polar')
+            wr = self._weather_rng
+            launch_alt = float(wr.uniform(650 if shifted else 750, 1250))
+            self.glider.MASS *= float(wr.uniform(.90,1.10))
+            self._drift_height = wr.uniform(650,1250)
+            self._climb_lag = wr.uniform(2.5,5.0) if shifted else wr.uniform(1.5,3.5)
+            self._gross_vario = self._sensed_gross = 0.0
+            self._baro = self._sensed_alt = launch_alt
+            self._mean_strength = self.thermals._thermal_strength.copy()
+            count = len(self._mean_strength)
+            self._phase = wr.uniform(0, 2*math.pi, count)
+            self._frequency = 2*math.pi/wr.uniform(360 if shifted else 600, 1260 if shifted else 1800, count)
+            cue_options=dict(p_detect=wr.uniform(.40,.65) if shifted else wr.uniform(.55,.85),
+                             jitter=wr.uniform(350,650), false_frac=wr.uniform(.18,.46))
+            self.cues = make_cues(self.thermals,self._sensor_rng,**cue_options)
+            self._age_thermals(0.)
+        else:
+            self.cues = make_cues(self.thermals, self._sensor_rng)
         self._wind_err = self._sensor_rng.normal(0.0, WIND_ERR_STD, 2) if self.wind_sensor == 'estimate' else np.zeros(2)
 
         # Create wind model
@@ -294,17 +348,34 @@ class SoaringEnv(gym.Env):
             seed=int(self._np_random.integers(0, 2**31)),
         )
 
+        if sounding:
+            from .observed_wind import apply_sounding
+            day=apply_sounding(self.wind,self.sky_profile,seed,th_seed)
+            self.task_meta.update(sounding_day=day, wind_speed=self.wind.mean_speed,
+                                  wind_speed_1000m=math.hypot(*self.wind.get_wind_at_altitude(1000.)))
+        if self.sky_profile=='streets':
+            # An independent weather stream leaves the task, launch, wind and
+            # instrument errors unchanged relative to the paired shifted case.
+            streets_rng=np.random.default_rng([th_seed,613])
+            self.thermals.organize(self.wind.mean_direction,streets_rng)
+            self.cues=make_cues(self.thermals,np.random.default_rng([th_seed,7]),
+                                reference_strengths=self._mean_strength,**cue_options)
         self._drift_off = np.zeros(2)
 
+        drill = self.task_meta.get('recovery_launch', False)
+        if drill:
+            launch_alt = self._weather_rng.uniform(525.,875.)
+            if self.changing_sky:
+                self._baro = self._sensed_alt = launch_alt
         # Initialize glider state at start waypoint
         start_wp = self.task.waypoints[0]
         initial_heading = self._np_random.uniform(0, 2 * np.pi)
 
-        wind_x, wind_y = self.wind.get_wind_at_altitude(self.start_altitude)
+        wind_x, wind_y = self.wind.get_wind_at_altitude(launch_alt)
         self.state = GliderState(
             x=start_wp.x + self._np_random.uniform(-500, 500),
             y=start_wp.y + self._np_random.uniform(-500, 500),
-            alt=self.start_altitude,
+            alt=launch_alt,
             vx=25.0 * np.sin(initial_heading) + wind_x,
             vy=25.0 * np.cos(initial_heading) + wind_y,
             wind_x=wind_x, wind_y=wind_y,
@@ -314,6 +385,17 @@ class SoaringEnv(gym.Env):
             heading=initial_heading,
         )
 
+        if drill:
+            # Training-only reset distribution. The pilot still has to navigate
+            # every cylinder and never receives the thermal centre or the reset tag.
+            x, y = self.thermals._thermal_x, self.thermals._thermal_y
+            nearby = np.flatnonzero((x-start_wp.x)**2+(y-start_wp.y)**2 < 1300.**2)
+            if len(nearby):
+                k = self._weather_rng.choice(nearby)
+                az = self._weather_rng.uniform(0.,2.*math.pi)
+                r = self.thermals._thermal_radius[k]*self._weather_rng.uniform(.65,1.6)
+                self.state.x = x[k]+r*math.sin(az)
+                self.state.y = y[k]+r*math.cos(az)
         # Reset tracking
         self.time = 0.0
         self.episode_reward = 0.0
@@ -336,6 +418,22 @@ class SoaringEnv(gym.Env):
         info = self._get_info()
 
         return obs, info
+
+    @property
+    def pilot_altitude(self):
+        indicated = self._sensed_alt if self.changing_sky else self.state.alt
+        return indicated + self.altimeter_bias_m + self._episode_altimeter_offset
+
+    @property
+    def pilot_climb(self):
+        return self._sensed_gross if self.changing_sky else self.state.vz
+
+    def _age_thermals(self, time):
+        # A renewing footprint, with independent phase and period per thermal.
+        # Strength varies around the original mean. The cloud is an imperfect
+        # cue to the footprint, not a measurement of instantaneous field lift.
+        self.thermals._thermal_strength[:] = self._mean_strength * (
+            1.0 + .75 * np.sin(self._phase + self._frequency*time))
 
     def field_xy(self, x: float, y: float) -> Tuple[float, float]:
         """Ground position -> position in the (possibly drifting, wrapped) thermal field's own frame."""
@@ -378,20 +476,26 @@ class SoaringEnv(gym.Env):
         )
 
         # Get thermal lift at current position
+        if self.changing_sky and self.step_count % 5 == 0:
+            self._age_thermals(self.time)
+            if self.sky_profile=='streets':self.thermals.refresh_sink()
         fx, fy = self.field_xy(self.state.x, self.state.y)
         thermal_lift = self.thermals.get_lift(fx, fy, self.state.alt)
         self._current_thermal_lift = thermal_lift  # Store for observation
         if self.lift_sensor == 'exact':
             self.sensed_lift = thermal_lift
         elif self.lift_sensor == 'vario':
-            self._vario += (thermal_lift - self._vario) * self.dt / (2.0 + self.dt)
+            netto = thermal_lift + wind_z if self.changing_sky else thermal_lift
+            tau = self._climb_lag if self.changing_sky else 2.0
+            self._vario += (netto - self._vario) * self.dt / (tau + self.dt)
             self.sensed_lift = self._vario + float(self._sensor_rng.normal(0.0, 0.15))
         elif self.lift_sensor == 'off':
             self.sensed_lift = 0.0
         else:
             raise ValueError(f'lift_sensor {self.lift_sensor!r}')
         if self.thermal_drift:
-            mwx, mwy = self.wind.get_wind_at_altitude(max(self.state.alt, 1.0))
+            drift_alt = self._drift_height if self.changing_sky else max(self.state.alt, 1.0)
+            mwx, mwy = self.wind.get_wind_at_altitude(drift_alt)
             self._drift_off += (mwx * self.dt, mwy * self.dt)
         if self.wind_sensor == 'estimate':   # AR(1) error, stationary std WIND_ERR_STD
             a = np.exp(-self.dt / WIND_ERR_TAU)
@@ -402,6 +506,8 @@ class SoaringEnv(gym.Env):
             self._time_in_thermal += self.dt
 
         # Step glider dynamics (wind_z contains vertical turbulence)
+        if self.changing_sky:
+            air_before = math.hypot(self.state.vx-wind_x,self.state.vy-wind_y)
         self.state = self.glider.step(
             self.state,
             bank_cmd=bank_cmd,
@@ -412,6 +518,13 @@ class SoaringEnv(gym.Env):
             thermal_lift=thermal_lift,
         )
 
+        if self.changing_sky:
+            kinetic_rate = (self.state.airspeed**2 - air_before**2)/(2*self.glider.G*self.dt)
+            gross = self.state.vz + kinetic_rate
+            self._gross_vario += (gross-self._gross_vario)*self.dt/(self._climb_lag+self.dt)
+            self._sensed_gross = self._gross_vario + self._sensor_rng.normal(0.,.16)
+            self._baro += (self.state.alt-self._baro)*self.dt/(1.+self.dt)
+            self._sensed_alt = self._baro + self._sensor_rng.normal(0.,1.5)
         # Track climb
         if self.state.vz > 0:
             self._total_climb += self.state.vz * self.dt
@@ -421,7 +534,7 @@ class SoaringEnv(gym.Env):
         crashed = self.state.alt < self.min_altitude
         # Crossing the floor invalidates a simultaneous waypoint or finish.
         wp_reached, task_finished, progress = False, False, 0.0
-        if not crashed:
+        if not crashed and self.time <= self.max_time:
             wp_reached, task_finished, progress = self.task.update(
                 self.state.x, self.state.y, self.state.alt, self.time
             )
@@ -495,6 +608,8 @@ class SoaringEnv(gym.Env):
     def _potential(self, remaining_distance: float) -> float:
         """Glide-range surplus in km: distance reachable on current height minus distance left."""
         height = max(self.state.alt - self.min_altitude, 0.0)
+        if self.changing_sky:
+            height += (self.state.airspeed**2-self.glider.V_BEST_LD**2)/(2*self.glider.G)
         if self.energy_wind:
             remaining_distance = self._air_distance_to_go()
         phi = (height * self.energy_ld - remaining_distance) / 1000.0

@@ -96,3 +96,6 @@ torch = [
     { index = "pytorch-cu124", marker = "sys_platform == 'win32'" },
     { index = "pytorch-cu124", marker = "sys_platform == 'linux'" },
 ]
+
+[tool.setuptools.package-data]
+"soaring_rl.envs" = ["data/*.json"]
