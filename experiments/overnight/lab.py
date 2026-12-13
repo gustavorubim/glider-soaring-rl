@@ -1,6 +1,7 @@
 """Durable job execution and paired, outcome-only selection for the overnight study."""
 
 import csv
+import fcntl
 import hashlib
 import json
 import os
@@ -35,13 +36,15 @@ def event(root, status, **fields):
     return record
 
 
-def execute(root, name, command, cwd):
+def execute(root, name, command, cwd, pass_fds=()):
     (root / "logs").mkdir(exist_ok=True)
     path = root / "logs" / (name + ".log")
     with path.open("a") as f:
         f.write(json.dumps(command) + "\n")
         f.flush()
-        p = subprocess.Popen(command, cwd=cwd, stdout=f, stderr=subprocess.STDOUT)
+        p = subprocess.Popen(
+            command, cwd=cwd, stdout=f, stderr=subprocess.STDOUT, pass_fds=pass_fds
+        )
         event(root, "started", job=name, pid=p.pid, command=command, cwd=str(cwd))
         rc = p.wait()
         event(root, "finished" if rc == 0 else "failed", job=name, pid=p.pid, exit_code=rc)
@@ -64,8 +67,21 @@ def read_rows(path):
         return list(csv.DictReader(f))
 
 
-def score(root, engine, cand, panel, shift=0, neutral=False, condition=None, offset=0, count=None):
+def score(
+    root,
+    engine,
+    cand,
+    panel,
+    shift=0,
+    neutral=False,
+    condition=None,
+    offset=0,
+    count=None,
+    mode="route",
+):
     tag = panel + (f"-{shift}" if shift else "") + ("-neutral" if neutral else "")
+    if mode != "route":
+        tag += "-" + mode
     if condition:
         tag += f"-{condition.replace(':', '_').replace('@', '-')}-{offset}-{count}"
     target = root / "bench" / tag / (cand["name"] + ".csv")
@@ -100,6 +116,7 @@ def score(root, engine, cand, panel, shift=0, neutral=False, condition=None, off
         "--seed-shift",
         str(shift),
     ]
+    cmd += ["--mode", mode]
     if neutral:
         cmd += ["--neutral"]
     if condition:
@@ -201,6 +218,18 @@ def ordering(rows):
 
 
 def train(root, engine, name, seed, parent, level, profile, options, steps=500000):
+    locks = root / "locks"
+    locks.mkdir(exist_ok=True)
+    with (locks / f"{name}-{seed}.lock").open("a") as lock:
+        # The process inherits this lock. A restarted supervisor waits for a live
+        # training process before examining or moving a partial output directory.
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return _train(
+            root, engine, name, seed, parent, level, profile, options, steps, lock.fileno()
+        )
+
+
+def _train(root, engine, name, seed, parent, level, profile, options, steps, fd):
     folder = root / "trials" / name / f"seed{seed}"
     if folder.exists() and not (folder / "summary.json").exists():
         # A partial job is retained with its logs and checkpoints for diagnosis.
@@ -228,11 +257,11 @@ def train(root, engine, name, seed, parent, level, profile, options, steps=50000
             str(steps),
             *options,
         ]
-        execute(root, f"{name}-{seed}", cmd, engine)
+        execute(root, f"{name}-{seed}", cmd, engine, pass_fds=(fd,))
     return [
         candidate(
             f"{name}.s{seed}.k{k}", folder / "ckpt" / f"model_{k}.zip", folder / "config.json"
         )
-        for k in (125000, steps)
+        for k in sorted({125000, steps})
         if (folder / "ckpt" / f"model_{k}.zip").exists()
     ]
