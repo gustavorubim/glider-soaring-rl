@@ -1431,3 +1431,34 @@ four with three above reserve for the original policy. Seven courses improved
 and one regressed. On 24 other mixed starts the student finished 15 versus 12
 and took 4.0% longer on eleven shared finishes. It entered the matched PPO
 continuation. [Training and development outcomes by seed](../docs/overnight-data/sparse-rescue-development.json)
+
+### Matched seeds and failure modes
+
+- A second sparse imitation seed selected ten reserve-preserving demonstrations,
+  including five rescues. On the same 32 development starts its student finished
+  13, with 12 above reserve. The parent finished four with three above reserve.
+  On the separate mixed screen it finished 17/24 versus 12/24 and took 0.9%
+  longer on eleven shared finishes. Both independent training seeds passed the
+  fixed criteria. The physical starts used to compare the two students are shared.
+- The whole-flight policy gradient used 743,921 and 656,223 environment steps.
+  At the fourth update it finished 27 and 32 of the same 48 courses versus
+  23 and 25 for PPO controls with 745,472 and 663,552 steps. The starting
+  policy finished 31. Its second seed's extra finish came with one fewer
+  reserve-preserving finish and 6.0% longer elapsed time on shared completions.
+  [Matched whole-flight outcomes](../docs/overnight-data/whole-flight-development.json)
+- Training with a random altimeter offset at seed 9001 finished 34/48 at
+  −25 m versus 23 for the matched control, but 24 versus 29 at +25 m. At
+  seed 9002 the figures were 27 versus 26 at −25 m and 34 versus 26 at +25 m.
+  Nominal counts were 30 versus 30 and 29 versus 28. The benefit varied with
+  the training seed and the sign of the error.
+  [All offsets and seeds](../docs/overnight-data/altimeter-training-development.json)
+- On the first 64 weak-orbit trials, leaving after one weak orbit reduced
+  shared circling by 6.2 minutes and dropped completion from 36 to 34.
+  On a second set of 64 it increased completion from 31 to 38, with 2.6 fewer
+  minutes circling on shared finishes. Neither exit rule met all predeclared
+  criteria on either set. [Turn interventions](../docs/overnight-data/orbit-exit-development.json)
+- At a fixed 250k training steps, both coupled-aircraft training seeds finished
+  15/24 on the ordinary mixed screen. Both original-response controls finished
+  19/24, against 18/24 for the starting pilot. The separate transfer test flies
+  these same weights under the coupled aircraft to measure deployed performance.
+  [Matched 250k controls](../docs/overnight-data/static-airframe-training.json)

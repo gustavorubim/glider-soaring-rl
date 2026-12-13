@@ -51,6 +51,115 @@
           }
         }
       },
+      "admitted": true,
+      "student": {
+        "sparse_rescue_student.s9601.k125000": {
+          "n": 24,
+          "finished": 16,
+          "safe": 15,
+          "landouts": 8,
+          "timeouts": 0,
+          "low_s": 106.375,
+          "cost": 0.7444624465569396,
+          "reserve_deadline_cost": 0.753840854906111,
+          "progress": 0.8423094499651205,
+          "max_cl": 1.5000000000000013,
+          "max_energy_error": 4.4275694222051243e-13
+        },
+        "sparse_rescue_student.s9601.k250000": {
+          "n": 24,
+          "finished": 20,
+          "safe": 18,
+          "landouts": 4,
+          "timeouts": 0,
+          "low_s": 44.416666666666664,
+          "cost": 0.6486799210909461,
+          "reserve_deadline_cost": 0.6814249289782566,
+          "progress": 0.9144305257494321,
+          "max_cl": 1.5000000000000013,
+          "max_energy_error": 4.4164671919588727e-13
+        }
+      },
+      "control": {
+        "sparse_rescue_control.s9601.k125000": {
+          "n": 24,
+          "finished": 14,
+          "safe": 12,
+          "landouts": 10,
+          "timeouts": 0,
+          "low_s": 156.70833333333334,
+          "cost": 0.761448596283849,
+          "reserve_deadline_cost": 0.7974867429794331,
+          "progress": 0.7656740536957669,
+          "max_cl": 1.5000000000000013,
+          "max_energy_error": 4.5208281562736374e-13
+        },
+        "sparse_rescue_control.s9601.k250000": {
+          "n": 24,
+          "finished": 18,
+          "safe": 18,
+          "landouts": 6,
+          "timeouts": 0,
+          "low_s": 76.66666666666667,
+          "cost": 0.681543533703644,
+          "reserve_deadline_cost": 0.681543533703644,
+          "progress": 0.860278779785039,
+          "max_cl": 1.5000000000000013,
+          "max_energy_error": 4.409805853811122e-13
+        }
+      }
+    },
+    "9602": {
+      "eligible_training_flights": 10,
+      "parent_training_finishes": 28,
+      "teacher_training_finishes": 25,
+      "rescues": 5,
+      "fixed_student": {
+        "sparse": {
+          "scores": {
+            "n": 32,
+            "finished": 13,
+            "safe": 12,
+            "landouts": 19,
+            "timeouts": 0,
+            "low_s": 138.34375,
+            "cost": 0.8184534362050598,
+            "reserve_deadline_cost": 0.8334151191973289,
+            "progress": 0.7049471258511498,
+            "max_cl": 1.5000000000000013,
+            "max_energy_error": 2.431388423929093e-13
+          },
+          "vs_parent": {
+            "wins": 11,
+            "losses": 2,
+            "common": 2,
+            "elapsed_ratio": 0.9876665559614746,
+            "circle_minutes_delta": 1.8416666666666668
+          }
+        },
+        "mixed": {
+          "scores": {
+            "n": 24,
+            "finished": 17,
+            "safe": 14,
+            "landouts": 7,
+            "timeouts": 0,
+            "low_s": 88.70833333333333,
+            "cost": 0.6886823289351461,
+            "reserve_deadline_cost": 0.741805355532919,
+            "progress": 0.8460429735325041,
+            "max_cl": 1.5000000000000013,
+            "max_energy_error": 4.4875214655348827e-13
+          },
+          "vs_parent": {
+            "wins": 6,
+            "losses": 1,
+            "common": 11,
+            "elapsed_ratio": 1.0087741968220454,
+            "circle_minutes_delta": 4.66969696969697
+          }
+        }
+      },
       "admitted": true
     }
   },

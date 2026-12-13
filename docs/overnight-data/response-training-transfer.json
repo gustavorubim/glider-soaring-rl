@@ -1,0 +1,140 @@
+{
+  "parent": {
+    "original": {
+      "n": 32,
+      "finished": 13,
+      "safe": 12,
+      "landouts": 18,
+      "timeouts": 1,
+      "low_s": 147.25,
+      "cost": 0.8657285907626413,
+      "reserve_deadline_cost": 0.8756183015942781,
+      "progress": 0.7289096358088267,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.4075854077618715e-13
+    },
+    "fresh": {
+      "n": 32,
+      "finished": 14,
+      "safe": 12,
+      "landouts": 17,
+      "timeouts": 1,
+      "low_s": 152.5,
+      "cost": 0.8514499994092501,
+      "reserve_deadline_cost": 0.8818291521270412,
+      "progress": 0.7473132385886968,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.4286796452297494e-13
+    }
+  },
+  "training_seeds": {
+    "9501": {
+      "original": {
+        "scores": {
+          "original": {
+            "n": 32,
+            "finished": 16,
+            "safe": 13,
+            "landouts": 15,
+            "timeouts": 1,
+            "low_s": 147.25,
+            "cost": 0.8444569913154968,
+            "reserve_deadline_cost": 0.8702174645402788,
+            "progress": 0.7688120932874002,
+            "max_cl": 1.5000000000000013,
+            "max_energy_error": 4.4875214655348827e-13
+          },
+          "coupled": {
+            "n": 32,
+            "finished": 16,
+            "safe": 13,
+            "landouts": 16,
+            "timeouts": 0,
+            "low_s": 169.53125,
+            "cost": 0.8405194452375067,
+            "reserve_deadline_cost": 0.8765214265527413,
+            "progress": 0.7801986307176748,
+            "max_cl": 1.5000000000000013,
+            "max_energy_error": 4.517497487199762e-13
+          }
+        },
+        "coupled_vs_same_seed_control": {
+          "wins": 4,
+          "losses": 4,
+          "common": 12,
+          "elapsed_ratio": 0.9531962807183438,
+          "circle_minutes_delta": -2.2555555555555555
+        },
+        "vs_initial": {
+          "original": {
+            "wins": 5,
+            "losses": 2,
+            "common": 11,
+            "elapsed_ratio": 1.0648472245217302,
+            "circle_minutes_delta": -1.9742424242424241
+          },
+          "coupled": {
+            "wins": 4,
+            "losses": 1,
+            "common": 12,
+            "elapsed_ratio": 1.0088727240533832,
+            "circle_minutes_delta": -3.4472222222222224
+          }
+        }
+      },
+      "fresh": {
+        "scores": {
+          "original": {
+            "n": 32,
+            "finished": 16,
+            "safe": 15,
+            "landouts": 15,
+            "timeouts": 1,
+            "low_s": 139.53125,
+            "cost": 0.8469775986614456,
+            "reserve_deadline_cost": 0.8494181735653424,
+            "progress": 0.7915095010713205,
+            "max_cl": 1.500000000000001,
+            "max_energy_error": 4.571898415406395e-13
+          },
+          "coupled": {
+            "n": 32,
+            "finished": 17,
+            "safe": 17,
+            "landouts": 13,
+            "timeouts": 2,
+            "low_s": 103.875,
+            "cost": 0.8403085525035796,
+            "reserve_deadline_cost": 0.8403085525035796,
+            "progress": 0.8180445951989099,
+            "max_cl": 1.5000000000000016,
+            "max_energy_error": 4.463651670505442e-13
+          }
+        },
+        "coupled_vs_same_seed_control": {
+          "wins": 5,
+          "losses": 4,
+          "common": 12,
+          "elapsed_ratio": 1.037626754816236,
+          "circle_minutes_delta": 1.8736111111111111
+        },
+        "vs_initial": {
+          "original": {
+            "wins": 5,
+            "losses": 3,
+            "common": 11,
+            "elapsed_ratio": 0.992568011107569,
+            "circle_minutes_delta": -4.886363636363636
+          },
+          "coupled": {
+            "wins": 7,
+            "losses": 4,
+            "common": 10,
+            "elapsed_ratio": 1.0573006930109896,
+            "circle_minutes_delta": -2.8866666666666667
+          }
+        }
+      }
+    }
+  }
+}

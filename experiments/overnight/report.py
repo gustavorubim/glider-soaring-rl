@@ -70,6 +70,23 @@ def main():
     ended = {
         (e.get("job"), e.get("pid")): e for e in events if e["status"] in ("finished", "failed")
     }
+    failed = []
+    for event in events:
+        if event["status"] != "started":
+            continue
+        end = ended.get((event.get("job"), event.get("pid")), {})
+        if end.get("status") == "failed":
+            failed.append(
+                dict(
+                    job=event["job"],
+                    start_utc=event["utc"],
+                    end_utc=end["utc"],
+                    exit_code=end.get("exit_code", ""),
+                    working_directory=clean(event["cwd"]),
+                    command=" ".join(command_argument(v, root) for v in event["command"]),
+                )
+            )
+    write(out / "failed-attempts.csv", failed)
     helpers = {
         "outcome_imitation.py",
         "average.py",
