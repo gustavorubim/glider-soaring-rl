@@ -68,6 +68,9 @@ def parse():
     p.add_argument('--bc-reg', type=float, default=0.0, help='MLP only: weight of an auxiliary loss pulling the policy mean toward scripted-pilot actions')
     p.add_argument('--bc-reg-steps', type=int, default=32, help='aux gradient steps per rollout')
     p.add_argument('--bc-demos', default=str(REPO / 'experiments/results/demos_fs4.npz'))
+    p.add_argument('--init-frame-stack', type=int, default=0,
+                   help='with --init-model: frame stack of the source model, when it is shorter than --frame-stack; '
+                        'its weights go to the newest frames and the older frames start at zero weight')
     p.add_argument('--init-model', help='MLP only: start from this model.zip (e.g. from pretrain_demos.py)')
     p.add_argument('--bc', action='store_true', help='init recurrent policy from checkpoints/bc')
     p.add_argument('--level', default='easy')
@@ -165,6 +168,21 @@ def widen_obs(src, dst, frame_stack):
             W = torch.zeros_like(dst[k])
             for f in range(frame_stack):
                 W[:, f * new:f * new + old] = w[:, f * old:(f + 1) * old]
+            out[k] = W
+    return out
+
+
+def deepen_stack(src, dst, old_stack, new_stack):
+    """Copy a state_dict into a policy that sees more stacked frames. VecFrameStack puts the
+    newest frame last, so the source weights go to the last old_stack frames and the extra
+    (older) frames start at zero weight: the deeper policy acts exactly like the source."""
+    out = dict(src)
+    for k, w in src.items():
+        if w.ndim == 2 and dst[k].shape != w.shape and dst[k].shape[0] == w.shape[0]:
+            per = w.shape[1] // old_stack
+            assert dst[k].shape[1] == per * new_stack, (k, w.shape, dst[k].shape)
+            W = torch.zeros_like(dst[k])
+            W[:, (new_stack - old_stack) * per:] = w
             out[k] = W
     return out
 
@@ -354,7 +372,10 @@ def main():
                     policy_kwargs=dict(net_arch=dict(pi=net, vf=net)))
         if a.init_model:
             src = PPO.load(a.init_model, device='cpu').policy.state_dict()
-            sd = widen_obs(src, model.policy.state_dict(), a.frame_stack)
+            if a.init_frame_stack and a.init_frame_stack != a.frame_stack:
+                sd = deepen_stack(src, model.policy.state_dict(), a.init_frame_stack, a.frame_stack)
+            else:
+                sd = widen_obs(src, model.policy.state_dict(), a.frame_stack)
             if a.reset_wind_weights:
                 from soaring_rl.envs.wrappers import EgocentricObservationWrapper as _E
                 per = model.observation_space.shape[0] // a.frame_stack
