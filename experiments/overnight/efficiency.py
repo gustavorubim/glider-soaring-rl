@@ -1,6 +1,6 @@
 """Paired flight efficiency among tasks both pilots actually complete."""
 
-from statistics import mean
+from statistics import mean, median
 
 
 def shared_efficiency(reference, candidate):
@@ -16,6 +16,7 @@ def shared_efficiency(reference, candidate):
     if left.keys() != right.keys():
         raise ValueError("incomplete paired flight set")
     deltas = []
+    elapsed_ratios = []
     for k, a in left.items():
         b = right[k]
         if a["fingerprint"] != b["fingerprint"]:
@@ -35,6 +36,7 @@ def shared_efficiency(reference, candidate):
             )
 
         deltas.append([y - x for x, y in zip(flight(a), flight(b), strict=True)])
+        elapsed_ratios.append(float(b["seconds"]) / float(a["seconds"]))
     fields = (
         "elapsed_min_delta",
         "circling_min_delta",
@@ -45,5 +47,9 @@ def shared_efficiency(reference, candidate):
     )
     return dict(
         common_finishes=len(deltas),
+        faster=sum(ratio < 1 for ratio in elapsed_ratios),
+        tied=sum(ratio == 1 for ratio in elapsed_ratios),
+        slower=sum(ratio > 1 for ratio in elapsed_ratios),
+        median_elapsed_ratio=median(elapsed_ratios) if elapsed_ratios else None,
         **{k: mean(d[i] for d in deltas) if deltas else None for i, k in enumerate(fields)},
     )

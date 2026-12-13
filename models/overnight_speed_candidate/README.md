@@ -27,6 +27,12 @@ The packaged archive was checked through this command. The first flight finished
 These three flights check the package and command; the performance comparison uses
 the separately identified ranking and final panels.
 
+A fresh checkout also ran `uv sync --dev` and this exact model-card command.
+All three demonstration CSV rows matched the original run. In a wider comparison
+using four pilots and 20 development starts each, all 80 starting fingerprints
+matched and 79 terminal outcomes matched across the two software environments.
+[Versions, cases and numerical comparison](../../docs/overnight-data/runtime-replay.md)
+
 ## Training provenance
 
 The source commit was `d198b4ca00f5848f893c3faa0d9d3ebb789c6776`. In a clean checkout of that revision, this command produces the intermediate archive at `experiments/results/speed-reproduction/control/seed711/ckpt/model_375000.zip`.

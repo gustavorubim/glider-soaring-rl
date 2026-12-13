@@ -140,6 +140,11 @@ def main():
                             completion_sign_p=pair["paired_sign_p"],
                             elapsed_ratio=pair["elapsed_ratio"],
                             shared_finishes=pair["common"],
+                            faster=pair["shared_flight_efficiency"]["faster"],
+                            tied=pair["shared_flight_efficiency"]["tied"],
+                            median_elapsed_ratio=pair["shared_flight_efficiency"][
+                                "median_elapsed_ratio"
+                            ],
                             elapsed_ci95=pair["flight_bootstrap_ci95"]["shared_elapsed_ratio"],
                             circling_delta_min=pair["circle_minutes_delta"],
                             circling_ci95=pair["flight_bootstrap_ci95"][
@@ -237,13 +242,13 @@ def main():
             "\n### Paired completion and speed uncertainty\n\nThe completion p-value uses discordant outcomes. The elapsed interval is a paired bootstrap on shared finishes. A completion p-value alone provides no time interval. The conservative two-nomination completion threshold is 0.025.\n\n"
         )
         f.write(
-            "| Panel | Candidate | Reference | Completion p | Shared finishes | Elapsed ratio (95% interval) |\n|---|---|---|---:|---:|---:|\n"
+            "| Panel | Candidate | Reference | Completion p | Faster / shared finishes | Mean elapsed ratio (95% interval) |\n|---|---|---|---:|---:|---:|\n"
         )
         for v in primary_pairs:
             ci = v["elapsed_ci95"]
             timing = "—" if ci is None else f"{v['elapsed_ratio']:.3f} ({ci[0]:.3f}–{ci[1]:.3f})"
             f.write(
-                f"| {v['panel']} | {labels[v['policy']]} | {labels[v['reference']]} | {v['completion_sign_p']:.3g} | {v['shared_finishes']} | {timing} |\n"
+                f"| {v['panel']} | {labels[v['policy']]} | {labels[v['reference']]} | {v['completion_sign_p']:.3g} | {v['faster']} / {v['shared_finishes']} | {timing} |\n"
             )
         f.write(
             "\n[Locked-pilot flight behaviour](locked-flight-behaviour.md) · [Shifted flights by launch altitude and task distance](shifted-launch-and-distance.csv)\n"

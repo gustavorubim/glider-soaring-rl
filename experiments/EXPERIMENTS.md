@@ -1166,3 +1166,59 @@ for the 51-finish pilot and 0.778 for the 53-finish pilot. The final comparison
 reports it alongside actual outcomes, shared finish times and prolonged low spells.
 The original selection gates remain the ones used to nominate the candidates.
 [Both deadline measures](../docs/overnight-data/validation-deadline-cost.csv)
+
+### Indicated-altitude robustness and equivalent clearance feedback
+
+On unchanged physical ranking starts, a −25 m altimeter offset reduced the
+51-finish pilot to 39 completions and 31 reserve-preserving finishes, with 186
+seconds low per launch. At +25 m it finished 47 and preserved reserve on 40.
+The capped reference finished 34, 38 and 41 at −25, zero and +25 m, while the
+speed candidate finished 42, 45 and 46. All 240 zero-offset replays matched
+their canonical outcomes and timings. [All nine settings](../docs/overnight-data/altimeter-sensitivity.md)
+
+Seeds 9001 and 9002 compare ordinary training with an independent ±25 m uniform
+altimeter error per flight. The true sky, aircraft dynamics, terminal outcomes
+and reserve measurements stay physically matched for the same controls. Both
+arms start from the 51-finish checkpoint, train 375k steps, and are tested on
+48 new courses at each of the three fixed instrument offsets.
+
+Seeds 8901 and 8902 use the same terminal objective from the 53-finish parent.
+Time savings count on true reserve-preserving finishes, and completed low flights
+incur the bounded duration/depth cost. The treatment additionally supplies the
+change in a running negative exposure potential. Its terminal potential is zero,
+so under unit discount the full-flight return matches the control for identical
+trajectories. The environment checks this identity every episode, including
+failures. A regression test exercises a low flight and shows the two arms have
+different step feedback and the same total payoff. Each receives 375k steps.
+
+The full 12-checkpoint wind matrix is also available. The 51/80 log-wind checkpoint
+at seed 7601 finished 7/29 measured July tasks. At the same 125k point, seed
+7602 of the log-wind arm finished 39/80 ranking tasks and 11/29 measured July
+tasks. The same-seed synthetic controls finished 43/80 and 45/80 on ranking,
+and 7/29 and 11/29 on July. This weakens a claim that the 51/80 result establishes
+a general benefit from changing the wind-training distribution.
+[Every treatment, training seed and checkpoint](../docs/overnight-data/july-wind.md)
+
+### Pressure to finish and deployment reproducibility
+
+All four ranking timeouts of the 53-finish pilot ended aloft at 1,249–1,673 m,
+with 28.7–55.6 km still to fly. Seeds 9101 and 9102 test genuinely shorter training
+deadlines against the same parent and objective. The control keeps the ordinary
+budget. Half of the treatment flights keep it, and the rest draw a fraction
+between 0.70 and 1.00 from a separate random stream. The cockpit clock shows the
+budget at launch. The environment adjudicates expiry as terminal failure. The
+two arms are scored on 48 matched new tasks at both 100% and 80% of the usual
+deadline, with the same physical course and sky at either budget. Shortening
+the deadline does not change the landout floor or success geometry.
+
+The frozen speed checkpoint was installed from a clean clone of the published
+branch using the documented uv commands. All three demonstration CSV rows
+matched the original evaluation, and all 119 tests present at that revision
+passed in the new environment. The canonical and fresh Python environments
+also ran four pilots on the first two ranking seeds in each of ten conditions.
+All 80 initial fingerprints and 79/80 terminal outcomes matched. Four endpoint
+records differed. In those four cases the original applied controls reproduced
+the full flight length in the fresh environment. The same clipped policy actions
+were returned for every one of 50,800 original input observations. Small numerical
+differences can still change the subsequent closed-loop decisions. [Per-case
+runtime comparison, open-loop controls and dependency versions](../docs/overnight-data/runtime-replay.md)

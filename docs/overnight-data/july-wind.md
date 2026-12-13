@@ -21,3 +21,24 @@ The two seeds in each training arm use the same 29 development dates. These pair
 The per-day table also reports the RMS difference between the measured and matched log wind vectors from 300 to 1,800 m. The exploratory association with the change in the number of finishers across the nine policies uses a single row per date.
 
 [All policy outcomes](july-policies.csv) · [Matched launch days](july-sounding-days.csv) · [Day-level association](july-wind-analysis.json) · [Original wind data and filtering](../overnight-generalization.md#observed-florida-wind-profiles)
+
+## Expanded checkpoint comparison
+
+This comparison was added after the first seed's 125k log-wind pilot led the synthetic ranking. It includes every planned arm and checkpoint. Each entry is the number of actual finishes.
+
+| Training seed | Steps | Weather used in training | Ranking / 80 | Measured July / 29 | Matched log July / 29 |
+|---:|---:|---|---:|---:|---:|
+| 7601 | 125,000 | Synthetic mixed weather | 43 | 7 | 11 |
+| 7601 | 125,000 | Log-profile mix matched at 1 km | 51 | 7 | 13 |
+| 7601 | 125,000 | Measured-profile mix | 39 | 9 | 14 |
+| 7601 | 500,000 | Synthetic mixed weather | 39 | 9 | 11 |
+| 7601 | 500,000 | Log-profile mix matched at 1 km | 43 | 10 | 12 |
+| 7601 | 500,000 | Measured-profile mix | 44 | 9 | 13 |
+| 7602 | 125,000 | Synthetic mixed weather | 45 | 11 | 13 |
+| 7602 | 125,000 | Log-profile mix matched at 1 km | 39 | 11 | 13 |
+| 7602 | 125,000 | Measured-profile mix | 40 | 4 | 11 |
+| 7602 | 500,000 | Synthetic mixed weather | 42 | 8 | 11 |
+| 7602 | 500,000 | Log-profile mix matched at 1 km | 46 | 12 | 11 |
+| 7602 | 500,000 | Measured-profile mix | 48 | 9 | 12 |
+
+[Paired outcomes against each same-seed control](matched-wind-validation.json)

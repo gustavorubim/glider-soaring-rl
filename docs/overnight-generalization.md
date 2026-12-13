@@ -278,6 +278,11 @@ same detector, one-second input cadence and eligibility filters apply. This
 provides a behavioural comparison for the actual frozen choices even if the
 eventual general candidate differs from the earlier development leader.
 
+On exactly the same 35 shifted starts per pilot, a separate comparison runs the
+uncoupled learned actor and the actor with whole-route final-glide guidance. The
+same weights and instruments are used in both. Raw-policy traces are stored in
+a separate cache to keep the identity of the official guided score unambiguous.
+
 With the six organizer ZIPs and the FFVP comma-separated download named
 `netcoupe.csv` in `DATA`, these commands regenerate the study.
 

@@ -197,6 +197,9 @@ def main():
         ("altimeter-sensitivity.json", "altimeter-sensitivity.json"),
         ("orbit-exit-development.json", "orbit-exit-development.json"),
         ("group-curriculum-development.json", "group-curriculum-development.json"),
+        ("altimeter-training-development.json", "altimeter-training-development.json"),
+        ("exposure-credit-development.json", "exposure-credit-development.json"),
+        ("clock-curriculum-development.json", "clock-curriculum-development.json"),
     ):
         if (root / local).exists():
             (out / public).write_text((root / local).read_text())

@@ -1,0 +1,242 @@
+{
+  "g03_slow_discount.s1030.k500000": {
+    "n": 24,
+    "finished": 15,
+    "safe": 13,
+    "landouts": 9,
+    "timeouts": 0,
+    "low_s": 119.41666666666667,
+    "cost": 0.7164871282378056,
+    "progress": 0.8637833861337155,
+    "max_cl": 1.5000000000000016,
+    "max_energy_error": 4.509725926027386e-13
+  },
+  "terminal_clearance_zero.s7901.k125000": {
+    "n": 24,
+    "finished": 13,
+    "safe": 10,
+    "landouts": 11,
+    "timeouts": 0,
+    "low_s": 160.58333333333334,
+    "cost": 0.7826922285061456,
+    "progress": 0.8281658990245543,
+    "max_cl": 1.5000000000000016,
+    "max_energy_error": 4.3576253716537394e-13,
+    "vs_parent": {
+      "wins": 4,
+      "losses": 6,
+      "common": 9,
+      "elapsed_ratio": 1.0696508081320875,
+      "circle_minutes_delta": 6.377777777777778
+    }
+  },
+  "terminal_clearance_zero.s7901.k500000": {
+    "n": 24,
+    "finished": 15,
+    "safe": 13,
+    "landouts": 9,
+    "timeouts": 0,
+    "low_s": 116.58333333333333,
+    "cost": 0.711226729953458,
+    "progress": 0.862337897048043,
+    "max_cl": 1.5000000000000013,
+    "max_energy_error": 4.5063952569535104e-13,
+    "vs_parent": {
+      "wins": 5,
+      "losses": 5,
+      "common": 10,
+      "elapsed_ratio": 1.0751578569254236,
+      "circle_minutes_delta": 2.94
+    }
+  },
+  "terminal_clearance_moderate.s7901.k125000": {
+    "n": 24,
+    "finished": 14,
+    "safe": 13,
+    "landouts": 10,
+    "timeouts": 0,
+    "low_s": 124.91666666666667,
+    "cost": 0.7484799594081355,
+    "progress": 0.824260622971042,
+    "max_cl": 1.5000000000000013,
+    "max_energy_error": 4.476419235288631e-13,
+    "vs_parent": {
+      "wins": 3,
+      "losses": 4,
+      "common": 11,
+      "elapsed_ratio": 1.0701829204440183,
+      "circle_minutes_delta": 3.909090909090909
+    }
+  },
+  "terminal_clearance_moderate.s7901.k500000": {
+    "n": 24,
+    "finished": 15,
+    "safe": 10,
+    "landouts": 9,
+    "timeouts": 0,
+    "low_s": 142.41666666666666,
+    "cost": 0.7301956320613303,
+    "progress": 0.8623147496906552,
+    "max_cl": 1.5000000000000016,
+    "max_energy_error": 4.3876013933186186e-13,
+    "vs_parent": {
+      "wins": 4,
+      "losses": 4,
+      "common": 11,
+      "elapsed_ratio": 1.0569342474255208,
+      "circle_minutes_delta": 5.953030303030303
+    }
+  },
+  "terminal_clearance_strong.s7901.k125000": {
+    "n": 24,
+    "finished": 17,
+    "safe": 12,
+    "landouts": 7,
+    "timeouts": 0,
+    "low_s": 158.375,
+    "cost": 0.6953711354674811,
+    "progress": 0.8780654779043063,
+    "max_cl": 1.5000000000000016,
+    "max_energy_error": 4.3209880118411093e-13,
+    "vs_parent": {
+      "wins": 5,
+      "losses": 3,
+      "common": 12,
+      "elapsed_ratio": 1.0155926587659427,
+      "circle_minutes_delta": 0.8805555555555555
+    }
+  },
+  "terminal_clearance_strong.s7901.k500000": {
+    "n": 24,
+    "finished": 15,
+    "safe": 14,
+    "landouts": 9,
+    "timeouts": 0,
+    "low_s": 96.5,
+    "cost": 0.7527574912000343,
+    "progress": 0.8272313461545532,
+    "max_cl": 1.5000000000000013,
+    "max_energy_error": 4.3748338285354293e-13,
+    "vs_parent": {
+      "wins": 3,
+      "losses": 3,
+      "common": 12,
+      "elapsed_ratio": 1.073378386653921,
+      "circle_minutes_delta": -0.5333333333333332
+    }
+  },
+  "terminal_clearance_zero.s7902.k125000": {
+    "n": 24,
+    "finished": 14,
+    "safe": 13,
+    "landouts": 10,
+    "timeouts": 0,
+    "low_s": 101.625,
+    "cost": 0.730257041873001,
+    "progress": 0.8140932342736377,
+    "max_cl": 1.5000000000000016,
+    "max_energy_error": 4.384270724244743e-13,
+    "vs_parent": {
+      "wins": 4,
+      "losses": 5,
+      "common": 10,
+      "elapsed_ratio": 0.9735891260777133,
+      "circle_minutes_delta": 2.2249999999999996
+    }
+  },
+  "terminal_clearance_zero.s7902.k500000": {
+    "n": 24,
+    "finished": 12,
+    "safe": 12,
+    "landouts": 12,
+    "timeouts": 0,
+    "low_s": 131.25,
+    "cost": 0.7586945807227884,
+    "progress": 0.8145269551309753,
+    "max_cl": 1.5000000000000013,
+    "max_energy_error": 4.3876013933186186e-13,
+    "vs_parent": {
+      "wins": 2,
+      "losses": 5,
+      "common": 10,
+      "elapsed_ratio": 0.9859799360648676,
+      "circle_minutes_delta": -4.531666666666667
+    }
+  },
+  "terminal_clearance_moderate.s7902.k125000": {
+    "n": 24,
+    "finished": 14,
+    "safe": 13,
+    "landouts": 10,
+    "timeouts": 0,
+    "low_s": 101.625,
+    "cost": 0.730257041873001,
+    "progress": 0.8140932342736377,
+    "max_cl": 1.5000000000000016,
+    "max_energy_error": 4.384270724244743e-13,
+    "vs_parent": {
+      "wins": 4,
+      "losses": 5,
+      "common": 10,
+      "elapsed_ratio": 0.9735891260777133,
+      "circle_minutes_delta": 2.2249999999999996
+    }
+  },
+  "terminal_clearance_moderate.s7902.k500000": {
+    "n": 24,
+    "finished": 13,
+    "safe": 8,
+    "landouts": 11,
+    "timeouts": 0,
+    "low_s": 154.875,
+    "cost": 0.7654399945167046,
+    "progress": 0.8353629166608146,
+    "max_cl": 1.5000000000000013,
+    "max_energy_error": 4.4564352208453784e-13,
+    "vs_parent": {
+      "wins": 4,
+      "losses": 6,
+      "common": 9,
+      "elapsed_ratio": 1.000898302209538,
+      "circle_minutes_delta": 8.518518518518519
+    }
+  },
+  "terminal_clearance_strong.s7902.k125000": {
+    "n": 24,
+    "finished": 14,
+    "safe": 13,
+    "landouts": 10,
+    "timeouts": 0,
+    "low_s": 101.625,
+    "cost": 0.730257041873001,
+    "progress": 0.8140932342736377,
+    "max_cl": 1.5000000000000016,
+    "max_energy_error": 4.384270724244743e-13,
+    "vs_parent": {
+      "wins": 4,
+      "losses": 5,
+      "common": 10,
+      "elapsed_ratio": 0.9735891260777133,
+      "circle_minutes_delta": 2.2249999999999996
+    }
+  },
+  "terminal_clearance_strong.s7902.k500000": {
+    "n": 24,
+    "finished": 16,
+    "safe": 14,
+    "landouts": 8,
+    "timeouts": 0,
+    "low_s": 139.29166666666666,
+    "cost": 0.6930810344516783,
+    "progress": 0.8938358505354567,
+    "max_cl": 1.5000000000000013,
+    "max_energy_error": 4.495293026707259e-13,
+    "vs_parent": {
+      "wins": 4,
+      "losses": 3,
+      "common": 12,
+      "elapsed_ratio": 1.0235243537796561,
+      "circle_minutes_delta": 0.22361111111111104
+    }
+  }
+}

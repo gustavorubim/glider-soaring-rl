@@ -1,0 +1,67 @@
+{
+  "engine": "e7b5f05f1540f5f93228e0f9724f069415c57939",
+  "runtimes": {
+    "canonical": {
+      "python": "3.13.5",
+      "machine": "arm64",
+      "packages": {
+        "torch": "2.9.1",
+        "numpy": "2.1.3",
+        "numba": "0.61.0",
+        "gymnasium": "0.29.1",
+        "stable-baselines3": "2.7.1",
+        "sb3-contrib": "2.7.1",
+        "scipy": "1.15.3",
+        "matplotlib": "3.10.0"
+      }
+    },
+    "fresh": {
+      "python": "3.13.5",
+      "machine": "arm64",
+      "packages": {
+        "torch": "2.15.0",
+        "numpy": "2.5.5",
+        "numba": "0.68.1",
+        "gymnasium": "1.4.0",
+        "stable-baselines3": "2.9.2",
+        "sb3-contrib": "2.8.0",
+        "scipy": "1.18.1",
+        "matplotlib": "3.11.2"
+      }
+    }
+  },
+  "scores": {
+    "cap": {
+      "n": 20,
+      "matched_starts": 20,
+      "matched_endpoints": 19,
+      "same_outcome": 20,
+      "canonical_finished": 11,
+      "fresh_finished": 11
+    },
+    "control.s711.k375000": {
+      "n": 20,
+      "matched_starts": 20,
+      "matched_endpoints": 19,
+      "same_outcome": 20,
+      "canonical_finished": 11,
+      "fresh_finished": 11
+    },
+    "windtrial_sonde_log_mix.s7601.k125000": {
+      "n": 20,
+      "matched_starts": 20,
+      "matched_endpoints": 20,
+      "same_outcome": 20,
+      "canonical_finished": 13,
+      "fresh_finished": 13
+    },
+    "divert_ppo.s2602.k250000": {
+      "n": 20,
+      "matched_starts": 20,
+      "matched_endpoints": 18,
+      "same_outcome": 19,
+      "canonical_finished": 14,
+      "fresh_finished": 13
+    }
+  }
+}

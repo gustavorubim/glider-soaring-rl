@@ -152,6 +152,33 @@ def main():
         "",
         "[All policy outcomes](july-policies.csv) · [Matched launch days](july-sounding-days.csv) · [Day-level association](july-wind-analysis.json) · [Original wind data and filtering](../overnight-generalization.md#observed-florida-wind-profiles)",
     ]
+    expanded = r / "matched-wind-validation.json"
+    if expanded.is_file():
+        matrix = json.loads(expanded.read_text())
+        lines.extend(
+            [
+                "",
+                "## Expanded checkpoint comparison",
+                "",
+                "This comparison was added after the first seed's 125k log-wind pilot led the synthetic ranking. It includes every planned arm and checkpoint. Each entry is the number of actual finishes.",
+                "",
+                "| Training seed | Steps | Weather used in training | Ranking / 80 | Measured July / 29 | Matched log July / 29 |",
+                "|---:|---:|---|---:|---:|---:|",
+            ]
+        )
+        for seed in (7601, 7602):
+            for step in (125000, 500000):
+                for arm in ("mixed", "sonde_log_mix", "sonde_mix"):
+                    name = f"windtrial_{arm}.s{seed}.k{step}"
+                    counts = [
+                        matrix[k][name]["finished"] for k in ("rank", "sonde_dev", "sonde_log_dev")
+                    ]
+                    lines.append(
+                        f"| {seed} | {step:,} | {labels[arm]} | {counts[0]} | {counts[1]} | {counts[2]} |"
+                    )
+        lines.extend(
+            ["", "[Paired outcomes against each same-seed control](matched-wind-validation.json)"]
+        )
     (out / "july-wind.md").write_text("\n".join(lines) + "\n")
 
 

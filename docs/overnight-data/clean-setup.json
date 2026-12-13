@@ -1,0 +1,35 @@
+{
+  "source_commit": "64e92ca1ca973afff2e52989496eebc841b3baa1",
+  "git_status": "",
+  "setup": "uv sync --dev",
+  "uv": "uv 0.13.0 (4ecd0eff2 2026-10-09 aarch64-apple-darwin)",
+  "lock_sha256": "abe7a2eadc3fcba2396ec7ace1c83d59226eb72a29cd5273fda63e01a9f1b7f5",
+  "pytest_result": "119 passed in 26.34s",
+  "model_sha256": "abe265e0a25ca931644f5f4a48fb68de8ddf8a765899d7a2f7b25e0574757992",
+  "evaluations": [
+    {
+      "seed": 91000000,
+      "outcome_original": "finished",
+      "outcome_fresh": "finished",
+      "original_seconds": 10287.0,
+      "fresh_seconds": 10287.0,
+      "all_csv_fields_equal": true
+    },
+    {
+      "seed": 91000001,
+      "outcome_original": "landed_out",
+      "outcome_fresh": "landed_out",
+      "original_seconds": 7260.0,
+      "fresh_seconds": 7260.0,
+      "all_csv_fields_equal": true
+    },
+    {
+      "seed": 91000002,
+      "outcome_original": "landed_out",
+      "outcome_fresh": "landed_out",
+      "original_seconds": 11703.0,
+      "fresh_seconds": 11703.0,
+      "all_csv_fields_equal": true
+    }
+  ]
+}

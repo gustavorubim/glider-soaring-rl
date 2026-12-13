@@ -26,6 +26,10 @@ def test_efficiency_uses_only_identical_shared_finishes():
     assert result == pytest.approx(
         dict(
             common_finishes=1,
+            faster=1,
+            tied=0,
+            slower=0,
+            median_elapsed_ratio=5 / 6,
             elapsed_min_delta=-10,
             circling_min_delta=-1,
             straight_share_delta_pp=10,

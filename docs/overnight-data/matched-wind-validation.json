@@ -1,0 +1,1115 @@
+{
+  "rank": {
+    "windtrial_sonde_mix.s7601.k125000": {
+      "n": 80,
+      "finished": 39,
+      "safe": 36,
+      "landouts": 40,
+      "timeouts": 1,
+      "low_s": 133.4,
+      "cost": 0.7981547926259891,
+      "progress": 0.7727429242928788,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.598543767997398e-13,
+      "vs_training_parent": {
+        "wins": 8,
+        "losses": 15,
+        "common": 31,
+        "elapsed_ratio": 0.9774895464741932,
+        "circle_minutes_delta": -0.5311827956989248
+      },
+      "vs_matched_synthetic": {
+        "wins": 6,
+        "losses": 10,
+        "common": 33,
+        "elapsed_ratio": 0.9399480008124792,
+        "circle_minutes_delta": -7.398484848484848
+      },
+      "vs_matched_log": {
+        "wins": 4,
+        "losses": 16,
+        "common": 35,
+        "elapsed_ratio": 1.0067413031373247,
+        "circle_minutes_delta": -1.1380952380952383
+      }
+    },
+    "windtrial_sonde_mix.s7601.k500000": {
+      "n": 80,
+      "finished": 44,
+      "safe": 40,
+      "landouts": 36,
+      "timeouts": 0,
+      "low_s": 131.6875,
+      "cost": 0.7690553561378747,
+      "progress": 0.7772105926641962,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.3165471197426086e-13,
+      "vs_training_parent": {
+        "wins": 9,
+        "losses": 11,
+        "common": 35,
+        "elapsed_ratio": 1.0026385055109774,
+        "circle_minutes_delta": 1.2742857142857145
+      },
+      "vs_matched_synthetic": {
+        "wins": 15,
+        "losses": 10,
+        "common": 29,
+        "elapsed_ratio": 0.8837235737269437,
+        "circle_minutes_delta": -10.540229885057471
+      },
+      "vs_matched_log": {
+        "wins": 12,
+        "losses": 11,
+        "common": 32,
+        "elapsed_ratio": 0.9321013354344101,
+        "circle_minutes_delta": -13.245312499999999
+      }
+    },
+    "windtrial_sonde_log_mix.s7601.k125000": {
+      "n": 80,
+      "finished": 51,
+      "safe": 46,
+      "landouts": 29,
+      "timeouts": 0,
+      "low_s": 106.15,
+      "cost": 0.7484329397818548,
+      "progress": 0.853644686305538,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.4486636596730023e-13,
+      "vs_training_parent": {
+        "wins": 13,
+        "losses": 8,
+        "common": 38,
+        "elapsed_ratio": 0.9900934753486548,
+        "circle_minutes_delta": -1.6907894736842104
+      },
+      "vs_matched_synthetic": {
+        "wins": 14,
+        "losses": 6,
+        "common": 37,
+        "elapsed_ratio": 0.9466526161633689,
+        "circle_minutes_delta": -5.653603603603604
+      }
+    },
+    "windtrial_sonde_log_mix.s7601.k500000": {
+      "n": 80,
+      "finished": 43,
+      "safe": 37,
+      "landouts": 33,
+      "timeouts": 4,
+      "low_s": 151.375,
+      "cost": 0.8063365558880482,
+      "progress": 0.7917809974082819,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.5075054799781356e-13,
+      "vs_training_parent": {
+        "wins": 8,
+        "losses": 11,
+        "common": 35,
+        "elapsed_ratio": 1.0837970894695792,
+        "circle_minutes_delta": 12.182857142857143
+      },
+      "vs_matched_synthetic": {
+        "wins": 14,
+        "losses": 10,
+        "common": 29,
+        "elapsed_ratio": 0.9854630198271886,
+        "circle_minutes_delta": 4.258045977011494
+      }
+    },
+    "windtrial_sonde_mix.s7602.k125000": {
+      "n": 80,
+      "finished": 40,
+      "safe": 38,
+      "landouts": 40,
+      "timeouts": 0,
+      "low_s": 138.9375,
+      "cost": 0.7995208927501036,
+      "progress": 0.7732558884689577,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.4841907964610073e-13,
+      "vs_training_parent": {
+        "wins": 7,
+        "losses": 13,
+        "common": 33,
+        "elapsed_ratio": 1.0019415596268955,
+        "circle_minutes_delta": -2.5065656565656567
+      },
+      "vs_matched_synthetic": {
+        "wins": 6,
+        "losses": 11,
+        "common": 34,
+        "elapsed_ratio": 0.9507294598578863,
+        "circle_minutes_delta": -2.1813725490196076
+      },
+      "vs_matched_log": {
+        "wins": 11,
+        "losses": 10,
+        "common": 29,
+        "elapsed_ratio": 1.016912681638576,
+        "circle_minutes_delta": -3.086206896551724
+      }
+    },
+    "windtrial_sonde_mix.s7602.k500000": {
+      "n": 80,
+      "finished": 48,
+      "safe": 43,
+      "landouts": 32,
+      "timeouts": 0,
+      "low_s": 121.3625,
+      "cost": 0.7591518949818986,
+      "progress": 0.8106956982435034,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.4986236957811343e-13,
+      "vs_training_parent": {
+        "wins": 10,
+        "losses": 8,
+        "common": 38,
+        "elapsed_ratio": 1.0036378481652872,
+        "circle_minutes_delta": 2.5460526315789473
+      },
+      "vs_matched_synthetic": {
+        "wins": 14,
+        "losses": 8,
+        "common": 34,
+        "elapsed_ratio": 0.9682227213995315,
+        "circle_minutes_delta": 0.8833333333333335
+      },
+      "vs_matched_log": {
+        "wins": 12,
+        "losses": 10,
+        "common": 36,
+        "elapsed_ratio": 1.0249454176871788,
+        "circle_minutes_delta": -2.2055555555555553
+      }
+    },
+    "windtrial_mixed.s7601.k125000": {
+      "n": 80,
+      "finished": 43,
+      "safe": 39,
+      "landouts": 37,
+      "timeouts": 0,
+      "low_s": 130.65,
+      "cost": 0.8111880098340488,
+      "progress": 0.8164604053567686,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.4864112425102576e-13,
+      "vs_training_parent": {
+        "wins": 10,
+        "losses": 13,
+        "common": 33,
+        "elapsed_ratio": 1.046228734513624,
+        "circle_minutes_delta": 2.808080808080808
+      }
+    },
+    "windtrial_mixed.s7601.k500000": {
+      "n": 80,
+      "finished": 39,
+      "safe": 36,
+      "landouts": 37,
+      "timeouts": 4,
+      "low_s": 121.4125,
+      "cost": 0.8381414092544918,
+      "progress": 0.7722071401876734,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.448455492855885e-13,
+      "vs_training_parent": {
+        "wins": 10,
+        "losses": 17,
+        "common": 29,
+        "elapsed_ratio": 1.1640859515183826,
+        "circle_minutes_delta": 9.97183908045977
+      }
+    },
+    "windtrial_mixed.s7602.k125000": {
+      "n": 80,
+      "finished": 45,
+      "safe": 38,
+      "landouts": 35,
+      "timeouts": 0,
+      "low_s": 134.0875,
+      "cost": 0.7807960392530778,
+      "progress": 0.7885330380794712,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.3912096181486504e-13,
+      "vs_training_parent": {
+        "wins": 9,
+        "losses": 10,
+        "common": 36,
+        "elapsed_ratio": 1.0537135554852537,
+        "circle_minutes_delta": -0.8314814814814816
+      }
+    },
+    "windtrial_mixed.s7602.k500000": {
+      "n": 80,
+      "finished": 42,
+      "safe": 36,
+      "landouts": 36,
+      "timeouts": 2,
+      "low_s": 131.85,
+      "cost": 0.7987823495472692,
+      "progress": 0.77693396546239,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.53859172466764e-13,
+      "vs_training_parent": {
+        "wins": 9,
+        "losses": 13,
+        "common": 33,
+        "elapsed_ratio": 1.0856728330168226,
+        "circle_minutes_delta": 1.1691919191919191
+      }
+    },
+    "windtrial_sonde_log_mix.s7602.k125000": {
+      "n": 80,
+      "finished": 39,
+      "safe": 35,
+      "landouts": 41,
+      "timeouts": 0,
+      "low_s": 136.8375,
+      "cost": 0.7935281018346512,
+      "progress": 0.7708058820084764,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.4875214655348827e-13,
+      "vs_training_parent": {
+        "wins": 8,
+        "losses": 15,
+        "common": 31,
+        "elapsed_ratio": 0.9824176154900428,
+        "circle_minutes_delta": 0.8327956989247313
+      },
+      "vs_matched_synthetic": {
+        "wins": 6,
+        "losses": 12,
+        "common": 33,
+        "elapsed_ratio": 0.9377777218884824,
+        "circle_minutes_delta": 0.8808080808080807
+      }
+    },
+    "windtrial_sonde_log_mix.s7602.k500000": {
+      "n": 80,
+      "finished": 46,
+      "safe": 43,
+      "landouts": 33,
+      "timeouts": 1,
+      "low_s": 132.425,
+      "cost": 0.7689609861098247,
+      "progress": 0.8204676292840708,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.548583731889266e-13,
+      "vs_training_parent": {
+        "wins": 12,
+        "losses": 12,
+        "common": 34,
+        "elapsed_ratio": 1.0013833620300443,
+        "circle_minutes_delta": 4.579901960784314
+      },
+      "vs_matched_synthetic": {
+        "wins": 15,
+        "losses": 11,
+        "common": 31,
+        "elapsed_ratio": 0.9438048476526641,
+        "circle_minutes_delta": 1.9940860215053764
+      }
+    },
+    "cap": {
+      "n": 80,
+      "finished": 38,
+      "safe": 34,
+      "landouts": 42,
+      "timeouts": 0,
+      "low_s": 132.7125,
+      "cost": 0.7984584711554018,
+      "progress": 0.7743706927291782,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.530820163495264e-13,
+      "vs_training_parent": {
+        "wins": 10,
+        "losses": 18,
+        "common": 28,
+        "elapsed_ratio": 0.9759281306450256,
+        "circle_minutes_delta": -4.973214285714286
+      }
+    },
+    "warm": {
+      "n": 80,
+      "finished": 42,
+      "safe": 37,
+      "landouts": 38,
+      "timeouts": 0,
+      "low_s": 172.975,
+      "cost": 0.790947615198424,
+      "progress": 0.7696807150359809,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.4297898682543746e-13,
+      "vs_training_parent": {
+        "wins": 7,
+        "losses": 11,
+        "common": 35,
+        "elapsed_ratio": 1.0245974487354632,
+        "circle_minutes_delta": -1.6638095238095238
+      }
+    },
+    "weather_memory.s711.k125000": {
+      "n": 80,
+      "finished": 46,
+      "safe": 41,
+      "landouts": 34,
+      "timeouts": 0,
+      "low_s": 115.325,
+      "cost": 0.7651880182516245,
+      "progress": 0.7736572021759305,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.503064587879635e-13,
+      "vs_training_parent": {
+        "wins": 0,
+        "losses": 0,
+        "common": 46,
+        "elapsed_ratio": 1.0,
+        "circle_minutes_delta": 0.0
+      }
+    }
+  },
+  "sonde_dev": {
+    "windtrial_sonde_mix.s7601.k125000": {
+      "n": 29,
+      "finished": 9,
+      "safe": 7,
+      "landouts": 20,
+      "timeouts": 0,
+      "low_s": 195.20689655172413,
+      "cost": 0.8734641181112525,
+      "progress": 0.5903807860871114,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 2.4580337765200966e-13,
+      "vs_training_parent": {
+        "wins": 4,
+        "losses": 3,
+        "common": 5,
+        "elapsed_ratio": 1.011278316579875,
+        "circle_minutes_delta": 11.376666666666667
+      },
+      "vs_matched_synthetic": {
+        "wins": 4,
+        "losses": 2,
+        "common": 5,
+        "elapsed_ratio": 1.145814948115798,
+        "circle_minutes_delta": -3.3166666666666664
+      },
+      "vs_matched_log": {
+        "wins": 3,
+        "losses": 1,
+        "common": 6,
+        "elapsed_ratio": 1.049876265811167,
+        "circle_minutes_delta": 7.7972222222222225
+      }
+    },
+    "windtrial_sonde_mix.s7601.k500000": {
+      "n": 29,
+      "finished": 9,
+      "safe": 8,
+      "landouts": 20,
+      "timeouts": 0,
+      "low_s": 178.44827586206895,
+      "cost": 0.8712564414500593,
+      "progress": 0.6234045945758853,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 2.5268676040468563e-13,
+      "vs_training_parent": {
+        "wins": 4,
+        "losses": 3,
+        "common": 5,
+        "elapsed_ratio": 1.0253304826708818,
+        "circle_minutes_delta": 2.5566666666666666
+      },
+      "vs_matched_synthetic": {
+        "wins": 2,
+        "losses": 2,
+        "common": 7,
+        "elapsed_ratio": 0.9520470796006684,
+        "circle_minutes_delta": -13.957142857142857
+      },
+      "vs_matched_log": {
+        "wins": 2,
+        "losses": 3,
+        "common": 7,
+        "elapsed_ratio": 0.9670116644525424,
+        "circle_minutes_delta": -12.945238095238095
+      }
+    },
+    "windtrial_sonde_log_mix.s7601.k125000": {
+      "n": 29,
+      "finished": 7,
+      "safe": 6,
+      "landouts": 22,
+      "timeouts": 0,
+      "low_s": 228.10344827586206,
+      "cost": 0.9065501825863798,
+      "progress": 0.6221837124788918,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 2.4291679778798425e-13,
+      "vs_training_parent": {
+        "wins": 4,
+        "losses": 5,
+        "common": 3,
+        "elapsed_ratio": 0.9879856066449819,
+        "circle_minutes_delta": 3.4388888888888887
+      },
+      "vs_matched_synthetic": {
+        "wins": 1,
+        "losses": 1,
+        "common": 6,
+        "elapsed_ratio": 1.0449373145215457,
+        "circle_minutes_delta": -11.666666666666668
+      }
+    },
+    "windtrial_sonde_log_mix.s7601.k500000": {
+      "n": 29,
+      "finished": 10,
+      "safe": 9,
+      "landouts": 19,
+      "timeouts": 0,
+      "low_s": 168.89655172413794,
+      "cost": 0.8695695853354574,
+      "progress": 0.6296247486584412,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 3.751443600208404e-13,
+      "vs_training_parent": {
+        "wins": 4,
+        "losses": 2,
+        "common": 6,
+        "elapsed_ratio": 1.0710093792764783,
+        "circle_minutes_delta": 16.525000000000002
+      },
+      "vs_matched_synthetic": {
+        "wins": 1,
+        "losses": 0,
+        "common": 9,
+        "elapsed_ratio": 1.0145009876023523,
+        "circle_minutes_delta": -0.7222222222222222
+      }
+    },
+    "windtrial_sonde_mix.s7602.k125000": {
+      "n": 29,
+      "finished": 4,
+      "safe": 4,
+      "landouts": 25,
+      "timeouts": 0,
+      "low_s": 224.82758620689654,
+      "cost": 0.9500112076825847,
+      "progress": 0.5569677358081798,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.4009240696141205e-13,
+      "vs_training_parent": {
+        "wins": 1,
+        "losses": 5,
+        "common": 3,
+        "elapsed_ratio": 1.0463829248457308,
+        "circle_minutes_delta": -0.8499999999999998
+      },
+      "vs_matched_synthetic": {
+        "wins": 0,
+        "losses": 7,
+        "common": 4,
+        "elapsed_ratio": 0.9599329549332136,
+        "circle_minutes_delta": -2.4499999999999997
+      },
+      "vs_matched_log": {
+        "wins": 0,
+        "losses": 7,
+        "common": 4,
+        "elapsed_ratio": 0.9591252016314419,
+        "circle_minutes_delta": -3.920833333333334
+      }
+    },
+    "windtrial_sonde_mix.s7602.k500000": {
+      "n": 29,
+      "finished": 9,
+      "safe": 8,
+      "landouts": 20,
+      "timeouts": 0,
+      "low_s": 167.20689655172413,
+      "cost": 0.875705496050125,
+      "progress": 0.6474377184349634,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 2.4713564528155985e-13,
+      "vs_training_parent": {
+        "wins": 4,
+        "losses": 3,
+        "common": 5,
+        "elapsed_ratio": 1.0086753771162393,
+        "circle_minutes_delta": 5.656666666666666
+      },
+      "vs_matched_synthetic": {
+        "wins": 1,
+        "losses": 0,
+        "common": 8,
+        "elapsed_ratio": 1.0577202947714897,
+        "circle_minutes_delta": 3.014583333333333
+      },
+      "vs_matched_log": {
+        "wins": 0,
+        "losses": 3,
+        "common": 9,
+        "elapsed_ratio": 1.0544541963254617,
+        "circle_minutes_delta": -9.098148148148148
+      }
+    },
+    "windtrial_mixed.s7601.k125000": {
+      "n": 29,
+      "finished": 7,
+      "safe": 7,
+      "landouts": 22,
+      "timeouts": 0,
+      "low_s": 176.93103448275863,
+      "cost": 0.8990177908444869,
+      "progress": 0.531776008417326,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 2.452482661396971e-13,
+      "vs_training_parent": {
+        "wins": 3,
+        "losses": 4,
+        "common": 4,
+        "elapsed_ratio": 0.9651984294037314,
+        "circle_minutes_delta": 10.020833333333332
+      }
+    },
+    "windtrial_mixed.s7601.k500000": {
+      "n": 29,
+      "finished": 9,
+      "safe": 8,
+      "landouts": 20,
+      "timeouts": 0,
+      "low_s": 177.6206896551724,
+      "cost": 0.8850436437725425,
+      "progress": 0.6324753310051623,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 2.4780177909633494e-13,
+      "vs_training_parent": {
+        "wins": 4,
+        "losses": 3,
+        "common": 5,
+        "elapsed_ratio": 1.0609725105111767,
+        "circle_minutes_delta": 12.74
+      }
+    },
+    "windtrial_mixed.s7602.k125000": {
+      "n": 29,
+      "finished": 11,
+      "safe": 11,
+      "landouts": 18,
+      "timeouts": 0,
+      "low_s": 145.9655172413793,
+      "cost": 0.8526907662895536,
+      "progress": 0.6368343759568625,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.2588155224621005e-13,
+      "vs_training_parent": {
+        "wins": 5,
+        "losses": 2,
+        "common": 6,
+        "elapsed_ratio": 1.026461901409415,
+        "circle_minutes_delta": 7.944444444444445
+      }
+    },
+    "windtrial_mixed.s7602.k500000": {
+      "n": 29,
+      "finished": 8,
+      "safe": 8,
+      "landouts": 21,
+      "timeouts": 0,
+      "low_s": 179.6206896551724,
+      "cost": 0.8841639833519671,
+      "progress": 0.5974584935573861,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 2.440270208126094e-13,
+      "vs_training_parent": {
+        "wins": 4,
+        "losses": 4,
+        "common": 4,
+        "elapsed_ratio": 0.9913106964371999,
+        "circle_minutes_delta": 2.158333333333333
+      }
+    },
+    "windtrial_sonde_log_mix.s7602.k125000": {
+      "n": 29,
+      "finished": 11,
+      "safe": 10,
+      "landouts": 18,
+      "timeouts": 0,
+      "low_s": 172.27586206896552,
+      "cost": 0.8408803509178107,
+      "progress": 0.6306869021003004,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 2.3647750424515834e-13,
+      "vs_training_parent": {
+        "wins": 4,
+        "losses": 1,
+        "common": 7,
+        "elapsed_ratio": 1.0007453940508444,
+        "circle_minutes_delta": 3.7904761904761903
+      },
+      "vs_matched_synthetic": {
+        "wins": 2,
+        "losses": 2,
+        "common": 9,
+        "elapsed_ratio": 0.960987463164694,
+        "circle_minutes_delta": -1.1703703703703703
+      }
+    },
+    "windtrial_sonde_log_mix.s7602.k500000": {
+      "n": 29,
+      "finished": 12,
+      "safe": 11,
+      "landouts": 17,
+      "timeouts": 0,
+      "low_s": 140.68965517241378,
+      "cost": 0.8247084876361866,
+      "progress": 0.6489450258105697,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 2.4713564528155985e-13,
+      "vs_training_parent": {
+        "wins": 5,
+        "losses": 1,
+        "common": 7,
+        "elapsed_ratio": 0.970562802274184,
+        "circle_minutes_delta": 7.419047619047619
+      },
+      "vs_matched_synthetic": {
+        "wins": 4,
+        "losses": 0,
+        "common": 8,
+        "elapsed_ratio": 1.0081238863283493,
+        "circle_minutes_delta": 11.483333333333334
+      }
+    },
+    "cap": {
+      "n": 29,
+      "finished": 9,
+      "safe": 9,
+      "landouts": 20,
+      "timeouts": 0,
+      "low_s": 157.6551724137931,
+      "cost": 0.8754321128959182,
+      "progress": 0.5959030230803543,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 2.4513724383723456e-13,
+      "vs_training_parent": {
+        "wins": 4,
+        "losses": 3,
+        "common": 5,
+        "elapsed_ratio": 0.9746046161656797,
+        "circle_minutes_delta": 3.853333333333333
+      }
+    },
+    "warm": {
+      "n": 29,
+      "finished": 9,
+      "safe": 9,
+      "landouts": 20,
+      "timeouts": 0,
+      "low_s": 171.86206896551724,
+      "cost": 0.8647775343021997,
+      "progress": 0.5929578232728059,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.447553436648377e-13,
+      "vs_training_parent": {
+        "wins": 4,
+        "losses": 3,
+        "common": 5,
+        "elapsed_ratio": 0.9952441933192347,
+        "circle_minutes_delta": 2.4266666666666667
+      }
+    },
+    "weather_memory.s711.k125000": {
+      "n": 29,
+      "finished": 8,
+      "safe": 7,
+      "landouts": 21,
+      "timeouts": 0,
+      "low_s": 189.41379310344828,
+      "cost": 0.8711007899851134,
+      "progress": 0.589668727760036,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 2.5512925105886097e-13,
+      "vs_training_parent": {
+        "wins": 0,
+        "losses": 0,
+        "common": 8,
+        "elapsed_ratio": 1.0,
+        "circle_minutes_delta": 0.0
+      }
+    }
+  },
+  "sonde_log_dev": {
+    "windtrial_sonde_mix.s7601.k125000": {
+      "n": 29,
+      "finished": 14,
+      "safe": 14,
+      "landouts": 15,
+      "timeouts": 0,
+      "low_s": 123.65517241379311,
+      "cost": 0.7646280274204079,
+      "progress": 0.7259831717751564,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.4986236957811343e-13,
+      "vs_training_parent": {
+        "wins": 3,
+        "losses": 2,
+        "common": 11,
+        "elapsed_ratio": 1.0165101243618262,
+        "circle_minutes_delta": -0.5227272727272728
+      },
+      "vs_matched_synthetic": {
+        "wins": 5,
+        "losses": 2,
+        "common": 9,
+        "elapsed_ratio": 0.9810867072168519,
+        "circle_minutes_delta": -6.468518518518518
+      },
+      "vs_matched_log": {
+        "wins": 3,
+        "losses": 2,
+        "common": 11,
+        "elapsed_ratio": 1.0342848687707693,
+        "circle_minutes_delta": -1.1863636363636363
+      }
+    },
+    "windtrial_sonde_mix.s7601.k500000": {
+      "n": 29,
+      "finished": 13,
+      "safe": 9,
+      "landouts": 16,
+      "timeouts": 0,
+      "low_s": 158.10344827586206,
+      "cost": 0.7817230181432269,
+      "progress": 0.6584613763432674,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.4486636596730023e-13,
+      "vs_training_parent": {
+        "wins": 3,
+        "losses": 3,
+        "common": 10,
+        "elapsed_ratio": 1.0389980243813908,
+        "circle_minutes_delta": 2.861666666666667
+      },
+      "vs_matched_synthetic": {
+        "wins": 2,
+        "losses": 0,
+        "common": 11,
+        "elapsed_ratio": 0.9335765061005107,
+        "circle_minutes_delta": -5.915151515151515
+      },
+      "vs_matched_log": {
+        "wins": 3,
+        "losses": 2,
+        "common": 10,
+        "elapsed_ratio": 1.0139274225138792,
+        "circle_minutes_delta": -5.258333333333333
+      }
+    },
+    "windtrial_sonde_log_mix.s7601.k125000": {
+      "n": 29,
+      "finished": 13,
+      "safe": 10,
+      "landouts": 16,
+      "timeouts": 0,
+      "low_s": 155.48275862068965,
+      "cost": 0.7835657395006211,
+      "progress": 0.658531521839498,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.4986236957811343e-13,
+      "vs_training_parent": {
+        "wins": 3,
+        "losses": 3,
+        "common": 10,
+        "elapsed_ratio": 0.9998393511545756,
+        "circle_minutes_delta": 0.9183333333333334
+      },
+      "vs_matched_synthetic": {
+        "wins": 5,
+        "losses": 3,
+        "common": 8,
+        "elapsed_ratio": 0.94758656208737,
+        "circle_minutes_delta": -6.227083333333333
+      }
+    },
+    "windtrial_sonde_log_mix.s7601.k500000": {
+      "n": 29,
+      "finished": 12,
+      "safe": 10,
+      "landouts": 17,
+      "timeouts": 0,
+      "low_s": 150.93103448275863,
+      "cost": 0.8119319546280905,
+      "progress": 0.6945303630103936,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.4575454438700035e-13,
+      "vs_training_parent": {
+        "wins": 2,
+        "losses": 3,
+        "common": 10,
+        "elapsed_ratio": 1.0963095216865713,
+        "circle_minutes_delta": 10.436666666666667
+      },
+      "vs_matched_synthetic": {
+        "wins": 3,
+        "losses": 2,
+        "common": 9,
+        "elapsed_ratio": 0.9553270788099664,
+        "circle_minutes_delta": -0.8203703703703704
+      }
+    },
+    "windtrial_sonde_mix.s7602.k125000": {
+      "n": 29,
+      "finished": 11,
+      "safe": 10,
+      "landouts": 18,
+      "timeouts": 0,
+      "low_s": 160.13793103448276,
+      "cost": 0.8178123526511547,
+      "progress": 0.6969691735344212,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.548583731889266e-13,
+      "vs_training_parent": {
+        "wins": 1,
+        "losses": 3,
+        "common": 10,
+        "elapsed_ratio": 1.0607133170873302,
+        "circle_minutes_delta": 0.17
+      },
+      "vs_matched_synthetic": {
+        "wins": 1,
+        "losses": 3,
+        "common": 10,
+        "elapsed_ratio": 1.0744551415958759,
+        "circle_minutes_delta": -3.0433333333333334
+      },
+      "vs_matched_log": {
+        "wins": 0,
+        "losses": 2,
+        "common": 11,
+        "elapsed_ratio": 1.0585449135042149,
+        "circle_minutes_delta": -4.274242424242424
+      }
+    },
+    "windtrial_sonde_mix.s7602.k500000": {
+      "n": 29,
+      "finished": 12,
+      "safe": 12,
+      "landouts": 17,
+      "timeouts": 0,
+      "low_s": 144.0,
+      "cost": 0.8115413442233457,
+      "progress": 0.7325054400905564,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.417577414983498e-13,
+      "vs_training_parent": {
+        "wins": 1,
+        "losses": 2,
+        "common": 11,
+        "elapsed_ratio": 1.0648759740793363,
+        "circle_minutes_delta": 7.162121212121212
+      },
+      "vs_matched_synthetic": {
+        "wins": 4,
+        "losses": 3,
+        "common": 8,
+        "elapsed_ratio": 1.0622955583248188,
+        "circle_minutes_delta": 6.75
+      },
+      "vs_matched_log": {
+        "wins": 4,
+        "losses": 3,
+        "common": 8,
+        "elapsed_ratio": 1.0723238556704824,
+        "circle_minutes_delta": 6.283333333333333
+      }
+    },
+    "windtrial_mixed.s7601.k125000": {
+      "n": 29,
+      "finished": 11,
+      "safe": 10,
+      "landouts": 18,
+      "timeouts": 0,
+      "low_s": 160.27586206896552,
+      "cost": 0.8179342627294811,
+      "progress": 0.6583044868184558,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.4442227675745016e-13,
+      "vs_training_parent": {
+        "wins": 3,
+        "losses": 5,
+        "common": 8,
+        "elapsed_ratio": 1.0312787627054227,
+        "circle_minutes_delta": 1.65625
+      }
+    },
+    "windtrial_mixed.s7601.k500000": {
+      "n": 29,
+      "finished": 11,
+      "safe": 10,
+      "landouts": 18,
+      "timeouts": 0,
+      "low_s": 158.51724137931035,
+      "cost": 0.8332861411929935,
+      "progress": 0.6981500924883703,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.3998138465894954e-13,
+      "vs_training_parent": {
+        "wins": 2,
+        "losses": 4,
+        "common": 9,
+        "elapsed_ratio": 1.0823133418829227,
+        "circle_minutes_delta": 10.355555555555556
+      }
+    },
+    "windtrial_mixed.s7602.k125000": {
+      "n": 29,
+      "finished": 13,
+      "safe": 13,
+      "landouts": 16,
+      "timeouts": 0,
+      "low_s": 124.75862068965517,
+      "cost": 0.7747720991572389,
+      "progress": 0.6750527423081886,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.508060591490448e-13,
+      "vs_training_parent": {
+        "wins": 3,
+        "losses": 3,
+        "common": 10,
+        "elapsed_ratio": 0.9925962833030348,
+        "circle_minutes_delta": 2.8633333333333333
+      }
+    },
+    "windtrial_mixed.s7602.k500000": {
+      "n": 29,
+      "finished": 11,
+      "safe": 11,
+      "landouts": 18,
+      "timeouts": 0,
+      "low_s": 140.86206896551724,
+      "cost": 0.8130282059051577,
+      "progress": 0.6804937097595363,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.3720582709738665e-13,
+      "vs_training_parent": {
+        "wins": 2,
+        "losses": 4,
+        "common": 9,
+        "elapsed_ratio": 1.0347441918014633,
+        "circle_minutes_delta": 2.496296296296296
+      }
+    },
+    "windtrial_sonde_log_mix.s7602.k125000": {
+      "n": 29,
+      "finished": 13,
+      "safe": 12,
+      "landouts": 16,
+      "timeouts": 0,
+      "low_s": 150.93103448275863,
+      "cost": 0.7742187220456542,
+      "progress": 0.7167285073820742,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.5063952569535104e-13,
+      "vs_training_parent": {
+        "wins": 2,
+        "losses": 2,
+        "common": 11,
+        "elapsed_ratio": 1.0146051107898302,
+        "circle_minutes_delta": 3.8045454545454547
+      },
+      "vs_matched_synthetic": {
+        "wins": 1,
+        "losses": 1,
+        "common": 12,
+        "elapsed_ratio": 1.0201374363622442,
+        "circle_minutes_delta": 0.8791666666666668
+      }
+    },
+    "windtrial_sonde_log_mix.s7602.k500000": {
+      "n": 29,
+      "finished": 11,
+      "safe": 9,
+      "landouts": 18,
+      "timeouts": 0,
+      "low_s": 214.75862068965517,
+      "cost": 0.8168249836958936,
+      "progress": 0.6553023880023281,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.5075054799781356e-13,
+      "vs_training_parent": {
+        "wins": 3,
+        "losses": 5,
+        "common": 8,
+        "elapsed_ratio": 1.0593974307666056,
+        "circle_minutes_delta": 2.9479166666666665
+      },
+      "vs_matched_synthetic": {
+        "wins": 3,
+        "losses": 3,
+        "common": 8,
+        "elapsed_ratio": 1.0025651252160572,
+        "circle_minutes_delta": -1.7145833333333333
+      }
+    },
+    "cap": {
+      "n": 29,
+      "finished": 13,
+      "safe": 11,
+      "landouts": 16,
+      "timeouts": 0,
+      "low_s": 149.0344827586207,
+      "cost": 0.7847858440307365,
+      "progress": 0.6925932670756829,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.4420023215252513e-13,
+      "vs_training_parent": {
+        "wins": 1,
+        "losses": 1,
+        "common": 12,
+        "elapsed_ratio": 1.022287709583385,
+        "circle_minutes_delta": -2.620833333333333
+      }
+    },
+    "warm": {
+      "n": 29,
+      "finished": 12,
+      "safe": 10,
+      "landouts": 17,
+      "timeouts": 0,
+      "low_s": 156.13793103448276,
+      "cost": 0.7934530126030226,
+      "progress": 0.696188149495984,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.549693954913892e-13,
+      "vs_training_parent": {
+        "wins": 2,
+        "losses": 3,
+        "common": 10,
+        "elapsed_ratio": 1.0206978001268399,
+        "circle_minutes_delta": -1.405
+      }
+    },
+    "weather_memory.s711.k125000": {
+      "n": 29,
+      "finished": 13,
+      "safe": 12,
+      "landouts": 16,
+      "timeouts": 0,
+      "low_s": 135.93103448275863,
+      "cost": 0.7883085470217706,
+      "progress": 0.7443811515021321,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.5219383792982626e-13,
+      "vs_training_parent": {
+        "wins": 0,
+        "losses": 0,
+        "common": 13,
+        "elapsed_ratio": 1.0,
+        "circle_minutes_delta": 0.0
+      }
+    }
+  }
+}
