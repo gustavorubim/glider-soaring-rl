@@ -74,6 +74,9 @@ def parse():
     p.add_argument('--init-model', help='MLP only: start from this model.zip (e.g. from pretrain_demos.py)')
     p.add_argument('--bc', action='store_true', help='init recurrent policy from checkpoints/bc')
     p.add_argument('--speed-guidance',choices=['off','route'],default='off', help='optional glide controller during rollouts')
+    p.add_argument('--mirror-presentation',action='store_true',help='reflect ego observations and bank commands in training only')
+    p.add_argument('--reflection-steps',type=int,default=0,help='auxiliary reflection-consistency updates per PPO rollout')
+    p.add_argument('--reflection-weight',type=float,default=.35)
     p.add_argument('--pilot-memory', action='store_true', help='append causal lift and drift history to each ego frame')
     p.add_argument('--sky-profile', choices=['reference','mixed','changing','shifted'], default='reference')
     p.add_argument('--level', default='easy')
@@ -138,7 +141,7 @@ def _with(dist, **kw):
     return dataclasses.replace(dist, **kw)
 
 
-def make_vec(a, n, normalizer):
+def make_vec(a, n, normalizer, training=False):
     def f():
         kw = level_cfg(a.level)
         for f in ('lift_sensor', 'wind_sensor'):
@@ -165,6 +168,9 @@ def make_vec(a, n, normalizer):
                 e = PilotMemory(e)
         elif normalizer is not None:
             e = NormalizedObservationWrapper(e, normalizer)
+        if training and getattr(a,'mirror_presentation',False):
+            from soaring_rl.envs.reflection import MirroredCockpit
+            e = MirroredCockpit(e)
         return e
     v = VecMonitor(DummyVecEnv([f for _ in range(n)]))
     if a.frame_stack > 1:
@@ -353,7 +359,7 @@ def main():
     (run_dir / 'config.json').write_text(json.dumps(cfg, indent=2))
 
     normalizer = load_normalizer(str(REPO / 'checkpoints/bc/normalizer.npz')) if a.obs == 'legacy' else None
-    vec = make_vec(a, a.n_envs, normalizer)
+    vec = make_vec(a, a.n_envs, normalizer, training=True)
     recurrent = a.algo == 'recurrent'
     if recurrent:
         from soaring_rl.rl import PPOTrainer
@@ -367,10 +373,16 @@ def main():
     else:
         net = [int(x) for x in a.net.split(',')]
         lr = a.lr if a.lr_schedule == 'const' else (lambda f, lr0=a.lr: lr0 * f)
-        model = PPO('MlpPolicy', vec, learning_rate=lr, n_steps=a.n_steps, batch_size=a.batch_size, target_kl=a.target_kl,
+        algo_cls = PPO
+        if a.reflection_steps:
+            from soaring_rl.rl.reflection_ppo import ReflectionPPO
+            algo_cls = ReflectionPPO
+        model = algo_cls('MlpPolicy', vec, learning_rate=lr, n_steps=a.n_steps, batch_size=a.batch_size, target_kl=a.target_kl,
                     n_epochs=a.n_epochs, gamma=a.gamma, gae_lambda=a.gae_lambda, clip_range=a.clip_range,
                     ent_coef=a.ent_coef, seed=a.seed, device='cpu', verbose=0,
                     policy_kwargs=dict(net_arch=dict(pi=net, vf=net)))
+        if a.reflection_steps:
+            model.configure_reflection(a.frame_stack,a.reflection_steps,a.reflection_weight)
         if a.init_model:
             src = PPO.load(a.init_model, device='cpu').policy.state_dict()
             sd = widen_obs(src, model.policy.state_dict(), a.frame_stack)

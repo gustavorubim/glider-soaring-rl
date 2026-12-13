@@ -52,3 +52,20 @@ def test_observations_read_instruments_and_history_clears_on_reset():
     assert obs[4] == pytest.approx((base.pilot_altitude - base.min_altitude) / 1000)
     obs, _ = e.reset(seed=99)
     np.testing.assert_array_equal(original, obs)
+
+
+def test_reflecting_twice_restores_all_stacked_instruments_and_cloud_cells():
+    from soaring_rl.envs.reflection import permutation
+
+    idx, sign = permutation(71, 4)
+    obs = np.arange(284, dtype=np.float32)
+    reflected = obs[idx] * sign
+    np.testing.assert_array_equal(reflected[idx] * sign, obs)
+    for i in range(4):
+        off = 71 * i
+        assert reflected[off + 69] == -obs[off + 69]
+        np.testing.assert_array_equal(
+            reflected[off + 14 : off + 63].reshape(7, 7),
+            obs[off + 14 : off + 63].reshape(7, 7)[:, ::-1],
+        )
+        assert reflected[off + 4] == obs[off + 4]
