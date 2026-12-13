@@ -7,11 +7,12 @@ import gymnasium as gym
 from overnight.audit import AuditedFlight
 
 
-def utility(audit, clearance_weight=0.0, clearance_mode="capped", floor=150.0):
+def utility(audit, clearance_weight=0.0, clearance_mode="capped", floor=150.0, safe_speed=None):
     if audit["outcome"] != "finished":
         return -1.0
     slack = max(0.0, 1.0 - audit["seconds"] / audit["limit"])
-    payoff = 1.0 + 0.25 * slack + 0.25 * audit["safe"]
+    clock_weight = 0.25 if safe_speed is None else safe_speed * audit["safe"]
+    payoff = 1.0 + clock_weight * slack + 0.25 * audit["safe"]
     if clearance_weight:
         seconds = audit["low_s"]
         cost = min(1.0, seconds / 180.0)
@@ -23,17 +24,20 @@ def utility(audit, clearance_weight=0.0, clearance_mode="capped", floor=150.0):
 
 
 class MissionReward(gym.Wrapper):
-    def __init__(self, env, mode, clearance_weight=0.0, clearance_mode="capped"):
+    def __init__(self, env, mode, clearance_weight=0.0, clearance_mode="capped", safe_speed=None):
         if mode not in ("terminal", "potential"):
             raise ValueError(mode)
         if not 0.0 <= clearance_weight <= 0.75:
             raise ValueError("clearance weight must be between 0 and 0.75")
         if clearance_mode not in ("capped", "time_depth"):
             raise ValueError("unknown terminal clearance cost")
+        if safe_speed is not None and (not math.isfinite(safe_speed) or safe_speed < 0):
+            raise ValueError("safe-finish time weight must be finite and nonnegative")
         super().__init__(AuditedFlight(env))
         self.dense = mode == "potential"
         self.clearance_weight = clearance_weight
         self.clearance_mode = clearance_mode
+        self.safe_speed = safe_speed
 
     def potential(self):
         if not self.dense:
@@ -65,6 +69,7 @@ class MissionReward(gym.Wrapper):
                 self.clearance_weight,
                 self.clearance_mode,
                 self.unwrapped.min_altitude,
+                self.safe_speed,
             )
             if end
             else 0.0

@@ -60,3 +60,12 @@ def test_time_depth_cost_distinguishes_prolonged_breaches_and_keeps_terminal_ord
     assert score(min_alt=171) < score(min_alt=250) < score(min_alt=285)
     assert score(low_s=10000, min_alt=150) > 0.25
     assert utility(dict(outcome="landed_out"), 0.75, "time_depth") == -1.0
+
+
+def test_safe_clock_only_rewards_elapsed_improvements_after_a_reserve_preserving_finish():
+    safe = dict(outcome="finished", seconds=500, limit=1000, safe=1)
+    assert utility(safe, safe_speed=1.0) == 1.75
+    assert utility(dict(safe, seconds=1000), safe_speed=1.0) == 1.25
+    assert utility(dict(safe, safe=0, seconds=1), safe_speed=1.0) == 1.0
+    assert utility(dict(safe, safe=0, seconds=900), safe_speed=1.0) == 1.0
+    assert utility(dict(outcome="timeout"), safe_speed=1.0) == -1.0
