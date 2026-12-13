@@ -886,3 +886,15 @@ Only a completed course can incur this terminal clearance adjustment. It scales
 with seconds below 300 m, up to 180 seconds. Every failure scores −1 and every
 finish scores at least 0.25 even at the allowed maximum weight of 0.75. Terminal
 potential is zero and the environment checks the full payoff identity every flight.
+
+### Freeze the faster alternative before opening either primary test
+
+The seed-711 capped continuation at 375k finished 45/80 ranking courses with
+35 landouts, 38 finishes staying above reserve and 130.6 low seconds per launch.
+On its 32 shared finishes with the capped reference, it took 4.2% less time and
+circled 5.9 fewer minutes. On 33 shared finishes with the warm start it took
+5.5% less time and circled 9.8 fewer minutes. Two new training seeds, 18111 and
+18112, repeat the original command. The speed checkpoint was frozen with its hash
+before any final test score. All six panels, matched reference comparisons and
+independent physical checks run after the general candidate is also fixed.
+[Predeclared comparison](../docs/overnight-data/speed-nomination.json)

@@ -190,3 +190,47 @@ draw the same training dates. Both and the original synthetic control share an
 initial checkpoint, learning rate, training budget and course distribution.
 The development report includes every arm at 500k steps on the same July dates.
 The first-July replay and first transfer-date replay are selected by calendar order.
+
+### Instrument availability and cloudless training
+
+Four unassisted replays of the 80 ranking flights remove one input group at a
+time for the seed-711 memory pilot. They remove the cloud raster, the course-wind
+estimate, the eight memory channels, or the two direct variometer channels plus
+all eight lift-memory features. Each intervention affects every stacked frame and
+leaves the underlying aircraft, weather and navigation unchanged. In the last
+case a pilot still receives altitude history. The independent scorer runs with
+reward delivery disabled and verifies the scenario against its unmasked flight.
+
+If removing cloud cues changes at least three finishes or landouts, changes the
+mean elapsed ratio on shared finishes by at least 5%, or changes mean seconds
+below reserve by at least 20%, a matched training comparison runs. Seeds
+8001–8003 compare ordinary mixed weather with the same weather and absent visual
+cloud cues on 35% of complete training flights. The observation mask uses its own
+random stream. It leaves thermal generation, wind and the reward function intact.
+Each arm trains for 500k steps from the same parent. Fixed-budget students fly
+the same intact and cloudless ranking tasks. This intervention measures whether
+the learned pilot can fly using the remaining instruments in simulated lift.
+
+### A separately frozen choice for faster flights
+
+At 03:59 UTC the study fixed a second checkpoint for the speed question. In the
+available 80-task ranking it had to improve finishes over both references, with
+at least their reserve-preserving finishes and no increase in landouts, seconds
+below reserve, failure-charged deadline cost, elapsed time or circling on shared
+finishes. Only the 375k-step continuation of the capped pilot at seed 711 met all
+those conditions. It uses the original egocentric instrumentation and the same
+whole-route final-glide controller. [Timestamp, rule and checkpoint hashes](overnight-data/speed-nomination.json)
+
+The general search continues independently. Once its selection is also locked,
+both candidates and both references fly the same 360 core, 210 shifted, 150 stress,
+120 street/control, 60 polar/control and 114 sounding/control cases. If the two
+selections coincide, their flights are reused. The speed alternative also receives
+the full no-lift and reward-neutrality controls. Two additional training seeds run
+the identical continuation recipe, with the 375k checkpoint fixed in advance.
+Results from these replications do not enter the general search.
+
+The scorecard will show full paired outcomes and common-finish efficiency for each
+comparison. The stricter speed claim requires the criteria above on both primary
+panels against both original references, with exact paired p below 0.025 for each
+comparison. This accounts conservatively for the two nominated candidates. Weather
+transfer and independent-seed performance are reported alongside those results.

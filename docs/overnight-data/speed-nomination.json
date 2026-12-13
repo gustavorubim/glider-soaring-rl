@@ -1,0 +1,59 @@
+{
+  "utc": "2026-12-13T03:59:14.922237+00:00",
+  "candidate": {
+    "name": "control.s711.k375000",
+    "sha256": "abe265e0a25ca931644f5f4a48fb68de8ddf8a765899d7a2f7b25e0574757992",
+    "config_sha256": "3dcefe756f50772423a5d67df955d870cd1e3c82146d975ef6b36661cc6ba8b7"
+  },
+  "selection": "more finishes, no more low seconds, landouts, normalized deadline cost, shared time or circling, and no fewer reserve finishes than either reference",
+  "ranking": {
+    "n": 80,
+    "finished": 45,
+    "safe": 38,
+    "landouts": 35,
+    "timeouts": 0,
+    "low_s": 130.5625,
+    "cost": 0.7474743377508255,
+    "progress": 0.787521676633715,
+    "max_cl": 1.5000000000000016,
+    "max_energy_error": 4.550804177938517e-13,
+    "vs_cap": {
+      "wins": 13,
+      "losses": 6,
+      "common": 32,
+      "elapsed_ratio": 0.9584523830404564,
+      "circle_minutes_delta": -5.929166666666666
+    },
+    "vs_warm": {
+      "wins": 12,
+      "losses": 9,
+      "common": 33,
+      "elapsed_ratio": 0.9446665205422016,
+      "circle_minutes_delta": -9.784848484848485
+    },
+    "gates": [
+      true,
+      true
+    ]
+  },
+  "eligible_names": [
+    "control.s711.k375000"
+  ],
+  "training_repeats": [
+    18111,
+    18112
+  ],
+  "panels": [
+    "general",
+    "core",
+    "stress",
+    "streets",
+    "polar",
+    "soundings"
+  ],
+  "primary_comparisons": [
+    "general",
+    "core"
+  ],
+  "primary_compound_sign_threshold": 0.025
+}

@@ -1,10 +1,13 @@
 {
-  "recorded_utc": "2026-12-13T03:42:23.731516+00:00",
+  "recorded_utc": "2026-12-13T03:45:24.317225+00:00",
   "phase": "screen wave 4",
   "completed_waves": 3,
-  "training_runs": 81,
-  "completed_training": 75,
-  "scored_panels": 190,
+  "training_runs": 82,
+  "completed_training": 76,
+  "completed_ppo_env_steps": 31473664,
+  "completed_training_run_seconds": 33665.3,
+  "completed_training_seeds": 27,
+  "scored_panels": 191,
   "ranking": {
     "cap": {
       "n": 80,

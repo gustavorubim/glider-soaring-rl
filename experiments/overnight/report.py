@@ -154,6 +154,8 @@ def main():
         ("observed-wind-development.json", "observed-wind-development.json"),
         ("development_guidance_ablation.json", "guidance-ablation.json"),
         ("terminal-clearance-development.json", "terminal-clearance-development.json"),
+        ("instrument-availability.json", "instrument-availability.json"),
+        ("cloudless-development.json", "cloudless-development.json"),
     ):
         if (root / local).exists():
             (out / public).write_text((root / local).read_text())
@@ -172,6 +174,13 @@ def main():
         completed_waves=state.get("generation", 0),
         training_runs=len(training),
         completed_training=sum(x["status"] == "complete" for x in training),
+        completed_ppo_env_steps=sum(
+            int(x["completed_env_steps"]) for x in training if x["status"] == "complete"
+        ),
+        completed_training_run_seconds=sum(
+            float(x["seconds"]) for x in training if x["status"] == "complete"
+        ),
+        completed_training_seeds=len({x["seed"] for x in training if x["status"] == "complete"}),
         scored_panels=len(scores),
         ranking=state.get("rank", {}),
         confirmation=state.get("confirmation", {}),
