@@ -7,6 +7,15 @@ import gymnasium as gym
 from overnight.audit import AuditedFlight
 
 
+def clearance_cost(seconds, minimum_altitude, floor, mode):
+    if mode == "capped":
+        return min(1.0, seconds / 180.0)
+    if mode != "time_depth":
+        raise ValueError("unknown clearance cost")
+    depth = min(1.0, max(0.0, (floor + 150.0 - minimum_altitude) / 150.0))
+    return 0.65 * seconds / (seconds + 180.0) + 0.35 * depth
+
+
 def utility(audit, clearance_weight=0.0, clearance_mode="capped", floor=150.0, safe_speed=None):
     if audit["outcome"] != "finished":
         return -1.0
@@ -14,17 +23,21 @@ def utility(audit, clearance_weight=0.0, clearance_mode="capped", floor=150.0, s
     clock_weight = 0.25 if safe_speed is None else safe_speed * audit["safe"]
     payoff = 1.0 + clock_weight * slack + 0.25 * audit["safe"]
     if clearance_weight:
-        seconds = audit["low_s"]
-        cost = min(1.0, seconds / 180.0)
-        if clearance_mode == "time_depth":
-            depth = min(1.0, max(0.0, (floor + 150.0 - audit["min_alt"]) / 150.0))
-            cost = 0.65 * seconds / (seconds + 180.0) + 0.35 * depth
-        payoff -= clearance_weight * cost
+        lowest = audit["min_alt"] if clearance_mode == "time_depth" else floor + 150.0
+        payoff -= clearance_weight * clearance_cost(audit["low_s"], lowest, floor, clearance_mode)
     return payoff
 
 
 class MissionReward(gym.Wrapper):
-    def __init__(self, env, mode, clearance_weight=0.0, clearance_mode="capped", safe_speed=None):
+    def __init__(
+        self,
+        env,
+        mode,
+        clearance_weight=0.0,
+        clearance_mode="capped",
+        safe_speed=None,
+        dense_clearance=False,
+    ):
         if mode not in ("terminal", "potential"):
             raise ValueError(mode)
         if not 0.0 <= clearance_weight <= 0.75:
@@ -38,6 +51,11 @@ class MissionReward(gym.Wrapper):
         self.clearance_weight = clearance_weight
         self.clearance_mode = clearance_mode
         self.safe_speed = safe_speed
+        if dense_clearance and (not self.dense or not clearance_weight):
+            raise ValueError(
+                "clearance shaping requires a positive weight and a potential objective"
+            )
+        self.dense_clearance = dense_clearance
 
     def potential(self):
         if not self.dense:
@@ -51,7 +69,13 @@ class MissionReward(gym.Wrapper):
             + (s.airspeed**2 - e.glider.V_BEST_LD**2) / (2.0 * e.glider.G)
         )
         distance = e.task.distance_to_go(s.x, s.y)
-        return 0.5 * math.tanh(min(0.0, (32.0 * height - distance) / 35000.0))
+        potential = 0.5 * math.tanh(min(0.0, (32.0 * height - distance) / 35000.0))
+        if self.dense_clearance:
+            metrics = self.env.metrics
+            potential -= self.clearance_weight * clearance_cost(
+                metrics.low_s, metrics.min_alt, e.min_altitude, self.clearance_mode
+            )
+        return potential
 
     def reset(self, **kwargs):
         obs, info = super().reset(**kwargs)

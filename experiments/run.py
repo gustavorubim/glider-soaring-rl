@@ -80,6 +80,7 @@ def parse():
     p.add_argument('--mission-clearance-weight',type=float,default=0.,help='terminal cost for time below the 300 m reserve on completed tasks, capped at this weight')
     p.add_argument('--mission-clearance-mode',choices=['capped','time_depth'],default='capped',help='use capped low duration or a smooth duration and maximum-depth cost')
     p.add_argument('--mission-safe-speed',type=float,default=None,help='pay the remaining-time bonus only on finishes that stayed above reserve, with this weight')
+    p.add_argument('--mission-dense-clearance',action='store_true',help='redistribute the same audited terminal clearance cost through a telescoping running exposure potential')
     p.add_argument('--fresh-critic',action='store_true',help='retain actor weights but reinitialize critic for a changed return scale')
     p.add_argument('--replay-bank', help='training-only matched successful-recovery scenario bank')
     p.add_argument('--replay-fraction',type=float,default=0.)
@@ -121,6 +122,8 @@ def parse():
         p.error("the duration/depth cost requires a positive mission clearance weight")
     if a.mission_safe_speed is not None and (not np.isfinite(a.mission_safe_speed) or a.mission_safe_speed<0 or a.mission_objective=='off'):
         p.error("safe-finish time weight must be finite and nonnegative and requires an audited mission objective")
+    if a.mission_dense_clearance and (a.mission_objective!='potential' or a.mission_clearance_weight<=0):
+        p.error("clearance shaping requires a positive mission clearance weight and potential objective")
     return a
 
 
@@ -188,7 +191,7 @@ def make_vec(a, n, normalizer, training=False):
                        reserve_cost=getattr(a, 'reserve_cost', 0.),altimeter_bias_m=getattr(a,'altimeter_bias_m',0.))
         if getattr(a,'mission_objective','off')!='off':
             from overnight.mission import MissionReward
-            e = MissionReward(e,a.mission_objective,getattr(a,'mission_clearance_weight',0.),getattr(a,'mission_clearance_mode','capped'),getattr(a,'mission_safe_speed',None))
+            e = MissionReward(e,a.mission_objective,getattr(a,'mission_clearance_weight',0.),getattr(a,'mission_clearance_mode','capped'),getattr(a,'mission_safe_speed',None),getattr(a,'mission_dense_clearance',False))
         if curriculum is not None:
             from overnight.group_curriculum import ObserveTrainingGroup
             if getattr(a,'mission_objective','off')=='off':
