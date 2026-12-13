@@ -24,8 +24,7 @@ For the two-stage clearance fine-tune, see the [original commands and lineage](.
 
 ### Earlier r3, f1 and capped stages
 
-From a clean
-output directory, these commands train through the three historical checkpoint milestones.
+From a clean output directory, these commands train through the three historical checkpoint milestones.
 All stages use four environments, 2,048 steps per rollout per environment, ten PPO epochs
 and clipping at 0.2. Scores and weights depend on the simulator revision and runtime.
 On this branch the checkpoints fly with the revised dynamics and deadline.
@@ -53,8 +52,7 @@ as its initialization. The saved configurations record the optimizer and reward 
 
 ## Earlier experiment tools
 
-Scripts for the current pipeline: MLP PPO on egocentric, 4-frame observations with the energy
-reward. Every run writes to `experiments/results/<name>/seed<k>/` (git-ignored), and every run
+The original cloud-map experiments used MLP PPO on four egocentric frames with an energy reward. Every run writes to `experiments/results/<name>/seed<k>/` (git-ignored), and every run
 and result is logged in [EXPERIMENTS.md](EXPERIMENTS.md).
 
 | Script | What it does |
@@ -88,9 +86,9 @@ Seeds keep training, validation and test apart:
 | 30000 + 1000 k | held-out bucket k of the phase 2 suite |
 | 39000 + 1000 k | held-out realistic-sky buckets (boss 39000, dens_2 40000, ...) |
 
-## Reproduce the final agent
+## Reproduce the phase 3 agent
 
-The commands are in the main [README](../README.md#quick-start) and in
+The commands are in [Earlier r3, f1 and capped stages](#earlier-r3-f1-and-capped-stages) and in
 [models/README.md](../models/README.md). The chain is: general agent (`models/general_agent`)
 then `r3` (realistic-sky curriculum, cloud-map inputs zero-initialised) then `f1` seed 1,
 checkpoint 250k, picked on 50 validation tasks. PPO fine-tunes here peak early and then decline,

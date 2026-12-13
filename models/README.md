@@ -35,8 +35,7 @@ All are MLP policies (256, 256) over stacked egocentric frames (8 for `cloud_map
 
 ## Run an agent
 
-The commands below use `cloud_map_agent`; put any folder in its place (the current agent is
-`cloud_map_agent_fs8`). `--set core` and `--set stress` run the two benchmark sets.
+The historical commands below use `cloud_map_agent`. The current named profiles also select their flight controller. `--set core` and `--set stress` run the two benchmark sets.
 
 ```bash
 # 30 held-out tasks in the realistic sky, with trajectories for plotting
