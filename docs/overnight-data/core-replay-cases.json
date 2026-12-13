@@ -1,0 +1,68 @@
+{
+  "core-gain": {
+    "seed": 39002,
+    "condition": "boss",
+    "km": 134.71420736167957,
+    "sha256": "c9e82e10ff625210d8f87ee3b571dd51979f1e505f79a39f98774a145442f7e1",
+    "cap": {
+      "outcome": "landed_out",
+      "seconds": "10261.0",
+      "min_alt": "149.52872860512764",
+      "low_s": "223.0",
+      "circle_s": "2788.0",
+      "path_km": "241.97444604908264"
+    },
+    "general": {
+      "outcome": "finished",
+      "seconds": "11176.0",
+      "min_alt": "461.28462588970075",
+      "low_s": "0.0",
+      "circle_s": "2701.0",
+      "path_km": "264.0924747301441"
+    }
+  },
+  "core-loss": {
+    "seed": 39004,
+    "condition": "boss",
+    "km": 65.2325083685175,
+    "sha256": "cd4a367f4f2e7fad382fc0ad1dfe0d7da0d60c7fe9ff180183edcdef486da722",
+    "cap": {
+      "outcome": "finished",
+      "seconds": "5841.0",
+      "min_alt": "493.7916681991816",
+      "low_s": "0.0",
+      "circle_s": "994.0",
+      "path_km": "137.34543126383"
+    },
+    "general": {
+      "outcome": "landed_out",
+      "seconds": "4096.0",
+      "min_alt": "149.8242519014524",
+      "low_s": "215.0",
+      "circle_s": "259.0",
+      "path_km": "94.55614175411857"
+    }
+  },
+  "typical-core-finish": {
+    "seed": 47004,
+    "condition": "width_450m",
+    "km": 107.31612095256004,
+    "sha256": "f146adb36daf6cdb601e64d980c325c305b91e646dfec34d7e5acb51f11abb72",
+    "cap": {
+      "outcome": "finished",
+      "seconds": "7481.0",
+      "min_alt": "1000.0",
+      "low_s": "0.0",
+      "circle_s": "1680.0",
+      "path_km": "183.34541205717554"
+    },
+    "general": {
+      "outcome": "finished",
+      "seconds": "7155.0",
+      "min_alt": "1000.0",
+      "low_s": "0.0",
+      "circle_s": "1719.0",
+      "path_km": "176.77551580923105"
+    }
+  }
+}

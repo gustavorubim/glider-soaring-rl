@@ -1601,3 +1601,12 @@ mission objective and the terminal clearance weight. The two reported repeats
 replayed the original invocation at seeds 18001 and 18002. The source now
 uses the recorded command on its first attempt, serializes concurrent retries
 and publishes the replication manifest after the scored replays complete.
+
+The first discordant core flights are both from the realistic boss family.
+On seed 39002 (135 km), capped PPO landed out at 171.0 minutes. The locked
+general pilot finished at 186.3 minutes with a minimum altitude of 461 m.
+On seed 39004 (65 km), the general pilot circled for 4.3 minutes and landed
+out, while capped circled for 16.6 minutes and finished with 494 m minimum
+altitude. On the shared finish nearest the median time ratio, seed 47004
+(107 km), the general pilot finished in 119.2 minutes versus 124.7 and spent
+28.6 versus 28.0 minutes circling. [Scored episodes and GIF hashes](../docs/overnight-data/core-replay-cases.json)

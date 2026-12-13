@@ -17,6 +17,7 @@ Current pipeline first; the pages marked *original* describe the first BC then r
 | [../experiments/EXPERIMENTS.md](../experiments/EXPERIMENTS.md) | Experiment log: every run, wins and losses, test protocol |
 | [thermal_realism.md](thermal_realism.md) | Are the simulated thermal sizes and spacing realistic? Sources and numbers |
 | [task_review.md](task_review.md) | Which held-out test tasks are realistic: the core and stress sets, with scores |
+| [Overnight soaring experiment](overnight-generalization.md) | Frozen PPO selection, task completion, speed and ground clearance on matched flights |
 | [Speed and reserve scorecard](speed-reserve-data/scorecard.md) | Paired cross-country times, circling, ground clearance, and tested guidance settings |
 | [long-course-study.md](long-course-study.md) | PR 11: long-course curriculum experiment (no promotion) |
 | [benchmark.md](benchmark.md) | Training throughput on the workstation: fastest setup for each pipeline |
