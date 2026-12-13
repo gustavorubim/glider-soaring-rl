@@ -142,3 +142,5 @@ To regenerate the solo gallery from the published scores, run the following from
 ```bash
 .venv-score/bin/python experiments/completion_replays.py --scores docs/benchmark/latest --out experiments/results/completion-gallery
 ```
+
+Add `--only density-05`, `--only density-1` or `--only density-2` to render one density example.

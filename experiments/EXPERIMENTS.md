@@ -798,3 +798,12 @@ previous solo replays using the same checkpoint. The density buckets produced 1/
 and 40008. All nine examples use the stored release scores. The renderer reads the live column
 positions, radii, strengths, wind drift and cloud cues from the simulator at each animation frame.
 [Gallery command](../docs/benchmark/latest/README.md#reproduce) · [Scored cases](../docs/media/completion/cases.json)
+
+### Full-circuit thermal replays
+
+The same nine completion flights were replayed against their stored benchmark rows. The map bounds
+and orientation are fixed for the whole flight and include the entire route, flown track and waypoint
+cylinders. Thermal centres use the recorded wind displacement on every displayed frame, with periodic
+copies at map edges. Changing-sky cases use the live column strengths. The 20 fps replay samples
+more frequently in stronger winds to keep neighbouring frames close in ground coordinates.
+[Gallery and scored cases](../README.md#watch-the-completion-pilot-fly)
