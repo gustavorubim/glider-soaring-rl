@@ -45,3 +45,27 @@ so keep every checkpoint (`ckpt/`) and select on validation.
 
 Use one torch thread per process (`--threads 1`, the default); several processes with 4
 threads each made evaluation 10 times slower.
+
+## Speed and reserve experiment
+
+The speed study measures elapsed course time, sustained circling, straight-on-course
+time and exposure below 300 m AGL. It uses the published capped policy as the baseline.
+Optional `--speed-guidance final` checks the last glide. The `route` setting checks the full remaining
+course. The `cruise` variant adds an altitude-band cruise to the final-glide check. Omitting the setting
+runs the original policy. A trained run's config can also store `speed_guidance`.
+
+From the repository root, replay 30 nominal tasks with the full-route controller:
+
+```bash
+uv run python experiments/speed_eval.py --model models/cloud_map_agent_cap/model.zip \
+    --config models/cloud_map_agent_cap/config.json --mode route --bucket boss \
+    --first-seed 39000 --episodes 30 --out experiments/results/route-boss.csv
+```
+
+The default reserve is 150 m above the 150 m floor. To try a 500 m AGL target, add
+`--reserve-margin 350`. This changes both the guidance budget and the clearance measurement.
+
+For trajectory files or a multi-bucket suite, use `eval_model.py` or `eval_suite.py`
+with `--speed-guidance route`. Use a distinct output directory for each policy and mode.
+The [experiment log](EXPERIMENTS.md#speed-with-a-ground-clearance-reserve) gives the
+training commands, selection checks and test seeds.

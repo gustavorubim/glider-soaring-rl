@@ -1,0 +1,57 @@
+{
+  "incumbent": {
+    "model_sha256": "75927b4b67aaa46d0db849ac5cd1245161aaeaf3e062cf24e240dbf31302969a",
+    "config_sha256": "ffd6f3228d4f3ec1526bd2624bb63ede55570da9b0f3961d597613556e06a0d4",
+    "guidance": "off"
+  },
+  "final": {
+    "model_sha256": "75927b4b67aaa46d0db849ac5cd1245161aaeaf3e062cf24e240dbf31302969a",
+    "config_sha256": "ffd6f3228d4f3ec1526bd2624bb63ede55570da9b0f3961d597613556e06a0d4",
+    "guidance": "final"
+  },
+  "cruise": {
+    "model_sha256": "75927b4b67aaa46d0db849ac5cd1245161aaeaf3e062cf24e240dbf31302969a",
+    "config_sha256": "ffd6f3228d4f3ec1526bd2624bb63ede55570da9b0f3961d597613556e06a0d4",
+    "guidance": "cruise"
+  },
+  "clock_0": {
+    "model_sha256": "bd0a692ddbc7a6700c9d1e4389ff653971a58eeb9ad100628c0edfaa0eb26b9b",
+    "config_sha256": "21ae89c851fbda1f7ede829d8bfacab1d33c6ecfafaa2b05b396cf14a66bdaae",
+    "guidance": "off"
+  },
+  "clock_1": {
+    "model_sha256": "a61d5ed3275afa8724732162d6668ca98a88e704aaf12346c38cf49a6a86b4cf",
+    "config_sha256": "7a9808f50f45b04954d75a6e5ef568092e1b4cf2454eef92668bf2ef10727b2f",
+    "guidance": "off"
+  },
+  "reserve_0": {
+    "model_sha256": "7282306af7848d0a57599d5f677b8ba9ccdc18f33100c00d3642a6555cc13bd0",
+    "config_sha256": "3f6ec61423d2013c98429b34c0d5fa53ebc0782bf751c88c3ccfafa31f09b055",
+    "guidance": "off"
+  },
+  "reserve_1": {
+    "model_sha256": "a759974f57a8e577ac50251753777564face79c2f0457f4f3b85a96d7c70e85c",
+    "config_sha256": "8445ebc99eedac0234d5997ea18ce74be2c7c235be93a970be1b5bdf3305b93d",
+    "guidance": "off"
+  },
+  "reserve_0_final": {
+    "model_sha256": "7282306af7848d0a57599d5f677b8ba9ccdc18f33100c00d3642a6555cc13bd0",
+    "config_sha256": "3f6ec61423d2013c98429b34c0d5fa53ebc0782bf751c88c3ccfafa31f09b055",
+    "guidance": "final"
+  },
+  "reserve_1_final": {
+    "model_sha256": "a759974f57a8e577ac50251753777564face79c2f0457f4f3b85a96d7c70e85c",
+    "config_sha256": "8445ebc99eedac0234d5997ea18ce74be2c7c235be93a970be1b5bdf3305b93d",
+    "guidance": "final"
+  },
+  "control_0": {
+    "model_sha256": "ffad688b612d7d854171ccc982c009dec9e492406b8c90687eeb6d4fc7342d32",
+    "config_sha256": "8e0dd131501a66a59a903d369f28f011f4544f8d4588d8219faa81043afc5229",
+    "guidance": "off"
+  },
+  "control_1": {
+    "model_sha256": "c2cb85a2b45eba0546c8092da0ee9f703cc77a26427ce0730c72cece463ab4ed",
+    "config_sha256": "ab7afed1048197d74fd4f25ef69701e5175ff2c8de1e411651deb2f56e78fc5b",
+    "guidance": "off"
+  }
+}

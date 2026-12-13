@@ -122,6 +122,10 @@ class SoaringEnv(gym.Env):
         # a standing term 10 (1 - gamma) Phi', which paid fine-tuned agents to loiter high near the goal
         # instead of finishing; with the cap that term is at most 10 (1 - gamma) phi_cap.
         self.phi_cap = phi_cap
+        if reward_mode != "energy" and (race_clock or reserve_cost):
+            raise ValueError("race and reserve costs require the energy reward")
+        if not all(math.isfinite(v) for v in (race_clock, reserve_margin, reserve_cost)):
+            raise ValueError("race and reserve settings must be finite")
         if race_clock < 0 or reserve_cost < 0 or reserve_margin <= 0:
             raise ValueError("race costs must be nonnegative and the reserve margin positive")
         self.race_clock, self.reserve_margin, self.reserve_cost = race_clock, reserve_margin, reserve_cost

@@ -122,6 +122,7 @@ def evaluate(model, cfg, mode, bucket, first_seed, count, reserve_margin=150.0, 
                     min_agl=metrics.min_alt,
                     arrival_agl=info["altitude"],
                     low_s=metrics.low_s,
+                    reserve_agl=floor + reserve_margin,
                     safe_finish=int(finished and metrics.min_alt >= floor + reserve_margin),
                     climbed_m=info["total_climb"],
                 )
@@ -136,6 +137,7 @@ def main():
     p.add_argument("--model", type=Path, required=True)
     p.add_argument("--config", type=Path, required=True)
     p.add_argument("--mode", choices=["off", "final", "cruise", "route"])
+    p.add_argument("--reserve-margin", type=float, help="reserve in metres above the landout floor")
     p.add_argument("--bucket", required=True)
     p.add_argument("--first-seed", type=int, required=True)
     p.add_argument("--episodes", type=int, default=30)
@@ -157,7 +159,7 @@ def main():
         a.bucket,
         a.first_seed,
         a.episodes,
-        cfg.get("reserve_margin", 150.0),
+        cfg.get("reserve_margin", 150.0) if a.reserve_margin is None else a.reserve_margin,
         external=bool(a.sim_root),
     )
     a.out.parent.mkdir(parents=True, exist_ok=True)

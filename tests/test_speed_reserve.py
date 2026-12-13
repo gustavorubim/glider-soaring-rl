@@ -137,3 +137,18 @@ def test_route_guidance_budgets_the_leg_after_the_current_turnpoint():
     assert w.action(a) is a  # next turn is close, but the home leg needs lift
     e.state.alt = 1900
     assert w.action(a)[1] > 0
+
+
+def test_higher_reserve_delays_a_direct_glide():
+    e = SoaringEnv(wind_speed=0)
+    normal = SpeedGuidance(e, "final", 150)
+    higher = SpeedGuidance(e, "final", 350)
+    normal.reset(seed=12)
+    higher.reset(seed=12)
+    e.task.started = True
+    e.task.current_waypoint_idx = len(e.task.waypoints) - 1
+    wp = e.task.current_waypoint
+    e.state.x, e.state.y, e.state.alt = wp.x, wp.y - wp.radius - 2000, 620
+    action = np.array([-0.6, -0.8])
+    assert normal.action(action) is not action
+    assert higher.action(action) is action

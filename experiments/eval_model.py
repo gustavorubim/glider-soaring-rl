@@ -24,12 +24,15 @@ p.add_argument('--eval-episodes', type=int, default=10); p.add_argument('--eval-
 p.add_argument('--out', required=True); p.add_argument('--trajectories', action='store_true')
 p.add_argument('--lift-sensor', choices=['exact', 'vario', 'off'], default=None, help="override the level's lift reading")
 p.add_argument('--wind-sensor', choices=['exact', 'estimate'], default=None, help="override the level's wind reading")
+p.add_argument('--reserve-margin', type=float, help='override reserve in metres above the landout floor')
 p.add_argument('--speed-guidance', choices=['off', 'final', 'cruise', 'route'], help="override the saved glide guidance")
 a = p.parse_args()
 cfg = dict(algo=a.algo, obs=a.obs, reward_mode=a.reward_mode, frame_stack=a.frame_stack, energy_ld=20.0,
            finish_bonus=300.0, finish_time_bonus=0.0, crash_penalty=100.0, ego_wind=False, cloud_map=False)
 if a.config:
     cfg.update({k: v for k, v in json.load(open(a.config)).items() if k in ('algo', 'obs', 'reward_mode', 'frame_stack', 'energy_ld', 'finish_bonus', 'finish_time_bonus', 'crash_penalty', 'ego_wind', 'cloud_map', 'wind_frame', 'energy_wind', 'phi_cap', 'pbrs', 'gamma', 'time_penalty', 'race_clock', 'reserve_margin', 'reserve_cost', 'speed_guidance')})
+if a.reserve_margin is not None:
+    cfg['reserve_margin'] = a.reserve_margin
 if a.speed_guidance is not None:
     cfg['speed_guidance'] = a.speed_guidance
 ns = SimpleNamespace(**cfg, level=a.level, lift_sensor=a.lift_sensor, wind_sensor=a.wind_sensor, eval_episodes=a.eval_episodes, eval_seed_base=a.eval_seed_base)
