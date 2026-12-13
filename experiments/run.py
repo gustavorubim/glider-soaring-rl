@@ -172,7 +172,7 @@ def _with(dist, **kw):
     return dataclasses.replace(dist, **kw)
 
 
-def make_vec(a, n, normalizer, training=False, *, energy_exchange=False):
+def make_vec(a, n, normalizer, training=False, *, energy_exchange=False, command_acceleration=None):
     curriculum = None
     if training and getattr(a,'group_sampling','off')!='off':
         from overnight.group_curriculum import GroupCurriculum
@@ -196,6 +196,10 @@ def make_vec(a, n, normalizer, training=False, *, energy_exchange=False):
                        race_clock=getattr(a, 'race_clock', 0.), reserve_margin=getattr(a, 'reserve_margin', 150.),
                        reserve_cost=getattr(a, 'reserve_cost', 0.),altimeter_bias_m=getattr(a,'altimeter_bias_m',0.),
                        altimeter_bias_range_m=getattr(a,'train_altimeter_range_m',0.) if training else 0.)
+        if command_acceleration is not None:
+            if not np.isfinite(command_acceleration) or command_acceleration <= 0:
+                raise ValueError('command acceleration must be finite and positive')
+            e.glider.acceleration_override = float(command_acceleration)
         if getattr(a,'mission_objective','off')!='off':
             from overnight.mission import MissionReward
             e = MissionReward(e,a.mission_objective,getattr(a,'mission_clearance_weight',0.),getattr(a,'mission_clearance_mode','capped'),getattr(a,'mission_safe_speed',None),getattr(a,'mission_dense_clearance',False))

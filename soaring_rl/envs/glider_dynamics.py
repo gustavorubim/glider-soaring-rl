@@ -42,6 +42,7 @@ def _step_dynamics_jit(
     cd0: float, k: float, cl_max: float,
     mass: float, wing_area: float, rho: float, g: float,
     energy_exchange: bool = False,
+    command_acceleration: float = 0.0,
 ) -> tuple:
     """
     JIT-compiled glider dynamics step.
@@ -84,12 +85,11 @@ def _step_dynamics_jit(
     # Smooth speed change
     speed_error = target_speed - airspeed
     speed_change = speed_error * 0.5
-    if speed_change > 2.0:
-        speed_change = 2.0
-    elif speed_change < -2.0:
-        speed_change = -2.0
-    if energy_exchange:
-        speed_change = max(-0.8, min(0.8, speed_change))
+    limit = command_acceleration if command_acceleration > 0.0 else (0.8 if energy_exchange else 2.0)
+    if speed_change > limit:
+        speed_change = limit
+    elif speed_change < -limit:
+        speed_change = -limit
     speed_change *= dt
 
     # This point-mass model only flies coordinated glides. Limit the achieved bank
@@ -293,8 +293,16 @@ class GliderDynamics:
             altitude_density_correction: Adjust air density with altitude
         """
         self.energy_exchange = False
+        self.acceleration_override = None
         self.dt = dt
         self.altitude_density_correction = altitude_density_correction
+
+    @property
+    def command_acceleration(self) -> float:
+        """Maximum commanded airspeed change in m/s² for this speed response."""
+        if self.acceleration_override is not None:
+            return self.acceleration_override
+        return 0.8 if self.energy_exchange else 2.0
 
     def use_headline_polar(self):
         """Alternative still-air polar matching ASK-21 headline figures at an assumed 500 kg."""
@@ -451,7 +459,7 @@ class GliderDynamics:
             self.MAX_BANK, self.MAX_BANK_RATE,
             self.V_STALL, self.V_NE, self.V_BEST_LD,
             self.CD0, self.K, self.CL_MAX,
-            self.MASS, self.WING_AREA, self.RHO, self.G, self.energy_exchange,
+            self.MASS, self.WING_AREA, self.RHO, self.G, self.energy_exchange, self.command_acceleration,
         )
 
         new_x, new_y, new_alt, new_vx, new_vy, new_vz, new_bank, new_heading, new_roll_rate, new_yaw_rate = result

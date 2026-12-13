@@ -1375,3 +1375,25 @@ the official panel definitions intact.
 The discovery runner's first launch then encountered a missing reporting
 module in the original flight-engine checkout. It now writes its receipts with
 the Python standard library. Both startup failures occurred before simulation.
+
+### The clearance pilot loses nine completions when speed changes cost altitude
+
+On the 32 matched reference-weather courses, 22 of the clearance pilot's flights
+finished and maintained reserve with the original aircraft response. With the
+changing-sky response in the very same weather, it finished 13 and maintained
+reserve on 12. It gained one and lost ten finishes. The capped reference changed
+from 19 to 16, the warm start from 22 to 20 and the speed alternative from 22
+to 19. Across all 80 development courses, combining these new flights with the
+unchanged 48 already energy-coupled flights gives 42 finishes for both candidates,
+40 for the warm reference and 35 for capped PPO. The clearance pilot's time
+ratio versus capped on shared finishes rose from 0.966 to 0.984. These are
+development conditions. [Matched 32-course experiment](../docs/overnight-data/static-airframe-development.json) · [All-80 comparison](../docs/overnight-data/all-coupled-development.json)
+
+Two controls change together in the original switch. The speed command responds
+more slowly, and the vertical integration charges kinetic-energy changes against
+altitude. The matched training experiment passed its predeclared trigger. A
+separate diagnostic crosses both acceleration limits with both vertical updates
+for the capped and clearance pilots on the same 32 reference starts. It first
+requires both original aircraft responses to reproduce their archived endpoints.
+The two new combinations are diagnostic flights with frozen weights. They
+supply no training examples and have no role in final checkpoint selection.

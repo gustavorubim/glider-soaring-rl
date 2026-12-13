@@ -1,0 +1,364 @@
+{
+  "source_hashes": {
+    "cap": {
+      "canonical": "fe50a537ff6d26537ef9e2f88f84a064693d350f2dbb10c7b1347962aa4ca08a",
+      "static_sensitivity": "50968675b025ee9f12d0601c50f44ae4567ac1119d8d99a18bf36bc00f81b210"
+    },
+    "control.s711.k375000": {
+      "canonical": "5dc1cd4cb9cbd6f0d8dad6e86ca440ddf1dcac36ced7acbaad6a80831c48e64c",
+      "static_sensitivity": "06a718cf09b8edd19f47dd602b272f32311a89bb8d31f49397a1e74cbd8fc2b7"
+    },
+    "terminal_clearance_strong.s7902.k500000": {
+      "canonical": "ada98b6499909157ea0027465f0e83a2028d3a9d5f476885fa178ddc0953e22c",
+      "static_sensitivity": "50cfebfcdee2ff0fcb6e5b6e082ecce63f99f091f7cdf3ae32af623f31fd3a31"
+    },
+    "warm": {
+      "canonical": "40418d3a3727e9484c065ec9c2498ae6be28526a101d7e1a9e99e6e4eff01d40",
+      "static_sensitivity": "141f87997f5e8e5d6643851ff5d8a30e5c59922ec6845a8527d8aeeef432e9ff"
+    }
+  },
+  "reused_changing_rows_per_pilot": 48,
+  "new_reference_rows_per_pilot": 32,
+  "comparisons": {
+    "original": {
+      "cap": {
+        "scores": {
+          "n": 80,
+          "finished": 38,
+          "safe": 34,
+          "landouts": 42,
+          "timeouts": 0,
+          "low_s": 132.7125,
+          "cost": 0.7984584711554018,
+          "reserve_deadline_cost": 0.8202603875885146,
+          "progress": 0.7743706927291782,
+          "max_cl": 1.5000000000000016,
+          "max_energy_error": 4.530820163495264e-13
+        },
+        "vs_cap": {
+          "wins": 0,
+          "losses": 0,
+          "common": 38,
+          "elapsed_ratio": 1.0,
+          "circle_minutes_delta": 0.0
+        },
+        "vs_warm": {
+          "wins": 11,
+          "losses": 15,
+          "common": 27,
+          "elapsed_ratio": 0.9466013980031521,
+          "circle_minutes_delta": -6.048765432098765
+        },
+        "efficiency_vs_cap": {
+          "common_finishes": 38,
+          "faster": 0,
+          "tied": 38,
+          "slower": 0,
+          "median_elapsed_ratio": 1.0,
+          "elapsed_min_delta": 0.0,
+          "circling_min_delta": 0.0,
+          "straight_share_delta_pp": 0.0,
+          "course_speed_delta_kmh": 0.0,
+          "flown_km_delta": 0.0,
+          "minimum_alt_delta_m": 0.0
+        }
+      },
+      "control.s711.k375000": {
+        "scores": {
+          "n": 80,
+          "finished": 45,
+          "safe": 38,
+          "landouts": 35,
+          "timeouts": 0,
+          "low_s": 130.5625,
+          "cost": 0.7474743377508255,
+          "reserve_deadline_cost": 0.7834564280716257,
+          "progress": 0.787521676633715,
+          "max_cl": 1.5000000000000016,
+          "max_energy_error": 4.550804177938517e-13
+        },
+        "vs_cap": {
+          "wins": 13,
+          "losses": 6,
+          "common": 32,
+          "elapsed_ratio": 0.9584523830404564,
+          "circle_minutes_delta": -5.929166666666666
+        },
+        "vs_warm": {
+          "wins": 12,
+          "losses": 9,
+          "common": 33,
+          "elapsed_ratio": 0.9446665205422016,
+          "circle_minutes_delta": -9.784848484848485
+        },
+        "efficiency_vs_cap": {
+          "common_finishes": 32,
+          "faster": 21,
+          "tied": 0,
+          "slower": 11,
+          "median_elapsed_ratio": 0.9406973468136942,
+          "elapsed_min_delta": -7.982291666666667,
+          "circling_min_delta": -5.929166666666666,
+          "straight_share_delta_pp": 1.8038510291676646,
+          "course_speed_delta_kmh": 2.045325940192789,
+          "flown_km_delta": -8.497899205894967,
+          "minimum_alt_delta_m": -14.715859724299577
+        }
+      },
+      "terminal_clearance_strong.s7902.k500000": {
+        "scores": {
+          "n": 80,
+          "finished": 51,
+          "safe": 47,
+          "landouts": 29,
+          "timeouts": 0,
+          "low_s": 93.0,
+          "cost": 0.7080465984633943,
+          "reserve_deadline_cost": 0.7333270025234164,
+          "progress": 0.8087796977181724,
+          "max_cl": 1.5000000000000013,
+          "max_energy_error": 4.4841907964610073e-13
+        },
+        "vs_cap": {
+          "wins": 18,
+          "losses": 5,
+          "common": 33,
+          "elapsed_ratio": 0.9662798677192106,
+          "circle_minutes_delta": -5.718181818181818
+        },
+        "vs_warm": {
+          "wins": 14,
+          "losses": 5,
+          "common": 37,
+          "elapsed_ratio": 0.9436291093793384,
+          "circle_minutes_delta": -10.357657657657658
+        },
+        "efficiency_vs_cap": {
+          "common_finishes": 33,
+          "faster": 21,
+          "tied": 0,
+          "slower": 12,
+          "median_elapsed_ratio": 0.9600238663484487,
+          "elapsed_min_delta": -7.4727272727272736,
+          "circling_min_delta": -5.718181818181818,
+          "straight_share_delta_pp": -0.4553608729472432,
+          "course_speed_delta_kmh": 1.54286838573066,
+          "flown_km_delta": -9.896241043602092,
+          "minimum_alt_delta_m": -6.017240460485843
+        }
+      },
+      "warm": {
+        "scores": {
+          "n": 80,
+          "finished": 42,
+          "safe": 37,
+          "landouts": 38,
+          "timeouts": 0,
+          "low_s": 172.975,
+          "cost": 0.790947615198424,
+          "reserve_deadline_cost": 0.8175443942388094,
+          "progress": 0.7696807150359809,
+          "max_cl": 1.5000000000000016,
+          "max_energy_error": 4.4297898682543746e-13
+        },
+        "vs_cap": {
+          "wins": 15,
+          "losses": 11,
+          "common": 27,
+          "elapsed_ratio": 1.070108942766961,
+          "circle_minutes_delta": 6.048765432098765
+        },
+        "vs_warm": {
+          "wins": 0,
+          "losses": 0,
+          "common": 42,
+          "elapsed_ratio": 1.0,
+          "circle_minutes_delta": 0.0
+        },
+        "efficiency_vs_cap": {
+          "common_finishes": 27,
+          "faster": 10,
+          "tied": 0,
+          "slower": 17,
+          "median_elapsed_ratio": 1.0487830465799413,
+          "elapsed_min_delta": 9.07469135802469,
+          "circling_min_delta": 6.048765432098766,
+          "straight_share_delta_pp": -3.726923680277142,
+          "course_speed_delta_kmh": -2.6702405552937845,
+          "flown_km_delta": 12.27487673378431,
+          "minimum_alt_delta_m": -36.48652099437514
+        }
+      }
+    },
+    "all_coupled": {
+      "cap": {
+        "scores": {
+          "n": 80,
+          "finished": 35,
+          "safe": 30,
+          "landouts": 45,
+          "timeouts": 0,
+          "low_s": 171.7375,
+          "cost": 0.8299006622596546,
+          "reserve_deadline_cost": 0.8520545835179252,
+          "progress": 0.7555341443105691,
+          "max_cl": 1.5000000000000016,
+          "max_energy_error": 4.530820163495264e-13
+        },
+        "vs_cap": {
+          "wins": 0,
+          "losses": 0,
+          "common": 35,
+          "elapsed_ratio": 1.0,
+          "circle_minutes_delta": 0.0
+        },
+        "vs_warm": {
+          "wins": 9,
+          "losses": 14,
+          "common": 26,
+          "elapsed_ratio": 0.9923577494721677,
+          "circle_minutes_delta": -2.167307692307692
+        },
+        "efficiency_vs_cap": {
+          "common_finishes": 35,
+          "faster": 0,
+          "tied": 35,
+          "slower": 0,
+          "median_elapsed_ratio": 1.0,
+          "elapsed_min_delta": 0.0,
+          "circling_min_delta": 0.0,
+          "straight_share_delta_pp": 0.0,
+          "course_speed_delta_kmh": 0.0,
+          "flown_km_delta": 0.0,
+          "minimum_alt_delta_m": 0.0
+        }
+      },
+      "control.s711.k375000": {
+        "scores": {
+          "n": 80,
+          "finished": 42,
+          "safe": 35,
+          "landouts": 38,
+          "timeouts": 0,
+          "low_s": 146.5625,
+          "cost": 0.7823195006521295,
+          "reserve_deadline_cost": 0.8167005756785574,
+          "progress": 0.7654489339032711,
+          "max_cl": 1.5000000000000013,
+          "max_energy_error": 4.550804177938517e-13
+        },
+        "vs_cap": {
+          "wins": 14,
+          "losses": 7,
+          "common": 28,
+          "elapsed_ratio": 0.9665342996079483,
+          "circle_minutes_delta": -6.063095238095238
+        },
+        "vs_warm": {
+          "wins": 11,
+          "losses": 9,
+          "common": 31,
+          "elapsed_ratio": 0.9501834219274452,
+          "circle_minutes_delta": -8.10752688172043
+        },
+        "efficiency_vs_cap": {
+          "common_finishes": 28,
+          "faster": 19,
+          "tied": 0,
+          "slower": 9,
+          "median_elapsed_ratio": 0.9451823853408465,
+          "elapsed_min_delta": -7.05,
+          "circling_min_delta": -6.063095238095238,
+          "straight_share_delta_pp": 1.749296433763147,
+          "course_speed_delta_kmh": 2.0946561062866107,
+          "flown_km_delta": -6.515416132219873,
+          "minimum_alt_delta_m": 18.673104986484947
+        }
+      },
+      "terminal_clearance_strong.s7902.k500000": {
+        "scores": {
+          "n": 80,
+          "finished": 42,
+          "safe": 37,
+          "landouts": 37,
+          "timeouts": 1,
+          "low_s": 117.75,
+          "cost": 0.7640027373802514,
+          "reserve_deadline_cost": 0.7932390257729282,
+          "progress": 0.7664677150948488,
+          "max_cl": 1.5000000000000013,
+          "max_energy_error": 4.4841907964610073e-13
+        },
+        "vs_cap": {
+          "wins": 15,
+          "losses": 8,
+          "common": 27,
+          "elapsed_ratio": 0.9838033084971439,
+          "circle_minutes_delta": -4.569135802469136
+        },
+        "vs_warm": {
+          "wins": 15,
+          "losses": 13,
+          "common": 27,
+          "elapsed_ratio": 0.9665020936059945,
+          "circle_minutes_delta": -6.170987654320988
+        },
+        "efficiency_vs_cap": {
+          "common_finishes": 27,
+          "faster": 15,
+          "tied": 0,
+          "slower": 12,
+          "median_elapsed_ratio": 0.9937552742616034,
+          "elapsed_min_delta": -3.2462962962962982,
+          "circling_min_delta": -4.569135802469135,
+          "straight_share_delta_pp": -1.0296503854604835,
+          "course_speed_delta_kmh": 0.7856061227228706,
+          "flown_km_delta": -4.612601019481544,
+          "minimum_alt_delta_m": 10.673388435312866
+        }
+      },
+      "warm": {
+        "scores": {
+          "n": 80,
+          "finished": 40,
+          "safe": 36,
+          "landouts": 39,
+          "timeouts": 1,
+          "low_s": 158.7875,
+          "cost": 0.8092256535920388,
+          "reserve_deadline_cost": 0.830035977424506,
+          "progress": 0.7705837411047293,
+          "max_cl": 1.5000000000000016,
+          "max_energy_error": 4.586331314726522e-13
+        },
+        "vs_cap": {
+          "wins": 14,
+          "losses": 9,
+          "common": 26,
+          "elapsed_ratio": 1.0255178811604877,
+          "circle_minutes_delta": 2.167307692307692
+        },
+        "vs_warm": {
+          "wins": 0,
+          "losses": 0,
+          "common": 40,
+          "elapsed_ratio": 1.0,
+          "circle_minutes_delta": 0.0
+        },
+        "efficiency_vs_cap": {
+          "common_finishes": 26,
+          "faster": 11,
+          "tied": 0,
+          "slower": 15,
+          "median_elapsed_ratio": 1.0222540725895906,
+          "elapsed_min_delta": 2.7294871794871782,
+          "circling_min_delta": 2.167307692307693,
+          "straight_share_delta_pp": -1.7667587507724756,
+          "course_speed_delta_kmh": -0.865279057939288,
+          "flown_km_delta": 4.345355669606009,
+          "minimum_alt_delta_m": 6.933040401241962
+        }
+      }
+    }
+  }
+}

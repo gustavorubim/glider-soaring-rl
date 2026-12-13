@@ -22,6 +22,11 @@ def main():
     p.add_argument("--root", type=Path, required=True)
     p.add_argument("--policy", required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument(
+        "--factorial",
+        action="store_true",
+        help="cross each acceleration limit with both altitude updates",
+    )
     a = p.parse_args()
     root = a.root.resolve()
     c = json.loads((root / "state.json").read_text())["registry"][a.policy]
@@ -43,13 +48,42 @@ def main():
     cfg = json.loads(Path(c["config"]).read_text())
     flights = {}
     compare_keys = ("fingerprint", "outcome", "seconds", "min_alt", "low_s", "points", "circle_s")
-    for arm, coupled in (("reference", False), ("energy_exchange", True)):
+    responses = [("reference", False, None), ("energy_exchange", True, None)]
+    archived = {}
+    if a.factorial:
+        old = root / "static-airframe" / (a.policy + ".csv")
+        receipt = json.loads(old.with_suffix(".json").read_text())
+        if receipt["result_sha256"] != digest(old) or receipt["model_sha256"] != c["sha256"]:
+            raise ValueError("original speed-response trial has a different identity")
+        archived = {(r["response"], r["condition"], r["seed"]): r for r in read_rows(old)}
+        if len(archived) != 64:
+            raise ValueError("incomplete original speed-response trial")
+        responses.extend(
+            [("slow_reference_altitude", False, 0.8), ("fast_energy_exchange", True, 2.0)]
+        )
+    for arm, coupled, acceleration in responses:
         rows = []
         for group, seeds in groups.items():
-            rows.extend(replay(model, cfg, (*group, seeds), "route", True, energy_exchange=coupled))
+            rows.extend(
+                replay(
+                    model,
+                    cfg,
+                    (*group, seeds),
+                    "route",
+                    True,
+                    energy_exchange=coupled,
+                    command_acceleration=acceleration,
+                )
+            )
         for row in rows:
             ref = recorded[row["condition"], str(row["seed"])]
-            keys = ("fingerprint",) if coupled else compare_keys
+            if archived and acceleration is None:
+                original = archived[arm, row["condition"], str(row["seed"])]
+                if any(str(row[k]) != original[k] for k in compare_keys):
+                    raise ValueError(
+                        "normal-response replay disagrees with the original paired study"
+                    )
+            keys = compare_keys if arm == "reference" else ("fingerprint",)
             if any(str(row[k]) != ref[k] for k in keys) or row["changing"]:
                 raise ValueError("reference replay differs from original scenario or endpoint")
             if coupled and (row["energy_error"] is None or row["energy_error"] > 1e-6):

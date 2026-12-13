@@ -119,12 +119,17 @@ clearance_recheck_strong,9301,4,2,2,1.0,1.8050000000000002
 clearance_recheck_strong,9301,125000,2,2,1.0,1.83
 clearance_recheck_strong,9301,250000,2,2,1.0,1.8250000000000002
 clearance_recheck_strong,9301,375000,1,2,0.73265,0.655
+clearance_recheck_strong,9301,500000,2,2,1.0,1.79
+clearance_recheck_strong,9301,507904,0,2,0.62595,-0.515
 clearance_recheck_zero,9301,4,2,2,1.0,1.8050000000000002
 clearance_recheck_zero,9301,125000,2,2,1.0,1.835
 clearance_recheck_zero,9301,250000,1,2,0.63905,0.63
 clearance_recheck_zero,9301,375000,2,2,1.0,1.79
 clearance_recheck_zero,9301,500000,2,2,1.0,1.8050000000000002
 clearance_recheck_zero,9301,507904,2,2,1.0,1.8050000000000002
+clearance_recheck_zero,9302,4,2,2,1.0,1.8050000000000002
+clearance_recheck_zero,9302,125000,2,2,1.0,1.815
+clearance_recheck_zero,9302,250000,2,2,1.0,1.83
 clock_control,9101,4,2,2,1.0,1.88
 clock_control,9101,125000,1,2,0.75915,0.615
 clock_control,9101,250000,1,2,0.7261,0.61
@@ -179,6 +184,8 @@ cruise_student_ppo,8201,250000,1,2,0.6964,619.3199999999999
 cruise_student_ppo,8201,253952,2,2,1.0,916.12
 cruise_student_ppo,8202,4,1,2,0.67145,621.05
 cruise_student_ppo,8202,125000,0,2,0.50315,272.125
+cruise_student_ppo,8202,250000,1,2,0.6349,594.89
+cruise_student_ppo,8202,253952,1,2,0.80465,725.2149999999999
 divert_equal_ppo,2601,4,1,2,0.8409,779.89
 divert_equal_ppo,2601,125000,0,2,0.82065,604.39
 divert_equal_ppo,2601,250000,2,2,1.0,914.98
@@ -231,6 +238,8 @@ exposure_credit_terminal,8902,125000,1,2,0.72865,0.765
 exposure_credit_terminal,8902,250000,1,2,0.73515,0.8150000000000001
 exposure_credit_terminal,8902,375000,1,2,0.7262500000000001,0.645
 exposure_credit_terminal,8902,376832,1,2,0.7666,0.715
+fixed_airframe_coupled,9501,4,2,2,1.0,1.315
+fixed_airframe_original,9501,4,2,2,1.0,1.315
 fresh_replay_control,6501,4,2,2,1.0,920.395
 fresh_replay_control,6501,125000,2,2,1.0,944.09
 fresh_replay_control,6501,250000,1,2,0.8448,757.89
@@ -748,6 +757,9 @@ safe_clock_all_quarter,8701,125000,0,2,0.34445000000000003,-0.515
 safe_clock_all_quarter,8701,250000,1,2,0.7742,0.51
 safe_clock_all_quarter,8701,375000,1,2,0.78015,0.64
 safe_clock_all_quarter,8701,376832,1,2,0.7369,0.63
+safe_clock_all_quarter,8702,4,2,2,1.0,1.77
+safe_clock_all_quarter,8702,125000,1,2,0.7779499999999999,0.63
+safe_clock_all_quarter,8702,250000,2,2,1.0,1.7850000000000001
 safe_clock_safe_full,8701,4,2,2,1.0,1.88
 safe_clock_safe_full,8701,125000,1,2,0.64725,0.775
 safe_clock_safe_full,8701,250000,1,2,0.67195,0.6849999999999999
@@ -758,6 +770,9 @@ safe_clock_safe_quarter,8701,125000,0,2,0.34445000000000003,-0.515
 safe_clock_safe_quarter,8701,250000,1,2,0.8856999999999999,0.485
 safe_clock_safe_quarter,8701,375000,2,2,1.0,1.76
 safe_clock_safe_quarter,8701,376832,1,2,0.72635,0.65
+safe_clock_safe_quarter,8702,4,2,2,1.0,1.77
+safe_clock_safe_quarter,8702,125000,1,2,0.6728000000000001,0.63
+safe_clock_safe_quarter,8702,250000,0,2,0.49139999999999995,-0.515
 speed_nominee_repeat,18111,4,2,2,1.0,1018.67
 speed_nominee_repeat,18111,125000,2,2,1.0,1013.53
 speed_nominee_repeat,18111,250000,2,2,1.0,1014.815
@@ -900,6 +915,10 @@ weather_repeat,712,131072,2,2,1.0,938.895
 weather_repeat,713,4,2,2,1.0,915.48
 weather_repeat,713,125000,1,2,0.9727,765.36
 weather_repeat,713,131072,1,2,0.72785,498.09
+whole_flight_control_ppo,8401,4,2,2,1.0,961.905
+whole_flight_control_ppo,8401,125000,1,2,0.6667,636.81
+whole_flight_control_ppo,8401,250000,1,2,0.8312999999999999,770.0450000000001
+whole_flight_control_ppo,8401,253952,2,2,1.0,938.475
 whole_flight_equal_ppo,8401,4,0,2,0.5947,-1.0
 whole_flight_equal_ppo,8401,745472,2,2,1.0,1.2000000000000002
 whole_flight_equal_ppo,8401,745472,2,2,1.0,1.35

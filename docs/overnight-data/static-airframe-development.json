@@ -1,0 +1,274 @@
+{
+  "pilots": {
+    "cap": {
+      "paired_response_changes": {
+        "wins": 4,
+        "losses": 7,
+        "common": 12,
+        "elapsed_ratio": 1.1609539930766137,
+        "circle_minutes_delta": 11.252777777777778
+      },
+      "reference": {
+        "scores": {
+          "n": 32,
+          "finished": 19,
+          "safe": 17,
+          "landouts": 13,
+          "timeouts": 0,
+          "low_s": 100.3125,
+          "cost": 0.7866763510711037,
+          "reserve_deadline_cost": 0.809005598128877,
+          "progress": 0.8104929058030484,
+          "max_cl": 1.5000000000000013,
+          "max_energy_error": 0.0
+        },
+        "vs_capped_same_physics": {
+          "wins": 0,
+          "losses": 0,
+          "common": 19,
+          "elapsed_ratio": 1.0,
+          "circle_minutes_delta": 0.0
+        },
+        "vs_warm_same_physics": {
+          "wins": 5,
+          "losses": 8,
+          "common": 14,
+          "elapsed_ratio": 0.9436069920760981,
+          "circle_minutes_delta": -7.8011904761904765
+        }
+      },
+      "energy_exchange": {
+        "scores": {
+          "n": 32,
+          "finished": 16,
+          "safe": 13,
+          "landouts": 16,
+          "timeouts": 0,
+          "low_s": 197.875,
+          "cost": 0.8652818288317358,
+          "reserve_deadline_cost": 0.8884910879524035,
+          "progress": 0.7634015347565257,
+          "max_cl": 1.5000000000000016,
+          "max_energy_error": 4.2432724001173483e-13
+        },
+        "vs_capped_same_physics": {
+          "wins": 0,
+          "losses": 0,
+          "common": 16,
+          "elapsed_ratio": 1.0,
+          "circle_minutes_delta": 0.0
+        },
+        "vs_warm_same_physics": {
+          "wins": 3,
+          "losses": 7,
+          "common": 13,
+          "elapsed_ratio": 1.0348893560966637,
+          "circle_minutes_delta": -0.173076923076923
+        }
+      }
+    },
+    "warm": {
+      "paired_response_changes": {
+        "wins": 4,
+        "losses": 6,
+        "common": 16,
+        "elapsed_ratio": 1.042947481806883,
+        "circle_minutes_delta": -1.1697916666666668
+      },
+      "reference": {
+        "scores": {
+          "n": 32,
+          "finished": 22,
+          "safe": 19,
+          "landouts": 10,
+          "timeouts": 0,
+          "low_s": 130.84375,
+          "cost": 0.7782462824081772,
+          "reserve_deadline_cost": 0.8129443582443951,
+          "progress": 0.8129694442501514,
+          "max_cl": 1.5000000000000013,
+          "max_energy_error": 0.0
+        },
+        "vs_capped_same_physics": {
+          "wins": 8,
+          "losses": 5,
+          "common": 14,
+          "elapsed_ratio": 1.0766843159112651,
+          "circle_minutes_delta": 7.8011904761904765
+        },
+        "vs_warm_same_physics": {
+          "wins": 0,
+          "losses": 0,
+          "common": 22,
+          "elapsed_ratio": 1.0,
+          "circle_minutes_delta": 0.0
+        }
+      },
+      "energy_exchange": {
+        "scores": {
+          "n": 32,
+          "finished": 20,
+          "safe": 18,
+          "landouts": 11,
+          "timeouts": 1,
+          "low_s": 95.375,
+          "cost": 0.8239413783922139,
+          "reserve_deadline_cost": 0.8441733162086364,
+          "progress": 0.8152270094220223,
+          "max_cl": 1.5000000000000016,
+          "max_energy_error": 4.586331314726522e-13
+        },
+        "vs_capped_same_physics": {
+          "wins": 7,
+          "losses": 3,
+          "common": 13,
+          "elapsed_ratio": 0.988007990632496,
+          "circle_minutes_delta": 0.173076923076923
+        },
+        "vs_warm_same_physics": {
+          "wins": 0,
+          "losses": 0,
+          "common": 20,
+          "elapsed_ratio": 1.0,
+          "circle_minutes_delta": 0.0
+        }
+      }
+    },
+    "control.s711.k375000": {
+      "paired_response_changes": {
+        "wins": 1,
+        "losses": 4,
+        "common": 18,
+        "elapsed_ratio": 1.1259634845018787,
+        "circle_minutes_delta": 7.056481481481482
+      },
+      "reference": {
+        "scores": {
+          "n": 32,
+          "finished": 22,
+          "safe": 19,
+          "landouts": 10,
+          "timeouts": 0,
+          "low_s": 96.78125,
+          "cost": 0.741269924485401,
+          "reserve_deadline_cost": 0.770227384507359,
+          "progress": 0.84029203591052,
+          "max_cl": 1.5000000000000016,
+          "max_energy_error": 0.0
+        },
+        "vs_capped_same_physics": {
+          "wins": 5,
+          "losses": 2,
+          "common": 17,
+          "elapsed_ratio": 0.9478401430963224,
+          "circle_minutes_delta": -8.229411764705882
+        },
+        "vs_warm_same_physics": {
+          "wins": 4,
+          "losses": 4,
+          "common": 18,
+          "elapsed_ratio": 0.9518016407761696,
+          "circle_minutes_delta": -12.496296296296297
+        }
+      },
+      "energy_exchange": {
+        "scores": {
+          "n": 32,
+          "finished": 19,
+          "safe": 16,
+          "landouts": 13,
+          "timeouts": 0,
+          "low_s": 136.78125,
+          "cost": 0.828382831738661,
+          "reserve_deadline_cost": 0.853337753524688,
+          "progress": 0.7851101790844103,
+          "max_cl": 1.5000000000000013,
+          "max_energy_error": 4.4625414474808167e-13
+        },
+        "vs_capped_same_physics": {
+          "wins": 6,
+          "losses": 3,
+          "common": 13,
+          "elapsed_ratio": 0.9619820434127253,
+          "circle_minutes_delta": -9.225641025641027
+        },
+        "vs_warm_same_physics": {
+          "wins": 3,
+          "losses": 4,
+          "common": 16,
+          "elapsed_ratio": 0.9633825272393252,
+          "circle_minutes_delta": -9.585416666666667
+        }
+      }
+    },
+    "terminal_clearance_strong.s7902.k500000": {
+      "paired_response_changes": {
+        "wins": 1,
+        "losses": 10,
+        "common": 12,
+        "elapsed_ratio": 1.16901373868803,
+        "circle_minutes_delta": 11.943055555555556
+      },
+      "reference": {
+        "scores": {
+          "n": 32,
+          "finished": 22,
+          "safe": 22,
+          "landouts": 10,
+          "timeouts": 0,
+          "low_s": 85.375,
+          "cost": 0.7258382434704989,
+          "reserve_deadline_cost": 0.7258382434704989,
+          "progress": 0.8346895923671357,
+          "max_cl": 1.5000000000000013,
+          "max_energy_error": 0.0
+        },
+        "vs_capped_same_physics": {
+          "wins": 6,
+          "losses": 3,
+          "common": 16,
+          "elapsed_ratio": 0.9234463344860763,
+          "circle_minutes_delta": -7.646875
+        },
+        "vs_warm_same_physics": {
+          "wins": 2,
+          "losses": 2,
+          "common": 20,
+          "elapsed_ratio": 0.9181165696393941,
+          "circle_minutes_delta": -13.69
+        }
+      },
+      "energy_exchange": {
+        "scores": {
+          "n": 32,
+          "finished": 13,
+          "safe": 12,
+          "landouts": 18,
+          "timeouts": 1,
+          "low_s": 147.25,
+          "cost": 0.8657285907626413,
+          "reserve_deadline_cost": 0.8756183015942781,
+          "progress": 0.7289096358088267,
+          "max_cl": 1.5000000000000013,
+          "max_energy_error": 4.4075854077618715e-13
+        },
+        "vs_capped_same_physics": {
+          "wins": 3,
+          "losses": 6,
+          "common": 10,
+          "elapsed_ratio": 0.9450595046466154,
+          "circle_minutes_delta": -5.701666666666667
+        },
+        "vs_warm_same_physics": {
+          "wins": 3,
+          "losses": 10,
+          "common": 10,
+          "elapsed_ratio": 0.9543610873114212,
+          "circle_minutes_delta": -5.718333333333334
+        }
+      }
+    }
+  },
+  "qualifies_for_training": true,
+  "source": "1aeb6841d63dd4d24e444ed1dd361d3e5a45d6c2"
+}

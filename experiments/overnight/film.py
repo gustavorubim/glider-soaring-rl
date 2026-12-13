@@ -41,12 +41,13 @@ class Trace(gym.Wrapper):
         return obs, r, t, h, info
 
 
-def record(run, audit, cand, level, sky, seed, expected, mode="route"):
+def record(run, audit, cand, level, sky, seed, expected, mode="route", *, energy_exchange=False):
     cfg = json.loads(Path(cand["config"]).read_text())
-    vec = run.make_vec(
-        SimpleNamespace(**{**cfg, "level": level, "sky_profile": sky, "speed_guidance": mode}),
-        1,
-        None,
+    args = SimpleNamespace(**{**cfg, "level": level, "sky_profile": sky, "speed_guidance": mode})
+    vec = (
+        run.make_vec(args, 1, None, energy_exchange=True)
+        if energy_exchange
+        else run.make_vec(args, 1, None)
     )
     raw = vec
     while hasattr(raw, "venv"):
@@ -77,6 +78,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--registry", type=Path, required=True)
     p.add_argument("--modes", nargs=2, choices=("off", "route"), default=("route", "route"))
+    p.add_argument(
+        "--aircraft", nargs=2, choices=("default", "coupled"), default=("default", "default")
+    )
     p.add_argument("--engine", type=Path, required=True)
     p.add_argument(
         "--scores", type=Path, required=True, help="directory of one scored CSV per policy"
@@ -99,12 +103,24 @@ def main():
         a.condition.split("@") if "@" in a.condition else ("test:" + a.condition, "reference")
     )
     flights = []
-    for n, mode in zip(a.policies, a.modes, strict=True):
+    for n, mode, aircraft in zip(a.policies, a.modes, a.aircraft, strict=True):
         rows = csv.DictReader((a.scores / (n + ".csv")).open())
         expected = next(
             x for x in rows if x["seed"] == str(a.seed) and x["condition"] == a.condition
         )
-        flights.append(record(run, AuditedFlight, registry[n], level, sky, a.seed, expected, mode))
+        flights.append(
+            record(
+                run,
+                AuditedFlight,
+                registry[n],
+                level,
+                sky,
+                a.seed,
+                expected,
+                mode,
+                energy_exchange=aircraft == "coupled",
+            )
+        )
     if flights[0][2]["fingerprint"] != flights[1][2]["fingerprint"]:
         raise ValueError("different skies")
     fig = plt.figure(figsize=(10.5, 6.7), dpi=100)

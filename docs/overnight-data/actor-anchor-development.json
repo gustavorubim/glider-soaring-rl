@@ -159,5 +159,143 @@
     },
     "training_state_actor_kl": 0.02819160372018814,
     "training_state_clipped_action_rmse": 0.0103995893150568
+  },
+  "actor_anchor_control.s8302.k125000": {
+    "scores": {
+      "n": 24,
+      "finished": 16,
+      "safe": 12,
+      "landouts": 7,
+      "timeouts": 1,
+      "low_s": 115.16666666666667,
+      "cost": 0.7318496289370973,
+      "progress": 0.8220433601509497,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.3942627314663696e-13
+    },
+    "vs_parent": {
+      "wins": 5,
+      "losses": 4,
+      "common": 11,
+      "elapsed_ratio": 1.022384724104352,
+      "circle_minutes_delta": 8.016666666666666
+    },
+    "training_state_actor_kl": 0.09663018584251404,
+    "training_state_clipped_action_rmse": 0.02032795548439026
+  },
+  "actor_anchor_control.s8302.k500000": {
+    "scores": {
+      "n": 48,
+      "finished": 27,
+      "safe": 25,
+      "landouts": 18,
+      "timeouts": 3,
+      "low_s": 105.125,
+      "cost": 0.7932173202043811,
+      "progress": 0.8370092496577339,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.461986335968504e-13
+    },
+    "vs_parent": {
+      "wins": 8,
+      "losses": 10,
+      "common": 19,
+      "elapsed_ratio": 1.0954962225002616,
+      "circle_minutes_delta": 14.73421052631579
+    },
+    "training_state_actor_kl": 0.6044901013374329,
+    "training_state_clipped_action_rmse": 0.04727339372038841
+  },
+  "actor_anchor_weak.s8302.k125000": {
+    "scores": {
+      "n": 24,
+      "finished": 16,
+      "safe": 13,
+      "landouts": 8,
+      "timeouts": 0,
+      "low_s": 97.375,
+      "cost": 0.7296643999574894,
+      "progress": 0.840185918539167,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.3998138465894954e-13
+    },
+    "vs_parent": {
+      "wins": 4,
+      "losses": 3,
+      "common": 12,
+      "elapsed_ratio": 1.041166290870432,
+      "circle_minutes_delta": 4.4125
+    },
+    "training_state_actor_kl": 0.04524630680680275,
+    "training_state_clipped_action_rmse": 0.01414584182202816
+  },
+  "actor_anchor_weak.s8302.k500000": {
+    "scores": {
+      "n": 48,
+      "finished": 30,
+      "safe": 30,
+      "landouts": 18,
+      "timeouts": 0,
+      "low_s": 95.625,
+      "cost": 0.7593129646404859,
+      "progress": 0.8311149788222538,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.5363712786183896e-13
+    },
+    "vs_parent": {
+      "wins": 8,
+      "losses": 7,
+      "common": 22,
+      "elapsed_ratio": 1.0265700594476836,
+      "circle_minutes_delta": 2.153030303030303
+    },
+    "training_state_actor_kl": 0.10007411986589432,
+    "training_state_clipped_action_rmse": 0.019573504105210304
+  },
+  "actor_anchor_strong.s8302.k125000": {
+    "scores": {
+      "n": 24,
+      "finished": 15,
+      "safe": 13,
+      "landouts": 9,
+      "timeouts": 0,
+      "low_s": 133.70833333333334,
+      "cost": 0.7433493210234629,
+      "progress": 0.849607371508111,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.413136522884997e-13
+    },
+    "vs_parent": {
+      "wins": 4,
+      "losses": 4,
+      "common": 11,
+      "elapsed_ratio": 1.0074366897093634,
+      "circle_minutes_delta": 6.88030303030303
+    },
+    "training_state_actor_kl": 0.02869933657348156,
+    "training_state_clipped_action_rmse": 0.01139768771827221
+  },
+  "actor_anchor_strong.s8302.k500000": {
+    "scores": {
+      "n": 48,
+      "finished": 29,
+      "safe": 25,
+      "landouts": 19,
+      "timeouts": 0,
+      "low_s": 121.97916666666667,
+      "cost": 0.7520928749309528,
+      "progress": 0.8123068424459746,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.291844657444699e-13
+    },
+    "vs_parent": {
+      "wins": 7,
+      "losses": 7,
+      "common": 22,
+      "elapsed_ratio": 0.9596126420817108,
+      "circle_minutes_delta": -3.6454545454545455
+    },
+    "training_state_actor_kl": 0.02738509513437748,
+    "training_state_clipped_action_rmse": 0.010979697108268738
   }
 }
