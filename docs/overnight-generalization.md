@@ -43,3 +43,20 @@ The local campaign directory is `experiments/results/night_20261212/`. It contai
 An additional locked-policy replay uses paired dispersed and street-like weather. The new generator is held out of training and search. It concentrates thermals in bands approximately parallel to the wind, with a periodic spacing drawn from 4.2–6.8 km. The field wraps continuously and includes a weak, zero-mean broad roll. It subtracts the horizontally integrated mean of the existing core, skirt and sink-ring profiles at each sampled height. A numerical plane integral and periodicity checks cover the implementation. These scenarios represent organized lift and sinking lanes; they are sensitivity cases. The FAA discusses the role of wind and cloud depth in street spacing, and Allen describes environmental sink using conservation of mass. [FAA soaring weather](https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook/gfh_chapter_9.pdf) · [NASA updraft model](https://ntrs.nasa.gov/citations/20060004052)
 
 The comparison uses ordinary, sparse, windy and multi-turnpoint families, 15 seeds per family from 5500000, with both weather patterns on each seed. Route, thermal count and size distribution, launch, wind, sensor error stream and cue reliability are paired. The location of the lift, compensating sink and broad rolls differ. The supervisor's model hash must already be locked before either reference or candidate is scored on this panel.
+
+### Decision at the end of the night
+
+Report the frozen candidate even if it loses. A recommendation to replace the general
+policy requires a completion gain and the clearance, landout and elapsed-time gates against
+both reference pilots on the corrected core and independently seeded shifted generalization
+panels. Report paired gains/losses, an exact two-sided sign test for discordant completions,
+and uncertainty rather than guaranteeing a gain on a new sky. A directional gain that is
+indistinguishable from sample variation is research evidence. Report stress and external
+street-family results separately, together with raw PPO performance, training-seed variability
+and any condition that regressed. A verified integrity violation disqualifies the run.
+
+There is also a no-lift negative control: a 100–140 km course, no thermal or wind, and a
+finite initial height. The locked policy must not complete it by cycling its speed or bank.
+Additional instrumented replays independently check integrated ground displacement,
+commanded-speed response and coordinated turn rate. The test suite deliberately supplies
+a false finish and an artificial displacement and requires the scorer to reject both.
