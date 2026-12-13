@@ -781,3 +781,11 @@ benchmark and replay commands are in the [release scorecard](../docs/benchmark/l
 All 48 no-lift launches were landouts. No weights were updated during the evaluation.
 
 The separate 510-flight PR 18 replay on the same Mac produced 248/360 physical core finishes and 14/150 stress finishes. The [matched comparison](../docs/benchmark/latest/README.md#why-the-previous-release-scored-higher) records native finish credits, physical outcomes and every changed seed.
+
+### Six completed flights from the release benchmark
+
+The README gallery replays the frozen eight-frame `completion` pilot with route guidance on six
+benchmark seeds: 39003, 54011, 50002, 4904008, 5500002 and 7500006. Each is the successful
+flight nearest the median finish time for its condition, with the lower seed breaking a tie.
+The six flights crossed all required turnpoints and finished within their original deadlines.
+[Scored rows](../docs/media/completion/cases.json) · [Gallery reproduction command](../docs/benchmark/latest/README.md#reproduce)
