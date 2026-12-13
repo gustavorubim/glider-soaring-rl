@@ -43,7 +43,10 @@ def table(root, panel, cand):
 
 
 def compare(reference, rows):
+    from overnight.efficiency import shared_efficiency
+
     stats = paired(reference, rows)
+    stats["shared_flight_efficiency"] = shared_efficiency(reference, rows)
     left = {(r["condition"], r["seed"]): r for r in reference}
     strata = {}
     for b in rows:

@@ -85,7 +85,11 @@ def main():
         eng = (
             r
             / "snapshots"
-            / ({"streets": "streets_v1", "polar": "polar_v1"}.get(panel, "audit_v1"))
+            / (
+                {"streets": "streets_v1", "polar": "polar_v1", "soundings": "sounding_v1"}.get(
+                    panel, "audit_v1"
+                )
+            )
         )
         dest = EXP.parent / "docs/media/overnight_general" / (label + ".gif")
         subprocess.run(
@@ -157,6 +161,17 @@ def main():
                 min(common, key=lambda pair: abs(ratio(pair) - midpoint)),
             )
         )
+    # Show the first available transfer date regardless of which pilot wins.
+    soundings = [
+        pair for pair in matches("soundings") if pair[0]["condition"].endswith("@sonde_test")
+    ]
+    clips.append(
+        film(
+            "first-transfer-sounding",
+            "soundings",
+            min(soundings, key=lambda x: x[0]["sounding_day"]),
+        )
+    )
     save(out / "film-index.json", clips)
     lines = [
         "# Overnight flying results",
@@ -183,6 +198,32 @@ def main():
                 f"| {panel} | {n} | {s['wins']} / {s['losses']} | {s['paired_sign_p']:.3g} | "
                 + (f"{ratio:.3f}×" if ratio is not None else "—")
                 + " |"
+            )
+    lines += [
+        "",
+        "### Flight efficiency on shared finishes",
+        "",
+        "Each entry is the mean candidate minus reference difference on the same completed courses. "
+        "Course speed uses nominal course length divided by elapsed time. Straight flight means bank below 15° "
+        "and ground track within 15° of the next waypoint. Circling requires at least 270° in one direction at 15° bank or more.",
+        "",
+        "| Panel | Reference | Shared finishes | Elapsed min | Circling min | Straight share, pp | Course speed, km/h | Flown km | Lowest altitude, m |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for panel, v in q["panels"].items():
+        for ref, stats in v["paired"].items():
+            f = stats["shared_flight_efficiency"]
+            keys = (
+                "elapsed_min_delta",
+                "circling_min_delta",
+                "straight_share_delta_pp",
+                "course_speed_delta_kmh",
+                "flown_km_delta",
+                "minimum_alt_delta_m",
+            )
+            values = [f"{f[k]:+.1f}" if f[k] is not None else "—" for k in keys]
+            lines.append(
+                f"| {panel} | {ref} | {f['common_finishes']} | " + " | ".join(values) + " |"
             )
     lines += [
         "",

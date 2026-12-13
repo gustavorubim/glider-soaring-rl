@@ -1,0 +1,24 @@
+{
+  "panel": "rank",
+  "candidate": "weather_memory.s711.k125000",
+  "delta_from_reference": {
+    "cap": {
+      "common_finishes": 28,
+      "elapsed_min_delta": 6.492857142857142,
+      "circling_min_delta": 4.973214285714286,
+      "straight_share_delta_pp": -0.9154764544424883,
+      "course_speed_delta_kmh": -1.1073390170128419,
+      "flown_km_delta": 8.93892512065877,
+      "minimum_alt_delta_m": -33.14527232087848
+    },
+    "warm": {
+      "common_finishes": 35,
+      "elapsed_min_delta": -1.084761904761905,
+      "circling_min_delta": 1.6638095238095238,
+      "straight_share_delta_pp": 2.0833518384394427,
+      "course_speed_delta_kmh": 0.7530763519234298,
+      "flown_km_delta": -1.2506659712131605,
+      "minimum_alt_delta_m": 11.433477376151775
+    }
+  }
+}

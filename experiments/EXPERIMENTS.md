@@ -780,3 +780,33 @@ source reproduced all 8,763 sampled rows for the discrepant case. Both 32-flight
 diagnostics then matched the immutable source exactly. [Traces and checksums](../docs/overnight-data/numerical-parity.csv) ·
 [Contact measurements](../docs/overnight-data/contact-diagnostics.csv) ·
 [Neutral-reward and no-lift development checks](../docs/overnight-data/development-integrity.json)
+
+### Lift memory, cruising efficiency and measured winds
+
+Four matched 125k-step weather fine-tunes started from the capped pilot, with and
+without eight causal instrument-history features. On the same 80 ranking flights,
+plain/memory finishes were 42/42, 41/46, 35/42 and 40/45 for seeds 710–713.
+Mean exposure below 300 m fell in all four pairs. The seed-710 model with memory
+had three fewer reserve-preserving finishes. The same tasks recur across the four
+training seeds. [Paired seed results](../docs/overnight-data/memory-ablation.csv)
+
+Against the capped pilot, the seed-711 memory pilot completed eight more ranking
+flights. On their 28 shared finishes it averaged 6.5 minutes longer elapsed,
+5.0 minutes more circling, 8.9 km more distance flown and a 33 m lower minimum
+altitude. Against the earlier warm start on 35 shared finishes, it averaged
+1.1 minutes faster with 1.7 additional minutes circling. [Paired efficiency](../docs/overnight-data/development-flight-efficiency.json)
+
+Measured-wind training starts from this seed-711 snapshot. Each of seeds 7601 and
+7602 gets 500k steps under each of three weather settings. The synthetic setting
+uses the existing mixed weather. Two settings substitute a Tampa Bay sounding
+on half the starts, using either its measured vertical wind vectors or a log
+profile matched to its 1 km vector. The study records both the 125k and 500k
+checkpoints on common synthetic screening tasks, and the fixed 500k checkpoints
+on all 29 July development dates under both wind models. Full commands and outcomes
+are recorded in [the training ledger](../docs/overnight-data/training.csv).
+
+On the first July date, both the capped and seed-711 pilots completed the 69.5 km
+simulated course. The memory pilot took 84.4 minutes against 94.1, spent 9.5
+minutes circling against 11.8 and reached a minimum of 538 m against 635 m.
+The pilots shared the same measured wind, simulated lift and launch. The date
+was chosen chronologically before either result was known. [Replay](../docs/media/overnight_general/first-july-sounding.gif) · [Episode records](../docs/overnight-data/first-july-sounding.csv)

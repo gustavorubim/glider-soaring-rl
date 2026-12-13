@@ -168,3 +168,20 @@ profiles are inputs to the actor or glide controller. Per-pair coverage and phys
 fingerprints are verified. A recommendation to replace the general policy also
 requires no observed completion loss or extra landouts against the capped incumbent
 on the measured-profile half of this challenge.
+
+To reproduce the matched training study in an initialized campaign directory,
+set `RUN` to its path and run the following. The trainer contains the reduced
+vectors, and the original fixed scorer handles synthetic task comparisons.
+
+```bash
+python experiments/overnight/sounding_training.py --root "$RUN" \
+  --trainer "$RUN/snapshots/sounding_v1" --audit "$RUN/snapshots/audit_v1" --jobs 2
+python experiments/overnight/sounding_trial.py --root "$RUN" \
+  --engine "$RUN/snapshots/sounding_v1" --wait
+```
+
+The wind study uses paired training seeds 7601 and 7602. The measured/log controls
+draw the same training dates. Both and the original synthetic control share an
+initial checkpoint, learning rate, training budget and course distribution.
+The development report includes every arm at 500k steps on the same July dates.
+The first-July replay and first transfer-date replay are selected by calendar order.
