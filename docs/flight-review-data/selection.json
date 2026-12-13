@@ -1,0 +1,34 @@
+{
+  "candidates": [
+    {
+      "arm": "corrected",
+      "seed": 0,
+      "finished": 34,
+      "progress": 0.70027075
+    },
+    {
+      "arm": "corrected",
+      "seed": 1,
+      "finished": 36,
+      "progress": 0.7138
+    },
+    {
+      "arm": "corrected_pbrs",
+      "seed": 0,
+      "finished": 30,
+      "progress": 0.6551487500000001
+    },
+    {
+      "arm": "corrected_pbrs",
+      "seed": 1,
+      "finished": 31,
+      "progress": 0.6521945
+    }
+  ],
+  "winner": {
+    "arm": "corrected",
+    "seed": 1,
+    "finished": 36,
+    "progress": 0.7138
+  }
+}

@@ -22,7 +22,12 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent))
-from soaring_rl.envs.task_generator import CORE_BUCKETS, REAL_BUCKETS, STRESS_BUCKETS, TEST_BUCKETS  # noqa: E402
+from soaring_rl.envs.task_generator import (  # noqa: E402
+    CORE_BUCKETS,
+    REAL_BUCKETS,
+    STRESS_BUCKETS,
+    TEST_BUCKETS,
+)
 
 ALL_BUCKETS = {**TEST_BUCKETS, **REAL_BUCKETS}   # older buckets keep their index, so their seeds
 from thermal_use import thermals_used  # noqa: E402
@@ -39,12 +44,21 @@ def run_bucket(a, k, name):
                '--max-climb', str(a.max_climb)] + base
     else:
         cmd = [sys.executable, str(HERE / 'eval_model.py'), '--model', a.model, '--config', a.config] + base
+        if a.reserve_margin is not None:
+            cmd.extend(['--reserve-margin', str(a.reserve_margin)])
+        if a.speed_guidance is not None:
+            cmd.extend(['--speed-guidance', a.speed_guidance])
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, env={**os.environ, 'OMP_NUM_THREADS': '1'})
 
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('--model'); p.add_argument('--config'); p.add_argument('--pilot', action='store_true')
+    from profiles import AGENTS, profile
+    policy = p.add_mutually_exclusive_group()
+    policy.add_argument('--agent', choices=AGENTS)
+    policy.add_argument('--model'); p.add_argument('--config'); p.add_argument('--pilot', action='store_true')
+    p.add_argument('--reserve-margin', type=float, help='override reserve in metres above the landout floor')
+    p.add_argument('--speed-guidance', choices=['off', 'final', 'cruise', 'route'], help='override the stored model guidance')
     p.add_argument('--ceiling', type=float, default=1600.0); p.add_argument('--lift-on', type=float, default=0.8)
     p.add_argument('--max-climb', type=int, default=400)
     p.add_argument('--episodes', type=int, default=20); p.add_argument('--out', required=True)
@@ -53,6 +67,17 @@ def main():
     p.add_argument('--set', choices=['core', 'stress', 'real', 'phase2'], default='core', help='bucket set, unless --buckets is given')
     p.add_argument('--buckets', nargs='*', default=None)
     a = p.parse_args()
+    if a.pilot and (a.agent or a.model or a.config):
+        p.error('--pilot is a separate controller')
+    if not a.pilot and not a.model:
+        if a.config:
+            p.error('named agents supply their own config')
+        model, config, guidance = profile(a.agent or 'completion')
+        a.model, a.config = str(model), str(config)
+        if a.speed_guidance is None:
+            a.speed_guidance = guidance
+    if a.pilot and (a.speed_guidance is not None or a.reserve_margin is not None):
+        p.error('guidance and reserve overrides apply to learned policies')
     if not a.buckets:
         a.buckets = {'core': CORE_BUCKETS, 'stress': STRESS_BUCKETS, 'real': CORE_BUCKETS + STRESS_BUCKETS,
                      'phase2': list(TEST_BUCKETS)}[a.set]
@@ -66,7 +91,9 @@ def main():
         nth = [thermals_used(t)[0] for t in tr]; fin = [x for x, t in zip(nth, tr) if t['result']['success']]
         f = lambda k: sum(float(e[k]) for e in eps) / len(eps)  # noqa: E731
         rows.append(dict(bucket=n, episodes=len(eps), finished=sum(int(e['success']) for e in eps),
-                         crashed=sum(int(e['crash']) for e in eps), progress=round(f('progress'), 3),
+                         crashed=sum(int(e['crash']) for e in eps),
+                         timed_out=sum(int(e['timeout']) for e in eps) if 'timeout' in eps[0] else '',
+                         progress=round(f('progress'), 3),
                          climb_m=round(f('total_climb_m'), 0), circling_s=round(f('climb_circling_s'), 0),
                          flight_time_s=round(f('flight_time_s'), 0), task_km=round(f('task_total_km'), 1),
                          thermals_per_finished=round(sum(fin) / len(fin), 1) if fin else ''))

@@ -1,4 +1,57 @@
-# Experiments
+# Soaring experiments
+
+## Train and score the release agents
+
+Use the named profiles and the fixed panel runner in the [project README](../README.md).
+The runner writes one physical flight record per start, a paired comparison, a condition breakdown
+and hashes of the models, code and weather catalogue. It can resume interrupted runs in the same
+output directory with the same inputs. Use a separate directory for each candidate revision.
+
+To train the eight-frame policy from its packaged four-frame parent on the current simulator:
+
+```bash
+uv run python experiments/run.py --name fs8 --seed 0 --algo mlp --obs ego --frame-stack 8 --ego-wind --cloud-map \
+    --wind-frame course --energy-ld 34 --energy-wind --phi-cap 0 --init-model models/cloud_map_agent_cap/model.zip \
+    --init-frame-stack 4 --level currhard --eval-level test:boss --n-envs 4 --n-steps 2048 --batch-size 256 \
+    --n-epochs 10 --clip-range 0.2 --gamma 0.995 --gae-lambda 0.95 --lr 1e-5 --ent-coef 0 \
+    --timesteps 1500000 --eval-every 250000 --eval-episodes 4 --eval-seed-base 25000 --save-evals
+```
+
+The shipped parent and eight-frame checkpoint were trained on the earlier simulator. The selected
+eight-frame checkpoint was the 1M-step save. Use the separate validation blocks recorded in its
+[config](../models/cloud_map_agent_fs8/config.json) when selecting a new checkpoint.
+For the two-stage clearance fine-tune, see the [original commands and lineage](../models/overnight_general_candidate/reproduce-selected.md).
+
+### Earlier r3, f1 and capped stages
+
+From a clean
+output directory, these commands train through the three historical checkpoint milestones.
+All stages use four environments, 2,048 steps per rollout per environment, ten PPO epochs
+and clipping at 0.2. Scores and weights depend on the simulator revision and runtime.
+On this branch the checkpoints fly with the revised dynamics and deadline.
+
+```bash
+out=experiments/results/retrain
+uv run python experiments/run.py --out "$out" --name r3 --seed 0 --algo mlp --obs ego --frame-stack 4 --ego-wind --cloud-map \
+    --energy-ld 34 --init-model models/general_agent/model.zip --level curr --eval-level test:boss \
+    --n-envs 4 --n-steps 2048 --n-epochs 10 --clip-range 0.2 --batch-size 256 --ent-coef 0.005 \
+    --lr 1e-4 --timesteps 1000000 --eval-every 250000 --eval-episodes 20 --eval-seed-base 25000 --save-evals
+uv run python experiments/run.py --out "$out" --name f1 --seed 1 --algo mlp --obs ego --frame-stack 4 --ego-wind --cloud-map \
+    --energy-ld 34 --init-model "$out/r3/seed0/ckpt/model_1000000.zip" --level curr --eval-level test:boss \
+    --n-envs 4 --n-steps 2048 --n-epochs 10 --clip-range 0.2 --batch-size 256 --ent-coef 0.005 \
+    --lr 1e-4 --timesteps 250000 --eval-every 250000 --eval-episodes 20 --eval-seed-base 25000 --save-evals
+uv run python experiments/run.py --out "$out" --name cap --seed 1 --algo mlp --obs ego --frame-stack 4 --ego-wind --cloud-map \
+    --wind-frame course --energy-ld 34 --energy-wind --phi-cap 0 --level currhard --eval-level test:boss \
+    --init-model "$out/f1/seed1/ckpt/model_250000.zip" --n-envs 4 --n-steps 2048 --n-epochs 10 \
+    --clip-range 0.2 --batch-size 256 --lr 1e-5 --ent-coef 0 --timesteps 750000 \
+    --eval-every 250000 --eval-episodes 4 --eval-seed-base 25000 --save-evals
+```
+
+The last selected checkpoint is `$out/cap/seed1/ckpt/model_750000.zip`. To repeat
+only the capped stage from the published parent, use `models/cloud_map_agent/model.zip`
+as its initialization. The saved configurations record the optimizer and reward settings.
+
+## Earlier experiment tools
 
 Scripts for the current pipeline: MLP PPO on egocentric, 4-frame observations with the energy
 reward. Every run writes to `experiments/results/<name>/seed<k>/` (git-ignored), and every run
@@ -45,3 +98,27 @@ so keep every checkpoint (`ckpt/`) and select on validation.
 
 Use one torch thread per process (`--threads 1`, the default); several processes with 4
 threads each made evaluation 10 times slower.
+
+## Speed and reserve experiment
+
+The speed study measures elapsed course time, sustained circling, straight-on-course
+time and exposure below 300 m AGL. It uses the published capped policy as the baseline.
+Optional `--speed-guidance final` checks the last glide. The `route` setting checks the full remaining
+course. The `cruise` variant adds an altitude-band cruise to the final-glide check. Omitting the setting
+runs the original policy. A trained run's config can also store `speed_guidance`.
+
+From the repository root, replay 30 nominal tasks with the full-route controller:
+
+```bash
+uv run python experiments/speed_eval.py --model models/cloud_map_agent_cap/model.zip \
+    --config models/cloud_map_agent_cap/config.json --mode route --bucket boss \
+    --first-seed 39000 --episodes 30 --out experiments/results/route-boss.csv
+```
+
+The default reserve is 150 m above the 150 m floor. To try a 500 m AGL target, add
+`--reserve-margin 350`. This changes both the guidance budget and the clearance measurement.
+
+For trajectory files or a multi-bucket suite, use `eval_model.py` or `eval_suite.py`
+with `--speed-guidance route`. Use a distinct output directory for each policy and mode.
+The [experiment log](EXPERIMENTS.md#speed-with-a-ground-clearance-reserve) gives the
+training commands, selection checks and test seeds.

@@ -157,6 +157,8 @@ class WindModel:
             turbulence_intensity: Turbulence as fraction of mean speed
             seed: Random seed for reproducibility
         """
+        self.measured_wind = None
+        self.sounding_day = None
         self.mean_speed = mean_speed
         self.mean_direction = mean_direction
         self.turbulence_intensity = turbulence_intensity
@@ -180,6 +182,9 @@ class WindModel:
         Returns:
             Tuple of (wind_x, wind_y) in m/s (x=east, y=north)
         """
+        if self.measured_wind is not None:
+            heights,east,north=self.measured_wind
+            return float(np.interp(altitude,heights,east)),float(np.interp(altitude,heights,north))
         return _get_wind_at_altitude_jit(
             altitude,
             self.mean_speed,
