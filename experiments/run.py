@@ -66,6 +66,7 @@ def parse():
     p.add_argument('--wind-sensor', choices=['exact', 'estimate'], default=None, help="override the level's wind reading")
     p.add_argument('--critic-warmup', type=int, default=0, help='MLP only: rollouts during which only the value net is trained')
     p.add_argument('--target-kl', type=float, default=None, help='MLP only: stop an update early past this KL')
+    p.add_argument('--actor-anchor',type=float,default=0.,help='fraction of the starting MLP actor parameters restored after each PPO training block')
     p.add_argument('--lr-schedule', choices=['const', 'linear'], default='const')
     p.add_argument('--save-evals', action='store_true', help='save a checkpoint at every eval point')
     p.add_argument('--bc-reg', type=float, default=0.0, help='MLP only: weight of an auxiliary loss pulling the policy mean toward scripted-pilot actions')
@@ -108,6 +109,8 @@ def parse():
     a = p.parse_args()
     if a.mission_objective!="off" and a.gamma!=1.:
         p.error("the full-episode mission objective uses gamma=1")
+    if not 0 <= a.actor_anchor <= 1 or (a.actor_anchor and (a.algo!="mlp" or not a.init_model)):
+        p.error("actor anchoring requires a warm-started MLP and a fraction in [0,1]")
     if not 0 <= a.train_cloudless_probability <= 1 or (a.train_cloudless_probability and (a.obs != 'ego' or not a.cloud_map)):
         p.error("cloudless probability requires a cloud-map observation and must be in [0,1]")
     if not 0 <= a.mission_clearance_weight <= .75 or (a.mission_clearance_weight and a.mission_objective=="off"):
@@ -318,14 +321,46 @@ class BCRegCB(BaseCallback):
         pol.set_training_mode(False)
 
 
+def mlp_actor_parameters(policy):
+    return list(policy.mlp_extractor.policy_net.parameters()) + list(policy.action_net.parameters()) + [policy.log_std]
+
+
+class ParentActorCB(BaseCallback):
+    """Pull the actor partway back to its initial weights after each PPO update block."""
+
+    def __init__(self, fraction):
+        super().__init__()
+        self.fraction = fraction
+
+    def _on_training_start(self):
+        self.params = mlp_actor_parameters(self.model.policy)
+        self.parent = [p.detach().clone() for p in self.params]
+        self.last_update = self.model._n_updates
+
+    @torch.no_grad()
+    def _apply(self):
+        if self.model._n_updates != self.last_update:
+            for parameter, start in zip(self.params, self.parent, strict=True):
+                parameter.lerp_(start, self.fraction)
+            self.last_update = self.model._n_updates
+
+    def _on_rollout_start(self):
+        self._apply()
+
+    def _on_training_end(self):
+        self._apply()
+
+    def _on_step(self):
+        return True
+
+
 class CriticWarmupCB(BaseCallback):
     """Freeze the actor for the first K rollouts so the critic can catch up with a warm-started policy."""
     def __init__(self, k):
         super().__init__(); self.k, self.n = k, 0
 
     def _actor_params(self):
-        pol = self.model.policy
-        return list(pol.mlp_extractor.policy_net.parameters()) + list(pol.action_net.parameters()) + [pol.log_std]
+        return mlp_actor_parameters(self.model.policy)
 
     def _on_training_start(self):
         for q in self._actor_params():
@@ -439,6 +474,8 @@ def main():
     t0 = time.time()
     cb = EvalCB(a, normalizer, recurrent, run_dir, t0)
     cbs = [cb]
+    if a.actor_anchor:
+        cbs.append(ParentActorCB(a.actor_anchor))
     if a.critic_warmup > 0:
         cbs.append(CriticWarmupCB(a.critic_warmup))
     if a.bc_reg > 0:
