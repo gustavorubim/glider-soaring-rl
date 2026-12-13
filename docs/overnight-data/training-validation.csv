@@ -854,6 +854,9 @@ sparse_rescue_student,9601,125000,1,2,0.79505,0.645
 sparse_rescue_student,9601,250000,2,2,1.0,1.7850000000000001
 sparse_rescue_student,9601,262144,2,2,1.0,1.275
 sparse_rescue_student,9602,4,1,2,0.70025,0.63
+sparse_rescue_student,9602,125000,2,2,1.0,1.81
+sparse_rescue_student,9602,250000,1,2,0.6255,0.655
+sparse_rescue_student,9602,262144,2,2,1.0,1.7850000000000001
 speed_nominee_repeat,18111,4,2,2,1.0,1018.67
 speed_nominee_repeat,18111,125000,2,2,1.0,1013.53
 speed_nominee_repeat,18111,250000,2,2,1.0,1014.815
@@ -1011,6 +1014,9 @@ whole_flight_gradient_ppo,8401,125000,1,2,0.8139000000000001,772.915
 whole_flight_gradient_ppo,8401,250000,1,2,0.6818500000000001,630.47
 whole_flight_gradient_ppo,8401,253952,1,2,0.7594000000000001,725.185
 whole_flight_gradient_ppo,8402,4,2,2,1.0,936.7249999999999
+whole_flight_gradient_ppo,8402,125000,1,2,0.81335,773.19
+whole_flight_gradient_ppo,8402,250000,1,2,0.5456,271.30999999999995
+whole_flight_gradient_ppo,8402,253952,0,2,0.17855,-239.565
 windtrial_mixed,7601,4,1,2,0.9761,782.61
 windtrial_mixed,7601,125000,0,2,0.60415,470.125
 windtrial_mixed,7601,250000,1,2,0.71865,732.315

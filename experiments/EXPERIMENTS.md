@@ -1462,3 +1462,37 @@ continuation. [Training and development outcomes by seed](../docs/overnight-data
   19/24, against 18/24 for the starting pilot. The separate transfer test flies
   these same weights under the coupled aircraft to measure deployed performance.
   [Matched 250k controls](../docs/overnight-data/static-airframe-training.json)
+
+### Does the clearance reward reproduce?
+
+The exact 500k-step strong-clearance continuation was repeated twice from the
+same parent. Both repetitions also trained the zero-weight control with the
+same training seed. Every setting, source revision and input checkpoint was
+checked. The repetitions were excluded from checkpoint selection. Each row
+uses the same 80 ranking launches, so the rows are independent training seeds
+evaluated on a shared course set.
+
+| Training seed | Finishes, zero → strong | Reserve finishes, zero → strong | Strong / capped elapsed ratio on shared finishes |
+|---|---:|---:|---:|
+| 7901 | 44 → 43 | 37 → 38 | 0.954 |
+| 7902 (selected) | 43 → 51 | 39 → 47 | 0.966 |
+| 9301 (repeat) | 38 → 46 | 32 → 42 | 0.981 |
+| 9302 (repeat) | 46 → 44 | 42 → 39 | 0.973 |
+
+The strong weight gained eight completions in two seeds and lost one and two
+in the other seeds. The selected 51/80 was the largest outcome of the four.
+All four strong checkpoints were faster than capped PPO on their respective
+shared completions. [Complete matched training comparisons](../docs/overnight-data/clearance-recipe-repetitions.json)
+
+Training on shorter deadlines also varied by seed. At 375k steps, seed 9101
+finished 33/48 versus 30 for its control at normal deadlines but 26 versus
+32 when the deadline was shortened by 20%. For seed 9102 the comparisons were
+29 versus 34 at normal deadlines and 31 versus 26 at shorter deadlines.
+[Results at both deadlines](../docs/overnight-data/clock-curriculum-development.json)
+
+At 250k steps both original-response and all-coupled training continuations
+improved on the initial pilot under the energy-exchanging aircraft. On the fresh
+32 courses that initial pilot completed 14. The two coupled-training continuations
+finished 17 and 20, versus 16 and 23 for their same-seed original-response
+controls. The intervention improved completion in one seed and reduced it in
+the other. [Both test cohorts and every flight](../docs/overnight-data/aircraft-response.md#does-training-with-the-coupled-response-recover-the-loss)

@@ -55,3 +55,27 @@ altitude update. The two settings interact. These tests isolate the vertical
 update as implemented, which changes both the kinetic-energy accounting and the
 integration of vertical speed. [All 256 flights](response-factors-episodes.csv) ·
 [Paired effects at each fixed setting](response-factors-development.json)
+
+## Does training with the coupled response recover the loss?
+
+Both independent seeds continued from clearance seed 7902 for a fixed 250k
+steps. Within each seed the training config, source and parent weights matched
+apart from the aircraft setting. All rows below are flown with coupled physics
+at evaluation. Each model flew the original 32 starts and 32 new starts from
+the same weather families. Counts in parentheses are reserve-preserving finishes.
+
+| Training pilot | Original 32 courses | Fresh 32 courses |
+|---|---:|---:|
+| Starting clearance pilot | 13 (12) | 14 (12) |
+| Seed 9501, usual mixed training | 16 (13) | 16 (15) |
+| Seed 9501, all training flights coupled | 16 (13) | 17 (17) |
+| Seed 9502, usual mixed training | 17 (15) | 23 (19) |
+| Seed 9502, all training flights coupled | 19 (18) | 20 (18) |
+
+All four continuations improved completion over the same starting weights in
+both sets. On the fresh courses, using coupled physics throughout training
+gained one finish in seed 9501 and lost three in seed 9502 compared with its
+matched control. The result supports further training from this checkpoint.
+It gives no consistent completion advantage to forcing coupled physics across
+all training skies. [All matched outcomes, safe finishes and time ratios](response-training-transfer.json) ·
+[320 physical flights](response-training-episodes.csv)
