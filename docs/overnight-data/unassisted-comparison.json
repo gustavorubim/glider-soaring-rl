@@ -1,0 +1,161 @@
+{
+  "comparisons": {
+    "terminal_clearance_strong.s7902.k500000": {
+      "cap": {
+        "paired": {
+          "wins": 7,
+          "losses": 2,
+          "common": 11,
+          "elapsed_ratio": 0.9690328663777275,
+          "circle_minutes_delta": -2.213636363636364
+        },
+        "efficiency": {
+          "common_finishes": 11,
+          "faster": 8,
+          "tied": 0,
+          "slower": 3,
+          "median_elapsed_ratio": 0.9970831307729704,
+          "elapsed_min_delta": -2.5803030303030297,
+          "circling_min_delta": -2.2136363636363625,
+          "straight_share_delta_pp": -0.6144668176645368,
+          "course_speed_delta_kmh": 1.7015484292062177,
+          "flown_km_delta": -5.6593325923953905,
+          "minimum_alt_delta_m": 5.203639012132785
+        }
+      },
+      "warm": {
+        "paired": {
+          "wins": 5,
+          "losses": 0,
+          "common": 13,
+          "elapsed_ratio": 0.927396643345954,
+          "circle_minutes_delta": -7.106410256410256
+        },
+        "efficiency": {
+          "common_finishes": 13,
+          "faster": 11,
+          "tied": 0,
+          "slower": 2,
+          "median_elapsed_ratio": 0.9138042773817239,
+          "elapsed_min_delta": -7.358974358974359,
+          "circling_min_delta": -7.106410256410255,
+          "straight_share_delta_pp": 2.1867976678851617,
+          "course_speed_delta_kmh": 3.3202299950916374,
+          "flown_km_delta": -12.739755701028155,
+          "minimum_alt_delta_m": -44.35020229476884
+        }
+      }
+    },
+    "control.s711.k375000": {
+      "cap": {
+        "paired": {
+          "wins": 7,
+          "losses": 5,
+          "common": 8,
+          "elapsed_ratio": 0.9573995430929596,
+          "circle_minutes_delta": -2.7708333333333335
+        },
+        "efficiency": {
+          "common_finishes": 8,
+          "faster": 5,
+          "tied": 0,
+          "slower": 3,
+          "median_elapsed_ratio": 0.95475556815413,
+          "elapsed_min_delta": -7.227083333333337,
+          "circling_min_delta": -2.770833333333332,
+          "straight_share_delta_pp": 1.8296503664226274,
+          "course_speed_delta_kmh": 2.246556675400699,
+          "flown_km_delta": -7.804632346603228,
+          "minimum_alt_delta_m": 18.735947074248532
+        }
+      },
+      "warm": {
+        "paired": {
+          "wins": 5,
+          "losses": 3,
+          "common": 10,
+          "elapsed_ratio": 0.9388180296324408,
+          "circle_minutes_delta": -7.118333333333333
+        },
+        "efficiency": {
+          "common_finishes": 10,
+          "faster": 7,
+          "tied": 0,
+          "slower": 3,
+          "median_elapsed_ratio": 0.9228029190220937,
+          "elapsed_min_delta": -8.446666666666667,
+          "circling_min_delta": -7.118333333333332,
+          "straight_share_delta_pp": 3.2319401830169485,
+          "course_speed_delta_kmh": 2.8148609238439075,
+          "flown_km_delta": -11.947827214102867,
+          "minimum_alt_delta_m": -70.91785719602086
+        }
+      }
+    }
+  },
+  "cohort": [
+    {
+      "policy": "cap",
+      "n": 35,
+      "finished": 13,
+      "safe": 10,
+      "landouts": 22,
+      "timeouts": 0,
+      "low_s": 171.2,
+      "cost": 0.8400035639201389,
+      "reserve_deadline_cost": 0.8848024882021279,
+      "progress": 0.675616056161078,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.4153569689342476e-13
+    },
+    {
+      "policy": "warm",
+      "n": 35,
+      "finished": 13,
+      "safe": 12,
+      "landouts": 22,
+      "timeouts": 0,
+      "low_s": 184.97142857142856,
+      "cost": 0.8501544204369487,
+      "reserve_deadline_cost": 0.8707417220242502,
+      "progress": 0.6547586512592178,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.4875214655348827e-13
+    },
+    {
+      "policy": "terminal_clearance_strong.s7902.k500000",
+      "n": 35,
+      "finished": 18,
+      "safe": 15,
+      "landouts": 17,
+      "timeouts": 0,
+      "low_s": 180.85714285714286,
+      "cost": 0.7678932605460003,
+      "reserve_deadline_cost": 0.8113123889526017,
+      "progress": 0.7192417534143903,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.518607710224387e-13
+    },
+    {
+      "policy": "control.s711.k375000",
+      "n": 35,
+      "finished": 15,
+      "safe": 13,
+      "landouts": 20,
+      "timeouts": 0,
+      "low_s": 182.65714285714284,
+      "cost": 0.8091172620705567,
+      "reserve_deadline_cost": 0.8319600768789911,
+      "progress": 0.6741318139783384,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.514721929638199e-13
+    }
+  ],
+  "input_sha256": "25d349a5ddb2a7c3b30bedd32e6350e8dae8d9e42d1b8f4f6608121f5e2f6c41",
+  "film": {
+    "condition": "night:sparse@shifted",
+    "seed": 4901003,
+    "selection": "nearest the median shared-finish elapsed ratio",
+    "sha256": "8325851a2546e488a46f6d6039f87f8fb909a7e4f28faf974055380855a1d719"
+  }
+}

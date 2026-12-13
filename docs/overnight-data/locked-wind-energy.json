@@ -1,0 +1,86 @@
+{
+  "cap": {
+    "no_lift": {
+      "n": 29,
+      "finishes": 0,
+      "landouts": 29,
+      "timeouts": 0,
+      "max_progress": 0.3450992328913862,
+      "mean_horizontal_work_m": -1.2180412273726067,
+      "maximum_horizontal_work_m": 14.50629286680851,
+      "mean_thermal_m": 0.0,
+      "mean_vertical_gust_m": 0.0,
+      "mean_drag_m": 887.8466300873936,
+      "max_running_residual_m": 4.206412995699793e-12
+    },
+    "unchanged_changing_sky": {
+      "n": 8,
+      "finishes": 3,
+      "landouts": 5,
+      "timeouts": 0,
+      "max_progress": 1.0,
+      "mean_horizontal_work_m": -0.7749295851362641,
+      "maximum_horizontal_work_m": 2.9400892493430986,
+      "mean_thermal_m": 3732.013737548549,
+      "mean_vertical_gust_m": 7.29945161122337,
+      "mean_drag_m": 4523.936565693297,
+      "max_running_residual_m": 4.013145371573046e-11
+    }
+  },
+  "control.s711.k375000": {
+    "no_lift": {
+      "n": 29,
+      "finishes": 0,
+      "landouts": 29,
+      "timeouts": 0,
+      "max_progress": 0.3427452726170175,
+      "mean_horizontal_work_m": -1.4304633726034184,
+      "maximum_horizontal_work_m": 14.28663404746965,
+      "mean_thermal_m": 0.0,
+      "mean_vertical_gust_m": 0.0,
+      "mean_drag_m": 889.7291510915004,
+      "max_running_residual_m": 5.115907697472721e-12
+    },
+    "unchanged_changing_sky": {
+      "n": 8,
+      "finishes": 2,
+      "landouts": 6,
+      "timeouts": 0,
+      "max_progress": 1.0,
+      "mean_horizontal_work_m": -1.1603537626646994,
+      "maximum_horizontal_work_m": 4.135751187718841,
+      "mean_thermal_m": 3318.937061975563,
+      "mean_vertical_gust_m": 22.54905567062947,
+      "mean_drag_m": 4143.215819515854,
+      "max_running_residual_m": 7.196376827778295e-11
+    }
+  },
+  "terminal_clearance_strong.s7902.k500000": {
+    "no_lift": {
+      "n": 29,
+      "finishes": 0,
+      "landouts": 29,
+      "timeouts": 0,
+      "max_progress": 0.3403565617987645,
+      "mean_horizontal_work_m": -1.338476581984032,
+      "maximum_horizontal_work_m": 14.397045926607749,
+      "mean_thermal_m": 0.0,
+      "mean_vertical_gust_m": 0.0,
+      "mean_drag_m": 887.6596806310779,
+      "max_running_residual_m": 5.343281372915953e-12
+    },
+    "unchanged_changing_sky": {
+      "n": 8,
+      "finishes": 6,
+      "landouts": 2,
+      "timeouts": 0,
+      "max_progress": 1.0,
+      "mean_horizontal_work_m": -1.333988480598513,
+      "maximum_horizontal_work_m": 2.940956498105311,
+      "mean_thermal_m": 4116.667024500968,
+      "mean_vertical_gust_m": 15.536346967989527,
+      "mean_drag_m": 4827.844586030158,
+      "max_running_residual_m": 6.116351869422942e-11
+    }
+  }
+}

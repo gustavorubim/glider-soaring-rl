@@ -1531,3 +1531,30 @@ from the persisted state. The model and configuration hashes match the original
 lock, and the recovery proceeded directly to sealed scoring. The source now
 writes the lock timestamp as a distinct event field and can complete an
 interrupted publication without duplicating the event or replacing the nominee.
+
+### Sealed shifted courses
+
+The general nominee completed 92/210 shifted tasks with 82 reserve-preserving
+finishes, against 88/75 for capped PPO and 93/84 for the warm reference. Its
+average true time below 300 m per launch rose to 179.7 s from 162.0 s for capped
+and 150.4 s for warm. Against capped it gained 27 finishes and lost 23, with
+65 shared finishes. On those it took 0.6% less time and circled 2.1 fewer
+minutes. The paired 95% interval for elapsed ratio was 0.968–1.021. The speed
+nominee finished 89/210 and preserved reserve on 86. It took 2.3% less time
+than capped on their 67 shared finishes. Both nominees missed the predeclared
+shifted-panel requirements against the warm reference.
+
+The general nominee finished 14/30 long tasks versus nine for capped and 13
+for warm. In the sparse group it finished 7/30, and in combined stress
+1/30 with zero reserve-preserving finishes. These groups show where the
+development gain failed to generalize. [Every condition, exact paired outcomes and intervals](../docs/overnight-data/heldout-general.json)
+
+On the prespecified first five shifted starts per family (35 total), standalone
+general PPO completed 18, speed PPO 15 and each reference 13. The counts were
+the same for each pilot with final-glide guidance enabled. Guidance cut the
+general nominee's mean paired elapsed time by 14.6% on shared completions.
+The GIF compares unassisted PPO policies on seed 4901003, the shared finish
+nearest their median time ratio. Both finish in about 34 minutes. Their minimum
+altitudes of 253 and 281 m both breach the desired reserve.
+[Unassisted comparisons](../docs/overnight-data/unassisted-comparison.json) ·
+[Matched flight replay](../docs/media/overnight_general/locked-unassisted.gif)
