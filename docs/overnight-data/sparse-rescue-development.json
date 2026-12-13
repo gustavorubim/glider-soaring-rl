@@ -160,7 +160,63 @@
           }
         }
       },
-      "admitted": true
+      "admitted": true,
+      "student": {
+        "sparse_rescue_student.s9602.k125000": {
+          "n": 24,
+          "finished": 16,
+          "safe": 14,
+          "landouts": 8,
+          "timeouts": 0,
+          "low_s": 118.83333333333333,
+          "cost": 0.7255218749880029,
+          "reserve_deadline_cost": 0.7534407236620344,
+          "progress": 0.8166048389568884,
+          "max_cl": 1.5000000000000013,
+          "max_energy_error": 4.5113912605643236e-13
+        },
+        "sparse_rescue_student.s9602.k250000": {
+          "n": 24,
+          "finished": 15,
+          "safe": 14,
+          "landouts": 9,
+          "timeouts": 0,
+          "low_s": 130.70833333333334,
+          "cost": 0.7409769958364001,
+          "reserve_deadline_cost": 0.7580538766150218,
+          "progress": 0.8106497941302391,
+          "max_cl": 1.5000000000000016,
+          "max_energy_error": 4.4986236957811343e-13
+        }
+      },
+      "control": {
+        "sparse_rescue_control.s9602.k125000": {
+          "n": 24,
+          "finished": 19,
+          "safe": 19,
+          "landouts": 5,
+          "timeouts": 0,
+          "low_s": 46.958333333333336,
+          "cost": 0.643470265609488,
+          "reserve_deadline_cost": 0.643470265609488,
+          "progress": 0.8793877849138291,
+          "max_cl": 1.5000000000000016,
+          "max_energy_error": 4.5152770411505116e-13
+        },
+        "sparse_rescue_control.s9602.k250000": {
+          "n": 24,
+          "finished": 15,
+          "safe": 14,
+          "landouts": 9,
+          "timeouts": 0,
+          "low_s": 123.0,
+          "cost": 0.7171223421767902,
+          "reserve_deadline_cost": 0.7353009768887998,
+          "progress": 0.8114234487788184,
+          "max_cl": 1.5000000000000016,
+          "max_energy_error": 4.451161661478409e-13
+        }
+      }
     }
   },
   "parent": {

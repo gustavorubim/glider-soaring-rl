@@ -208,6 +208,7 @@ def main():
         ("response-training-transfer.json", "response-training-transfer.json"),
         ("response-factors-development.json", "response-factors-development.json"),
         ("static-airframe-development.json", "static-airframe-development.json"),
+        ("fixed-sparse-ranking.json", "fixed-sparse-ranking.json"),
         ("sparse-rescue-development.json", "sparse-rescue-development.json"),
         ("static-airframe-training.json", "static-airframe-training.json"),
         ("action-channel-development.json", "action-channel-development.json"),

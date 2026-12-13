@@ -1,0 +1,298 @@
+{
+  "sparse_rescue_imitation.s9601.epoch12": {
+    "scores": {
+      "n": 80,
+      "finished": 49,
+      "safe": 45,
+      "landouts": 31,
+      "timeouts": 0,
+      "low_s": 135.1625,
+      "cost": 0.738076012537232,
+      "reserve_deadline_cost": 0.7628509380821646,
+      "progress": 0.836138978335627,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.503064587879635e-13
+    },
+    "vs_parent": {
+      "wins": 9,
+      "losses": 11,
+      "common": 40,
+      "elapsed_ratio": 1.0611955039781702,
+      "circle_minutes_delta": 6.812916666666666
+    },
+    "vs_cap": {
+      "wins": 16,
+      "losses": 5,
+      "common": 33,
+      "elapsed_ratio": 1.0287126622867204,
+      "circle_minutes_delta": -0.8424242424242425
+    },
+    "reserve": {
+      "starts": 80,
+      "starts_below_reserve": 35,
+      "finishes": 49,
+      "finishes_below_reserve": 4,
+      "finishes_over_one_minute_low": 4,
+      "finishes_over_five_minutes_low": 2,
+      "mean_low_s_on_finishes": 28.20408163265306,
+      "max_low_s_on_finish": 752.0,
+      "worst_low_finish": {
+        "condition": "night:many@changing",
+        "seed": "3306003",
+        "min_agl_m": 192.50919909628175
+      }
+    }
+  },
+  "sparse_rescue_student.s9601.k250000": {
+    "scores": {
+      "n": 80,
+      "finished": 45,
+      "safe": 41,
+      "landouts": 35,
+      "timeouts": 0,
+      "low_s": 141.8125,
+      "cost": 0.7683677232029974,
+      "reserve_deadline_cost": 0.7899656089312945,
+      "progress": 0.8183782914178406,
+      "max_cl": 1.5000000000000018,
+      "max_energy_error": 4.4747539007516934e-13
+    },
+    "vs_parent": {
+      "wins": 5,
+      "losses": 11,
+      "common": 40,
+      "elapsed_ratio": 1.0772539627719044,
+      "circle_minutes_delta": 6.365
+    },
+    "vs_cap": {
+      "wins": 13,
+      "losses": 6,
+      "common": 32,
+      "elapsed_ratio": 1.0388796347858364,
+      "circle_minutes_delta": 1.8057291666666668
+    },
+    "reserve": {
+      "starts": 80,
+      "starts_below_reserve": 39,
+      "finishes": 45,
+      "finishes_below_reserve": 4,
+      "finishes_over_one_minute_low": 2,
+      "finishes_over_five_minutes_low": 1,
+      "mean_low_s_on_finishes": 11.688888888888888,
+      "max_low_s_on_finish": 380.0,
+      "worst_low_finish": {
+        "condition": "night:wind@changing",
+        "seed": "3302001",
+        "min_agl_m": 176.13374005212262
+      }
+    },
+    "vs_same_seed_ppo_control": {
+      "wins": 7,
+      "losses": 5,
+      "common": 38,
+      "elapsed_ratio": 1.0395115573536047,
+      "circle_minutes_delta": 3.012280701754386
+    },
+    "clearance_vs_same_seed_ppo_control": {
+      "shared": 38,
+      "new_breaches": 3,
+      "recovered_reserve": 3,
+      "shared_mean_low_s_delta": 8.447368421052632,
+      "shared_largest_low_s_increase": 380.0,
+      "rescued": 7,
+      "rescued_after_breach": 1
+    }
+  },
+  "sparse_rescue_control.s9601.k250000": {
+    "scores": {
+      "n": 80,
+      "finished": 43,
+      "safe": 38,
+      "landouts": 37,
+      "timeouts": 0,
+      "low_s": 133.0625,
+      "cost": 0.7753108795629687,
+      "reserve_deadline_cost": 0.8032449297409477,
+      "progress": 0.7956595406273576,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.378164497609305e-13
+    },
+    "vs_parent": {
+      "wins": 5,
+      "losses": 13,
+      "common": 38,
+      "elapsed_ratio": 1.056621122718511,
+      "circle_minutes_delta": 4.082894736842105
+    },
+    "vs_cap": {
+      "wins": 11,
+      "losses": 6,
+      "common": 32,
+      "elapsed_ratio": 1.0055465296555537,
+      "circle_minutes_delta": -2.6515625
+    },
+    "reserve": {
+      "starts": 80,
+      "starts_below_reserve": 42,
+      "finishes": 43,
+      "finishes_below_reserve": 5,
+      "finishes_over_one_minute_low": 4,
+      "finishes_over_five_minutes_low": 0,
+      "mean_low_s_on_finishes": 9.046511627906977,
+      "max_low_s_on_finish": 108.0,
+      "worst_low_finish": {
+        "condition": "night:ordinary@changing",
+        "seed": "3303004",
+        "min_agl_m": 276.004058637455
+      }
+    }
+  },
+  "sparse_rescue_imitation.s9602.epoch12": {
+    "scores": {
+      "n": 80,
+      "finished": 41,
+      "safe": 38,
+      "landouts": 39,
+      "timeouts": 0,
+      "low_s": 136.65,
+      "cost": 0.7832133841599208,
+      "reserve_deadline_cost": 0.8028359901928188,
+      "progress": 0.7836972436556568,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.4875214655348827e-13
+    },
+    "vs_parent": {
+      "wins": 7,
+      "losses": 17,
+      "common": 34,
+      "elapsed_ratio": 1.0559917649212613,
+      "circle_minutes_delta": 4.328921568627451
+    },
+    "vs_cap": {
+      "wins": 13,
+      "losses": 10,
+      "common": 28,
+      "elapsed_ratio": 1.0057684646075966,
+      "circle_minutes_delta": 0.1732142857142858
+    },
+    "reserve": {
+      "starts": 80,
+      "starts_below_reserve": 42,
+      "finishes": 41,
+      "finishes_below_reserve": 3,
+      "finishes_over_one_minute_low": 1,
+      "finishes_over_five_minutes_low": 1,
+      "mean_low_s_on_finishes": 9.121951219512194,
+      "max_low_s_on_finish": 313.0,
+      "worst_low_finish": {
+        "condition": "night:long@changing",
+        "seed": "3305006",
+        "min_agl_m": 172.01782830959667
+      }
+    }
+  },
+  "sparse_rescue_student.s9602.k250000": {
+    "scores": {
+      "n": 80,
+      "finished": 46,
+      "safe": 41,
+      "landouts": 34,
+      "timeouts": 0,
+      "low_s": 118.5,
+      "cost": 0.764157919227063,
+      "reserve_deadline_cost": 0.7889372419999492,
+      "progress": 0.7948220322692146,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.574118861455645e-13
+    },
+    "vs_parent": {
+      "wins": 7,
+      "losses": 12,
+      "common": 39,
+      "elapsed_ratio": 1.0955529080073054,
+      "circle_minutes_delta": 7.042735042735043
+    },
+    "vs_cap": {
+      "wins": 14,
+      "losses": 6,
+      "common": 32,
+      "elapsed_ratio": 1.0373405698457034,
+      "circle_minutes_delta": 0.08229166666666674
+    },
+    "reserve": {
+      "starts": 80,
+      "starts_below_reserve": 39,
+      "finishes": 46,
+      "finishes_below_reserve": 5,
+      "finishes_over_one_minute_low": 4,
+      "finishes_over_five_minutes_low": 1,
+      "mean_low_s_on_finishes": 22.08695652173913,
+      "max_low_s_on_finish": 319.0,
+      "worst_low_finish": {
+        "condition": "night:long@changing",
+        "seed": "3305002",
+        "min_agl_m": 170.7970457118025
+      }
+    },
+    "vs_same_seed_ppo_control": {
+      "wins": 11,
+      "losses": 10,
+      "common": 35,
+      "elapsed_ratio": 1.0383483764727197,
+      "circle_minutes_delta": 1.4161904761904762
+    },
+    "clearance_vs_same_seed_ppo_control": {
+      "shared": 35,
+      "new_breaches": 1,
+      "recovered_reserve": 1,
+      "shared_mean_low_s_delta": 2.857142857142857,
+      "shared_largest_low_s_increase": 164.0,
+      "rescued": 11,
+      "rescued_after_breach": 4
+    }
+  },
+  "sparse_rescue_control.s9602.k250000": {
+    "scores": {
+      "n": 80,
+      "finished": 45,
+      "safe": 40,
+      "landouts": 35,
+      "timeouts": 0,
+      "low_s": 127.325,
+      "cost": 0.7567009970155412,
+      "reserve_deadline_cost": 0.7867209975152849,
+      "progress": 0.8149147033900983,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.5075054799781356e-13
+    },
+    "vs_parent": {
+      "wins": 7,
+      "losses": 13,
+      "common": 38,
+      "elapsed_ratio": 1.0575695586565645,
+      "circle_minutes_delta": 4.447368421052632
+    },
+    "vs_cap": {
+      "wins": 13,
+      "losses": 6,
+      "common": 32,
+      "elapsed_ratio": 1.0064661068833278,
+      "circle_minutes_delta": -1.4098958333333331
+    },
+    "reserve": {
+      "starts": 80,
+      "starts_below_reserve": 40,
+      "finishes": 45,
+      "finishes_below_reserve": 5,
+      "finishes_over_one_minute_low": 5,
+      "finishes_over_five_minutes_low": 1,
+      "mean_low_s_on_finishes": 20.044444444444444,
+      "max_low_s_on_finish": 348.0,
+      "worst_low_finish": {
+        "condition": "night:wind@changing",
+        "seed": "3302002",
+        "min_agl_m": 182.71911800220948
+      }
+    }
+  }
+}

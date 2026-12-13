@@ -1496,3 +1496,18 @@ improved on the initial pilot under the energy-exchanging aircraft. On the fresh
 finished 17 and 20, versus 16 and 23 for their same-seed original-response
 controls. The intervention improved completion in one seed and reduced it in
 the other. [Both test cohorts and every flight](../docs/overnight-data/aircraft-response.md#does-training-with-the-coupled-response-recover-the-loss)
+
+All six fixed sparse training outputs also receive a descriptive replay on the
+80-course ranking set. This includes both 12-epoch imitation students and the
+250k PPO student and control from each seed. The set was used to select the
+original parent. These additional measurements have no independent nomination
+or checkpoint-selection role. Only the original supervisor's scoring procedure
+can advance a candidate to confirmation.
+
+The sparse gains did not carry over to higher overall ranking completion.
+The two fixed imitation students finished 49/80 and 41/80 versus 51/80 for
+their parent. After 250k PPO steps the students finished 45 and 46 versus 43
+and 45 for matched continuations without imitation. Reserve-preserving finishes
+were 41 and 41 versus 38 and 40. On finishes shared with the starting pilot,
+the PPO students took 7.7% and 9.6% more time. Training improved the targeted
+sparse screen at a cost elsewhere. [All six fixed checkpoints](../docs/overnight-data/fixed-sparse-ranking.json)
