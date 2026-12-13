@@ -4,6 +4,34 @@ A reinforcement-learning pilot flies a simulated ASK-21 around cross-country cou
 lift, round every turnpoint in order and reach the finish before time runs out. When it has enough
 height to glide home, a route controller can take over and fly directly to the next turnpoint.
 
+## Pipeline overview
+
+```mermaid
+flowchart TD
+    WG["WeGlide flight tracks"] --> DL["data.py downloads GPS fixes<br/>and detects circling climbs"]
+    DL --> DB[("fl_weglide.sqlite")]
+    DB -->|"thermal sizes and climb rates"| SIM["SoaringEnv<br/>ASK-21, thermals, wind and cross-country tasks"]
+    ALLEN["Allen updraft model"] -->|"thermal radius and density"| SIM
+    SIM --> DEMO["Scripted pilot demonstrations"]
+    DEMO --> BC["Supervised warm start<br/>imitate bank and speed commands"]
+    BC --> PPO["PPO curriculum in SoaringEnv"]
+    PPO --> MODELS["Packaged pilots and route guidance"]
+    MODELS --> EVAL["Paired benchmark, scorecard and flight GIFs"]
+    DB -->|"human flight sequences"| LSTM["Original baseline<br/>LSTM behavioural cloning, then recurrent PPO"]
+    DB -->|"detected thermal locations"| TP["Optional thermal prediction<br/>ERA5 weather and U-Net"]
+```
+
+To rebuild the flight database from the Florida airports used in the study:
+
+```bash
+uv run python data.py download --airports seminole zephyrhills
+```
+
+The downloader stores the flight fixes and fits circles to sustained climbing turns. Those measurements
+informed the simulator's thermal sizes and strengths. The packaged pilots fly from their saved
+weights and simulator configuration. [Data collection and schema](docs/data-pipeline.md) ·
+[How the final policy is built](#how-the-final-policy-is-built)
+
 ## Fly the packaged agent
 
 ```bash
@@ -99,6 +127,64 @@ with time and height in reserve, with a penalty for time below 300 m. Its undisc
 to the same terminal payoff up to a start-state constant. The release simulator treats deadline
 expiry as a terminal failure.
 
+## How the final policy is built
+
+The supervised stage uses behavioural cloning. A scripted pilot flew 200 simulated demonstrations
+on seeds 0–199 and finished 140. The actor learned its bank and speed commands by minimizing
+mean squared error. The critic learned to predict discounted returns. PPO then continued training
+from that checkpoint, first on triangles and later on randomized courses and realistic skies.
+[Demonstration collection and supervised training](experiments/pretrain_demos.py)
+
+```mermaid
+flowchart TD
+    WG["WeGlide flights"] -->|"thermal sizes and strengths"| SIM["SoaringEnv simulator"]
+    SIM --> PILOT["Scripted thermalling pilot<br/>200 demo flights, 140 finish"]
+    PILOT --> IL["Supervised warm start<br/>actor learns pilot actions<br/>critic learns discounted returns"]
+    IL --> C5["PPO on the 3 x 15 km triangle<br/>exact lift at the glider"]
+    C5 --> X1["PPO fine-tune on the 3 x 50 km triangle"]
+    X1 --> G4["PPO on random tasks, 30 to 200 km<br/>height valued at L/D 34, exact wind added to observations"]
+    G4 --> R3["PPO on a realistic-sky curriculum<br/>cloud map added (zero-initialised inputs), vario, wind estimate<br/>thermals 450 m down to 150 m, busy to sparse, drifting with the wind"]
+    R3 --> F1["PPO fine-tune on the same curriculum<br/>selected at 250k steps on 50 realistic-sky validation tasks"]
+    F1 --> P3["Phase 3 checkpoint<br/>cloud_map_agent"]
+    P3 --> CF["Wind read in the course frame<br/>same weights (cloud_map_agent_course)"]
+    CF --> CAP["PPO fine-tune on harder skies, potential capped at final glide<br/>checkpoint picked on 160 hard and easy validation tasks"]
+    CAP --> CAPM["Capped four-frame parent<br/>cloud_map_agent_cap"]
+    CAPM --> FS8["8 stacked frames instead of 4 (older frames start at zero weight), PPO fine-tune<br/>checkpoint picked on 160 validation tasks, confirmed on 480 fresh ones"]
+    FS8 --> FINAL["completion<br/>cloud_map_agent_fs8 with route guidance"]
+    CAPM --> MEM["PPO with four frames and memory of observed lift<br/>changing skies, 500k steps"]
+    MEM --> CLEAR["PPO with a terminal clearance objective<br/>mixed skies and route guidance, 500k steps"]
+    CLEAR --> CRUISE["cruise<br/>overnight_general_candidate with route guidance"]
+
+    classDef data fill:#eef2f7,stroke:#7a8ca3,color:#1f2d3d
+    classDef il fill:#fff2d6,stroke:#c9962b,color:#3d2c00
+    classDef rl fill:#dff3e4,stroke:#3c8d57,color:#0f3a1e
+    classDef result fill:#e3ecfb,stroke:#3b6fc4,color:#0d2a5c
+    class WG,SIM,PILOT data
+    class IL il
+    class C5,X1,G4,R3,F1,CAP,FS8,MEM,CLEAR rl
+    class P3,CF,CAPM,FINAL,CRUISE result
+```
+
+The two release profiles share the capped four-frame parent. For `completion`, the older four
+frames started with zero input weights, preserving the parent policy at the start of the eight-frame
+fine-tune. The selected checkpoint was saved at 1M steps. The `cruise` branch kept four frames,
+added memory of encountered lift, and trained for completion, time and clearance. The release
+benchmark evaluates the frozen checkpoints with route guidance. [PPO training commands](experiments/README.md) ·
+[Clearance checkpoint lineage](models/overnight_general_candidate/reproduce-selected.md)
+
+### Original human-flight imitation pipeline
+
+The original baseline learns from the recorded WeGlide flights. It trains an LSTM on flight
+sequences, using derived bank and pitch labels, then warm-starts recurrent PPO in the simulator.
+With the flight database built, the end-to-end entry point runs both stages:
+
+```bash
+uv run python scripts/train_e2e.py
+```
+
+The individual stages are also available in `scripts/train_il.py` and `scripts/train_rl.py`.
+[Original architecture](docs/architecture.md) · [Training walkthrough](docs/training-guide.md)
+
 ## Benchmark
 
 ```bash
@@ -123,6 +209,20 @@ pilots. All-start completion and reserve counts include the failures.
 These are simulation trials. The sounding panel uses real wind profiles with generated thermals and
 courses. Fixed benchmark seeds have been used in earlier comparisons, so these are repeatability
 and transfer checks. New checkpoints should be selected on separate validation seeds.
+
+## Components
+
+| Part | Where | What it does |
+|------|-------|--------------|
+| Data pipeline | `data.py` | Downloads WeGlide flights, detects thermals, stores them in SQLite |
+| Simulator | `soaring_rl/envs/` | Gymnasium env: ASK-21 dynamics, thermal field, wind, tasks, sensors, cloud cues |
+| Experiments | `experiments/` | PPO training, paired benchmarks, plots and scored flight replays |
+| Trained models | `models/` | Packaged checkpoints, configurations and training lineage |
+| Imitation learning | `soaring_rl/imitation/`, `scripts/train_il.py` | LSTM behavioral cloning from real flights |
+| Original RL | `soaring_rl/rl/`, `scripts/train_rl.py` | Recurrent PPO with BC warm start and curriculum |
+| Evaluation | `soaring_rl/evaluation/`, `scripts/diagnostics.py` | Training plots, flight summaries, videos |
+| Flight viewer | `viz/` | Browser viewer for flights and detected thermals |
+| Thermal prediction | `thermal_prediction/` | Predicts thermal maps from ERA5 weather (separate, optional) |
 
 ## Reproduce and explore
 
