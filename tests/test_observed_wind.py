@@ -45,6 +45,20 @@ def test_soundings_do_not_mix_launch_dates_across_splits():
         assert day in tr
 
 
+def test_mixed_sounding_resets_preserve_user_supplied_synthetic_wind():
+    env = SoaringEnv(sky_profile="sonde_mix", wind_speed=2.5, thermal_density=0)
+    seen = set()
+    for seed in range(20):
+        env.reset(seed=seed)
+        measured = env.wind.measured_wind is not None
+        seen.add(measured)
+        assert env.wind_speed == 2.5
+        assert ("sounding_day" in env.task_meta) == measured
+        if not measured:
+            assert env.wind.mean_speed == 2.5
+    assert seen == {True, False}
+
+
 def test_paired_log_and_measured_winds_share_the_scenario_and_one_km_vector():
     a, b = [
         SoaringEnv(task_sampler=NIGHT_LEVELS["ordinary"], sky_profile=p)

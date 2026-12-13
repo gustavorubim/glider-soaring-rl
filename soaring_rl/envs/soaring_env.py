@@ -269,6 +269,7 @@ class SoaringEnv(gym.Env):
             self.task_meta = {k: v for k, v in cfg.items() if k != 'turnpoints'}
             self.task_meta['total_km'] = self.task.total_distance / 1000.0
         else:
+            self.task_meta = {}
             self.task = TriangleTask.create_triangle(
                 center_x=0.0,
                 center_y=0.0,
@@ -334,7 +335,6 @@ class SoaringEnv(gym.Env):
         if sounding:
             from .observed_wind import apply_sounding
             day=apply_sounding(self.wind,self.sky_profile,seed,th_seed)
-            self.wind_speed=self.wind.mean_speed
             self.task_meta.update(sounding_day=day, wind_speed=self.wind.mean_speed,
                                   wind_speed_1000m=math.hypot(*self.wind.get_wind_at_altitude(1000.)))
         if self.sky_profile=='streets':
