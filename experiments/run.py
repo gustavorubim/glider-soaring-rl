@@ -190,6 +190,8 @@ def make_vec(a, n, normalizer, training=False, *, energy_exchange=False, command
                 e = PilotMemory(e)
         elif normalizer is not None:
             e = NormalizedObservationWrapper(e, normalizer)
+        if getattr(a, 'instrument_wrapper', None) is not None:
+            e = a.instrument_wrapper(e)
         return e
     v = VecMonitor(DummyVecEnv([f for _ in range(n)]))
     if a.frame_stack > 1:
