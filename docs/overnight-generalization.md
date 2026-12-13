@@ -77,3 +77,9 @@ nominal table. After lock, both references and the selected policy fly paired sh
 weather under the two drag polars on ordinary, windy and long courses at 30 new
 seeds starting at 6500000. This is an aircraft-model sensitivity check. A match to
 two extrema does not validate the complete polar or establish real-flight transfer.
+
+For the release recommendation, the held-out street weather and the alternative-polar
+case each also require no observed loss in completions or increase in landouts versus
+the capped incumbent. Their paired counts remain visible even for a research-only
+candidate. Training-seed replication repeats the selected final training stage from
+its fixed parent; it does not repeat all ancestral training from scratch.

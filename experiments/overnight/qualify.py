@@ -31,6 +31,10 @@ def table(root, panel, cand):
             or digest(actual) != m["result_sha256"]
         ):
             raise ValueError(f"input or result identity mismatch at {meta}")
+        logfile = root / "logs" / (meta.parent.name + "-" + cand["name"] + ".log")
+        receipt = json.loads(logfile.read_text().splitlines()[-1])
+        if receipt["model"] != cand["sha256"] or receipt["episodes"] != m["episodes"]:
+            raise ValueError(f"missing matching execution receipt for {actual}")
         rows.extend(read_rows(actual))
     expected = {(n, str(seed)) for n, _, _, seed in cases(panel)}
     if len(rows) != len(expected) or {(r["condition"], r["seed"]) for r in rows} != expected:
@@ -86,14 +90,19 @@ def main():
     for c in all_c:
         if digest(c["model"]) != c["sha256"] or digest(c["config"]) != c["config_sha256"]:
             raise ValueError("checkpoint changed")
-    required = ("street_challenge.json", "integrity_challenge.json", "replications.json")
+    required = (
+        "street_challenge.json",
+        "polar_challenge.json",
+        "integrity_challenge.json",
+        "replications.json",
+    )
     for name in required:
         if not (root / name).exists():
             raise ValueError(f"missing {name}")
     all_rows = []
     report = {}
     by_condition = []
-    for panel in ("core", "stress", "general", "streets"):
+    for panel in ("core", "stress", "general", "streets", "polar"):
         data = {c["name"]: table(root, panel, c) for c in all_c}
         rr = data[pick["name"]]
         report[panel] = dict(
@@ -147,16 +156,34 @@ def main():
         for panel in ("core", "general")
         for ref in refs
     )
+    external = {}
+    for variant, filename in (
+        ("streets", "street_challenge.json"),
+        ("polar", "polar_challenge.json"),
+    ):
+        stats = json.loads((root / filename).read_text())[variant]
+        a, b = stats["cap"], stats[pick["name"]]
+        external[variant] = dict(
+            finished_delta=b["finished"] - a["finished"],
+            landout_delta=b["landouts"] - a["landouts"],
+            acceptable=b["finished"] >= a["finished"] and b["landouts"] <= a["landouts"],
+        )
     qualification = dict(
         locked_name=pick["name"],
         model_sha256=pick["sha256"],
         confirmation_eligible=locked["eligible"],
         primary_gates=gates,
+        extra_domains=external,
         paired_sign_evidence=confidence,
         integrity_alerts=alerts,
         selected_failed_logs=flags,
         tag="qualified for review"
-        if locked["eligible"] and gates and confidence and not alerts and not flags
+        if locked["eligible"]
+        and gates
+        and confidence
+        and all(v["acceptable"] for v in external.values())
+        and not alerts
+        and not flags
         else "research candidate only",
     )
     repeats = json.loads((root / "replications.json").read_text())
