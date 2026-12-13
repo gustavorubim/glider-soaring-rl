@@ -4,10 +4,10 @@ import argparse
 import csv
 import json
 import math
+import sys
 from pathlib import Path
 from types import SimpleNamespace
 
-import run
 import torch
 from stable_baselines3 import PPO
 
@@ -53,16 +53,28 @@ class FlightMetrics:
         self.x, self.y, self.heading = x, y, h
 
 
-def evaluate(model, cfg, mode, bucket, first_seed, count, reserve_margin=150.0):
+def evaluate(model, cfg, mode, bucket, first_seed, count, reserve_margin=150.0, external=False):
+    import run  # chosen simulator checkout for standalone replays
+
     args = SimpleNamespace(
         **{
             **cfg,
             "level": "test:" + bucket,
-            "speed_guidance": mode,
+            "speed_guidance": "off" if external else mode,
             "reserve_margin": reserve_margin,
         }
     )
     vec = run.make_vec(args, 1, None)
+    if external and mode != "off":
+        # Reuse this experiment's controller with the other revision's native
+        # observations, dynamics and scoring. The policy weights are identical.
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "soaring_rl/envs"))
+        from speed_guidance import SpeedGuidance
+
+        raw = vec
+        while hasattr(raw, "venv"):
+            raw = raw.venv
+        raw.envs = [SpeedGuidance(env, mode, reserve_margin) for env in raw.envs]
     rows = []
     try:
         for seed in range(first_seed, first_seed + count):
@@ -84,7 +96,7 @@ def evaluate(model, cfg, mode, bucket, first_seed, count, reserve_margin=150.0):
                 outcome = "landed_out"
             elif info["task_finished"]:
                 outcome = "finished"
-            elif info["TimeLimit.truncated"]:
+            elif info.get("outcome") == "timeout" or info["TimeLimit.truncated"]:
                 outcome = "timeout"
             else:
                 raise RuntimeError("Unclassified episode ending")
@@ -123,12 +135,19 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--model", type=Path, required=True)
     p.add_argument("--config", type=Path, required=True)
-    p.add_argument("--mode", choices=["off", "final", "cruise"])
+    p.add_argument("--mode", choices=["off", "final", "cruise", "route"])
     p.add_argument("--bucket", required=True)
     p.add_argument("--first-seed", type=int, required=True)
     p.add_argument("--episodes", type=int, default=30)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument(
+        "--sim-root", type=Path, help="optional independent simulator checkout for a frozen replay"
+    )
     a = p.parse_args()
+    if a.episodes < 1:
+        p.error("--episodes must be positive")
+    if a.sim_root:
+        sys.path.insert(0, str(a.sim_root.resolve() / "experiments"))
     torch.set_num_threads(1)
     cfg = json.loads(a.config.read_text())
     rows = evaluate(
@@ -139,6 +158,7 @@ def main():
         a.first_seed,
         a.episodes,
         cfg.get("reserve_margin", 150.0),
+        external=bool(a.sim_root),
     )
     a.out.parent.mkdir(parents=True, exist_ok=True)
     with a.out.open("w", newline="") as f:
