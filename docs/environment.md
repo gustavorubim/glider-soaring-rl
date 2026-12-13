@@ -36,24 +36,19 @@ Potential-based shaping (Ng, Harada & Russell 1999) on the glide-range surplus
     r_t = 10 × (Φ_t − Φ_t−1) − 0.01
           + 10 per turnpoint, + finish_bonus (300) on finish, − crash_penalty (100) on crash
 
-The objective is to complete the circuit first and, within that, to use thermals as much
-as helps. So the finish bonus dominates, there is no reward for finishing fast
-(`finish_time_bonus` defaults to 0), and time spent climbing in lift costs only the
-0.01 per second time penalty. Because Φ counts height, a glider that climbs before
-finishing also finishes with more potential. Loitering that ends in a time-out or a crash
-forfeits the finish bonus, so it never pays more than completing.
+The default environment parameter is `energy_ld=20`. The packaged policies set it to
+34, the nominal best glide ratio. The eight-frame profile also uses wind-adjusted
+distance and caps the potential at zero once the remaining route fits the glide
+budget. Its training used ordinary potential differences with PPO discount 0.995.
+Exact discounted potential shaping is a separate setting (`--pbrs`) with the
+terminal potential set to zero.
 
-`energy_ld` defaults to 20, deliberately below the polar's best L/D of 34. Closing
-distance and gaining height both raise Φ, so a glider is paid for climbing in lift, a
-little for gliding efficiently, and loses for circling in sink. Because the dense part is
-a potential difference, it does not change which policies are optimal for the sparse
-finish/crash objective.
-
-Evaluation metrics, in priority order: completion rate (finished within `max_time`,
-no crash); then loiter use, measured as seconds spent circling (bank over 15°) while
-climbing over 0.3 m/s and as total metres climbed; then course progress and time aloft.
-A challenger beats the baseline if its completion rate is higher, or equal with more
-circling climb.
+The clearance-trained profile uses an undiscounted terminal mission payoff and
+bounded potential differences. Every failed task receives a terminal payoff of −1.
+For a finish it credits time remaining and staying above the reserve, and deducts
+up to 0.7 for time below 300 m. The release scorekeeper separately measures ordered
+waypoints, completion before the deadline, minimum altitude and sustained circling.
+[Benchmark definitions and results](benchmark/latest/README.md)
 
 **Optional speed experiment.** With `race_clock=C`, each step charges `C × elapsed / deadline`
 for the time used in that step, and a landout also pays for the unused time. With
@@ -81,8 +76,9 @@ glide and never climb. It is kept for comparison.
 The 13D vector above is the raw observation of the original pipeline. The current agents wrap the
 env in `EgocentricObservationWrapper(env, wind=True, cloud_map=True)` (`soaring_rl/envs/wrappers.py`):
 12 pilot-centred features (relative bearing as sin/cos, distances, height above the floor, vario,
-sensed lift, airspeed, bank, turn rate, time left), the wind in the glider's frame (2) and a
-7 x 7 cloud map (49), then a 4-frame stack in `experiments/run.py`.
+sensed lift, airspeed, bank, turn rate, time left), estimated wind along and across the course (2), and a
+7 × 7 cloud map (49). The completion pilot stacks eight frames. The clearance-trained
+pilot stacks four and adds a memory of previously observed lift.
 
 Constructor options (a task sampler can set them per task):
 
@@ -160,21 +156,15 @@ xychart-beta
     line [1.2, 0.65, 0.8, 1.1, 1.5, 2.0, 2.7]
 ```
 
-### Coordinated Turn Model
+### Coordinated turns
 
-```mermaid
-graph LR
-    BANK[Bank Angle φ] --> LOAD["Load Factor<br/>n = 1/cos(φ)"]
-    LOAD --> TURN["Turn Rate<br/>ω = g×tan(φ)/V"]
-    LOAD --> SINK["Increased Sink<br/>sink × n"]
-```
-
-| Bank Angle | Load Factor | Turn Rate (at 25 m/s) | Sink Multiplier |
-|------------|-------------|----------------------|-----------------|
-| 0° | 1.00 | 0 °/s | 1.0× |
-| 30° | 1.15 | 6.5 °/s | 1.15× |
-| 45° | 1.41 | 11.3 °/s | 1.41× |
-| 60° | 2.00 | 19.5 °/s | 2.0× |
+The aerodynamic load required for a bank angle φ is `1 / cos(φ)`. Each second the
+simulator limits the achieved bank using available lift at the current airspeed,
+`n_max = ½ ρ V² S CL_max / (m g)`. If the wing can support less than one g the
+envelope controller levels the wings. The turn rate `g tan(φ) / V` and induced
+drag both use the achieved bank. The simulator represents a protected point-mass
+aircraft. Stall transients, spins and terrain relief are outside its scope.
+[Flight equations](theory.md)
 
 ## Thermal Model
 

@@ -770,3 +770,14 @@ The release smoke run used a clean Python 3.13.5 environment on macOS arm64. The
 checkpoints. The paired runner completed 38 launches (first seed of each core and shifted condition,
 completion and cruise). The full-run command is in the project README. Training and held-out
 selection blocks from the original studies remain distinct.
+
+### Full release rerun on merged main
+
+The frozen profiles flew 9,352 episodes on revision `9ee85f6c874a35d688707877a151b8360408ea67`.
+The completion pilot finished 227/360 core tasks with 205 reserve finishes and 95/210 shifted tasks
+with 88 reserve finishes. The clearance-trained pilot finished 220/360 and
+92/210. Flight-level rows, case selection, paired results and exact
+benchmark and replay commands are in the [release scorecard](../docs/benchmark/latest/README.md).
+All 48 no-lift launches were landouts. No weights were updated during the evaluation.
+
+The separate 510-flight PR 18 replay on the same Mac produced 248/360 physical core finishes and 14/150 stress finishes. The [matched comparison](../docs/benchmark/latest/README.md#why-the-previous-release-scored-higher) records native finish credits, physical outcomes and every changed seed.
