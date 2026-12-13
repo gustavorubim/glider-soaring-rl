@@ -1,0 +1,34 @@
+# Does the faster pilot still finish when acceleration costs altitude?
+
+On the 32 reference-weather development courses, changing only the simulated aircraft response reversed the clearance-trained pilot's completion advantage over capped PPO. Both pilots saw the same courses, thermals, clouds, launch conditions and wind for each comparison. The eight starts in each of the four weather families were specified before the flights.
+
+| Pilot | Reference finishes / 32 | Energy-exchanging finishes / 32 | Reserve finishes, reference → coupled | Coupled-only / reference-only finishes | Coupled elapsed ratio on shared finishes |
+|---|---:|---:|---:|---:|---:|
+| Capped reference | 19 | 16 | 17 → 13 | 4 / 7 | 1.161 |
+| Warm reference | 22 | 20 | 19 → 18 | 4 / 6 | 1.043 |
+| Frozen speed candidate | 22 | 19 | 19 → 16 | 1 / 4 | 1.126 |
+| Clearance-trained candidate | 22 | 13 | 22 → 12 | 1 / 10 | 1.169 |
+
+The original response caps the change in airspeed at 2 m/s per second and integrates vertical speed trapezoidally. The coupled response caps the change at 0.8 m/s per second and exchanges altitude for kinetic energy. It integrates the resulting total-energy budget per step. Both use the same lift-limited polar. All 128 original-response replays reproduced the recorded endpoints. Every coupled flight passed the independent per-step energy check. [All 256 flights](static-airframe-episodes.csv) · [Paired comparisons](static-airframe-development.json)
+
+## Across the full development ranking
+
+The other 48 courses already use the coupled response. Combining those archived flights with the new 32 per pilot gives the following results over all 80 courses. The 48 shared rows count once in each scenario.
+
+| Pilot | Finishes from the original benchmark / 80 | Finishes with coupled response throughout / 80 | Reserve finishes with coupled response throughout | Elapsed ratio vs capped on shared coupled finishes |
+|---|---:|---:|---:|---:|
+| Capped reference | 38 | 35 | 30 | 1.000 |
+| Warm reference | 42 | 40 | 36 | 1.026 |
+| Frozen speed candidate | 45 | 42 | 35 | 0.967 |
+| Clearance-trained candidate | 51 | 42 | 37 | 0.984 |
+
+The clearance-trained pilot still finishes seven more courses than capped PPO across the full ranking, with a smaller time advantage of 1.6% on shared finishes. It ties the separately nominated speed candidate on completion and has two more reserve-preserving finishes. The test changes both response time and vertical integration, so the original paired comparison cannot attribute the loss to a single physical mechanism. [Scores, paired changes and source hashes](all-coupled-development.json)
+
+## Same weights on one 54 km course
+
+Seed 3300000 was the first by seed number among the ten original-response
+finishes that became failures. With the original response, the pilot completed
+the course in 65.2 minutes, spent 13.3 minutes circling and stayed above 594 m.
+With the coupled response, it landed out at 31.5 minutes after 1.4 minutes of
+circling. The glider, pilot weights, launch and weather are matched apart from
+the stated speed and altitude update. [Paired flight replay](../media/overnight_general/reference-aircraft.gif)

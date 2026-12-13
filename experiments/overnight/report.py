@@ -188,6 +188,7 @@ def main():
         ("terminal-clearance-fixed-ranking.json", "terminal-clearance-fixed-ranking.json"),
         ("clearance-recipe-repetitions.json", "clearance-recipe-repetitions.json"),
         ("clearance-cockpit-development.json", "clearance-cockpit-development.json"),
+        ("response-factors-development.json", "response-factors-development.json"),
         ("static-airframe-development.json", "static-airframe-development.json"),
         ("sparse-rescue-development.json", "sparse-rescue-development.json"),
         ("static-airframe-training.json", "static-airframe-training.json"),

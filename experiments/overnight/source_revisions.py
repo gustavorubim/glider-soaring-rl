@@ -32,6 +32,7 @@ REVISIONS = {
     "polar_v1": "5eb6561cd9051bea41f454b014d02d7260aa9be3",
     "reflection_v1": "66b6b87aa69f54031bd74fbc234dcc424b4eb5ae",
     "replay_v1": "4108a99b996babf62542d5537ce4d7b9df84a386",
+    "response_factors_v1": "a3e1eb243433f799ebc8fc62f1a7f84cf530bdfe",
     "safe_mission_v1": "44bc3f1df95148b2a01a37a8231a7983f047459d",
     "safe_speed_v1": "9e0ad0eb21d0cdb50674277404b0d96dbc579280",
     "sky_v1": "b4518a6065ee7b43e28fcc667413686d473e1626",
