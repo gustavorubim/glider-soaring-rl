@@ -1,0 +1,134 @@
+[
+  {
+    "spec": {
+      "parent": "9fc0ccbdd7527bf03d1906a03749c8d6b660355c9e31a5aa921dea1cd6e7e16a",
+      "seed": 87110000,
+      "arm": "original",
+      "steps": 131072,
+      "lr": 1e-05,
+      "batch_size": 256,
+      "n_envs": 4,
+      "n_steps": 2048,
+      "n_epochs": 6,
+      "level": "currhard",
+      "sky": "shifted",
+      "guidance": "route",
+      "training_code": "6ec23de269d476a4bed36e29a72c384832c6b656eaabc95786db0f03bdbc91a7",
+      "controller": "5ba4af47a026ddc3929d9b6817a7156d435ab56ea5de2eb7a6305e9a8bcf9dd1"
+    },
+    "sha256": "0c589efa38e938c8d1fe32fcd83700fcf062cbe81c94a1a7e09b01ab9aa1b7b8",
+    "seconds": 102.57139549999556,
+    "episodes": 44,
+    "updates": 96
+  },
+  {
+    "spec": {
+      "parent": "9fc0ccbdd7527bf03d1906a03749c8d6b660355c9e31a5aa921dea1cd6e7e16a",
+      "seed": 87110000,
+      "arm": "adaptive",
+      "steps": 131072,
+      "lr": 1e-05,
+      "batch_size": 256,
+      "n_envs": 4,
+      "n_steps": 2048,
+      "n_epochs": 6,
+      "level": "currhard",
+      "sky": "shifted",
+      "guidance": "route",
+      "training_code": "6ec23de269d476a4bed36e29a72c384832c6b656eaabc95786db0f03bdbc91a7",
+      "controller": "5ba4af47a026ddc3929d9b6817a7156d435ab56ea5de2eb7a6305e9a8bcf9dd1"
+    },
+    "sha256": "c726445cb4218dd95ece167d5d69ccf45197b1803cf324d0b717349035bc71d6",
+    "seconds": 102.94916119999834,
+    "episodes": 42,
+    "updates": 96
+  },
+  {
+    "spec": {
+      "parent": "9fc0ccbdd7527bf03d1906a03749c8d6b660355c9e31a5aa921dea1cd6e7e16a",
+      "seed": 87120000,
+      "arm": "original",
+      "steps": 131072,
+      "lr": 1e-05,
+      "batch_size": 256,
+      "n_envs": 4,
+      "n_steps": 2048,
+      "n_epochs": 6,
+      "level": "currhard",
+      "sky": "shifted",
+      "guidance": "route",
+      "training_code": "6ec23de269d476a4bed36e29a72c384832c6b656eaabc95786db0f03bdbc91a7",
+      "controller": "5ba4af47a026ddc3929d9b6817a7156d435ab56ea5de2eb7a6305e9a8bcf9dd1"
+    },
+    "sha256": "bb781466a713458b475848fe337d16c4e3d04ffb43ffc81ccacc9d6b4c6cce16",
+    "seconds": 102.30829559999984,
+    "episodes": 41,
+    "updates": 96
+  },
+  {
+    "spec": {
+      "parent": "9fc0ccbdd7527bf03d1906a03749c8d6b660355c9e31a5aa921dea1cd6e7e16a",
+      "seed": 87120000,
+      "arm": "adaptive",
+      "steps": 131072,
+      "lr": 1e-05,
+      "batch_size": 256,
+      "n_envs": 4,
+      "n_steps": 2048,
+      "n_epochs": 6,
+      "level": "currhard",
+      "sky": "shifted",
+      "guidance": "route",
+      "training_code": "6ec23de269d476a4bed36e29a72c384832c6b656eaabc95786db0f03bdbc91a7",
+      "controller": "5ba4af47a026ddc3929d9b6817a7156d435ab56ea5de2eb7a6305e9a8bcf9dd1"
+    },
+    "sha256": "2d3cafc326af8f42a505173ade7e4ed377dea0550a9a42e52ff9a66a4323380a",
+    "seconds": 104.30745239999669,
+    "episodes": 36,
+    "updates": 96
+  },
+  {
+    "spec": {
+      "parent": "9fc0ccbdd7527bf03d1906a03749c8d6b660355c9e31a5aa921dea1cd6e7e16a",
+      "seed": 87130000,
+      "arm": "original",
+      "steps": 131072,
+      "lr": 1e-05,
+      "batch_size": 256,
+      "n_envs": 4,
+      "n_steps": 2048,
+      "n_epochs": 6,
+      "level": "currhard",
+      "sky": "shifted",
+      "guidance": "route",
+      "training_code": "6ec23de269d476a4bed36e29a72c384832c6b656eaabc95786db0f03bdbc91a7",
+      "controller": "5ba4af47a026ddc3929d9b6817a7156d435ab56ea5de2eb7a6305e9a8bcf9dd1"
+    },
+    "sha256": "9b6811108fb9075c6376d3e52825b32dea4539416bd8da94d9a12219062eb8db",
+    "seconds": 96.98850710000261,
+    "episodes": 46,
+    "updates": 96
+  },
+  {
+    "spec": {
+      "parent": "9fc0ccbdd7527bf03d1906a03749c8d6b660355c9e31a5aa921dea1cd6e7e16a",
+      "seed": 87130000,
+      "arm": "adaptive",
+      "steps": 131072,
+      "lr": 1e-05,
+      "batch_size": 256,
+      "n_envs": 4,
+      "n_steps": 2048,
+      "n_epochs": 6,
+      "level": "currhard",
+      "sky": "shifted",
+      "guidance": "route",
+      "training_code": "6ec23de269d476a4bed36e29a72c384832c6b656eaabc95786db0f03bdbc91a7",
+      "controller": "5ba4af47a026ddc3929d9b6817a7156d435ab56ea5de2eb7a6305e9a8bcf9dd1"
+    },
+    "sha256": "b2410dc867c914030c3ff890cdc12272e3aee7e7d7a2d6fa40e72d4e9a17bbc5",
+    "seconds": 98.54603280000447,
+    "episodes": 44,
+    "updates": 96
+  }
+]

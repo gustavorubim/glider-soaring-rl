@@ -45,8 +45,10 @@ class Progress(BaseCallback):
     def __init__(self, folder):
         super().__init__()
         self.folder = folder
+        self.completed = 0
 
     def _on_step(self):
+        self.completed += int(self.locals["dones"].sum())
         if self.num_timesteps % 32768 == 0:
             print(self.folder.name, self.num_timesteps, flush=True)
         return True
@@ -114,7 +116,8 @@ def train(job):
             policy_kwargs=dict(net_arch=dict(pi=[256, 256], vf=[256, 256])),
         )
         model.policy.load_state_dict(PPO.load(parent, device="cpu").policy.state_dict())
-        model.learn(total_timesteps=STEPS, callback=Progress(folder))
+        progress = Progress(folder)
+        model.learn(total_timesteps=STEPS, callback=progress)
         assert model.num_timesteps == STEPS
         assert all(torch.isfinite(p).all() for p in model.policy.parameters())
         model.save(model_path)
@@ -122,7 +125,7 @@ def train(job):
             spec=spec,
             sha256=digest(model_path),
             seconds=time.perf_counter() - t0,
-            episodes=int(model._episode_num),
+            episodes=progress.completed,
             updates=int(model._n_updates),
         )
         dest.write_text(json.dumps(record, indent=2))

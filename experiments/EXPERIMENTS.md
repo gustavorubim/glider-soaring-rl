@@ -912,3 +912,51 @@ for Cruise. Adaptive Completion reduced rapid reversals by 75% but lost four spa
 finishes on balance. Every controller failed every 100 m capture drill. Fixed Cruise
 took 6.9% more time than original Completion on their 54 shared finishes. No replacement
 cleared both panels' completion and reserve thresholds. Keep original Completion.
+
+## Adaptive PPO and thermal centering · 2026-12-13
+
+Branch `codex/train-adaptive-flight` from 00802c6. Full [report](../docs/train-flight/README.md),
+[training records](../docs/train-flight/training.json), [main manifest](../docs/train-flight/manifest.json)
+and [confirmation manifest](../docs/train-flight/confirmation.json). Run from a clean checkout using the project interpreter.
+
+```powershell
+$env:OMP_NUM_THREADS="1"
+$env:MKL_NUM_THREADS="1"
+$env:OPENBLAS_NUM_THREADS="1"
+$env:NUMBA_NUM_THREADS="1"
+uv run python experiments/flight_train.py
+uv run python experiments/flight_eval.py
+uv run python experiments/flight_drills.py
+uv run python experiments/flight_tracking.py
+uv run python experiments/flight_scores.py
+uv run python experiments/flight_visuals.py thermal
+uv run python experiments/flight_visuals.py course
+uv run python experiments/flight_assist.py
+uv run python experiments/flight_assist_score.py
+uv run python experiments/flight_card.py
+uv run python experiments/flight_confirm.py
+uv run python experiments/flight_confirm_score.py
+```
+
+Completion parent, standard and adaptive training seeds 87110000, 87120000 and 87130000,
+131072 steps each. No checkpoint selection. Training code snapshot 4dba3db. Corrected
+the unused PPO episode counter using the six saved, unsaturated episode buffers.
+First course bases 88110000 and 89110000 with 10000 between families. Matched drills used
+90110000–90110039 for the privileged reference, 91110000–91110023 for task context and
+92110000–92110039 for the instrument-only tracker. Each block reused the same approach
+seeds across its treatments. Extra narrow courses used base 93110000. Independent
+confirmation bases 94110000 and 95110000. Exact accepted course seeds in the manifests.
+Bootstrap 94033 for the training averages and 94032 for pairwise comparisons, 20000 draws.
+
+Adaptive fine-tuning averaged 58/120 vs 54 original and 58 standard with adaptive deployment.
+All three adaptive fine-tunes missed all forty 100 m encounters. The centering tracker
+captured 32/40. It achieved 73/120 original-panel finishes but lost time on shared finishes
+and made zero of 40 extra narrow-lift finishes. The first assist analysis lacked the paired
+speed field. Recomputed it from audited course length and duration and reran scoring.
+
+Independent 120-start confirmation finished 54 (50 reserve) original, 64 (60)
+tracker and 66 (63) tracker plus adaptive. No timeouts. The combined pilot cut
+reversals by 76% and took 9.4% longer on 48 shared finishes. Both panels cleared
+the behavior thresholds. Promote as the opt-in research baseline and keep the
+packaged default unchanged. Replay with `uv run python experiments/fly_hybrid.py --compare`
+on seed 94150018. Raw files and checkpoints stay under ignored experiment results.
