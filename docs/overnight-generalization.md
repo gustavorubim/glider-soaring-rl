@@ -120,3 +120,20 @@ and route-guided runs. Use `--prepare-only` to verify the source revisions and i
 Run `experiments/overnight/campaign.py --help` for the search and end-time arguments.
 The local run used overlapping initial training and screening. The frozen weights,
 seeds and episode definitions are the units of comparison.
+
+### Outcome-driven exploration
+
+An additional delayed experiment searches a small action-head parameter space after
+four adaptive waves and the training-only cockpit data are available. Its directions
+are fitted to observable bearing, lift, bank, wind and recent lift history on training
+states. Perturbations change only the final action weights and biases. Search
+populations receive independent physical episode outcomes on matched training seeds
+with reward delivery suppressed. Each generation uses a fresh training block and
+includes the unperturbed parent. The subsequent ordinary PPO stage and its same-seed
+parent control are compared on discovery panels; no sealed data enter this search.
+
+The matched terminal-utility experiments reset the critic and use gamma = 1. The
+comparison between zero interim rewards and bounded telescoping shaping preserves
+the exact same completed-episode objective. The source also verifies replicated
+training settings against the original command and parent hash. The scorer, physical
+conditions, and test selection are unchanged by each candidate's training objective.
