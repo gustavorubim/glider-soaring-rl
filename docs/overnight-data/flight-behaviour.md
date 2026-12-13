@@ -30,3 +30,5 @@ The French federation meteorology commission published an anonymized NetCoupe ex
 | 100–<150 | 53,935 | 33.5 / 41.0 / 50.1 |
 | 150–<200 | 44,950 | 41.2 / 48.5 / 56.9 |
 | 200–<300 | 71,066 | 49.3 / 56.3 / 64.2 |
+
+[Matched one-second and eight-second recorder checks](recorder-cadence.md)

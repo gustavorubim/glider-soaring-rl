@@ -195,6 +195,7 @@ def main():
         ("safe-clock-development.json", "safe-clock-development.json"),
         ("diversion-fixed-validation.json", "diversion-fixed-validation.json"),
         ("altimeter-sensitivity.json", "altimeter-sensitivity.json"),
+        ("orbit-exit-development.json", "orbit-exit-development.json"),
     ):
         if (root / local).exists():
             (out / public).write_text((root / local).read_text())

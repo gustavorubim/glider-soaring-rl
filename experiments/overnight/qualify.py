@@ -253,13 +253,24 @@ def main():
         model_dir = EXP.parent / "models/overnight_general_candidate"
         model_dir.mkdir(parents=True, exist_ok=True)
         cfg = json.loads(Path(pick["config"]).read_text())
+        parent = Path(cfg["init_model"])
+        if parent.is_absolute():
+            if parent.is_relative_to(root / "snapshots"):
+                possible = Path(*parent.relative_to(root / "snapshots").parts[1:])
+                if (EXP.parent / possible).is_file() and digest(
+                    EXP.parent / possible
+                ) == provenance["parent_sha256"]:
+                    parent = possible
+            if parent.is_absolute() and parent.is_relative_to(root):
+                parent = Path("experiments/results") / root.name / parent.relative_to(root)
         cfg.update(
             training_sky_profile=cfg.get("sky_profile", "reference"),
             sky_profile="reference",
             speed_guidance="route",
             out="experiments/results/night_20261212",
             bc_demos=None,
-            init_model=Path(cfg["init_model"]).name,
+            init_model=str(parent),
+            training_parent_sha256=provenance["parent_sha256"],
             selected_candidate=pick["name"],
             qualification=qualification["tag"],
         )

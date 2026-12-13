@@ -1091,3 +1091,32 @@ The aircraft cannot perform such a translation in flight. This is an analysis
 of available lift in the simulator. The policy and its training reward receive
 none of the core locations or translated lift measurements, and the instrumented
 flights must reproduce their scored endpoints.
+
+All 64 diagnostic flights matched. For the 51-finish policy, 82 of 775 scored
+revolutions gained less than 0.4 m/s of energy height on average. Only five of
+those 82 gained at least 0.5 m/s of sampled lift when the same turn shape was
+translated to a nearby core. For the 53-finish pilot the corresponding count
+was 27 of 112 weak turns in 679 scored turns. This diagnostic holds turn shape,
+altitude and field strength fixed. It measures a local opportunity and cannot
+determine the optimal route or bank angle. [Per-flight results](../docs/overnight-data/orbit-opportunities.json)
+
+An independent training trial tests departures after one or two whole weak
+revolutions using indicated altitude, airspeed and yaw. The rule requires
+clearance above the landout floor greater than 650 m, a visible onward cloud cue
+inside a conservative glide budget, and a weak measured climb. It can intervene
+for up to 35 seconds, at most three times per flight. The rule receives no true
+thermal positions. Seeds 8801 and 8802 each supply 64 matched training courses
+for the unassisted 53-finish parent and both alternatives. A student is fitted
+only if a fixed teacher improves time and circling on shared finishes and
+preserves completion, reserve and all-start time cost over its whole cohort.
+
+### Transfer to different wind profiles
+
+All nine policies completed the 29 July course pairs. Their wind at 1 km, course
+seed and twin fingerprint matched on each date. At the preplanned 500k checkpoint,
+training on full measured wind profiles finished 9/29 on July's measured profiles
+for each training seed; synthetic-weather controls finished 9 and 8. Training
+on log winds matched to the recorded 1 km vector finished 10 and 12. The same
+log-trained models finished 12 and 11 on the July log-profile twins. The larger
+ranking result at 125k and the 500k July comparison answer different questions.
+[All arms and paired dates](../docs/overnight-data/july-wind.md)

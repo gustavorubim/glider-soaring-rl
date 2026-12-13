@@ -219,6 +219,10 @@ def main():
     for v in source["netcoupe"]["bands"]:
         q = " / ".join(f"{x:.1f}" for x in v["q25_median_q75_kmh"])
         text.append(f"| {v['lower_km']}–<{v['upper_km']} | {v['flights']:,} | {q} |")
+    if (out / "recorder-cadence.md").exists():
+        text.extend(
+            ["", "[Matched one-second and eight-second recorder checks](recorder-cadence.md)"]
+        )
     (out / "flight-behaviour.md").write_text("\n".join(text) + "\n")
     (r / "empirical-comparison.ready.json").write_text(
         json.dumps(dict(eligible={k: len(v) for k, v in primary.items()}, common=len(common)))

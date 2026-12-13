@@ -59,5 +59,66 @@
     "safe_sha256": "278f30c8c5a88e1c0c96c626dc9b1d7a2416a4e8b18d9ec3fce854593efaf9af",
     "seed": 7801,
     "tasks": 72
+  },
+  "seed7802": {
+    "scores": {
+      "fast": {
+        "n": 72,
+        "finished": 51,
+        "safe": 48,
+        "landouts": 21,
+        "timeouts": 0,
+        "low_s": 78.5,
+        "cost": 0.7222615898447802,
+        "progress": 0.8464399023604089,
+        "max_cl": 1.5000000000000013,
+        "max_energy_error": 4.4708681201655054e-13
+      },
+      "safe": {
+        "n": 72,
+        "finished": 50,
+        "safe": 47,
+        "landouts": 19,
+        "timeouts": 3,
+        "low_s": 84.0,
+        "cost": 0.7981618469242304,
+        "progress": 0.8597391537353156,
+        "max_cl": 1.5000000000000013,
+        "max_energy_error": 4.574118861455645e-13
+      },
+      "blend": {
+        "n": 72,
+        "finished": 46,
+        "safe": 43,
+        "landouts": 26,
+        "timeouts": 0,
+        "low_s": 115.05555555555556,
+        "cost": 0.7558290522791205,
+        "progress": 0.8369271945368365,
+        "max_cl": 1.5000000000000016,
+        "max_energy_error": 4.5075054799781356e-13
+      }
+    },
+    "paired": {
+      "fast": {
+        "wins": 3,
+        "losses": 8,
+        "common": 43,
+        "elapsed_ratio": 1.0171649429013563,
+        "circle_minutes_delta": 1.8569767441860465
+      },
+      "safe": {
+        "wins": 5,
+        "losses": 9,
+        "common": 41,
+        "elapsed_ratio": 0.8604397899484397,
+        "circle_minutes_delta": -17.16869918699187
+      }
+    },
+    "fit_student": false,
+    "fast_sha256": "6a9dbb1d0023eaa91cba0be0af637c893cfa9fa6875eca5fcd806e1b721185c0",
+    "safe_sha256": "278f30c8c5a88e1c0c96c626dc9b1d7a2416a4e8b18d9ec3fce854593efaf9af",
+    "seed": 7802,
+    "tasks": 72
   }
 }

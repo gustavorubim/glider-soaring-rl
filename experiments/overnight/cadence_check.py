@@ -96,6 +96,12 @@ def main():
         lines.append(
             f"| {x['cohort']} | {names[x['metric']]} | {x['flights']} | {x['one_second_median']:.1f} | {x['eight_second_median']:.1f} | {x['median_paired_delta']:+.1f} |"
         )
+    lines.extend(
+        [
+            "",
+            "The paired cadence filter retained 10 of the 11 high-resolution field logs, 16 of 58 eligible capped-pilot flights, 17 of 58 speed-candidate flights and 10 of 66 wind-candidate flights. Coarser positions can lose valid-motion time in turns. The paired differences apply to the retained subset.",
+        ]
+    )
     (a.out / "recorder-cadence.md").write_text("\n".join(lines) + "\n")
     doc = a.out / "flight-behaviour.md"
     link = "[Matched one-second and eight-second recorder checks](recorder-cadence.md)"
