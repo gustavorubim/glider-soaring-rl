@@ -1,0 +1,38 @@
+import sys
+from pathlib import Path
+
+import gymnasium as gym
+import numpy as np
+import pytest
+
+from soaring_rl.envs import SoaringEnv
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
+from overnight.mission import MissionReward, utility  # noqa: E402
+
+
+class InflatedReward(gym.RewardWrapper):
+    def reward(self, reward):
+        return 1000000.0
+
+
+@pytest.mark.parametrize("mode", ["terminal", "potential"])
+def test_full_episode_payoff_is_fixed_by_physical_outcome(mode):
+    env = MissionReward(
+        InflatedReward(
+            SoaringEnv(max_time=90, thermal_density=0, wind_speed=0, sky_profile="changing")
+        ),
+        mode,
+    )
+    env.reset(seed=64)
+    start = env.start_phi
+    total = 0.0
+    for tick in range(90):
+        _, r, d, t, info = env.step(np.array([0.4, 1.0 if tick % 20 < 10 else -1.0]))
+        if mode == "terminal" and not d:
+            assert r == 0
+        total += r
+    assert d and not t and info["audit"]["outcome"] == "timeout"
+    assert total + start == pytest.approx(-1.0)
+    assert utility(dict(outcome="finished", seconds=600, limit=1200, safe=1)) == 1.375
+    assert utility(dict(outcome="landed_out")) == -1.0

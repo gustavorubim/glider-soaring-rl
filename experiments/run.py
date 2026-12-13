@@ -74,6 +74,8 @@ def parse():
     p.add_argument('--init-model', help='MLP only: start from this model.zip (e.g. from pretrain_demos.py)')
     p.add_argument('--bc', action='store_true', help='init recurrent policy from checkpoints/bc')
     p.add_argument('--speed-guidance',choices=['off','route'],default='off', help='optional glide controller during rollouts')
+    p.add_argument('--mission-objective',choices=['off','terminal','potential'],default='off',help='independently scored full-episode objective; requires gamma=1')
+    p.add_argument('--fresh-critic',action='store_true',help='retain actor weights but reinitialize critic for a changed return scale')
     p.add_argument('--replay-bank', help='training-only matched successful-recovery scenario bank')
     p.add_argument('--replay-fraction',type=float,default=0.)
     p.add_argument('--mirror-presentation',action='store_true',help='reflect ego observations and bank commands in training only')
@@ -100,7 +102,10 @@ def parse():
     p.add_argument('--eval-seed-base', type=int, default=10_000)
     p.add_argument('--threads', type=int, default=1)
     p.add_argument('--save-trajectories', action='store_true')
-    return p.parse_args()
+    a = p.parse_args()
+    if a.mission_objective!="off" and a.gamma!=1.:
+        p.error("the full-episode mission objective uses gamma=1")
+    return a
 
 
 # Extra task sizes for the large-triangle study. Same thermals and wind as 'easy', longer legs
@@ -158,6 +163,9 @@ def make_vec(a, n, normalizer, training=False):
                        time_penalty=getattr(a, 'time_penalty', 0.01), phi_cap=getattr(a, 'phi_cap', None),
                        race_clock=getattr(a, 'race_clock', 0.), reserve_margin=getattr(a, 'reserve_margin', 150.),
                        reserve_cost=getattr(a, 'reserve_cost', 0.))
+        if getattr(a,'mission_objective','off')!='off':
+            from overnight.mission import MissionReward
+            e = MissionReward(e,a.mission_objective)
         guidance = getattr(a, 'speed_guidance', 'off')
         if guidance != 'off':
             from soaring_rl.envs.speed_guidance import SpeedGuidance
@@ -390,7 +398,12 @@ def main():
             model.configure_reflection(a.frame_stack,a.reflection_steps,a.reflection_weight)
         if a.init_model:
             src = PPO.load(a.init_model, device='cpu').policy.state_dict()
-            sd = widen_obs(src, model.policy.state_dict(), a.frame_stack)
+            initial = model.policy.state_dict()
+            sd = widen_obs(src, initial, a.frame_stack)
+            if a.fresh_critic:
+                for key in initial:
+                    if key.startswith('mlp_extractor.value_net.'):sd[key]=initial[key]
+                    elif key.startswith('value_net.'):sd[key]=torch.zeros_like(initial[key])
             if a.reset_wind_weights:
                 from soaring_rl.envs.wrappers import EgocentricObservationWrapper as _E
                 per = model.observation_space.shape[0] // a.frame_stack
