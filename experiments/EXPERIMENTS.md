@@ -1405,3 +1405,14 @@ pilot's development advantage. At −25 m, zero and +25 m offsets it finished
 the original values in all runs. The zero-offset replay reproduced the original
 outcomes, times, clearances and turnpoint progress before interpretation.
 [Instrument, standalone and July development checks](../docs/overnight-data/clearance-cockpit-development.json)
+
+Both original-response and coupled-response training continuations at 250k are
+also evaluated under the coupled aircraft itself. Seeds 9501 and 9502 and
+both arms are included regardless of their ordinary screening scores. Each
+model flies the original 32 reference-sky starts and 32 fresh starts in the
+same four families at a seed shift of 86,000,000. The original clearance parent
+flies both sets as a reference. The second set measures transfer beyond the
+particular courses that exposed the sensitivity. The policy, training budgets
+and aircraft-response settings were fixed before inspecting these comparisons.
+The 0.8 m/s² speed limit is a simulator assumption. This experiment does not
+fit that number or the commanded-speed controller to an actual ASK-21 flight.
