@@ -180,6 +180,15 @@ uv run pytest
 `pyproject.toml` pulls CUDA builds of torch on Linux and Windows. For a CPU-only machine
 see [docs/development.md](docs/development.md).
 
+## Faster task completion with a reserve
+
+On the 360 core tasks, the published PPO weights with optional whole-route glide guidance
+finished 222 tasks compared with 213 for PPO alone. On their 213 shared finishes they
+arrived 25.9 minutes sooner on average and circled 7.4 minutes less. The glide rule
+uses the current height, remaining waypoints, estimated wind and sailplane polar to decide
+when to stop climbing. Set `--speed-guidance route` in `eval_model.py` or `eval_suite.py`.
+The default experimental reserve is 300 m AGL. [Performance, clearance and flight replays](docs/speed-reserve-data/scorecard.md)
+
 ## Quick start
 
 Run the current agent on 30 unseen tasks in the realistic sky, then on the core and stress sets:

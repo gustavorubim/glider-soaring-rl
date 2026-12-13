@@ -53,6 +53,14 @@ climbing over 0.3 m/s and as total metres climbed; then course progress and time
 A challenger beats the baseline if its completion rate is higher, or equal with more
 circling climb.
 
+**Optional speed experiment.** With `race_clock=C`, each step charges `C × elapsed / deadline`
+for the time used in that step, and a landout also pays for the unused time. With
+`reserve_cost=K`, each second costs an additional `K × deficit²`, where `deficit` is
+the fraction of `reserve_margin` missing above the landout floor, clipped to [0,1].
+Both costs default to zero. For example, a 150 m margin above a 150 m landout floor
+targets 300 m AGL. The separate inference-time glide controller uses this margin in its
+arrival budget. [Experiment and replay commands](../experiments/README.md#speed-and-reserve-experiment)
+
 ### `legacy`
 
 The original hand-tuned reward (`SoaringEnv._compute_reward`): waypoint-distance progress,

@@ -41,6 +41,7 @@ def main():
     p.add_argument('--fps', type=int, default=15)
     p.add_argument('--cues', action='store_true', help='draw the cloud cues (what a cloud-map agent sees)')
     p.add_argument('--title', default=None)
+    p.add_argument('--reserve-agl', type=float, help='mark the tested altitude reserve (m AGL)')
     p.add_argument('--bg-every', type=int, default=1,
                    help='move drifting thermals and clouds every N frames (fewer changed frames, much smaller GIFs)')
     a = p.parse_args()
@@ -61,7 +62,7 @@ def main():
         env = SoaringEnv(**level_cfg(level)); env.reset(seed=seed)
         assert np.hypot(env.state.x - t[0, 0], env.state.y - t[0, 1]) < 1.0, f'seed {seed} does not match {traj}'
         wps = [(w.x, w.y, w.radius, w.name) for w in env.task.waypoints]
-        th = np.array([(h.x, h.y, h.radius, h.strength) for h in env.thermals.thermals], float)
+        th = np.array([(h.x, h.y, h.radius, h.strength) for h in env.thermals.thermals], float).reshape(-1, 4)
         allx = np.concatenate([t[:, 0], [w[0] for w in wps]]); ally = np.concatenate([t[:, 1], [w[1] for w in wps]])
         drifting = bool(env.thermal_drift) and t.shape[1] >= 8
         P.append(dict(label=label, wps=wps, th=th, bounds=env.thermals.bounds, drifting=drifting,
@@ -69,14 +70,21 @@ def main():
                       cue=np.stack([env.cues.x, env.cues.y, env.cues.s], 1) if a.cues else None,
                       xl=(allx.min() - 3000, allx.max() + 3000), yl=(ally.min() - 3000, ally.max() + 3000)))
         eps.append(e); tracks.append(t)
+    # Matched tasks share a map scale so that apparent distance and turn size agree.
+    if len(P) == 2 and panels[0][1:3] == panels[1][1:3]:
+        for key in ('xl', 'yl'):
+            low, high = zip(*(q[key] for q in P))
+            for q in P:
+                q[key] = min(low), max(high)
     n = len(P)
     T = max(len(t) for t in tracks)
     amax = max(t[:, 2].max() for t in tracks) + 100
 
-    def field_to_ground(xy, off, bounds):
+    def field_to_ground(xy, off, panel):
         # thermals and clouds drift with the air mass; the field wraps round its bounds
-        bx0, by0, bx1, by1 = bounds; g = xy + off
-        return np.stack([bx0 + (g[:, 0] - bx0) % (bx1 - bx0), by0 + (g[:, 1] - by0) % (by1 - by0)], 1)
+        bx0, by0, bx1, by1 = panel['bounds']; g = xy + off
+        primary = np.stack([bx0 + (g[:, 0] - bx0) % (bx1 - bx0), by0 + (g[:, 1] - by0) % (by1 - by0)], 1)
+        return (primary[None, :, :] + panel['tiles'][:, None, :]).reshape(-1, 2)
 
     fig = plt.figure(figsize=(12 if n == 2 else 9, 7.5))
     gs = fig.add_gridspec(2, n, height_ratios=[3, 1.3])
@@ -85,6 +93,16 @@ def main():
     lines, dots, texts, alines, th_cols, cue_cols = [], [], [], [], [], []
     for i, ax in enumerate(maps):
         q, wps = P[i], P[i]['wps']; th_arr = q['th']
+        # A drifting field repeats beyond the original task box. Draw every copy
+        # in view so a flight far downwind still shows the thermals it encountered.
+        q['tiles'] = np.zeros((1, 2))
+        if q['drifting']:
+            x0, y0, x1, y1 = q['bounds']
+            w, h = x1 - x0, y1 - y0
+            pad = th_arr[:, 2].max() if len(th_arr) else 0.0
+            lo = np.floor([(q['xl'][0]-pad-x0)/w, (q['yl'][0]-pad-y0)/h]).astype(int)
+            hi = np.floor([(q['xl'][1]+pad-x0)/w, (q['yl'][1]+pad-y0)/h]).astype(int)
+            q['tiles'] = np.array([(i*w, j*h) for i in range(lo[0], hi[0]+1) for j in range(lo[1], hi[1]+1)])
         th_rgba = np.zeros((len(th_arr), 4)); th_rgba[:, :3] = matplotlib.colors.to_rgb('#2ca02c')
         th_rgba[:, 3] = np.minimum(0.08 + 0.12 * th_arr[:, 3], 0.4)
         th_col = EllipseCollection(2 * th_arr[:, 2], 2 * th_arr[:, 2], np.zeros(len(th_arr)), units='xy',
@@ -103,7 +121,7 @@ def main():
         xl, yl = q['xl'], q['yl']
         ax.set_xlim(*xl); ax.set_ylim(*yl); ax.set_aspect('equal'); ax.set_xticks([]); ax.set_yticks([])
         res = eps[i]['result']
-        outcome = 'finished' if res['success'] else ('crashed' if res['crash'] else 'timed out')
+        outcome = 'finished' if res['success'] else ('landed out' if res['crash'] else 'timed out')
         nth = thermals_used(eps[i])[0]
         ax.set_title(f"{q['label']}: {outcome}, progress {max(res['progress'], 0):.0%}, {nth} thermal{'s' * (nth != 1)} used",
                      color=C[i], fontsize=11)
@@ -117,7 +135,9 @@ def main():
                              ha='left' if cx < 0.5 else 'right', fontsize=9, family='monospace',
                              bbox=dict(facecolor='white', alpha=0.8, lw=0)))
         alines.append(alt_ax.plot([], [], color=C[i], lw=1.6, label=q['label'])[0])
-    alt_ax.axhline(150, color='r', lw=0.8, ls='--'); alt_ax.text(5, 160, 'crash floor 150 m', color='r', fontsize=8)
+    alt_ax.axhline(150, color='r', lw=0.8, ls='--'); alt_ax.text(5, 160, 'landout floor 150 m', color='r', fontsize=8)
+    if a.reserve_agl is not None:
+        alt_ax.axhline(a.reserve_agl, color='#a76409', lw=1, ls='--', label=f'Reserve {a.reserve_agl:g} m')
     alt_ax.set_xlim(0, T); alt_ax.set_ylim(0, amax); alt_ax.set_xlabel('Time aloft (s)'); alt_ax.set_ylabel('Altitude (m)')
     alt_ax.legend(loc='upper right'); alt_ax.grid(alpha=0.3)
     green = Circle((0, 0), 1, color='#2ca02c', alpha=0.3)
@@ -131,26 +151,36 @@ def main():
     fig.suptitle(textwrap.fill(a.title or f'Same task, thermals and start (eval seed {panels[0][1]})', 95 if n == 2 else 70), fontsize=12)
     fig.tight_layout(rect=(0, 0.04, 1, 1))  # leave room for the legend under the time axis
 
-    frames = list(range(0, T, a.speed)) + [T - 1] * a.fps  # hold the last frame for a second
+    frames = list(range(0, T, a.speed)) + [T] * a.fps  # hold the last frame for a second
     fi = {k: j for j, k in enumerate(frames)}
 
     def draw(k):
         for i, q in enumerate(P):
             if q['drifting'] and (fi[k] % a.bg_every == 0 or k == frames[-1]):
                 off = q['off'][min(k, len(q['off']) - 1)]
-                th_cols[i].set_offsets(field_to_ground(q['th'][:, :2], off, q['bounds']))
+                th_cols[i].set_offsets(field_to_ground(q['th'][:, :2], off, q))
                 if a.cues:
-                    cue_cols[i].set_offsets(field_to_ground(q['cue'][:, :2], off, q['bounds']))
+                    cue_cols[i].set_offsets(field_to_ground(q['cue'][:, :2], off, q))
         for i, t in enumerate(tracks):
             n = min(k + 1, len(t))
             lines[i].set_data(t[:n, 0], t[:n, 1]); dots[i].set_data([t[n - 1, 0]], [t[n - 1, 1]])
             alines[i].set_data(np.arange(n), t[:n, 2])
             climb = np.clip(np.diff(t[:n, 2]), 0, None).sum() if n > 1 else 0.0
             res = eps[i]['result']
-            end = 'finished' if res['success'] else ('crashed' if res['crash'] else 'timed out')
-            state = f' ({end})' if n == len(t) and k >= len(t) - 1 else ''
-            texts[i].set_text(f't aloft {n:5d} s{state}\nalt     {t[n-1,2]:5.0f} m\nvario  {t[n-1,4]:+5.1f} m/s\n'
-                              f'bank   {np.degrees(t[n-1,3]):+5.0f} deg\nclimbed {climb:5.0f} m')
+            end = 'finished' if res['success'] else ('landed out' if res['crash'] else 'timed out')
+            if k >= len(t):
+                # Tracks store the state before each action. For a completed flight
+                # use the episode summary rather than presenting the penultimate
+                # altitude as the terminal altitude.
+                readout = (f"{end}\nt aloft {res['flight_time_s']:5.0f} s\n"
+                           f"progress {res['progress']:5.0%}\nclimbed {res['total_climb_m']:5.0f} m")
+                if 'circle_s' in res:
+                    readout += f"\ncircling {res['circle_s']/60:4.0f} min\nmin AGL {res['min_agl']:5.1f} m"
+            else:
+                readout = (f't aloft {n-1:5d} s\nalt     {t[n-1,2]:5.0f} m\n'
+                           f'climb   {t[n-1,4]:+5.1f} m/s\nbank    {np.degrees(t[n-1,3]):+5.0f} deg\n'
+                           f'climbed {climb:5.0f} m')
+            texts[i].set_text(readout)
         return lines + dots + texts + alines
 
     FuncAnimation(fig, draw, frames=frames, blit=False).save(a.out, writer=PillowWriter(fps=a.fps), dpi=72)

@@ -75,6 +75,9 @@ class SoaringEnv(gym.Env):
         shaping_gamma: Optional[float] = None,
         time_penalty: float = 0.01,
         phi_cap: Optional[float] = None,
+        race_clock: float = 0.0,
+        reserve_margin: float = 150.0,
+        reserve_cost: float = 0.0,
     ):
         """
         Initialize soaring environment.
@@ -119,6 +122,13 @@ class SoaringEnv(gym.Env):
         # a standing term 10 (1 - gamma) Phi', which paid fine-tuned agents to loiter high near the goal
         # instead of finishing; with the cap that term is at most 10 (1 - gamma) phi_cap.
         self.phi_cap = phi_cap
+        if reward_mode != "energy" and (race_clock or reserve_cost):
+            raise ValueError("race and reserve costs require the energy reward")
+        if not all(math.isfinite(v) for v in (race_clock, reserve_margin, reserve_cost)):
+            raise ValueError("race and reserve settings must be finite")
+        if race_clock < 0 or reserve_cost < 0 or reserve_margin <= 0:
+            raise ValueError("race costs must be nonnegative and the reserve margin positive")
+        self.race_clock, self.reserve_margin, self.reserve_cost = race_clock, reserve_margin, reserve_cost
         # Energy-mode sparse terms. Completion dominates; no reward for finishing fast, so
         # time spent climbing in lift costs only the small per-step time penalty.
         self.finish_bonus = finish_bonus
@@ -537,9 +547,19 @@ class SoaringEnv(gym.Env):
         if crashed:
             bonus -= self.crash_penalty
         terms = {'distance': d_dist, 'height': d_height, 'time': -self.time_penalty * self.dt, 'bonus': bonus}
+        if self.race_clock:
+            # Integrates to elapsed fraction on success and a full budget on failure.
+            # Charge the unused time on a landout so ending a flight early earns no time saving.
+            elapsed = min(self.dt, max(0.0, self.max_time - (self.time - self.dt)))
+            if crashed:
+                elapsed += max(0.0, self.max_time - self.time)
+            terms['race_clock'] = -self.race_clock * elapsed / self.max_time
+        if self.reserve_cost:
+            deficit = max(0.0, 1.0 - height / self.reserve_margin)
+            terms['reserve'] = -self.reserve_cost * deficit**2 * self.dt
         for k, v in terms.items():
             self._reward_terms[k] = self._reward_terms.get(k, 0.0) + v
-        return float(d_dist + d_height - self.time_penalty * self.dt + bonus)
+        return float(sum(terms.values()))
 
     def _compute_reward(
         self,
