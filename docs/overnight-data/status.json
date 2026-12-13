@@ -1,13 +1,13 @@
 {
-  "recorded_utc": "2026-12-13T03:45:24.317225+00:00",
-  "phase": "screen wave 4",
-  "completed_waves": 3,
-  "training_runs": 82,
-  "completed_training": 76,
-  "completed_ppo_env_steps": 31473664,
-  "completed_training_run_seconds": 33665.3,
-  "completed_training_seeds": 27,
-  "scored_panels": 191,
+  "recorded_utc": "2026-12-13T04:04:40.935887+00:00",
+  "phase": "train wave 5",
+  "completed_waves": 4,
+  "training_runs": 94,
+  "completed_training": 84,
+  "completed_ppo_env_steps": 35274752,
+  "completed_training_run_seconds": 39491.4,
+  "completed_training_seeds": 30,
+  "scored_panels": 217,
   "ranking": {
     "cap": {
       "n": 80,
@@ -636,6 +636,96 @@
       },
       "gates": [
         false,
+        true
+      ]
+    },
+    "memory_repeat.s713.k125000": {
+      "n": 80,
+      "finished": 45,
+      "safe": 40,
+      "landouts": 35,
+      "timeouts": 0,
+      "low_s": 129.8375,
+      "cost": 0.758885876499482,
+      "progress": 0.8143287493726964,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.558575739110893e-13,
+      "vs_cap": {
+        "wins": 15,
+        "losses": 8,
+        "common": 30,
+        "elapsed_ratio": 0.9885587576904556,
+        "circle_minutes_delta": 2.5188888888888887
+      },
+      "vs_warm": {
+        "wins": 11,
+        "losses": 8,
+        "common": 34,
+        "elapsed_ratio": 0.9719013133209656,
+        "circle_minutes_delta": -2.613235294117647
+      },
+      "gates": [
+        true,
+        true
+      ]
+    },
+    "g04_wind_recovery.s1040.k500000": {
+      "n": 80,
+      "finished": 42,
+      "safe": 37,
+      "landouts": 35,
+      "timeouts": 3,
+      "low_s": 119.875,
+      "cost": 0.7905125026203764,
+      "progress": 0.8089522208888014,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.5219383792982626e-13,
+      "vs_cap": {
+        "wins": 14,
+        "losses": 10,
+        "common": 28,
+        "elapsed_ratio": 1.1070710180855174,
+        "circle_minutes_delta": 13.110714285714286
+      },
+      "vs_warm": {
+        "wins": 12,
+        "losses": 12,
+        "common": 30,
+        "elapsed_ratio": 1.045210716730937,
+        "circle_minutes_delta": 6.337777777777778
+      },
+      "gates": [
+        false,
+        false
+      ]
+    },
+    "windtrial_sonde_log_mix.s7601.k125000": {
+      "n": 80,
+      "finished": 51,
+      "safe": 46,
+      "landouts": 29,
+      "timeouts": 0,
+      "low_s": 106.15,
+      "cost": 0.7484329397818548,
+      "progress": 0.853644686305538,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.4486636596730023e-13,
+      "vs_cap": {
+        "wins": 18,
+        "losses": 5,
+        "common": 33,
+        "elapsed_ratio": 1.0482865841485438,
+        "circle_minutes_delta": 8.555050505050506
+      },
+      "vs_warm": {
+        "wins": 11,
+        "losses": 2,
+        "common": 40,
+        "elapsed_ratio": 1.0134197349257574,
+        "circle_minutes_delta": 0.22916666666666657
+      },
+      "gates": [
+        true,
         true
       ]
     }

@@ -1,0 +1,63 @@
+{
+  "training_seed": 7701,
+  "eligible": 81,
+  "roles": {
+    "parent": {
+      "n": 81,
+      "finished": 61,
+      "safe": 58,
+      "landouts": 18,
+      "timeouts": 2,
+      "low_s": 79.4074074074074,
+      "cost": 0.7459909136022435,
+      "progress": 0.9058190432867292,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.5086157030027607e-13,
+      "when_paired": {
+        "wins": 0,
+        "losses": 0,
+        "common": 61,
+        "elapsed_ratio": 1.0,
+        "circle_minutes_delta": 0.0
+      }
+    },
+    "depart": {
+      "n": 81,
+      "finished": 55,
+      "safe": 46,
+      "landouts": 23,
+      "timeouts": 3,
+      "low_s": 90.09876543209876,
+      "cost": 0.7644519645118226,
+      "progress": 0.8562306007203583,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.495293026707259e-13,
+      "when_paired": {
+        "wins": 6,
+        "losses": 12,
+        "common": 49,
+        "elapsed_ratio": 0.9813951182177042,
+        "circle_minutes_delta": -2.413945578231292
+      }
+    },
+    "stay": {
+      "n": 81,
+      "finished": 60,
+      "safe": 55,
+      "landouts": 20,
+      "timeouts": 1,
+      "low_s": 79.08641975308642,
+      "cost": 0.7379417392717076,
+      "progress": 0.8945420127735245,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.5341508325691393e-13,
+      "when_paired": {
+        "wins": 6,
+        "losses": 7,
+        "common": 54,
+        "elapsed_ratio": 0.9902167601989603,
+        "circle_minutes_delta": 0.5944444444444444
+      }
+    }
+  }
+}

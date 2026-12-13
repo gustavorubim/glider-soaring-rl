@@ -1,0 +1,40 @@
+{
+  "run_fit": true,
+  "probe": {
+    "mask": "clouds",
+    "sha256": "d532eb0f4f81b7a93c1c0218b51b9a286a45aafc69619659e736c0285fa4723c",
+    "model_sha256": "0dd636a563784fe3895d0d772dcad787f5930df79ea739cf5cf8ed275b6dbcbf",
+    "reference_sha256": "dacac8b1cee773b3b5d530afea10a9cced0f01a6dd86a6c334bfe1a265d27377",
+    "results": {
+      "n": 80,
+      "finished": 28,
+      "safe": 22,
+      "landouts": 52,
+      "timeouts": 0,
+      "low_s": 195.6375,
+      "cost": 0.8547971313990198,
+      "progress": 0.7297194778980123,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.384270724244743e-13
+    },
+    "intact": {
+      "n": 80,
+      "finished": 45,
+      "safe": 40,
+      "landouts": 34,
+      "timeouts": 1,
+      "low_s": 115.325,
+      "cost": 0.8314191893041183,
+      "progress": 0.7728453445363141,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.503064587879635e-13
+    },
+    "vs_intact": {
+      "wins": 8,
+      "losses": 25,
+      "common": 20,
+      "elapsed_ratio": 0.7632093218851279,
+      "circle_minutes_delta": -22.8275
+    }
+  }
+}

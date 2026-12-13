@@ -898,3 +898,34 @@ circled 5.9 fewer minutes. On 33 shared finishes with the warm start it took
 before any final test score. All six panels, matched reference comparisons and
 independent physical checks run after the general candidate is also fixed.
 [Predeclared comparison](../docs/overnight-data/speed-nomination.json)
+
+### Wave four and the first matched thermal decisions
+
+The log-wind control at 125k steps (seed 7601) finished 51/80 on ranking, with
+29 landouts, 46 reserve-preserving finishes and 106.2 low seconds per launch.
+It had 18 candidate-only and five reference-only finishes against the capped PPO.
+On 33 shared finishes it took 4.8% longer and circled 8.6 minutes more. Against
+the warm start it gained 11 and lost two, and took 1.3% longer on 40 shared
+finishes. Its wind at 1 km came from actual training soundings, but its vertical
+profile was a log curve. All three wind treatments, both seeds and both planned
+checkpoints will be compared on the same 80 ranking cases and 29 July dates.
+This expanded comparison follows the ranking result and is exploratory.
+[Scores by condition](../docs/media/overnight_general/wave-four-rank.png)
+
+On the same 132 km course previously illustrated for the guidance ablation, the
+fixed speed alternative took 213.2 minutes, and the new completion candidate took
+245.2. Both remained above reserve. [Paired flight](../docs/media/overnight_general/speed-and-wind.gif)
+
+On 96 training courses for seed 7701, 81 reached the predefined thermal decision.
+The unchanged pilot finished 61/81. Forcing an early departure finished 55/81,
+and extending the existing turn finished 60/81. On individual matched courses,
+22 departures and 19 extensions produced a qualifying safer or quicker finish;
+the selected examples included five rescues in each direction. The subsequent
+student trains only on the intervention actions. [Complete training comparison](../docs/overnight-data/first-thermal-choice-training.json)
+
+Removing only cloud cues from all frames of the unassisted seed-711 actor cut
+finishes from 45 to 28 and reserve-preserving finishes from 40 to 22; low seconds
+per launch rose from 115.3 to 195.6. There were 25 intact-only and eight cloudless-only
+finishes. On the 20 it completed both ways, it took 23.7% less time and circled
+22.8 fewer minutes without the cloud cues. Cloudless-mix training therefore
+proceeded under the previously recorded rule. [Matched results](../docs/overnight-data/first-cloudless-comparison.json)
