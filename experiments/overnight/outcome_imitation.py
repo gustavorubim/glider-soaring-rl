@@ -18,6 +18,7 @@ sys.path.insert(0, str(EXP))
 import run  # noqa: E402
 
 from overnight.audit import AuditedFlight  # noqa: E402
+from overnight.cruise_speed import CruiseSpeed  # noqa: E402
 from overnight.diversion import LiftDiversion  # noqa: E402
 
 
@@ -25,6 +26,7 @@ class LocalExplorer:
     """Perturbations use measurements and internal state. Scenario seeds are never policy inputs."""
 
     def __init__(self, kind, rng):
+        self.cruise = CruiseSpeed(kind) if kind in ("range_speed", "maccready_speed") else None
         self.diversion = (
             LiftDiversion(broad=kind == "divert_broad") if kind.startswith("divert") else None
         )
@@ -39,6 +41,8 @@ class LocalExplorer:
     def action(self, base, frame):
         if self.kind == "base":
             return base
+        if self.cruise is not None:
+            return self.cruise.action(base, frame)
         if self.diversion is not None:
             adjusted = self.diversion.action(base, frame)
             if self.diversion.dest is not None or self.kind != "divert_center":
@@ -106,7 +110,7 @@ def flight(vec, model, seed, kind, rng):
     while True:
         base, _ = model.predict(project(obs, model.observation_space.shape[0]), deterministic=True)
         action = explorer.action(base[0], obs[0].reshape(4, -1)[-1])
-        if steps % 5 == 0:
+        if steps % 5 == 0 and (explorer.cruise is None or abs(action[1] - base[0, 1]) > 0.035):
             xs.append(obs[0].copy())
             ys.append(action.copy())
         obs, _, done, (info,) = vec.step(action[None])
@@ -144,6 +148,11 @@ def main():
     )
     p.add_argument("--save-examples", action="store_true")
     p.add_argument(
+        "--cruise-exploration",
+        action="store_true",
+        help="compare pitch-only still-air range and measured-climb speed-to-fly teachers",
+    )
+    p.add_argument(
         "--search-exploration",
         action="store_true",
         help="compare instrument-only search diversion teachers",
@@ -179,6 +188,8 @@ def main():
         ]
     if a.search_exploration:
         alternatives = [(k, parent, k) for k in ("divert", "divert_broad", "divert_center")]
+    if a.cruise_exploration:
+        alternatives = [(k, parent, k) for k in ("range_speed", "maccready_speed")]
     elite_x = []
     elite_y = []
     anchors = []
@@ -197,7 +208,7 @@ def main():
                 if res["fingerprint"] != b["fingerprint"]:
                     raise ValueError("unmatched training task")
                 rows.append(dict(seed=seed, kind=kind, picked=0, **res))
-                if res["outcome"] != "finished" or res["low_s"] > b["low_s"]:
+                if not len(x) or res["outcome"] != "finished" or res["low_s"] > b["low_s"]:
                     continue
                 if b["outcome"] == "finished" and (
                     res["seconds"] > b["seconds"] * 0.98 or res["safe"] < b["safe"]
