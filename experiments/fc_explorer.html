@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One more orbit? · Simulation replay</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f5f7;color:#133549;font:16px/1.45 "Segoe UI",sans-serif;margin:0}
+main{max-width:1050px;margin:auto;padding:26px 4%}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,.dim{color:#516d80}small{letter-spacing:.11em;font-weight:650}h1{font-size:clamp(28px,4vw,43px);margin:5px 0 14px;letter-spacing:-.04em}
+nav{justify-content:flex-start;margin-bottom:24px}select,button{font:inherit;font-weight:600;color:#154355;background:white;border:1px solid #c0d2d9;border-radius:8px;padding:9px 13px;cursor:pointer}
+button:hover,button:focus-visible{border-color:#006d63;color:#006d63}select{max-width:100%}
+.row{border-block:1px solid #cad9df;margin:16px 0;padding:16px 0}
+b{display:block;font-size:23px}h2{font-size:20px;letter-spacing:-.02em;margin:22px 0 11px}
+section{overflow:auto;background:white;border-radius:14px;padding:0 15px;margin-top:14px}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:right;padding:12px 9px;border-bottom:1px solid #e1ebef;font-variant-numeric:tabular-nums}th{font-size:14px;color:#567182}td:first-child,th:first-child{text-align:left}td:first-child{font-weight:650}tr:last-child td{border:none}
+.active{color:#fff;background:#096a64}button.active:hover{color:white}svg{width:100%;display:block;min-width:520px}#status{font-size:18px;min-height:34px}#buttons{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:13px}p{margin:12px 0}
+</style>
+<main>
+<header><small>FLIGHT COMPUTER &nbsp; / &nbsp; REPLAY LAB</small><small>SIMULATION ONLY · OFFLINE</small></header>
+<h1>One more orbit?</h1>
+<nav><select id="case" aria-label="Weather and course"></select><button id="next">Next case →</button><button id="reset">Hide results</button></nav>
+<div class="row" id="readings"></div>
+<h2>Which option would you choose?</h2>
+<p class="dim">Every option starts at the same instant. Choose one to reveal the experimental adviser’s pick and how each simulated flight ended.</p>
+<div id="buttons"></div>
+<div id="status" role="status"></div>
+<section id="results" hidden></section>
+<section><h2>Model estimates before the decision</h2><table id="forecast"></table></section>
+<p class="dim">The model learned from 64 other decisions. Reserve means finishing while staying at or above 300 m throughout. Lower deadline cost is better. Each failed task costs 100%. The time range covers the middle 90% of weighted examples through finish, landout or timeout. These estimates are experimental.</p>
+<p class="dim">63 held-out decision points · One orbit attempts a full turn before departure. Recenter gives the tracker 40 seconds. Route keeps the existing pilot in charge. No controls, hardware or live data.</p>
+</main>
+<script>
+const cases=__CASES__;
+const el=id=>document.getElementById(id);
+const labels={normal:'Route',leave:'Leave now',orbit:'One more orbit',center:'Recenter'};
+const colors=['#2059b6','#007666','#ae4c15','#86488c'];
+const keys=Object.keys(labels);
+let index=cases.findIndex(c=>c.seed===101150020);
+el('case').innerHTML=cases.map((c,i)=>'<option value="'+i+'">'+(i+1)+' / '+cases.length+' · '+c.stage+' · '+c.family+' · '+c.seed+'</option>').join('');
+function table(head,body){return '<tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+body.map(r=>'<tr>'+r.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')}
+function show(choice){
+ const c=cases[index];el('case').value=index;
+ el('readings').innerHTML=[['Indicated height',c.altitude+' m'],['25 s energy rate',c.climb+' m/s'],['Task remaining',c.range+' km'],['Along-course wind',c.wind+' m/s']].map(([k,v])=>'<div><span class="dim">'+k+'</span><b>'+v+'</b></div>').join('');
+ el('buttons').innerHTML=keys.map(k=>'<button class="'+(choice===k?'active':'')+'" data-key="'+k+'">'+labels[k]+'</button>').join('');
+ el('forecast').innerHTML=table(['Option','Finish','Reserve','Deadline cost','Time left'],keys.map(k=>{const d=c.data[k];return [labels[k],d.f+'%',d.r+'%',d.cost+'%',d.lo+'–'+d.hi+' min']}));
+ el('status').textContent='';el('results').hidden=!choice;if(!choice)return;
+ el('status').textContent='Your pick · '+labels[choice]+'     /     Adviser · '+(c.cue==='normal'?'No cue':labels[c.cue]);
+ const h=keys.flatMap(k=>c.data[k].alt),lo=Math.floor(Math.min(...h)/100)*100,hi=Math.ceil(Math.max(...h)/100)*100+1;
+ let svg='<svg viewBox="0 0 820 200" role="img" aria-label="Altitude traces up to five minutes after the decision">';
+ for(let i=0;i<=4;i++){let y=18+i*37;svg+='<path stroke="#d9e5eb" d="M65 '+y+'H800"/><text fill="#4e6e80" font-size="13" x="52" text-anchor="end" y="'+(y+4)+'">'+Math.round(hi-(hi-lo)*i/4)+'</text>'}
+ for(let i=0;i<=5;i++)svg+='<text fill="#4e6e80" text-anchor="middle" font-size="13" x="'+(65+i*147)+'" y="189">'+i+' min</text>';
+ keys.forEach((k,j)=>{svg+='<polyline fill="none" stroke="'+colors[j]+'" stroke-width="'+(k===choice?3.5:2)+'" points="'+c.data[k].alt.map((v,i)=>(65+(2*i+1)*2.45)+','+(18+(hi-v)*148/(hi-lo))).join(' ')+'"/>'});
+ el('results').innerHTML='<h2>Recorded outcomes</h2><table>'+table(['Option','Outcome','Reserve','Minimum','Time to end'],keys.map((k,i)=>{const d=c.data[k];return ['<span style="color:'+colors[i]+'">'+labels[k]+'</span>',d.outcome.replaceAll('_',' '),d.safe?'Yes':'No',d.minimum+' m',Math.floor(d.seconds/60)+'m '+(d.seconds%60)+'s']}))+'</table><h2>Altitude (m) over the next five minutes</h2>'+svg+'</svg>';
+}
+el('buttons').onclick=e=>{if(e.target.dataset.key)show(e.target.dataset.key)};
+el('case').onchange=e=>{index=Number(e.target.value);show()};
+el('next').onclick=()=>{index=(index+1)%cases.length;show()};
+el('reset').onclick=()=>show();
+show();
+</script></html>
