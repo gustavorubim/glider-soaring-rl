@@ -73,6 +73,8 @@ def parse():
     p.add_argument('--bc-demos', default=str(REPO / 'experiments/results/demos_fs4.npz'))
     p.add_argument('--init-model', help='MLP only: start from this model.zip (e.g. from pretrain_demos.py)')
     p.add_argument('--bc', action='store_true', help='init recurrent policy from checkpoints/bc')
+    p.add_argument('--pilot-memory', action='store_true', help='append causal lift and drift history to each ego frame')
+    p.add_argument('--sky-profile', choices=['reference','mixed','changing','shifted'], default='reference')
     p.add_argument('--level', default='easy')
     p.add_argument('--eval-level', default=None, help='level for the periodic validation (default: --level)')
     p.add_argument('--n-envs', type=int, default=4)
@@ -106,6 +108,9 @@ EXTRA_LEVELS = {
 
 def level_cfg(name):
     """Env kwargs for a level: curriculum names, EXTRA_LEVELS, 'gen' (random tasks) or 'test:<bucket>'."""
+    if name.startswith('night:'):
+        from soaring_rl.envs.night_scenarios import NIGHT_LEVELS
+        return dict(task_sampler=NIGHT_LEVELS[name.split(':',1)[1]])
     if name in ('gen', 'curr', 'currwind', 'currhard', 'currsparse') or name.startswith('test:'):
         from soaring_rl.envs.task_generator import (
             CURRICULUM,
@@ -140,7 +145,7 @@ def make_vec(a, n, normalizer):
                 kw[f] = getattr(a, f)
                 if 'task_sampler' in kw:   # the sampler's per-task value would win, so override it there
                     kw['task_sampler'] = _with(kw['task_sampler'], **{f: getattr(a, f)})
-        e = SoaringEnv(**kw, reward_mode=a.reward_mode, energy_ld=a.energy_ld,
+        e = SoaringEnv(**kw, sky_profile=getattr(a,'sky_profile','reference'), reward_mode=a.reward_mode, energy_ld=a.energy_ld,
                        finish_bonus=a.finish_bonus, finish_time_bonus=a.finish_time_bonus, crash_penalty=a.crash_penalty,
                        energy_wind=getattr(a, 'energy_wind', False),
                        shaping_gamma=a.gamma if getattr(a, 'pbrs', False) else None,
@@ -154,6 +159,9 @@ def make_vec(a, n, normalizer):
         if a.obs == 'ego':
             e = EgocentricObservationWrapper(e, wind=getattr(a, 'ego_wind', False), cloud_map=getattr(a, 'cloud_map', False),
                                             wind_frame=getattr(a, 'wind_frame', 'heading'))
+            if getattr(a,'pilot_memory',False):
+                from soaring_rl.envs.pilot_memory import PilotMemory
+                e = PilotMemory(e)
         elif normalizer is not None:
             e = NormalizedObservationWrapper(e, normalizer)
         return e

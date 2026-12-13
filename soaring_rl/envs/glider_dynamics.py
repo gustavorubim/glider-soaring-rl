@@ -39,6 +39,7 @@ def _step_dynamics_jit(
     v_stall: float, v_ne: float, v_best_ld: float,
     cd0: float, k: float, cl_max: float,
     mass: float, wing_area: float, rho: float, g: float,
+    energy_exchange: bool = False,
 ) -> tuple:
     """
     JIT-compiled glider dynamics step.
@@ -70,6 +71,7 @@ def _step_dynamics_jit(
     airspeed_y = vy - wind_y
     airspeed = np.hypot(airspeed_x, airspeed_y)
 
+    initial_airspeed = airspeed
     # Speed control via pitch
     target_speed = v_best_ld + pitch_cmd * 10.0
     if target_speed < v_stall + 2.0:
@@ -84,6 +86,8 @@ def _step_dynamics_jit(
         speed_change = 2.0
     elif speed_change < -2.0:
         speed_change = -2.0
+    if energy_exchange:
+        speed_change = max(-0.8, min(0.8, speed_change))
     speed_change *= dt
 
     # This point-mass model only flies coordinated glides. Limit the achieved bank
@@ -147,6 +151,13 @@ def _step_dynamics_jit(
     new_x = x + (vx + new_vx) * 0.5 * dt
     new_y = y + (vy + new_vy) * 0.5 * dt
     new_alt = alt + (vz + new_vz) * 0.5 * dt
+
+    if energy_exchange:
+        # Integrate the total-energy height budget over this time step. Speeding up
+        # spends height and slowing down returns at most the kinetic energy removed.
+        exchange = (airspeed**2 - initial_airspeed**2) / (2.0 * g)
+        new_alt = alt + new_vz * dt - exchange
+        new_vz -= exchange / dt
 
     if new_alt < 0.0:
         new_alt = 0.0
@@ -279,6 +290,7 @@ class GliderDynamics:
             dt: Simulation timestep (seconds)
             altitude_density_correction: Adjust air density with altitude
         """
+        self.energy_exchange = False
         self.dt = dt
         self.altitude_density_correction = altitude_density_correction
 
@@ -426,7 +438,7 @@ class GliderDynamics:
             self.MAX_BANK, self.MAX_BANK_RATE,
             self.V_STALL, self.V_NE, self.V_BEST_LD,
             self.CD0, self.K, self.CL_MAX,
-            self.MASS, self.WING_AREA, self.RHO, self.G,
+            self.MASS, self.WING_AREA, self.RHO, self.G, self.energy_exchange,
         )
 
         new_x, new_y, new_alt, new_vx, new_vy, new_vz, new_bank, new_heading, new_roll_rate, new_yaw_rate = result
