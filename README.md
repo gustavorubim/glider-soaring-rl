@@ -73,12 +73,11 @@ Strong wind and sparse lift still cause frequent landouts. [Full scorecard, fail
 
 ## Watch the completion pilot fly
 
-All flights use the same eight-frame `completion` pilot with route guidance. The box on the course map
-shows the area enlarged at right. Each local map covers **6 × 6 km** at the same scale. Green discs
-show simulated thermal columns drifting with the wind. Disc size shows radius and darker green
-indicates a stronger column. Open circles are the imperfect cloud cues used to build the pilot’s
-coarse cloud map. The pilot senses lift through its variometer. The teal line in the local view traces
-its last three minutes, so you can see when it circles and when it leaves on a glide.
+Each replay holds the full circuit in view from launch to finish. The dark dot is the glider, the teal
+line is its flown track, and the dashed line joins the turnpoints. The axes mark ground directions throughout the flight.
+Green discs show the simulator’s thermal columns moving with the wind on the same map. Their radii are drawn to scale and darker
+green indicates stronger columns. The altitude trace below shows where the pilot gained or spent
+height. All nine flights use the same eight-frame `completion` pilot with route guidance.
 
 ### Thermal density sweep
 
@@ -102,7 +101,7 @@ density bucket. The buckets use the same task distribution and different course 
 
 87 km in 133.2 minutes, including 22.7 minutes circling. Seed 40008.
 
-![The local sky and completed 87 km track at two thermals per square kilometre](docs/media/completion/density-2.gif)
+![Drifting thermals on the full 87 km circuit, with the completed flight track](docs/media/completion/density-2.gif)
 
 ### Other completed tasks
 
