@@ -1397,3 +1397,11 @@ for the capped and clearance pilots on the same 32 reference starts. It first
 requires both original aircraft responses to reproduce their archived endpoints.
 The two new combinations are diagnostic flights with frozen weights. They
 supply no training examples and have no role in final checkpoint selection.
+
+A fixed indicated-altitude offset also removed part of the clearance-trained
+pilot's development advantage. At −25 m, zero and +25 m offsets it finished
+42, 51 and 43 of the same 80 starts. It maintained the true 300 m reserve on
+38, 47 and 42 finishes. True terrain clearance and the benchmark deadline used
+the original values in all runs. The zero-offset replay reproduced the original
+outcomes, times, clearances and turnpoint progress before interpretation.
+[Instrument, standalone and July development checks](../docs/overnight-data/clearance-cockpit-development.json)
