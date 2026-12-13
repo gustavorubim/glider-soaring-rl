@@ -135,4 +135,10 @@ An interrupted run can resume with the same command and output directory. The nu
 matters for closed-loop trajectories. The [manifest](manifest.json) records the published run.
 
 - [All flights, compressed CSV](flights.csv.gz) · [Panel outcomes](summary.csv) · [All conditions](conditions.csv)
-- [All paired comparisons](pairs.csv) · [Animation cases and outcomes](../../media/release/cases.json)
+- [All paired comparisons](pairs.csv) · [Paired replay cases](../../media/release/cases.json) · [Six solo finishes in the project README](../../../README.md#watch-the-completion-pilot-fly)
+
+To regenerate the solo gallery from the published scores, run the following from the repository root:
+
+```bash
+.venv-score/bin/python experiments/completion_replays.py --scores docs/benchmark/latest --out experiments/results/completion-gallery
+```

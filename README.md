@@ -4,6 +4,8 @@ A reinforcement-learning pilot flies a simulated ASK-21 around cross-country cou
 lift, round every turnpoint in order and reach the finish before time runs out. When it has enough
 height to glide home, a route controller can take over and fly directly to the next turnpoint.
 
+[Watch the completion pilot fly six tasks](#watch-the-completion-pilot-fly).
+
 ## Pipeline overview
 
 ```mermaid
@@ -40,20 +42,14 @@ uv run python experiments/eval_model.py --agent completion --level test:boss \
     --eval-episodes 30 --eval-seed-base 39000 --trajectories --out experiments/results/boss
 ```
 
-| Profile | Pilot | When to use it |
-|---|---|---|
-| `completion` (default) | Eight-frame PPO with route glide guidance | Cross-country task completion |
-| `cruise` | Four-frame, clearance-trained PPO with lift memory and route guidance | Compare cruise time, circling and ground clearance |
-| `unassisted` | Same eight-frame weights, route guidance disabled | Isolate what the controller contributes |
-| `baseline` | The capped four-frame parent with route guidance | Measure gains over the earlier policy |
+The default `completion` profile loads the eight-frame PPO checkpoint and whole-route glide guidance. [Checkpoint and configuration](models/cloud_map_agent_fs8/)
 
 ## Flight results
 
 **Comparison with the previous simulator.** PR 18 published **241/360** core finishes for these same
 weights and guidance. The current result is **14 fewer**. Replaying PR 18 on this Mac produced
 248/360 physically valid finishes, versus 227/360 on the corrected aircraft. Across identical
-starts, the release gained 35 finishes and lost 56. The speed and completion benefit from
-guidance below is a separate comparison within the current aircraft.
+starts, the release gained 35 finishes and lost 56. The full scorecard also measures the effect of route guidance on this aircraft.
 [Same-machine comparison and changed flights](docs/benchmark/latest/README.md#why-the-previous-release-scored-higher)
 
 The default pilot finished **227/360 core tasks (63.1%)**. On **205** of those flights
@@ -63,44 +59,40 @@ it stayed at or above 300 m AGL from launch to finish. The other 133 starts ende
 median cross-country speed was **39.6 km/h**, median elapsed time was 153 minutes and
 the median fraction of the flight spent circling was 27%.
 
-| Panel | Completion | Cruise | Baseline | Unassisted |
-|---|---:|---:|---:|---:|
-| Core | 227/360 | 220/360 | 210/360 | 220/360 |
-| Stress | 15/150 | 13/150 | 14/150 | 15/150 |
-| Shifted skies | 95/210 | 92/210 | 88/210 | 95/210 |
-| Familiar families | 749/1248 | 774/1248 | 726/1248 | 735/1248 |
-| Measured wind | 12/57 | 18/57 | 15/57 | 12/57 |
+| Benchmark panel | Tasks finished by the completion pilot |
+|---|---:|
+| Core | 227/360 |
+| Stress | 15/150 |
+| Shifted skies | 95/210 |
+| Familiar families | 749/1,248 |
+| Measured wind | 12/57 |
 
-On the 220 core courses both versions finished, route guidance cut elapsed time by
-**15.9%** on average and cut circling by **6.6 minutes** per flight.
-It gained 7 completions and lost 0 against the same weights flying unassisted.
-The clearance-trained pilot finished 774 of 1,248 familiar-family starts and
-18 of 57 measured-wind starts. It remains an alternative for those conditions. Strong wind and
-sparse lift still cause frequent landouts. [Full scorecard, failure breakdowns and per-flight data](docs/benchmark/latest/README.md)
+Strong wind and sparse lift still cause frequent landouts. [Full scorecard, failure breakdowns and per-flight data](docs/benchmark/latest/README.md)
 
-## Watch the pilots fly
+<a id="watch-the-pilots-fly"></a>
 
-Each animation replays a scored pair. The core example is the shared finish closest to the median
-guided/unguided time ratio. The two shifted-sky examples are the lowest seeds where only one of
-the two trained pilots finished, one in each direction.
+## Watch the completion pilot fly
 
-**Whole-route guidance on a typical shared finish**
+All six flights use the same eight-frame policy with route guidance. In each condition, the replay shows
+the successful flight closest to the median finish time. Follow the ground track through the marked
+turnpoints and back to the finish cylinder. The lower plot shows altitude above ground.
 
-width_250m, seed 46014. unassisted finished at 192.8 min (minimum 801 m). completion finished at 165.2 min (minimum 750 m).
+| Realistic sky | Long out-and-return |
+|---|---|
+| ![Completion pilot finishing a 109 km course in a realistic sky](docs/media/completion/realistic-sky.gif) | ![Completion pilot finishing a 194 km out-and-return](docs/media/completion/long-course.gif) |
+| 109 km · 155.4 min · seed 39003 | 194 km · 351.4 min · seed 54011 |
 
-![Whole-route guidance on a typical shared finish, showing both ground tracks and altitude over time](docs/media/release/core-guidance.gif)
+| 4 m/s surface wind | Multi-turnpoint course |
+|---|---|
+| ![Completed 84 km flight in 4 m/s surface wind](docs/media/completion/wind.gif) | ![Completion pilot finishing a 96 km multi-turnpoint course](docs/media/completion/turnpoints.gif) |
+| 84 km · 140.8 min · seed 50002 | 96 km · 107.3 min · seed 4904008 |
 
-**Shifted sky · eight-frame pilot finishes**
+| Thermal streets | Measured Tampa winds |
+|---|---|
+| ![Completed 88 km flight in thermal streets](docs/media/completion/thermal-streets.gif) | ![Completion pilot finishing a 50 km course in measured Tampa winds](docs/media/completion/measured-wind.gif) |
+| 88 km · 119.8 min · seed 5500002 | 50 km · 57.8 min · seed 7500006 |
 
-night:ordinary@shifted, seed 4900001. cruise landed out at 26.9 min (minimum 149 m). completion finished at 158.3 min (minimum 301 m).
-
-![Shifted sky · eight-frame pilot finishes, showing both ground tracks and altitude over time](docs/media/release/shifted-completion.gif)
-
-**Shifted sky · clearance-trained pilot finishes**
-
-night:ordinary@shifted, seed 4900009. cruise finished at 123.7 min (minimum 466 m). completion landed out at 61.8 min (minimum 148 m).
-
-![Shifted sky · clearance-trained pilot finishes, showing both ground tracks and altitude over time](docs/media/release/shifted-cruise.gif)
+[Scored flights used for the gallery](docs/media/completion/cases.json)
 
 ## Technical setup
 
