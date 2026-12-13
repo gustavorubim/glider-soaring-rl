@@ -69,20 +69,14 @@ def differences(root, original, repeat):
     return mismatch
 
 
-def exact(root, engine, selected):
-    originals = json.loads((root / "replications.json").read_text())
+def replay_training(root, engine, selected, jobs=2):
+    """Repeat the recorded training invocation, including every optimizer and reward option."""
     conf = json.loads(Path(selected["config"]).read_text())
-    errors = {
-        x["name"]: differences(root, conf, json.loads(Path(x["config"]).read_text()))
-        for x in originals
-    }
-    if not any(errors.values()):
-        return dict(exact=originals, source="original replications verified", differences=errors)
     job = f"{conf['name']}-{conf['seed']}"
     events = [json.loads(line) for line in (root / "events.jsonl").read_text().splitlines()]
     commands = [e["command"] for e in events if e["status"] == "started" and e.get("job") == job]
     if commands:
-        cmd = commands[0]
+        cmd = commands[-1]
     else:
         line = (root / "logs" / (job + ".log")).open().readline().strip()
         cmd = json.loads(line) if line.startswith("[") else shlex.split(line)
@@ -94,19 +88,39 @@ def exact(root, engine, selected):
     def fit(seed):
         name = "exact_locked_replication"
         folder = root / "trials" / name / f"seed{seed}"
-        if not (folder / "summary.json").exists():
-            args = [*cmd, "--seed", str(seed), "--name", name, "--out", str(root / "trials")]
-            execute(root, f"{name}-{seed}", args, src)
-        rep = candidate(
-            f"{name}.s{seed}.k{step}", folder / "ckpt" / f"model_{step}.zip", folder / "config.json"
-        )
-        if differences(root, conf, json.loads(Path(rep["config"]).read_text())):
-            raise ValueError("exact replication still mismatched")
-        score(root, engine, rep, "rank")
-        return rep
+        locks = root / "locks"
+        locks.mkdir(exist_ok=True)
+        with (locks / f"{name}-{seed}.lock").open("a") as handle:
+            fcntl.flock(handle, fcntl.LOCK_EX)
+            if folder.exists() and not (folder / "summary.json").exists():
+                folder.rename(folder.with_name(folder.name + f".partial-{time.time_ns()}"))
+            if not (folder / "summary.json").exists():
+                args = [*cmd, "--seed", str(seed), "--name", name, "--out", str(root / "trials")]
+                execute(root, f"{name}-{seed}", args, src, pass_fds=(handle.fileno(),))
+            rep = candidate(
+                f"{name}.s{seed}.k{step}",
+                folder / "ckpt" / f"model_{step}.zip",
+                folder / "config.json",
+            )
+            if differences(root, conf, json.loads(Path(rep["config"]).read_text())):
+                raise ValueError("exact replication still mismatched")
+            score(root, engine, rep, "rank")
+            return rep
 
-    with ThreadPoolExecutor(2) as pool:
-        matched = list(pool.map(fit, (18001, 18002)))
+    with ThreadPoolExecutor(jobs) as pool:
+        return list(pool.map(fit, (18001, 18002)))
+
+
+def exact(root, engine, selected):
+    originals = json.loads((root / "replications.json").read_text())
+    conf = json.loads(Path(selected["config"]).read_text())
+    errors = {
+        x["name"]: differences(root, conf, json.loads(Path(x["config"]).read_text()))
+        for x in originals
+    }
+    if not any(errors.values()):
+        return dict(exact=originals, source="original replications verified", differences=errors)
+    matched = replay_training(root, engine, selected)
     return dict(exact=matched, source="replayed complete original commands", differences=errors)
 
 

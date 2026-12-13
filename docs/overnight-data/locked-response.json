@@ -1,0 +1,321 @@
+{
+  "lock_utc": "2026-12-13T09:54:45.983730+00:00",
+  "general": "terminal_clearance_strong.s7902.k500000",
+  "speed": "control.s711.k375000",
+  "pilots": {
+    "cap": {
+      "scores": {
+        "reference": {
+          "n": 32,
+          "finished": 20,
+          "safe": 19,
+          "landouts": 12,
+          "timeouts": 0,
+          "low_s": 111.9375,
+          "cost": 0.7658777550793182,
+          "reserve_deadline_cost": 0.7787382087287604,
+          "progress": 0.7946090828049398,
+          "max_cl": 1.500000000000001,
+          "max_energy_error": 0.0
+        },
+        "energy_exchange": {
+          "n": 32,
+          "finished": 16,
+          "safe": 16,
+          "landouts": 16,
+          "timeouts": 0,
+          "low_s": 117.40625,
+          "cost": 0.8300613094644349,
+          "reserve_deadline_cost": 0.8300613094644349,
+          "progress": 0.759685248926625,
+          "max_cl": 1.5000000000000013,
+          "max_energy_error": 4.2177372705509697e-13
+        }
+      },
+      "response_effect": {
+        "wins": 3,
+        "losses": 7,
+        "common": 13,
+        "elapsed_ratio": 1.1392323934340882,
+        "circle_minutes_delta": 8.898717948717948
+      },
+      "vs_cap": {
+        "reference": {
+          "wins": 0,
+          "losses": 0,
+          "common": 20,
+          "elapsed_ratio": 1.0,
+          "circle_minutes_delta": 0.0
+        },
+        "energy_exchange": {
+          "wins": 0,
+          "losses": 0,
+          "common": 16,
+          "elapsed_ratio": 1.0,
+          "circle_minutes_delta": 0.0
+        }
+      },
+      "vs_warm": {
+        "reference": {
+          "wins": 3,
+          "losses": 1,
+          "common": 17,
+          "elapsed_ratio": 0.9927668337448808,
+          "circle_minutes_delta": 1.9892156862745098
+        },
+        "energy_exchange": {
+          "wins": 2,
+          "losses": 1,
+          "common": 14,
+          "elapsed_ratio": 1.0501399602456105,
+          "circle_minutes_delta": -3.1726190476190474
+        }
+      }
+    },
+    "warm": {
+      "scores": {
+        "reference": {
+          "n": 32,
+          "finished": 18,
+          "safe": 15,
+          "landouts": 14,
+          "timeouts": 0,
+          "low_s": 135.90625,
+          "cost": 0.7931132374606278,
+          "reserve_deadline_cost": 0.8250472342456604,
+          "progress": 0.7566858616545319,
+          "max_cl": 1.500000000000001,
+          "max_energy_error": 0.0
+        },
+        "energy_exchange": {
+          "n": 32,
+          "finished": 15,
+          "safe": 13,
+          "landouts": 17,
+          "timeouts": 0,
+          "low_s": 213.625,
+          "cost": 0.8407695644421045,
+          "reserve_deadline_cost": 0.8586750643627582,
+          "progress": 0.7038308160445961,
+          "max_cl": 1.5000000000000013,
+          "max_energy_error": 5.098144129078719e-13
+        }
+      },
+      "response_effect": {
+        "wins": 4,
+        "losses": 7,
+        "common": 11,
+        "elapsed_ratio": 1.1509173764246772,
+        "circle_minutes_delta": 12.184848484848485
+      },
+      "vs_cap": {
+        "reference": {
+          "wins": 1,
+          "losses": 3,
+          "common": 17,
+          "elapsed_ratio": 1.0392485116576782,
+          "circle_minutes_delta": -1.9892156862745098
+        },
+        "energy_exchange": {
+          "wins": 1,
+          "losses": 2,
+          "common": 14,
+          "elapsed_ratio": 0.9775291937673424,
+          "circle_minutes_delta": 3.1726190476190474
+        }
+      },
+      "vs_warm": {
+        "reference": {
+          "wins": 0,
+          "losses": 0,
+          "common": 18,
+          "elapsed_ratio": 1.0,
+          "circle_minutes_delta": 0.0
+        },
+        "energy_exchange": {
+          "wins": 0,
+          "losses": 0,
+          "common": 15,
+          "elapsed_ratio": 1.0,
+          "circle_minutes_delta": 0.0
+        }
+      }
+    },
+    "terminal_clearance_strong.s7902.k500000": {
+      "scores": {
+        "reference": {
+          "n": 32,
+          "finished": 21,
+          "safe": 21,
+          "landouts": 11,
+          "timeouts": 0,
+          "low_s": 90.71875,
+          "cost": 0.7452021577212903,
+          "reserve_deadline_cost": 0.7452021577212903,
+          "progress": 0.8015144620087278,
+          "max_cl": 1.5000000000000013,
+          "max_energy_error": 0.0
+        },
+        "energy_exchange": {
+          "n": 32,
+          "finished": 15,
+          "safe": 13,
+          "landouts": 16,
+          "timeouts": 1,
+          "low_s": 181.03125,
+          "cost": 0.8307903606181865,
+          "reserve_deadline_cost": 0.849008937275346,
+          "progress": 0.7654333848057009,
+          "max_cl": 1.5000000000000013,
+          "max_energy_error": 4.4911296903649145e-13
+        }
+      },
+      "response_effect": {
+        "wins": 1,
+        "losses": 7,
+        "common": 14,
+        "elapsed_ratio": 1.0349735562404392,
+        "circle_minutes_delta": 6.195238095238095
+      },
+      "vs_cap": {
+        "reference": {
+          "wins": 5,
+          "losses": 4,
+          "common": 16,
+          "elapsed_ratio": 1.0053182338529634,
+          "circle_minutes_delta": -8.828125
+        },
+        "energy_exchange": {
+          "wins": 1,
+          "losses": 2,
+          "common": 14,
+          "elapsed_ratio": 0.9560590214600736,
+          "circle_minutes_delta": -6.520238095238095
+        }
+      },
+      "vs_warm": {
+        "reference": {
+          "wins": 5,
+          "losses": 2,
+          "common": 16,
+          "elapsed_ratio": 0.9865387938637069,
+          "circle_minutes_delta": -6.054166666666667
+        },
+        "energy_exchange": {
+          "wins": 3,
+          "losses": 3,
+          "common": 12,
+          "elapsed_ratio": 0.9473359121899572,
+          "circle_minutes_delta": -10.802777777777777
+        }
+      }
+    },
+    "control.s711.k375000": {
+      "scores": {
+        "reference": {
+          "n": 32,
+          "finished": 19,
+          "safe": 19,
+          "landouts": 13,
+          "timeouts": 0,
+          "low_s": 86.5625,
+          "cost": 0.7627556848630901,
+          "reserve_deadline_cost": 0.7627556848630901,
+          "progress": 0.8136412869878078,
+          "max_cl": 1.5000000000000013,
+          "max_energy_error": 0.0
+        },
+        "energy_exchange": {
+          "n": 32,
+          "finished": 16,
+          "safe": 16,
+          "landouts": 16,
+          "timeouts": 0,
+          "low_s": 157.65625,
+          "cost": 0.7967522809072203,
+          "reserve_deadline_cost": 0.7967522809072203,
+          "progress": 0.7621828212632055,
+          "max_cl": 1.5000000000000013,
+          "max_energy_error": 4.517497487199762e-13
+        }
+      },
+      "response_effect": {
+        "wins": 3,
+        "losses": 6,
+        "common": 13,
+        "elapsed_ratio": 0.9782287532230601,
+        "circle_minutes_delta": 7.492307692307692
+      },
+      "vs_cap": {
+        "reference": {
+          "wins": 3,
+          "losses": 4,
+          "common": 16,
+          "elapsed_ratio": 0.9962615071198434,
+          "circle_minutes_delta": -9.354166666666668
+        },
+        "energy_exchange": {
+          "wins": 3,
+          "losses": 3,
+          "common": 13,
+          "elapsed_ratio": 0.894443388809882,
+          "circle_minutes_delta": -6.823076923076923
+        }
+      },
+      "vs_warm": {
+        "reference": {
+          "wins": 3,
+          "losses": 2,
+          "common": 16,
+          "elapsed_ratio": 0.9581009616225041,
+          "circle_minutes_delta": -6.227083333333333
+        },
+        "energy_exchange": {
+          "wins": 4,
+          "losses": 3,
+          "common": 12,
+          "elapsed_ratio": 0.896456301733154,
+          "circle_minutes_delta": -8.4625
+        }
+      }
+    }
+  },
+  "receipts": {
+    "cap": {
+      "engine": "1aeb6841d63dd4d24e444ed1dd361d3e5a45d6c2",
+      "started_utc": "2026-12-13T10:10:18.570004+00:00",
+      "flights": 64,
+      "locked": true,
+      "model_sha256": "75927b4b67aaa46d0db849ac5cd1245161aaeaf3e062cf24e240dbf31302969a",
+      "config_sha256": "ffd6f3228d4f3ec1526bd2624bb63ede55570da9b0f3961d597613556e06a0d4",
+      "result_sha256": "5862f8bf63bc6d5384c2f756054b6bbcfad0dab7e674b82d313e0e22ac1662f9"
+    },
+    "warm": {
+      "engine": "1aeb6841d63dd4d24e444ed1dd361d3e5a45d6c2",
+      "started_utc": "2026-12-13T10:10:18.521608+00:00",
+      "flights": 64,
+      "locked": true,
+      "model_sha256": "64dec7ccc7015ca936937450da338c8ba8a0e7b0156f0ed6c80c4d0c4a6a19b5",
+      "config_sha256": "408ca28953196541b55c2570caef313c7e25795755d9d707e8fadd332a0b2df1",
+      "result_sha256": "7ac3c137a5ec6abde42e4316b591993514f2dc7be726dc318364d0a7225c74e0"
+    },
+    "terminal_clearance_strong.s7902.k500000": {
+      "engine": "1aeb6841d63dd4d24e444ed1dd361d3e5a45d6c2",
+      "started_utc": "2026-12-13T10:20:46.022150+00:00",
+      "flights": 64,
+      "locked": true,
+      "model_sha256": "981caf29aed496492a916f92636d5d9db6ff7a4ce5d426bf307cfdb8aa91dc43",
+      "config_sha256": "0e314a8933b7e4e4fe0b7f1ba8c6e47522347f2988554c13ad35142ba5a3d7ba",
+      "result_sha256": "2a9a72212c76a833a3e9332ab79c739f050898ca0c511827759283377ba68064"
+    },
+    "control.s711.k375000": {
+      "engine": "1aeb6841d63dd4d24e444ed1dd361d3e5a45d6c2",
+      "started_utc": "2026-12-13T10:21:31.840701+00:00",
+      "flights": 64,
+      "locked": true,
+      "model_sha256": "abe265e0a25ca931644f5f4a48fb68de8ddf8a765899d7a2f7b25e0574757992",
+      "config_sha256": "3dcefe756f50772423a5d67df955d870cd1e3c82146d975ef6b36661cc6ba8b7",
+      "result_sha256": "dbfa65ee028c2ba9f0d6dd54c1c399ae49f8234b31829b26bee01febb9560373"
+    }
+  }
+}

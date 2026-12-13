@@ -1558,3 +1558,46 @@ nearest their median time ratio. Both finish in about 34 minutes. Their minimum
 altitudes of 253 and 281 m both breach the desired reserve.
 [Unassisted comparisons](../docs/overnight-data/unassisted-comparison.json) ·
 [Matched flight replay](../docs/media/overnight_general/locked-unassisted.gif)
+
+### Core courses and transfer beyond the scored task families
+
+On the 360 sealed core tasks the general nominee finished 220 with 198
+reserve-preserving finishes, 138 landouts and two timeouts. Capped PPO finished
+210 with 189 above reserve. The warm reference finished 214 with 198 above
+reserve. On 167 finishes shared with capped, the general nominee took 2.9%
+less time and spent 5.3 fewer minutes circling. The corresponding values
+against warm were 5.2% and 8.9 minutes on 170 shared finishes. It gained 53
+and lost 43 finishes against capped (two-sided paired sign p=0.358). The
+completion gain on core does not meet the statistical decision threshold.
+
+The supplemental frozen aircraft test repeated the development sensitivity on
+32 new physical launches. Switching to the coupled response reduced general
+finishes from 21 to 15, capped from 20 to 16, warm from 18 to 15 and speed
+from 19 to 16. Under the coupled response the speed nominee and capped PPO
+each stayed above reserve on all 16 finishes. The speed nominee took 10.6%
+less time and circled 6.8 fewer minutes on their 13 shared finishes.
+[Every aircraft-response pair](../docs/overnight-data/locked-response.md)
+
+In a GPS-derived comparison, the locked general pilot spent a median 45.7% of
+eligible track time circling versus 47.7% for the speed nominee, 49.0% for capped
+and 42.6% in 11 native one-second competition recordings from Nitra. The
+general pilot's median straight ground speed was 92.5 km/h versus 111.5 in the
+recordings. The eligible simulated sets contained 17, 16 and 18 tracks out of
+35 respectively. The aircraft, weather, terrain and tasks differ between
+simulation and competition. [Paired sampling and field measurements](../docs/overnight-data/locked-flight-behaviour.md)
+
+The frozen speed nominee completed 193/360 core tasks with 166 reserve-preserving
+finishes and 167 landouts. Its time ratio against capped was 0.969 on 155 shared
+finishes, with 4.1 fewer minutes circling. It gained 38 finishes and lost 55.
+The general nominee's shared-finish time ratio versus capped was 0.971 (paired
+95% interval 0.944–0.995). [All four frozen core pilots and per-condition outcomes](../docs/overnight-data/heldout-core.json)
+
+Two post-lock repetitions using the complete original 500k training command
+finished 40/80 and 46/80, with 36 and 38 reserve-preserving finishes. The
+original selected instance finished 51/80 with 47 above reserve. The first
+replication runner reconstructed its command from an option list. Verification
+caught four mismatched settings affecting critic initialization, warm-up, the
+mission objective and the terminal clearance weight. The two reported repeats
+replayed the original invocation at seeds 18001 and 18002. The source now
+uses the recorded command on its first attempt, serializes concurrent retries
+and publishes the replication manifest after the scored replays complete.
