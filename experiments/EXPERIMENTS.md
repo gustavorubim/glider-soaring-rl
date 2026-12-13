@@ -598,3 +598,161 @@ against 132 core) and times out more (27 against 17).
 
 Caveat: the gain belongs to this checkpoint, not reliably to the recipe. Of 8 seeds of o55 only seed
 0 clearly beat `_cap` on validation, and 16 frames or a higher learning rate did no better.
+## Speed with a ground-clearance reserve
+
+**Question.** Can the agent finish the circuit sooner, spend less time circling and preserve
+its ground margin? The baseline is the published capped agent on main at `b036790`, using the
+original ASK-21 simulator. In this study the reserve target is 300 m AGL, 150 m above the
+simulator's landout floor. Both policies can continue flying below the reserve until they
+reach the floor. Terrain is flat. The reserve is an experimental target, not an operational
+recommendation.
+
+**Learned objectives.** Every run starts from the same capped weights. Train the incumbent
+objective, a race clock, and the race clock with a reserve cost at two seeds (0 and 1).
+The race clock charges 240 reward units times elapsed fraction of the task's deadline.
+On a landout it also charges the remaining fraction. The undiscounted extra clock cost
+therefore equals 240 for either kind of failure. A finish costs only its elapsed fraction.
+The reserve term charges up to 0.20 reward units per second, proportional to the squared
+fraction of the 150 m reserve deficit. Neither term taxes a banked turn just for taking lift.
+The existing capped energy shaping, PPO discount and main simulator deadline handling
+remain part of training. Each comparison uses the checkpoint saved at exactly 250k steps.
+
+**Glide guidance.** The `final` mode hands control to a heading and speed controller only
+on the last leg when a direct glide to the finish cylinder is affordable. It tests the
+fastest commanded airspeed from 34, 32, 30, 28, 26 and 24 m/s. The estimate uses the level
+polar, current position, heading, known waypoint, cylinder radius and sensed wind. It adds
+250 m for the initial turn and 0.12 m/s sink, subtracts 1 m/s from predicted along-track
+groundspeed and initially requires 150 m above the reserve in the predicted arrival.
+While active it keeps an 80 m buffer. If no tested glide can
+preserve the buffer, control returns to the learned pilot. The `cruise` variant also flies
+directly at 30 m/s when above 1,250 m AGL, handing control back below 900 m AGL. The
+policies receive no thermal coordinates. Guidance is inference-time control and can be
+applied to unchanged PPO weights.
+
+**Selection.** Use eight tasks from each of boss, dens_1, wind_2, width_250m, km_100 and
+km_200, starting at 100000 + 1000 times the repository bucket index. Compare the incumbent,
+its two guidance variants, both seeds of all three training objectives, and final guidance
+on both reserve-trained seeds. Eligible candidates must preserve or increase both finishes
+and finishes that stayed above reserve, with no increase in landouts, number of flights
+dipping below reserve, or pooled fraction of time below reserve. They must also improve
+mean deadline fraction scored across all tasks (charge each failure a full deadline), save
+at least 1% mean paired elapsed time, and reduce mean circling minutes on common finishes.
+Choose the largest mean percentage time saving among eligible candidates. If none passes,
+the standalone final glide remains a fixed diagnostic. Independently, retain a pure PPO
+variant and its same-seed equal-budget control on a smaller test panel.
+
+**Measurements.** A circling run has at least 270° of continuous same-direction heading
+change at 15° bank or more. All seconds of a qualifying run count, including sinking turns.
+Straight on course means bank under 15° and ground track within 15° of the next waypoint.
+Mean paired percentage saved is the mean of (baseline time − candidate time) / baseline
+time on tasks both finish. Current and terminal altitude are sampled after each one-second
+step. Floor crossings take precedence over finishes on the same step. Incumbent, final
+guidance and the selection receive all 360 core and 150 stress tasks. Secondary policies
+receive ten standard seeds per core condition.
+
+```bash
+out=experiments/results/speed_study
+for seed in 0 1; do
+    for arm in control clock reserve; do
+        case "$arm" in
+            control) set -- ;;
+            clock) set -- --race-clock 240 ;;
+            reserve) set -- --race-clock 240 --reserve-margin 150 --reserve-cost 0.20 ;;
+        esac
+        uv run python experiments/run.py --out "$out" --name "$arm" --seed "$seed" \
+            --algo mlp --obs ego --frame-stack 4 --ego-wind --cloud-map --wind-frame course \
+            --energy-ld 34 --energy-wind --phi-cap 0 --level currhard \
+            --init-model models/cloud_map_agent_cap/model.zip --lr 1e-5 --ent-coef 0 \
+            --n-epochs 10 --n-steps 2048 --clip-range 0.2 --eval-level test:boss \
+            --timesteps 250000 --eval-every 250000 --eval-episodes 1 \
+            --eval-seed-base 25000 --save-evals "$@"
+    done
+done
+uv run python experiments/speed_study.py --out "$out" --jobs 9
+```
+
+**Validation outcome and follow-up.** The final-glide rule and the incumbent each finished
+37/48, landed out 11 times, and kept 36 finishes above reserve throughout. The rule saved
+13.0% elapsed time and 8.7 minutes of circling on those 37 paired finishes. All 48 flights
+had exactly the same below-reserve seconds with either policy. The aggregate numerator was
+2,530 seconds, while total flight time fell from 542,869 to 486,704 seconds. Consequently
+the below-reserve share rose from 0.47% to 0.52% and no candidate qualified under the
+original rule. The fixed final-glide diagnostic went forward. The altitude-band cruise
+rule saved 28.4% on its common finishes and finished 20/48 with 28 landouts.
+
+The separately identified follow-up, `route`, extends the glide calculation across every
+remaining waypoint. It budgets for each leg's projected headwind and crosswind using the
+current sensed wind, a 250 m allowance per leg and 35 m height per intermediate turn.
+It still hands control back to PPO whenever the remaining route fails the budget. It
+was specified after validation and before evaluating its held-out outcomes. Run
+`experiments/speed_study.py --out "$out" --jobs 4 --route-followup` to reproduce its
+48 validation and 510 benchmark flights. The initial selection is kept as recorded.
+
+For an additional check on simulator dependence, replay the incumbent and the two
+glide rules on 30 fresh boss tasks at seeds 880000–880029 on this branch and on
+the aircraft model from draft PR 14 at `ed8c29a`. Use `experiments/speed_eval.py
+--model models/cloud_map_agent_cap/model.zip --config models/cloud_map_agent_cap/config.json
+--bucket boss --first-seed 880000 --episodes 30 --mode <off|final|route> --out <csv>`.
+Add `--sim-root <PR14-checkout>` for the independent simulator replay. These flights
+use the same weights and starting conditions and are separate from selection.
+
+A reserve sensitivity replay uses the same 30 fresh main-simulator seeds with a
+500 m AGL target (`--reserve-margin 350`) for both the raw incumbent and the
+whole-route guidance. It measures the effect of a different planning target.
+The primary 300 m results and their original selection checks are retained.
+
+### Held-out results on the Mac
+
+| Policy | Core finishes / 360 | Core landouts | Core timeouts | Core finishes always ≥300 m | Stress finishes / 150 |
+|---|---:|---:|---:|---:|---:|
+| Published capped PPO | 213 | 136 | 11 | 192 | 17 |
+| Same PPO with final-leg guidance | 220 | 136 | 4 | 198 | 17 |
+| Same PPO with whole-route guidance | 222 | 136 | 2 | 200 | 17 |
+
+On the 213 core courses the incumbent finished, whole-route guidance was quicker on
+196 and tied on 17. It averaged 157.9 vs 183.7 minutes, a mean paired time saving of
+16.4% (stratified paired bootstrap 95% interval 15.3–17.4%). Average task speed rose
+from 34.2 to 41.6 km/h. Sustained circling fell from 53.1 to 45.7 minutes and the
+straight-on-course share rose from 13.2% to 22.1%. The other nine finishes had been
+timeouts. Final-leg guidance alone saved 12.0% and 6.5 minutes of circling. Across
+220 common finishes whole-route guidance saved another 5.5 minutes over final-leg
+guidance. On stress tasks all three finished 17/150, and the whole-route time saving
+on those 17 was 4.4%.
+
+All 510 main benchmark tasks had the same number of seconds below 300 m when replayed
+with whole-route guidance and with the incumbent. On core flights that total was
+39,469 seconds. The share of flight time below the threshold rose from 1.25% to
+1.40% as total flying time fell. On shared core finishes, median arrival AGL fell
+from 1,159 m to 550 m and median minimum AGL from 703 m to 540 m. Potential users
+who want a larger reserve should set it explicitly. With the 300 m setting, the
+number of core finishes staying above 500 m throughout was 165 for the incumbent
+and 136 for the whole-route variant.
+
+On the separate 30 fresh nominal tasks, whole-route guidance saved 10.2% with main
+physics (24 finishes each) and 11.2% with the PR 14 aircraft (20 → 21 finishes).
+When the planning and scoring target was raised to 500 m AGL on those same main
+tasks, whole-route guidance saved 5.8%, retained all 24 finishes and landed with a
+median 684 m, compared with 495 m at the 300 m setting. Both the incumbent and
+the higher-reserve rule stayed above 500 m throughout 17 of those 24 finishes.
+
+Forcing early cruise by altitude saved 32.5% on 40 shared successes in the 120-task
+core panel, but finishes fell from 66 to 54 and landouts rose from 48 to 66.
+The pure clock-plus-reserve PPO diagnostic (seed 1) finished 70/120 against 79/120
+for its same-seed equal-budget PPO control. On their 59 shared finishes it averaged
+1.2 minutes longer and 3.6 minutes more circling. Simply changing the reward did
+not establish a speed gain in this two-seed, 250k-step comparison.
+
+The four side-by-side GIFs show the median proportional saving among core common
+finishes, the median incremental gain among multi-turnpoint successes where route
+guidance saved at least a minute over final-leg guidance, the first nominal early-cruise
+landout where the incumbent finished, and the median proportional validation saving.
+Each trajectory was checked against the scored time and progress. The maps use a
+shared scale and the altitude chart marks the 300 m reserve. The regular suite CLI
+also reproduced the nominal route-policy flight on seed 39000. All 510 incumbent
+outcomes and durations matched the independent same-Mac main replay archived with #14.
+
+Runs used a one-thread CPU PPO policy on the Apple M4, Python 3.13.5, PyTorch 2.9.1
+and SB3 2.7.1. All six trained policies were evaluated at the fixed 250k snapshot.
+The recommended experiment reuses the published weights with opt-in `--speed-guidance route`.
+[Complete scorecard](../docs/speed-reserve-data/scorecard.md) ·
+[Per-flight data](../docs/speed-reserve-data) · [Flight GIFs](../docs/media/speed_reserve)

@@ -22,7 +22,12 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent))
-from soaring_rl.envs.task_generator import CORE_BUCKETS, REAL_BUCKETS, STRESS_BUCKETS, TEST_BUCKETS  # noqa: E402
+from soaring_rl.envs.task_generator import (  # noqa: E402
+    CORE_BUCKETS,
+    REAL_BUCKETS,
+    STRESS_BUCKETS,
+    TEST_BUCKETS,
+)
 
 ALL_BUCKETS = {**TEST_BUCKETS, **REAL_BUCKETS}   # older buckets keep their index, so their seeds
 from thermal_use import thermals_used  # noqa: E402
@@ -39,12 +44,18 @@ def run_bucket(a, k, name):
                '--max-climb', str(a.max_climb)] + base
     else:
         cmd = [sys.executable, str(HERE / 'eval_model.py'), '--model', a.model, '--config', a.config] + base
+        if a.reserve_margin is not None:
+            cmd.extend(['--reserve-margin', str(a.reserve_margin)])
+        if a.speed_guidance is not None:
+            cmd.extend(['--speed-guidance', a.speed_guidance])
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, env={**os.environ, 'OMP_NUM_THREADS': '1'})
 
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--model'); p.add_argument('--config'); p.add_argument('--pilot', action='store_true')
+    p.add_argument('--reserve-margin', type=float, help='override reserve in metres above the landout floor')
+    p.add_argument('--speed-guidance', choices=['off', 'final', 'cruise', 'route'], help='override the stored model guidance')
     p.add_argument('--ceiling', type=float, default=1600.0); p.add_argument('--lift-on', type=float, default=0.8)
     p.add_argument('--max-climb', type=int, default=400)
     p.add_argument('--episodes', type=int, default=20); p.add_argument('--out', required=True)
@@ -53,6 +64,8 @@ def main():
     p.add_argument('--set', choices=['core', 'stress', 'real', 'phase2'], default='core', help='bucket set, unless --buckets is given')
     p.add_argument('--buckets', nargs='*', default=None)
     a = p.parse_args()
+    if a.pilot and (a.speed_guidance is not None or a.reserve_margin is not None):
+        p.error('guidance and reserve overrides apply to learned policies')
     if not a.buckets:
         a.buckets = {'core': CORE_BUCKETS, 'stress': STRESS_BUCKETS, 'real': CORE_BUCKETS + STRESS_BUCKETS,
                      'phase2': list(TEST_BUCKETS)}[a.set]
