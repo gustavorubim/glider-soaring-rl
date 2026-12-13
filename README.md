@@ -56,7 +56,8 @@ All agents below were run on the same machine with the same seeds.
 | `cloud_map_agent_course` | 158 | 13 | same weights, wind read in the course frame |
 | `cloud_map_agent_ft` | 185 | 19 | fine-tuned on harder skies; times out in wide thermals |
 | `cloud_map_agent_cap` | 211 | 16 | fine-tuned with the potential capped at final glide |
-| **`cloud_map_agent_fs8`** | **231** | **20** | `cloud_map_agent_cap` given 8 frames of history instead of 4, fine-tuned for 1M steps |
+| `cloud_map_agent_fs8` | 231 | 20 | `cloud_map_agent_cap` given 8 frames of history instead of 4, fine-tuned for 1M steps |
+| **`cloud_map_agent_fs8` + route glide** | **241** | **20** | the same weights with `--speed-guidance route`: straight to the goal once the height covers the remaining route plus a reserve |
 
 Paired on the same core tasks, `cloud_map_agent_fs8` finishes 113 that `cloud_map_agent` does not and
 fails 14 that it finishes (sign test p = 2e-20). Against `cloud_map_agent_cap` the split is 61 to 41 on
@@ -181,6 +182,20 @@ uv run pytest
 see [docs/development.md](docs/development.md).
 
 ## Faster task completion with a reserve
+
+**On the current agent.** `cloud_map_agent_fs8` with `--speed-guidance route` finishes 241 of 360
+core tasks against 231 without it: 10 timeouts become finishes and no task is lost (sign test
+p = 0.002). Crashes are unchanged in every condition (102 core) and stress stays at 20 of 150. On
+the 231 core tasks both finish it is 13.5% faster (32.8 to 38.0 km/h), circles 12 minutes less
+and climbs less per km. The cost is arrival height: the median finish is at 542 m instead of
+1,147 m, and the median lowest point 517 m instead of 674 m; time below 300 m is unchanged
+(2,605 s in both).
+
+![Held-out sweep with route glide guidance](docs/media/route_glide/sweep.png)
+
+![Route glide guidance (right) finishes a 250 m-thermal task that the agent alone (left) times out on](docs/media/route_glide/gif_width_250m.gif)
+
+**On `cloud_map_agent_cap` (PR 15, measured on a Mac):**
 
 On the 360 core tasks, the published PPO weights with optional whole-route glide guidance
 finished 222 tasks compared with 213 for PPO alone. On their 213 shared finishes they
