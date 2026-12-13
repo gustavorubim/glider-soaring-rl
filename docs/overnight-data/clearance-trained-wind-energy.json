@@ -1,0 +1,8 @@
+{
+  "policy": "terminal_clearance_strong.s7902.k500000",
+  "model_sha256": "981caf29aed496492a916f92636d5d9db6ff7a4ce5d426bf307cfdb8aa91dc43",
+  "config_sha256": "0e314a8933b7e4e4fe0b7f1ba8c6e47522347f2988554c13ad35142ba5a3d7ba",
+  "engine_commit": "b42d06feb20c3f471dd59461c17183eb17684673",
+  "rows": 37,
+  "sha256": "a4f1791fdeb6f4e534ed3eedb8e4c4e99d79f0304e628cd66cccb40551861ae4"
+}

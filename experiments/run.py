@@ -90,6 +90,7 @@ def parse():
     p.add_argument('--pilot-memory', action='store_true', help='append causal lift and drift history to each ego frame')
     p.add_argument('--train-cloudless-probability',type=float,default=0.,help="fraction of training flights with all cloud cues absent")
     p.add_argument('--train-altimeter-range-m',type=float,default=0.,help='independent uniform indicated-altitude error per training flight, plus or minus this many metres')
+    p.add_argument('--train-energy-exchange', action='store_true', help='use the energy-conserving speed response in every training sky')
     p.add_argument('--train-deadline-floor',type=float,default=1.,help='half of training tasks draw their true deadline fraction between this floor and 1')
     p.add_argument('--sky-profile', choices=['reference','mixed','changing','shifted','sonde_train','sonde_mix','sonde_log_mix'], default='reference')
     p.add_argument('--level', default='easy')
@@ -171,7 +172,7 @@ def _with(dist, **kw):
     return dataclasses.replace(dist, **kw)
 
 
-def make_vec(a, n, normalizer, training=False):
+def make_vec(a, n, normalizer, training=False, *, energy_exchange=False):
     curriculum = None
     if training and getattr(a,'group_sampling','off')!='off':
         from overnight.group_curriculum import GroupCurriculum
@@ -189,6 +190,7 @@ def make_vec(a, n, normalizer, training=False):
         e = SoaringEnv(**kw, sky_profile=getattr(a,'sky_profile','reference'), reward_mode=a.reward_mode, energy_ld=a.energy_ld,
                        finish_bonus=a.finish_bonus, finish_time_bonus=a.finish_time_bonus, crash_penalty=a.crash_penalty,
                        energy_wind=getattr(a, 'energy_wind', False),
+                       energy_exchange=energy_exchange or (training and getattr(a, 'train_energy_exchange', False)),
                        shaping_gamma=a.gamma if getattr(a, 'pbrs', False) else None,
                        time_penalty=getattr(a, 'time_penalty', 0.01), phi_cap=getattr(a, 'phi_cap', None),
                        race_clock=getattr(a, 'race_clock', 0.), reserve_margin=getattr(a, 'reserve_margin', 150.),

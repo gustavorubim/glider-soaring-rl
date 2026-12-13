@@ -107,7 +107,7 @@ class AuditedFlight(gym.Wrapper):
         if math.hypot(dx, dy) > 1e-6:
             raise ValueError("ground displacement inconsistent with integrated velocity")
         before = math.hypot(old.vx - s.wind_x, old.vy - s.wind_y)
-        accel_limit = 0.8 if e.changing_sky else 2.0
+        accel_limit = 0.8 if g.energy_exchange else 2.0
         if abs(s.airspeed - before) > accel_limit * e.dt + 1e-7:
             raise ValueError("airspeed change exceeds the speed-command response")
         expected_turn = g.G * math.tan(s.bank) / s.airspeed if s.airspeed > 1 else 0.0
@@ -122,7 +122,7 @@ class AuditedFlight(gym.Wrapper):
         self.max_cl = max(self.max_cl, cl)
         if cl > g.CL_MAX + 1e-7 or abs(s.bank) > g.MAX_BANK + 1e-8:
             raise ValueError(f"lift envelope exceeded, CL={cl}")
-        if e.changing_sky:
+        if g.energy_exchange:
             before = math.hypot(old.vx - s.wind_x, old.vy - s.wind_y)
             sink = (
                 (5.0 + (g.V_STALL - speed) * 2.0)
@@ -156,7 +156,7 @@ class AuditedFlight(gym.Wrapper):
                 points=self.idx,
                 n_points=len(self.waypoints),
                 max_cl=self.max_cl,
-                energy_error=self.residual if e.changing_sky else None,
+                energy_error=self.residual if g.energy_exchange else None,
                 bank_travel=self.motion,
                 progress=1 - info["distance_to_go"] / info["task_distance"],
                 changing=int(e.changing_sky),

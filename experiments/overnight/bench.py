@@ -20,12 +20,15 @@ from overnight.audit import AuditedFlight  # noqa: E402
 from overnight.panels import cases  # noqa: E402
 
 
-def replay(model, cfg, group, mode, neutral):
+def replay(model, cfg, group, mode, neutral, *, energy_exchange=False):
     label, level, profile, seeds = group
     args = SimpleNamespace(
         **{**cfg, "level": level, "sky_profile": profile, "speed_guidance": mode}
     )
-    vec = run.make_vec(args, 1, None)
+    if energy_exchange:
+        vec = run.make_vec(args, 1, None, energy_exchange=True)
+    else:
+        vec = run.make_vec(args, 1, None)
     raw = vec
     while hasattr(raw, "venv"):
         raw = raw.venv

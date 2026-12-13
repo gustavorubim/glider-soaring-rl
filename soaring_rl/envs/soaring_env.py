@@ -81,6 +81,7 @@ class SoaringEnv(gym.Env):
         sky_profile: str = "reference",
         altimeter_bias_m: float = 0.0,
         altimeter_bias_range_m: float = 0.0,
+        energy_exchange: bool = False,
     ):
         """
         Initialize soaring environment.
@@ -109,6 +110,7 @@ class SoaringEnv(gym.Env):
         if sky_profile not in ("reference", "mixed", "changing", "shifted", "streets", "polar", "sonde_train", "sonde_mix", "sonde_log_mix", "sonde_dev", "sonde_log_dev", "sonde_test", "sonde_log_test"):
             raise ValueError(f"unknown sky profile {sky_profile}")
         self.sky_profile = sky_profile
+        self.force_energy_exchange = energy_exchange
         if not math.isfinite(altimeter_bias_m):
             raise ValueError("altimeter bias must be finite")
         self.altimeter_bias_m = float(altimeter_bias_m)
@@ -299,7 +301,7 @@ class SoaringEnv(gym.Env):
                     np.random.default_rng([th_seed,4863]).random()<.50)
         self.changing_sky = sounding or self.sky_profile in ("changing","shifted","streets","polar") or (
             self.sky_profile in ("mixed","sonde_mix","sonde_log_mix") and self._weather_rng.random()<.65)
-        self.glider.energy_exchange = self.changing_sky
+        self.glider.energy_exchange = self.changing_sky or self.force_energy_exchange
         self.glider.CD0, self.glider.K = GliderDynamics.CD0, GliderDynamics.K
         if self.sky_profile=="polar":self.glider.use_headline_polar()
         self.glider.MASS = GliderDynamics.MASS

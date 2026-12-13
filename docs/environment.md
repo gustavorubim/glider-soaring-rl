@@ -13,14 +13,22 @@ obs, info = env.reset(seed=0)
 obs, reward, terminated, truncated, info = env.step(env.action_space.sample())
 ```
 
-- **Observation (13D):** `x, y, alt, vx, vy, vz, roll_rate, yaw_rate, heading, groundspeed,
-  dist_to_wp, bearing_to_wp, thermal_lift`
-- **Action (2D, [-1, 1]):** `bank_cmd` (scaled to ±60°) and `pitch_cmd`, a speed command:
-  target airspeed = best-L/D speed + 10 m/s × `pitch_cmd` (positive is faster)
-- **Termination:** finish reached, or altitude below `min_altitude` (150 m); truncation at
-  `max_time` (7200 s)
-- **Task:** start cylinder 3000 m, turnpoints 500 m, finish 3000 m; start needs 300 m altitude
-- **Info:** includes `distance_to_go` (continuous remaining task distance) and `task_distance`
+- The raw 13D observation contains `x, y, alt, vx, vy, vz, roll_rate, yaw_rate, heading,
+  groundspeed, dist_to_wp, bearing_to_wp, thermal_lift`. The egocentric policy reads horizontal
+  air-relative speed, calculated from the ground velocity and the horizontal wind applied
+  during the dynamics step. The two speed channels serve different observation layouts.
+- The action contains `bank_cmd` and `pitch_cmd` in [−1, 1]. The commanded bank spans ±60°.
+  The second channel commands the nominal best-glide speed plus 10 m/s times the action.
+  The dynamics limit the speed target and the bank the available lift can support.
+- An episode terminates when the glider drops below `min_altitude` (default 150 m), completes the
+  course, or reaches its task deadline (default 7,200 s). The physical floor takes precedence
+  over a simultaneous finish. A valid finish at the deadline counts. Each terminal transition
+  sets `terminated=True`, `truncated=False` and records `info["outcome"]` as `landed_out`,
+  `finished` or `timeout`.
+- The standard course uses a 3,000 m start cylinder, 500 m turnpoints and a 3,000 m finish
+  cylinder. The start requires 300 m altitude. The task sampler can vary the geometry and deadline.
+- `info["distance_to_go"]` is the continuous remaining course distance. `info["task_distance"]`
+  gives the whole course length.
 
 ## Reward
 
@@ -34,24 +42,18 @@ Potential-based shaping (Ng, Harada & Russell 1999) on the glide-range surplus
     r_t = 10 × (Φ_t − Φ_t−1) − 0.01
           + 10 per turnpoint, + finish_bonus (300) on finish, − crash_penalty (100) on crash
 
-The objective is to complete the circuit first and, within that, to use thermals as much
-as helps. So the finish bonus dominates, there is no reward for finishing fast
-(`finish_time_bonus` defaults to 0), and time spent climbing in lift costs only the
-0.01 per second time penalty. Because Φ counts height, a glider that climbs before
-finishing also finishes with more potential. Loitering that ends in a time-out or a crash
-forfeits the finish bonus, so it never pays more than completing.
+The constructor defaults to `energy_ld=20`. The published capped policy uses 34, wind-adjusted
+remaining distance and a potential capped at zero. The default finish-time bonus is zero.
+The original potential difference pays for height accumulated by the end of an episode.
+With a discounted learner it can reward staying high near the goal. The exact shaping option
+(`--pbrs`) instead uses `10 × (γΦ′ − Φ)` and zero terminal potential. With the learner's
+discount, its discounted shaping return depends only on the initial state.
 
-`energy_ld` defaults to 20, deliberately below the polar's best L/D of 34. Closing
-distance and gaining height both raise Φ, so a glider is paid for climbing in lift, a
-little for gliding efficiently, and loses for circling in sink. Because the dense part is
-a potential difference, it does not change which policies are optimal for the sparse
-finish/crash objective.
-
-Evaluation metrics, in priority order: completion rate (finished within `max_time`,
-no crash); then loiter use, measured as seconds spent circling (bank over 15°) while
-climbing over 0.3 m/s and as total metres climbed; then course progress and time aloft.
-A challenger beats the baseline if its completion rate is higher, or equal with more
-circling climb.
+The overnight experiments score the physical flight independently of its training reward.
+They count completed tasks and landouts, track true time below 300 m, and compare elapsed
+and circling time on courses both pilots finish. A failed flight uses its entire deadline
+in the all-start time comparison. Some training arms use a separate terminal mission
+payoff. [Objectives, panels and decision criteria](overnight-generalization.md)
 
 **Optional speed experiment.** With `race_clock=C`, each step charges `C × elapsed / deadline`
 for the time used in that step, and a landout also pays for the unused time. With
@@ -152,27 +154,26 @@ Sink = V / (CL/CD) × load_factor
 
 ```mermaid
 xychart-beta
-    title "ASK-21 Speed Polar"
+    title "Reference simulation, wings-level sink"
     x-axis "Airspeed (m/s)" [18, 24, 30, 36, 42, 48, 54]
-    y-axis "Sink Rate (m/s)" 0.5 --> 3.5
-    line [1.2, 0.65, 0.8, 1.1, 1.5, 2.0, 2.7]
+    y-axis "Sink Rate (m/s)" 0.5 --> 4.0
+    line [0.60, 0.68, 0.93, 1.36, 1.99, 2.85, 3.96]
 ```
 
 ### Coordinated Turn Model
 
-```mermaid
-graph LR
-    BANK[Bank Angle φ] --> LOAD["Load Factor<br/>n = 1/cos(φ)"]
-    LOAD --> TURN["Turn Rate<br/>ω = g×tan(φ)/V"]
-    LOAD --> SINK["Increased Sink<br/>sink × n"]
-```
+Available lift limits the achieved bank in the coordinated-glide approximation. At airspeed
+`V` the maximum load factor is `½ρV²S CL_MAX / (mg)`. The achieved bank sets both curvature
+(`g tan(φ) / V`) and the lift coefficient used to compute drag. At 20 m/s in the reference
+model, a 60° command reaches at most 42.0° bank and 25.3°/s turn rate. There is no
+post-stall attitude model.
 
-| Bank Angle | Load Factor | Turn Rate (at 25 m/s) | Sink Multiplier |
-|------------|-------------|----------------------|-----------------|
-| 0° | 1.00 | 0 °/s | 1.0× |
-| 30° | 1.15 | 6.5 °/s | 1.15× |
-| 45° | 1.41 | 11.3 °/s | 1.41× |
-| 60° | 2.00 | 19.5 °/s | 2.0× |
+| Achieved bank at 25 m/s | Load factor | Turn rate | Still-air sink |
+|---|---:|---:|---:|
+| 0° | 1.00 | 0.0°/s | 0.708 m/s |
+| 30° | 1.15 | 13.0°/s | 0.818 m/s |
+| 45° | 1.41 | 22.5°/s | 1.039 m/s |
+| 60° | 2.00 | 38.9°/s | 1.699 m/s |
 
 ## Thermal Model
 

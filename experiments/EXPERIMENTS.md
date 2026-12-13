@@ -1282,3 +1282,32 @@ The initial training command failed at import before producing a checkpoint
 or a flight. The corrected entry point ran from its pinned checkout. A numeric
 cross-check reproduced both fitted parameter sets and their clipped outputs
 exactly on all check observations. [Auxiliary training commands](../docs/overnight-data/auxiliary-training-commands.csv)
+
+The clearance-trained policy also landed out on all 29 no-lift courses through
+measured July horizontal wind profiles. The greatest net shear contribution
+was 14.4 m of energy height and the mean drag loss was 887.7 m. On eight
+changing-sky ranking flights with lift, zeroing the delivered reward and adding
+an independent energy ledger reproduced the original fingerprints, outcomes,
+durations, low-time totals and turnpoint counts. The maximum cumulative
+energy-balance residual was 6.2 × 10⁻¹¹ m. [All 37 flights](../docs/overnight-data/clearance-trained-wind-energy.csv)
+
+### Separate the training sky from the speed response
+
+The original reference skies use a speed controller that can change airspeed by
+2 m/s per second and trapezoidally integrates vertical motion. The changing
+skies already use the slower 0.8 m/s per second response and exchange altitude
+for kinetic energy. A matched flight comparison applies each existing aircraft
+response to the same 32 reference-sky ranking launches (eight each in four
+conditions) for the capped, warm, frozen speed and strong-clearance policies.
+The original response must reproduce the archived fingerprints, physical outcomes,
+durations, reserve exposure and circling. The coupled response must preserve
+the starting course and weather and pass a stepwise energy balance throughout.
+
+Before observing the flights, the follow-up was set to two matched 250k-step
+PPO continuations at seeds 9501 and 9502 if any pilot changes completion
+on at least three of the 32 launches or its shared-finish time changes by at
+least 5%. Both arms start from clearance seed 7902 at 500k and use the same
+mission reward. Only the treatment enables the energy-conserving response
+throughout training. Checkpoints use the ordinary frozen scorer on 24 new
+development launches before entering the existing ranking process. This
+sensitivity study leaves the six final test panels at their registered physics.
