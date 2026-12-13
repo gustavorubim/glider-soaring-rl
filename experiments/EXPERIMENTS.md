@@ -1112,7 +1112,7 @@ preserves completion, reserve and all-start time cost over its whole cohort.
 
 ### Transfer to different wind profiles
 
-All nine policies completed the 29 July course pairs. Their wind at 1 km, course
+All nine policies were evaluated on all 29 paired July courses. Their wind at 1 km, course
 seed and twin fingerprint matched on each date. At the preplanned 500k checkpoint,
 training on full measured wind profiles finished 9/29 on July's measured profiles
 for each training seed; synthetic-weather controls finished 9 and 8. Training

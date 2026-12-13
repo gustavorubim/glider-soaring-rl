@@ -169,6 +169,11 @@ def main():
         "[Paired general comparison](scorecard.md) · [Paired speed comparison](speed-scorecard.md) · [Every condition](joint-conditions.csv) · [Run commands](training.csv)",
     ]
     (out / "decision.md").write_text("\n".join(lines) + "\n")
+    if (out / "reproduce-selected.md").exists():
+        with (out / "decision.md").open("a") as f:
+            f.write(
+                "\n[Selected policy training stages, commits and original commands](reproduce-selected.md)\n"
+            )
     save(
         root / "joint-handoff.ready.json",
         dict(primary=name, speed=fast, comparison_sha256=digest(out / "joint-comparison.json")),

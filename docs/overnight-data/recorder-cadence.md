@@ -17,4 +17,4 @@ Each pair is the same flight evaluated at its original one-second cadence and af
 | Wind-trained candidate | Revolution time, s | 10 | 26.1 | 27.8 | +1.4 |
 | Wind-trained candidate | Straight ground speed, km/h | 10 | 104.4 | 104.0 | -0.4 |
 
-The paired cadence filter retained 10 of the 11 high-resolution field logs, 16 of 58 eligible capped-pilot flights, 17 of 58 speed-candidate flights and 10 of 66 wind-candidate flights. Coarser positions can lose valid-motion time in turns. The paired differences apply to the retained subset.
+The paired cadence filter retained Nitra 1 Hz logs 10/11, Capped pilot 16/58, Speed candidate 17/58, Wind-trained candidate 10/66. Coarser positions can lose valid-motion time in turns. The paired differences apply to the retained subset.

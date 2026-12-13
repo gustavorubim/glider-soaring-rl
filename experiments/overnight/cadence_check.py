@@ -61,6 +61,7 @@ def main():
                     },
                 )
             )
+    retention = {MATCHED: (len(pairs), len(orig))}
     summarize(MATCHED, pairs)
     for n, label in POLICIES.items():
 
@@ -73,7 +74,9 @@ def main():
 
         left = by_key(src / (n + ".csv"))
         right = by_key(src / "coarse8" / (n + ".csv"))
-        summarize(label, [(left[k], right[k]) for k in left.keys() & right.keys()])
+        shared = left.keys() & right.keys()
+        retention[label] = (len(shared), len(left))
+        summarize(label, [(left[k], right[k]) for k in shared])
     a.out.mkdir(exist_ok=True, parents=True)
     with (a.out / "matched-recorder-cadence.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(result[0]), lineterminator="\n")
@@ -99,7 +102,9 @@ def main():
     lines.extend(
         [
             "",
-            "The paired cadence filter retained 10 of the 11 high-resolution field logs, 16 of 58 eligible capped-pilot flights, 17 of 58 speed-candidate flights and 10 of 66 wind-candidate flights. Coarser positions can lose valid-motion time in turns. The paired differences apply to the retained subset.",
+            "The paired cadence filter retained "
+            + ", ".join(f"{k} {n}/{total}" for k, (n, total) in retention.items())
+            + ". Coarser positions can lose valid-motion time in turns. The paired differences apply to the retained subset.",
         ]
     )
     (a.out / "recorder-cadence.md").write_text("\n".join(lines) + "\n")

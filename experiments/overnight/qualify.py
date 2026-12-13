@@ -278,6 +278,27 @@ def main():
         save(model_dir / "config.json", cfg)
         if digest(model_dir / "model.zip") != pick["sha256"]:
             raise ValueError("packaging checksum mismatch")
+        outcomes = [report[p]["scores"][pick["name"]] for p in ("core", "general")]
+        lines = [
+            "# Overnight general candidate",
+            "",
+            f"Frozen checkpoint `{pick['name']}`. **{qualification['tag'].capitalize()}.**",
+            "",
+            f"It finished {outcomes[0]['finished']}/{outcomes[0]['n']} core tasks and {outcomes[1]['finished']}/{outcomes[1]['n']} shifted tasks. The packaged configuration uses whole-route final-glide guidance.",
+            "",
+            "Run three demonstration flights from the repository root.",
+            "",
+            "```bash",
+            "uv run python experiments/eval_model.py --model models/overnight_general_candidate/model.zip \\",
+            "  --config models/overnight_general_candidate/config.json --level test:boss \\",
+            "  --eval-episodes 3 --eval-seed-base 91000000 --out experiments/results/general-candidate-demo",
+            "```",
+            "",
+            f"Archive SHA-256 `{pick['sha256']}`. The configuration records the parent checksum and the training and deployment sky settings.",
+            "",
+            "[Final comparisons](../../docs/overnight-data/decision.md) · [Clearance exposure](../../docs/overnight-data/clearance.md) · [Training recipe and ancestry](../../docs/overnight-data/reproduce-selected.md)",
+        ]
+        (model_dir / "README.md").write_text("\n".join(lines) + "\n")
     print(json.dumps(qualification))
 
 
