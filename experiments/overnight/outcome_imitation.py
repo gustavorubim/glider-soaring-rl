@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import hashlib
 import json
 import math
 import sys
@@ -121,6 +122,19 @@ def main():
     p.add_argument("--seed", type=int, required=True)
     p.add_argument("--episodes", type=int, default=40)
     p.add_argument("--epochs", type=int, default=12)
+    p.add_argument(
+        "--expert-model",
+        type=Path,
+        action="append",
+        default=[],
+        help="registered learned alternatives evaluated on matched training seeds",
+    )
+    p.add_argument(
+        "--mirror-examples",
+        action="store_true",
+        help="reflect successful flight observations and bank labels",
+    )
+    p.add_argument("--save-examples", action="store_true")
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=False)
     torch.set_num_threads(1)
@@ -141,6 +155,14 @@ def main():
         raw = raw.venv
     raw.envs[0] = AuditedFlight(raw.envs[0])
     parent = PPO.load(a.model, device="cpu")
+    alternatives = [
+        (f"expert_{i}", PPO.load(path, device="cpu"), "base")
+        for i, path in enumerate(a.expert_model)
+    ]
+    if not alternatives:
+        alternatives = [
+            (kind, parent, kind) for kind in ("smooth", "persistent", "center", "combined")
+        ]
     elite_x = []
     elite_y = []
     anchors = []
@@ -154,8 +176,8 @@ def main():
             rows.append(dict(seed=seed, kind="base", picked=0, **b))
             chosen = None
             value = None
-            for v, kind in enumerate(("smooth", "persistent", "center", "combined"), 1):
-                res, x, y = flight(vec, parent, seed, kind, np.random.default_rng([seed, v]))
+            for v, (kind, expert, exploration) in enumerate(alternatives, 1):
+                res, x, y = flight(vec, expert, seed, exploration, np.random.default_rng([seed, v]))
                 if res["fingerprint"] != b["fingerprint"]:
                     raise ValueError("unmatched training task")
                 rows.append(dict(seed=seed, kind=kind, picked=0, **res))
@@ -207,6 +229,16 @@ def main():
         X = torch.from_numpy(np.concatenate(elite_x))
         Y = torch.from_numpy(np.concatenate(elite_y))
         A = torch.from_numpy(np.concatenate(anchors))
+        if a.save_examples:
+            np.savez_compressed(
+                a.out / "training_examples.npz", X=X.numpy(), Y=Y.numpy(), anchors=A.numpy()
+            )
+        if a.mirror_examples:
+            from soaring_rl.envs.reflection import permutation
+
+            ix, sgn = permutation(X.shape[1] // 4, 4)
+            X = torch.cat((X, X[:, ix] * torch.from_numpy(sgn)), dim=0)
+            Y = torch.cat((Y, Y * torch.tensor([-1.0, 1.0])), dim=0)
         with torch.no_grad():
             raw_src = raw_action(pol, X).detach()
             # On dimensions without teacher intervention, preserve the original unconstrained mean.
@@ -228,6 +260,10 @@ def main():
             episodes=a.episodes,
             epochs=a.epochs,
             method="matched successful training-flight imitation",
+            expert_sha256=[
+                hashlib.sha256(path.read_bytes()).hexdigest() for path in a.expert_model
+            ],
+            mirror_examples=a.mirror_examples,
         )
         (a.out / "config.json").write_text(json.dumps(cfg, indent=2) + "\n")
     finally:
