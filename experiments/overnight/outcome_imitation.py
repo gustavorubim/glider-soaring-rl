@@ -18,12 +18,16 @@ sys.path.insert(0, str(EXP))
 import run  # noqa: E402
 
 from overnight.audit import AuditedFlight  # noqa: E402
+from overnight.diversion import LiftDiversion  # noqa: E402
 
 
 class LocalExplorer:
     """Perturbations use measurements and internal state. Scenario seeds are never policy inputs."""
 
     def __init__(self, kind, rng):
+        self.diversion = (
+            LiftDiversion(broad=kind == "divert_broad") if kind.startswith("divert") else None
+        )
         self.kind = kind
         self.rng = rng
         self.bias = np.zeros(2)
@@ -35,6 +39,10 @@ class LocalExplorer:
     def action(self, base, frame):
         if self.kind == "base":
             return base
+        if self.diversion is not None:
+            adjusted = self.diversion.action(base, frame)
+            if self.diversion.dest is not None or self.kind != "divert_center":
+                return adjusted
         action = base.copy()
         if self.kind in ("smooth", "persistent", "combined"):
             tau = 9.0 if self.kind == "smooth" else 30.0
@@ -44,7 +52,7 @@ class LocalExplorer:
                 decay * self.bias + math.sqrt(1.0 - decay**2) * self.rng.normal(size=2) * amplitude
             )
             action += self.bias
-        if self.kind in ("center", "combined"):
+        if self.kind in ("center", "combined", "divert_center"):
             short, long, gross, _, _, fwd, right, mass = frame[-8:]
             short *= 3
             long *= 3
@@ -135,13 +143,19 @@ def main():
         help="reflect successful flight observations and bank labels",
     )
     p.add_argument("--save-examples", action="store_true")
+    p.add_argument(
+        "--search-exploration",
+        action="store_true",
+        help="compare instrument-only search diversion teachers",
+    )
+    p.add_argument("--training-level", default="night:departure")
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=False)
     torch.set_num_threads(1)
     torch.manual_seed(a.seed)
     cfg = json.loads(a.config.read_text())
     cfg.update(
-        level="night:departure",
+        level=a.training_level,
         eval_level="night:ordinary",
         sky_profile="mixed",
         pilot_memory=True,
@@ -163,6 +177,8 @@ def main():
         alternatives = [
             (kind, parent, kind) for kind in ("smooth", "persistent", "center", "combined")
         ]
+    if a.search_exploration:
+        alternatives = [(k, parent, k) for k in ("divert", "divert_broad", "divert_center")]
     elite_x = []
     elite_y = []
     anchors = []
