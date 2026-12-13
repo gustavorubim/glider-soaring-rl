@@ -193,7 +193,12 @@ def main():
         and not flags
         else "research candidate only",
     )
-    repeats = json.loads((root / "replications.json").read_text())
+    from overnight.exact_replication import verify
+
+    verified = verify(root)
+    if verified["locked_sha256"] != pick["sha256"]:
+        raise ValueError("replication report refers to a different lock")
+    repeats = verified["exact"]
     repeat_stats = {}
     for c in repeats:
         rows = read_rows(root / "bench/rank" / (c["name"] + ".csv"))
@@ -219,6 +224,7 @@ def main():
             panels=report,
             independent_integrity=integrity,
             replication_rank=repeat_stats,
+            replication_procedure=verified["source"],
             standalone=state["standalone_policy"],
             fresh_challenges=extra,
         ),
