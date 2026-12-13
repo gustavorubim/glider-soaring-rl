@@ -111,7 +111,7 @@ class SoaringEnv(gym.Env):
         self.energy_wind = energy_wind
         # shaping_gamma: None keeps the original shaping, 10 (Phi' - Phi) per step. Set it to the PPO
         # discount for exact potential-based shaping (Ng et al. 1999): 10 (gamma Phi' - Phi), with
-        # Phi = 0 once the episode ends by finishing or landing out. The shaping then sums to a constant
+        # Phi = 0 at a finish, landout or deadline. The shaping then sums to a constant
         # over any episode, so the return differs from the task reward (finish, turnpoints, landing out,
         # time) only by -10 Phi(start): nothing is paid for loitering high, or for finishing high.
         # The original form adds 10 (1 - gamma) Phi' each step, a standing reward for a high glide surplus.
@@ -300,12 +300,14 @@ class SoaringEnv(gym.Env):
         start_wp = self.task.waypoints[0]
         initial_heading = self._np_random.uniform(0, 2 * np.pi)
 
+        wind_x, wind_y = self.wind.get_wind_at_altitude(self.start_altitude)
         self.state = GliderState(
             x=start_wp.x + self._np_random.uniform(-500, 500),
             y=start_wp.y + self._np_random.uniform(-500, 500),
             alt=self.start_altitude,
-            vx=25.0 * np.sin(initial_heading),
-            vy=25.0 * np.cos(initial_heading),
+            vx=25.0 * np.sin(initial_heading) + wind_x,
+            vy=25.0 * np.cos(initial_heading) + wind_y,
+            wind_x=wind_x, wind_y=wind_y,
             vz=0.0,
             bank=0.0,
             pitch=0.0,
@@ -414,24 +416,28 @@ class SoaringEnv(gym.Env):
         if self.state.vz > 0:
             self._total_climb += self.state.vz * self.dt
 
-        # Update task state
-        wp_reached, task_finished, progress = self.task.update(
-            self.state.x, self.state.y, self.state.alt, self.time
-        )
-
-        # Update time
         self.time += self.dt
         self.step_count += 1
-
-        # Cache nav_info ONCE for this step (reused by reward, obs, info)
-        self._cached_nav_info = self.task.get_nav_info(self.state.x, self.state.y)
-
         crashed = self.state.alt < self.min_altitude
-        terminated = bool(crashed or task_finished)
-        truncated = bool(self.time >= self.max_time and not terminated)
+        # Crossing the floor invalidates a simultaneous waypoint or finish.
+        wp_reached, task_finished, progress = False, False, 0.0
+        if not crashed:
+            wp_reached, task_finished, progress = self.task.update(
+                self.state.x, self.state.y, self.state.alt, self.time
+            )
+
+        self._cached_nav_info = self.task.get_nav_info(self.state.x, self.state.y)
+        outcome = None
+        if crashed:
+            outcome = 'landed_out'
+        elif task_finished:
+            outcome = 'finished'
+        elif self.time >= self.max_time:
+            outcome = 'timeout'
+        terminated = outcome is not None
 
         if self.reward_mode == "energy":
-            reward = self._compute_energy_reward(wp_reached, task_finished, crashed)
+            reward = self._compute_energy_reward(wp_reached, task_finished, crashed, terminated)
         else:
             # Legacy reward (uses cached nav_info)
             reward = self._compute_reward(
@@ -453,7 +459,8 @@ class SoaringEnv(gym.Env):
         obs = self._get_observation()
         info = self._get_info()
 
-        return obs, reward, terminated, truncated, info
+        info['outcome'] = outcome
+        return obs, reward, terminated, False, info
 
     def _get_observation(self) -> np.ndarray:
         """Get current observation (uses cached nav_info)."""
@@ -518,7 +525,7 @@ class SoaringEnv(gym.Env):
             total += seg * v / max(g, 3.0)
         return total
 
-    def _compute_energy_reward(self, wp_reached: bool, task_finished: bool, crashed: bool) -> float:
+    def _compute_energy_reward(self, wp_reached: bool, task_finished: bool, crashed: bool, terminated: bool) -> float:
         """
         Potential-based shaping (Ng et al. 1999) on glide-range surplus, plus sparse terms.
 
@@ -533,9 +540,10 @@ class SoaringEnv(gym.Env):
         d_dist = 10.0 * (potential - self._prev_potential) - d_height
         if self.shaping_gamma is not None:
             g = self.shaping_gamma
-            nxt = 0.0 if (task_finished or crashed) else potential
+            nxt = 0.0 if terminated else potential
             shaped = 10.0 * (g * nxt - self._prev_potential)
-            d_height = g * d_height if nxt else -10.0 * self._prev_height * self.energy_ld / 1000.0
+            next_height = 0.0 if terminated else height
+            d_height = 10.0 * (g * next_height - self._prev_height) * self.energy_ld / 1000.0
             d_dist = shaped - d_height
         self._prev_potential = potential
         self._prev_height = height
