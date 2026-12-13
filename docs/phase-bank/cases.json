@@ -1,0 +1,78 @@
+{
+  "completion-shared": {
+    "seed": 84110015,
+    "panel": "changing",
+    "windows": {
+      "completion-shared": [
+        0,
+        7606
+      ],
+      "completion-bank": [
+        0,
+        120
+      ],
+      "completion-climb": [
+        105,
+        225
+      ]
+    }
+  },
+  "completion-gain": {
+    "seed": 85110010,
+    "panel": "shifted",
+    "windows": {
+      "completion-gain": [
+        0,
+        5707
+      ]
+    }
+  },
+  "completion-loss": {
+    "seed": 85110018,
+    "panel": "shifted",
+    "windows": {
+      "completion-loss": [
+        0,
+        5390
+      ]
+    }
+  },
+  "cruise-shared": {
+    "seed": 84110015,
+    "panel": "changing",
+    "windows": {
+      "cruise-shared": [
+        0,
+        6848
+      ],
+      "cruise-bank": [
+        0,
+        120
+      ],
+      "cruise-climb": [
+        2033,
+        2153
+      ]
+    }
+  },
+  "cruise-gain": {
+    "seed": 84110014,
+    "panel": "changing",
+    "windows": {
+      "cruise-gain": [
+        0,
+        8174
+      ]
+    }
+  },
+  "cruise-loss": {
+    "seed": 84130008,
+    "panel": "changing",
+    "windows": {
+      "cruise-loss": [
+        0,
+        5158
+      ]
+    }
+  }
+}

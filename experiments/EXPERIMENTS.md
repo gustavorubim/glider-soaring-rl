@@ -877,3 +877,38 @@ Cruise respectively. All six failed every narrow-lift course. The bank filter cu
 bank travel on every paired flight but increased paired completion time. Neither
 treatment qualified for promotion. Four-second reversals and heading-window tests
 were added for sensitivity analysis. Paired bootstrap seed 94031.
+
+## Adaptive bank response · 2026-12-13
+
+Branch `codex/phase-aware-bank` from 94323d6. See the [report, scorecard and replays](../docs/phase-bank/README.md)
+and [frozen input manifest](../docs/phase-bank/manifest.json). Both pilots used their existing
+networks and guidance. One Torch thread per CPU worker. Commands shown with the project interpreter.
+
+```powershell
+$env:OMP_NUM_THREADS="1"
+$env:MKL_NUM_THREADS="1"
+$env:OPENBLAS_NUM_THREADS="1"
+$env:NUMBA_NUM_THREADS="1"
+uv run python experiments/phase_study.py --jobs 22
+uv run python experiments/phase_drills.py
+uv run python experiments/phase_drills.py --sweep
+uv run python experiments/phase_analysis.py
+uv run python experiments/phase_intervals.py
+uv run python experiments/phase_replays.py
+```
+
+Development starts used base 83110000, changing 84110000 and shifted 85110000, with
+10000 between families and task-only sampling for waypoint counts. The first four
+previous control records matched exactly on rerun. Reused 476 other records and flew
+1204 new courses, including all 720 qualification flights. For a clean rebuild use
+`--rerun-controls` on the course command in a fresh checkout. Paired bootstrap seed
+94032, 20000 draws. Drill seeds 86110000–86110079 for 480 initial trials and
+86110000–86110039 at each of five radii for 1200 sweep trials, repeating the 100 m cases.
+
+Development finishes per 120 in original / fixed / adaptive / light order were
+34 / 34 / 26 / 29 for Completion and 29 / 28 / 40 / 38 for Cruise. Held-out
+original / fixed / adaptive finishes were 64 / 54 / 64 for Completion and 57 / 65 / 61
+for Cruise. Adaptive Completion reduced rapid reversals by 75% but lost four sparse
+finishes on balance. Every controller failed every 100 m capture drill. Fixed Cruise
+took 6.9% more time than original Completion on their 54 shared finishes. No replacement
+cleared both panels' completion and reserve thresholds. Keep original Completion.

@@ -40,10 +40,10 @@ def clock(s):
     return f"{int(s) // 60}:{int(s) % 60:02}"
 
 
-def load(seed, pilot, arm):
-    with np.load(RAW / f"{seed}-{pilot}-{arm}.npz") as z:
+def load(seed, pilot, arm, raw=RAW, report=REPORT):
+    with np.load(raw / f"{seed}-{pilot}-{arm}.npz") as z:
         r = json.loads(str(z["row"]))
-        row = pd.read_csv(REPORT / "flights.csv")
+        row = pd.read_csv(report / "flights.csv")
         scored = row[(row.seed == seed) & (row.agent == pilot) & (row.arm == arm)].iloc[0]
         assert (
             scored.fingerprint == r["fingerprint"]
@@ -159,7 +159,7 @@ def route(data, span, center, j, t, detail):
     return frame
 
 
-def scene(tracks, detail=False, offset=0):
+def scene(tracks, detail=False, offset=0, labels=LABEL, detail_title=None):
     a = tracks[0]
     r = a["row"]
     seed = r["seed"]
@@ -183,7 +183,10 @@ def scene(tracks, detail=False, offset=0):
         d,
         28,
         73,
-        ("Two minutes around a climb" if offset else "First two minutes of bank control")
+        (
+            detail_title
+            or ("Two minutes around a climb" if offset else "First two minutes of bank control")
+        )
         if detail
         else f"{r['km']:.1f} km circuit   ·   {len(a['way']) - 2} turnpoint"
         + ("s" if len(a["way"]) != 3 else ""),
@@ -195,7 +198,7 @@ def scene(tracks, detail=False, offset=0):
     for j in range(3):
         x = 27 + 500 * j
         d.rounded_rectangle((x, 115, x + 482, 823), radius=12, fill="white")
-        txt(d, x + 14, 148, LABEL[j], 25, COL[j], True)
+        txt(d, x + 14, 148, labels[j], 25, COL[j], True)
         d.line((x + 14, 176, x + 468, 176), LIGHT, 2)
         for line in (0, 0.5, 1):
             y = 677 + 102 * line
@@ -229,6 +232,8 @@ def scene(tracks, detail=False, offset=0):
                 if finished
                 else ("Guidance" if k and s["guided"][k - 1] else "Policy")
             )
+            if not finished and k and "modes" in f:
+                label = f["modes"][k - 1].title()
             c = RED if finished and not R["finish"] else INK
             txt(d, x + 463, 148, label, 20, c, True, "rm")
             pic.paste(route(f, span, center, j, t, detail), (x + 2, 181))
