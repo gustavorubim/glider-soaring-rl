@@ -4,7 +4,7 @@ A reinforcement-learning pilot flies a simulated ASK-21 around cross-country cou
 lift, round every turnpoint in order and reach the finish before time runs out. When it has enough
 height to glide home, a route controller can take over and fly directly to the next turnpoint.
 
-[Watch the completion pilot fly six tasks](#watch-the-completion-pilot-fly).
+[Watch the completion pilot fly in different thermal densities](#watch-the-completion-pilot-fly).
 
 ## Pipeline overview
 
@@ -73,26 +73,69 @@ Strong wind and sparse lift still cause frequent landouts. [Full scorecard, fail
 
 ## Watch the completion pilot fly
 
-All six flights use the same eight-frame policy with route guidance. In each condition, the replay shows
-the successful flight closest to the median finish time. Follow the ground track through the marked
-turnpoints and back to the finish cylinder. The lower plot shows altitude above ground.
+All flights use the same eight-frame `completion` pilot with route guidance. The box on the course map
+shows the area enlarged at right. Each local map covers **6 × 6 km** at the same scale. Green discs
+show simulated thermal columns drifting with the wind. Disc size shows radius and darker green
+indicates a stronger column. Open circles are the imperfect cloud cues used to build the pilot’s
+coarse cloud map. The pilot senses lift through its variometer. The teal line in the local view traces
+its last three minutes, so you can see when it circles and when it leaves on a glide.
 
-| Realistic sky | Long out-and-return |
-|---|---|
-| ![Completion pilot finishing a 109 km course in a realistic sky](docs/media/completion/realistic-sky.gif) | ![Completion pilot finishing a 194 km out-and-return](docs/media/completion/long-course.gif) |
-| 109 km · 155.4 min · seed 39003 | 194 km · 351.4 min · seed 54011 |
+### Thermal density sweep
 
-| 4 m/s surface wind | Multi-turnpoint course |
-|---|---|
-| ![Completed 84 km flight in 4 m/s surface wind](docs/media/completion/wind.gif) | ![Completion pilot finishing a 96 km multi-turnpoint course](docs/media/completion/turnpoints.gif) |
-| 84 km · 140.8 min · seed 50002 | 96 km · 107.3 min · seed 4904008 |
+The pilot finished **1/30** courses at 0.5 thermals/km², **10/30** at 1 thermal/km², and **23/30**
+at 2 thermals/km². Each GIF shows the successful flight closest to the median finish time in its
+density bucket. The buckets use the same task distribution and different course and weather seeds.
 
-| Thermal streets | Measured Tampa winds |
-|---|---|
-| ![Completed 88 km flight in thermal streets](docs/media/completion/thermal-streets.gif) | ![Completion pilot finishing a 50 km course in measured Tampa winds](docs/media/completion/measured-wind.gif) |
-| 88 km · 119.8 min · seed 5500002 | 50 km · 57.8 min · seed 7500006 |
+**Sparse sky · 0.5 thermals/km²**
 
-[Scored flights used for the gallery](docs/media/completion/cases.json)
+59 km in 68.0 minutes, including 13.8 minutes circling. Seed 42018 was the only finish in this bucket.
+
+![A sparse sky with moving thermal columns and the pilot completing a 59 km course](docs/media/completion/density-05.gif)
+
+**Moderate density · 1 thermal/km²**
+
+102 km in 154.2 minutes, including 65.7 minutes circling. Seed 41016.
+
+![The completion pilot finding lift and finishing a 102 km course at one thermal per square kilometre](docs/media/completion/density-1.gif)
+
+**Dense sky · 2 thermals/km²**
+
+87 km in 133.2 minutes, including 22.7 minutes circling. Seed 40008.
+
+![The local sky and completed 87 km track at two thermals per square kilometre](docs/media/completion/density-2.gif)
+
+### Other completed tasks
+
+**Long out-and-return** · 194 km in 351.4 minutes, seed 54011.
+
+![The pilot following moving thermals on a 194 km out-and-return](docs/media/completion/long-course.gif)
+
+**Thermal streets** · 88 km in 119.8 minutes, seed 5500002.
+
+![The glider finishing an 88 km course in organized bands of lift](docs/media/completion/thermal-streets.gif)
+
+**Measured Tampa winds** · 50 km in 57.8 minutes, seed 7500006.
+
+![Drifting simulated thermals and a completed 50 km flight in measured Tampa winds](docs/media/completion/measured-wind.gif)
+
+<details>
+<summary>Three more finishes in a realistic sky, surface wind and a multi-turnpoint course</summary>
+
+**Realistic sky** · 109 km in 155.4 minutes, seed 39003.
+
+![The pilot completing a 109 km course in a realistic sky](docs/media/completion/realistic-sky.gif)
+
+**4 m/s surface wind** · 84 km in 140.8 minutes, seed 50002.
+
+![The pilot completing an 84 km course in 4 m/s surface wind](docs/media/completion/wind.gif)
+
+**Multi-turnpoint course** · 96 km in 107.3 minutes, seed 4904008.
+
+![The pilot following all turnpoints and finishing a 96 km course](docs/media/completion/turnpoints.gif)
+
+</details>
+
+[Flight records for every GIF](docs/media/completion/cases.json) · [Results for all benchmark conditions](docs/benchmark/latest/conditions.csv)
 
 ## Technical setup
 

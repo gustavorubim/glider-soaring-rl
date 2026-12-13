@@ -789,3 +789,12 @@ benchmark seeds: 39003, 54011, 50002, 4904008, 5500002 and 7500006. Each is the 
 flight nearest the median finish time for its condition, with the lower seed breaking a tie.
 The six flights crossed all required turnpoints and finished within their original deadlines.
 [Scored rows](../docs/media/completion/cases.json) · [Gallery reproduction command](../docs/benchmark/latest/README.md#reproduce)
+
+### Solo flight replays across thermal densities
+
+Replayed the frozen completion pilot on the three core density buckets and refreshed the six
+previous solo replays using the same checkpoint. The density buckets produced 1/30, 10/30 and
+23/30 finishes at 0.5, 1 and 2 thermals/km² respectively. The example seeds are 42018, 41016
+and 40008. All nine examples use the stored release scores. The renderer reads the live column
+positions, radii, strengths, wind drift and cloud cues from the simulator at each animation frame.
+[Gallery command](../docs/benchmark/latest/README.md#reproduce) · [Scored cases](../docs/media/completion/cases.json)
