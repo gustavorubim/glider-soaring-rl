@@ -23,7 +23,9 @@ def _supported_bank(bank, airspeed, mass, area, rho, gravity, cl_max):
 
 
 # JIT-compiled core dynamics computation
-@numba.jit(nopython=True, cache=True, fastmath=True)
+# The flight step calls another compiled helper. Recompile this small kernel per
+# process to avoid consuming stale native code after a simulator revision changes.
+@numba.jit(nopython=True, cache=False, fastmath=True)
 def _step_dynamics_jit(
     # Current state
     x: float, y: float, alt: float,

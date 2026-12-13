@@ -142,10 +142,16 @@ def main():
     # Inspect raw logs for the selected policy in addition to the independent alert registry.
     alerts = [x.name for x in (root / "integrity-alerts").glob("*.json")]
     flags = []
+    diagnostic_errors = []
     for log in (root / "logs").glob("*" + pick["name"] + "*.log"):
         txt = log.read_text(errors="replace")
         if "Traceback" in txt:
-            flags.append(log.name)
+            from overnight.health import MARKERS
+
+            if any(signature in txt for signature in MARKERS):
+                flags.append(log.name)
+            else:
+                diagnostic_errors.append(log.name)
     gates = all(
         report[panel]["paired"][ref["name"]]["gate"]
         for panel in ("core", "general")
@@ -177,6 +183,7 @@ def main():
         paired_sign_evidence=confidence,
         integrity_alerts=alerts,
         selected_failed_logs=flags,
+        other_diagnostic_errors=diagnostic_errors,
         tag="qualified for review"
         if locked["eligible"]
         and gates

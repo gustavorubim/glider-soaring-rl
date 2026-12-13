@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 import math
+import os
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -11,7 +12,10 @@ from types import SimpleNamespace
 import torch
 from stable_baselines3 import PPO
 
-EXP = Path(__file__).resolve().parents[1]
+EXP = (
+    Path(os.environ.get("GLIDER_DIAGNOSTIC_ENGINE", Path(__file__).resolve().parents[2]))
+    / "experiments"
+)
 sys.path[:0] = [str(EXP), str(EXP.parent)]
 import run  # noqa: E402
 
@@ -117,7 +121,9 @@ def main():
                 or audit["outcome"] != expected["outcome"]
                 or audit["seconds"] != float(expected["seconds"])
             ):
-                raise ValueError("diagnostic flight does not reproduce rank sample")
+                raise ValueError(
+                    f"diagnostic mismatch {label} {seed}: fp_equal={audit['fingerprint'] == expected['fingerprint']} observed={audit['outcome']}@{audit['seconds']}, ranked={expected['outcome']}@{expected['seconds']}"
+                )
             rows.append(
                 dict(
                     model=a.name,

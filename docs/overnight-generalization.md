@@ -83,3 +83,20 @@ case each also require no observed loss in completions or increase in landouts v
 the capped incumbent. Their paired counts remain visible even for a research-only
 candidate. Training-seed replication repeats the selected final training stage from
 its fixed parent; it does not repeat all ancestral training from scratch.
+
+### Replay parity
+
+A diagnostic rejected an initial replay of validation task 3302001 because its duration
+differed from the frozen reference by ten seconds. The first difference was about
+3.6e−15 at step 44, growing later in the flight. Separately varying the Python bytecode
+and Numba native cache directories isolated the discrepancy to the native cache of a
+mutable checkout. A fresh native cache, and a repeat using that newly populated cache,
+matched all 8,763 records exactly. Keeping periodic weather support and recompiling
+the dynamics step per process also achieved an exact match with the old cache directory.
+The rank scores were always produced on an immutable source checkout. [Controlled trace comparisons](overnight-data/numerical-parity.csv)
+
+The instrument-contact probe counts occasions with at least five one-second netto
+indications above 1 m/s, joining gaps of at most eight seconds. A captured contact
+lasts at least 30 seconds, yields at least 20 m of total-energy height and has at least
+15 banked seconds. These are descriptions of signals actually encountered. They do
+not establish that all nearby thermals were seen or could have been centred.
