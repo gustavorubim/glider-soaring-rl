@@ -9,7 +9,7 @@ On the 32 reference-weather development courses, changing only the simulated air
 | Frozen speed candidate | 22 | 19 | 19 → 16 | 1 / 4 | 1.126 |
 | Clearance-trained candidate | 22 | 13 | 22 → 12 | 1 / 10 | 1.169 |
 
-The original response caps the change in airspeed at 2 m/s per second and integrates vertical speed trapezoidally. The coupled response caps the change at 0.8 m/s per second and exchanges altitude for kinetic energy. It integrates the resulting total-energy budget per step. Both use the same lift-limited polar. All 128 original-response replays reproduced the recorded endpoints. Every coupled flight passed the independent per-step energy check. [All 256 flights](static-airframe-episodes.csv) · [Paired comparisons](static-airframe-development.json)
+The original response caps the change in airspeed at 2 m/s per second and integrates vertical speed trapezoidally. The coupled response caps the change at 0.8 m/s per second and exchanges altitude for kinetic energy. It integrates the resulting total-energy budget per step. Both use the same lift-limited polar. The 0.8 m/s² command limit is a simulation assumption. The study did not fit the speed controller to an ASK-21 flight recording. All 128 original-response replays reproduced the recorded endpoints. Every coupled flight passed the independent per-step energy check. [All 256 flights](static-airframe-episodes.csv) · [Paired comparisons](static-airframe-development.json)
 
 ## Across the full development ranking
 

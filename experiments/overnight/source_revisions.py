@@ -25,6 +25,7 @@ REVISIONS = {
     "imitation_v1": "bdb5665d237fa3e66b418699144e6fd1d4b73ded",
     "kinematics_v1": "27529ea3572d473816882486c229b31383cea647",
     "learn_v2": "21cbaa65da89a9791e56fa2170f259d78626d71d",
+    "locked_response_v1": "4b96e0bc3196560ccaddec51fd721dac60f17802",
     "mission_v1": "5da24a74debaa4efd4c0864c916baa85af8dffd1",
     "orbit_exit_v1": "5516aa9611ce9c74354b65f074ae1d41e230efe0",
     "outcome_search_v1": "032bc23812f89d1a46572f989d4df3deb4874d18",

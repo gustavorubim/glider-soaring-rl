@@ -1,0 +1,18 @@
+{
+  "created_utc": "2026-12-13T08:32:57.874226+00:00",
+  "source": "4b96e0bc3196560ccaddec51fd721dac60f17802",
+  "engine": "1aeb6841d63dd4d24e444ed1dd361d3e5a45d6c2",
+  "shift": 900000000,
+  "physical_starts": 32,
+  "arms": [
+    "reference",
+    "energy_exchange"
+  ],
+  "pilot_set": [
+    "cap",
+    "warm",
+    "locked_general",
+    "prelocked_speed"
+  ],
+  "relation": "supplemental, no change to formal six-panel gates"
+}
