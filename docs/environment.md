@@ -17,8 +17,10 @@ obs, reward, terminated, truncated, info = env.step(env.action_space.sample())
   dist_to_wp, bearing_to_wp, thermal_lift`
 - **Action (2D, [-1, 1]):** `bank_cmd` (scaled to ±60°) and `pitch_cmd`, a speed command:
   target airspeed = best-L/D speed + 10 m/s × `pitch_cmd` (positive is faster)
-- **Termination:** finish reached, or altitude below `min_altitude` (150 m); truncation at
-  `max_time` (7200 s)
+- **Termination.** The scored deadline is part of the task. At each step the floor takes
+  precedence, followed by a valid finish, then deadline expiry. All three terminate the
+  episode. Terminal `info["outcome"]` is `landed_out`, `finished` or `timeout`. An external
+  wrapper can still truncate a flight early.
 - **Task:** start cylinder 3000 m, turnpoints 500 m, finish 3000 m; start needs 300 m altitude
 - **Info:** includes `distance_to_go` (continuous remaining task distance) and `task_distance`
 

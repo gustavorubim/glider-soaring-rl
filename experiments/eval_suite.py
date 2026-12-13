@@ -79,7 +79,9 @@ def main():
         nth = [thermals_used(t)[0] for t in tr]; fin = [x for x, t in zip(nth, tr) if t['result']['success']]
         f = lambda k: sum(float(e[k]) for e in eps) / len(eps)  # noqa: E731
         rows.append(dict(bucket=n, episodes=len(eps), finished=sum(int(e['success']) for e in eps),
-                         crashed=sum(int(e['crash']) for e in eps), progress=round(f('progress'), 3),
+                         crashed=sum(int(e['crash']) for e in eps),
+                         timed_out=sum(int(e['timeout']) for e in eps) if 'timeout' in eps[0] else '',
+                         progress=round(f('progress'), 3),
                          climb_m=round(f('total_climb_m'), 0), circling_s=round(f('climb_circling_s'), 0),
                          flight_time_s=round(f('flight_time_s'), 0), task_km=round(f('task_total_km'), 1),
                          thermals_per_finished=round(sum(fin) / len(fin), 1) if fin else ''))

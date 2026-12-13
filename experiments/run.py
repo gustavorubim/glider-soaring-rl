@@ -246,10 +246,11 @@ def evaluate(model, a, normalizer, recurrent, trajectories=False):
                 circ_climb += 1
             if done[0]:
                 break
-        fin = bool(info['task_finished'])
-        crash = (not fin) and info['altitude'] < env.min_altitude + 1.0 and info['time'] < env.max_time
+        fin = info['outcome'] == 'finished'
+        crash = info['outcome'] == 'landed_out'
         prog = 1.0 - info['distance_to_go'] / info['task_distance'] if not fin else 1.0
         row = dict(episode=i, eval_seed=a.eval_seed_base + i, success=int(fin), crash=int(crash),
+                   outcome=info['outcome'], timeout=int(info['outcome'] == 'timeout'),
                    progress=round(prog, 4), flight_time_s=info['time'], total_climb_m=round(info['total_climb'], 1),
                    max_alt_m=round(max_alt, 1), climb_circling_s=circ_climb, time_in_lift_s=info['time_in_thermal'],
                    ret=round(ret, 2))
