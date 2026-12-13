@@ -10,7 +10,7 @@ import torch
 from stable_baselines3 import PPO
 
 EXP = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(EXP))
+sys.path[:0] = [str(EXP), str(EXP.parent)]
 from overnight.lab import digest, save  # noqa: E402
 from overnight.outcome_imitation import project  # noqa: E402
 
