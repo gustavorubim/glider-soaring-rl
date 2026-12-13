@@ -1,0 +1,39 @@
+# Overnight glider generalization campaign
+
+The campaign starts from the speed experiment at `cb6f476` and uses the lift-limited polar, air-relative speed and floor-first finite-task scoring from `ed8c29a`. The two reference policies are the published capped PPO and #14's validation-selected warm start. Both use #15's whole-route glide controller with the same 300 m AGL reserve. The primary question is whether **newly trained weights complete more full circuits than these references** while preserving clearance and efficiency.
+
+The Mac campaign began on December 12, 2026, New York time. New search waves may start until 04:38 EST on December 13. Confirmation, locked tests, independent training-seed replications and additional fresh challenge flights occupy the remainder of the window through 07:00 EST. This is an experimental branch.
+
+## Flight models and information available to the agent
+
+- The reference simulation enforces the model's available lift before turning and measures horizontal speed through the air. A floor crossing precedes any same-step finish. Each valid finish must occur by the actual deadline.
+- In the changing-sky model, accelerating spends altitude and slowing returns kinetic energy. Each time step integrates the change in total-energy height against lift, gust and polar sink. The empty-air test cycles speed and bank and checks that total energy strictly decreases.
+- The thermal field drifts at a scenario-fixed wind reference height, independent of the pilot's altitude history. Each thermal's strength renews about its sampled mean with an independent phase. Periods span 10–30 min in the changing profile and 6–21 min in the shifted profile. The fixed spatial footprints and sinusoidal envelopes are modeling assumptions. Published updraft-duration estimates informed the range. [NASA updraft model](https://ntrs.nasa.gov/citations/20060004052)
+- A filtered, noisy gross total-energy vario replaces the instantaneous vertical-velocity policy input. Altitude has barometric delay and noise, and the netto vario includes vertical gusts. There is variation in launch height, carried mass and cloud cue reliability. The shifted profile has different instrument response, cue quality and lifetime ranges. The FAA describes the distinction between an uncompensated and total-energy indication. [FAA Glider Flying Handbook](https://www.faa.gov/sites/faa.gov/files/Glider-Flying-Handbook.pdf#page=53)
+- Optional policy memory consists of causal short/long lift averages, lift variability, gross climb history, and the direction and confidence of a recent positive-lift centroid calculated from GPS displacement and the sensed wind. The learned policy receives no simulator seed, thermal identities, field coordinates or future measurements.
+- Training task families include both course windings, 1–5 turnpoints, long courses, sparse weather, wind, combinations and low departures. Some recovery drills start near a thermal edge. Only the sampler uses the thermal location to construct this training reset. These episodes still require the full circuit. Evaluation families have no assisted launches.
+
+This remains a flat-terrain point-mass simulator with a commanded-speed inner loop. Thermal, instrument and loading variations are sensitivity tests, not calibration against a specific real aircraft and day.
+
+## Selection and anti-exploitation checks
+
+An independent recorder reconstructs each ordered waypoint entry from the actual state and known geometry. It checks elapsed time, the altitude floor, the finish deadline, finite actions and observations, and available lift on **every evaluation step**. In the changing-sky simulation it also checks the energy balance against lift, vertical gust and the drag polar. Each paired seed has a fingerprint over course geometry, launch state, aircraft mass, wind, thermal field and cloud realization. A mismatch or a failed physical invariant invalidates that evaluation.
+
+The selection logs hard outcomes, landouts, timeouts, finishes staying above 300 m, low-altitude exposure per launch, time relative to the deadline (failures cost the full deadline), matched completion time and circling. Shaped return is excluded from candidate ranking. In advance of sealed testing, the candidate must reproduce audited trajectories with the reward delivered to the evaluator zeroed. Further reward interventions use fresh seeds after lock. These checks test specific shortcuts; they do not establish airworthiness or rule out all possible simulator exploitation.
+
+| Stage | Matched task sets | Permitted use |
+|---|---|---|
+| Screen | 24 tasks in six conditions, fresh common seed block per wave | Eliminate weak variants and direct subsequent training |
+| Rank | 80 tasks in ten conditions, separate seeds | Select research parents and shortlist mechanisms |
+| Confirmation | 144 tasks in twelve conditions, including harder instrument/weather shifts | Compare up to four finalists and lock one |
+| Generalization test | 210 tasks, seven shifted families, seeds from 4900000 | One frozen policy against both references |
+| Core / stress | Original 360 / 150 fixed tasks, replayed under lift-limited physics | Report separately, after lock |
+| Challenge and replication | Fresh seed blocks, standalone PPO, neutral-reward repeats, two independent training seeds | Quantify reliance on guidance, repeatability and residual risks |
+
+The validation gate requires more finishes, at least as many reserve-preserving finishes, no extra landouts, low-altitude seconds per launch within 5% plus one second, failure-charged deadline fraction within 0.01 and mean elapsed time on common finishes within 5%. Confirmation additionally checks completion and landouts in the reference and changing groups. An ineligible leading candidate may be evaluated as a diagnostic, clearly labeled. Approval of new default weights is a separate decision after the full results.
+
+## Running and records
+
+The entry points are `experiments/run.py` for PPO, `experiments/overnight/bench.py` for independently scored frozen flights and `experiments/overnight/campaign.py` for the search. The supervisor uses two training seeds per intervention and 125k/500k milestones in adaptive rounds. Its allocation uses validation completion gains across seeds and retains exploration. Training parents come from references or qualified rankings. All training and scoring use one Torch thread per process.
+
+The local campaign directory is `experiments/results/night_20261212/`. It contains frozen source snapshots, model archives, configs, original commands and process exits, validation CSVs, independent per-flight audits, phase state, per-wave plans and the locked model identity. The run registry and results belong with the campaign's experiment-log entry.

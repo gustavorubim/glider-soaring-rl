@@ -713,3 +713,15 @@ and SB3 2.7.1. All six trained policies were evaluated at the fixed 250k snapsho
 The recommended experiment reuses the published weights with opt-in `--speed-guidance route`.
 [Complete scorecard](../docs/speed-reserve-data/scorecard.md) ·
 [Per-flight data](../docs/speed-reserve-data) · [Flight GIFs](../docs/media/speed_reserve)
+
+## Overnight generalization campaign, December 12–13, 2026
+
+Active experiment on the branch stacked on #15. [Protocol and independent scoring](../docs/overnight-generalization.md).
+The initial matched seeds are 710 and 711, initialized from the published capped agent.
+Four 750k runs compare the original discount with exact discounted shaping at gamma
+0.9995 on the corrected aircraft. Four more 750k runs compare a mixed weather and
+instrument curriculum with and without causal lift memory. Each saves 125k milestones.
+Two seeds each of low-launch recovery and route-guided training follow at 500k steps.
+All failures and checkpoints remain in the local campaign ledger. Selection uses
+audited physical flight outcomes. Canonical and fresh sealed test results are withheld
+during search.
