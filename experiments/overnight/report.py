@@ -160,7 +160,7 @@ def main():
     teaching = []
     for path in sorted(
         path
-        for family in ("imitation", "cross_experts", "diversions", "cruise-study")
+        for family in ("imitation", "cross_experts", "diversions", "cruise-study", "sparse-rescue")
         for path in (root / family).glob("*/demonstrations.csv")
     ):
         for row in read_rows(path):
@@ -189,6 +189,7 @@ def main():
         ("clearance-recipe-repetitions.json", "clearance-recipe-repetitions.json"),
         ("clearance-cockpit-development.json", "clearance-cockpit-development.json"),
         ("static-airframe-development.json", "static-airframe-development.json"),
+        ("sparse-rescue-development.json", "sparse-rescue-development.json"),
         ("static-airframe-training.json", "static-airframe-training.json"),
         ("action-channel-development.json", "action-channel-development.json"),
         ("terminal-clearance-development.json", "terminal-clearance-development.json"),

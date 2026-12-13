@@ -148,6 +148,11 @@ def main():
     )
     p.add_argument("--save-examples", action="store_true")
     p.add_argument(
+        "--require-reserve",
+        action="store_true",
+        help="imitate only complete flights that always stayed above the reserve",
+    )
+    p.add_argument(
         "--cruise-exploration",
         action="store_true",
         help="compare pitch-only still-air range and measured-climb speed-to-fly teachers",
@@ -218,6 +223,8 @@ def main():
                     raise ValueError("unmatched training task")
                 rows.append(dict(seed=seed, kind=kind, picked=0, **res))
                 if not len(x) or res["outcome"] != "finished" or res["low_s"] > b["low_s"]:
+                    continue
+                if a.require_reserve and not res["safe"]:
                     continue
                 if b["outcome"] == "finished" and (
                     res["seconds"] > b["seconds"] * 0.98 or res["safe"] < b["safe"]
@@ -300,6 +307,7 @@ def main():
                 hashlib.sha256(path.read_bytes()).hexdigest() for path in a.expert_model
             ],
             mirror_examples=a.mirror_examples,
+            require_reserve=a.require_reserve,
         )
         (a.out / "config.json").write_text(json.dumps(cfg, indent=2) + "\n")
     finally:

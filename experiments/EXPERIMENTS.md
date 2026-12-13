@@ -1311,3 +1311,28 @@ mission reward. Only the treatment enables the energy-conserving response
 throughout training. Checkpoints use the ordinary frozen scorer on 24 new
 development launches before entering the existing ranking process. This
 sensitivity study leaves the six final test panels at their registered physics.
+
+### Which missed tasks can another learned pilot fly?
+
+After wave seven, at least one of 36 ranked policies had finished 74 of the
+80 development courses and preserved the 300 m reserve on 73. The clearance
+pilot missed 23 courses that another policy physically completed. In the
+one-thermal-per-km² reference family, all eight courses have a reserve-preserving
+flight in the archive. The clearance pilot finished one and the diversion pilot
+finished five, all above reserve. A hindsight union counts each course once and
+can choose a different pilot after seeing each outcome. Deployable pilots still
+fly each course individually. [Per-course-family coverage and score hashes](../docs/overnight-data/wave-seven-task-coverage.json)
+
+A targeted imitation experiment uses the clearance policy as student and the
+diversion policy as teacher on 48 new procedural sparse training flights per seed
+(9601, 9602). A teacher example must finish, preserve 300 m throughout and
+rescue a failed task or beat the student by at least 2% elapsed time. Both fly
+from ordinary cockpit observations. Every update is anchored to the student's
+own actions. At least three qualifying flights are required to fit a student.
+With a fixed 12 imitation epochs, the student then flies a fresh 32-task sparse
+comparison and a separate 24-task mixed screen. A student can enter a matched
+250k-step PPO continuation only after gaining a sparse finish without losing
+a reserve finish or increasing landouts. The mixed screen must retain finishes
+and reserve finishes within one, keep low exposure within the existing tolerance
+and stay within 5% on shared-finish time. The control starts from the same
+parent without teacher updates. The ranking flights supply no training examples.

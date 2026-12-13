@@ -1,0 +1,3074 @@
+{
+  "generation": 7,
+  "selected_policy": "terminal_clearance_strong.s7902.k500000",
+  "receipts": {
+    "cap": {
+      "model_sha256": "75927b4b67aaa46d0db849ac5cd1245161aaeaf3e062cf24e240dbf31302969a",
+      "scores_sha256": "fe50a537ff6d26537ef9e2f88f84a064693d350f2dbb10c7b1347962aa4ca08a"
+    },
+    "warm": {
+      "model_sha256": "64dec7ccc7015ca936937450da338c8ba8a0e7b0156f0ed6c80c4d0c4a6a19b5",
+      "scores_sha256": "40418d3a3727e9484c065ec9c2498ae6be28526a101d7e1a9e99e6e4eff01d40"
+    },
+    "weather_memory.s711.k375000": {
+      "model_sha256": "45e148b3ac4fcda2afa0ef4c1d1e5b5a96d43645680a8137a38b28418f82a7a3",
+      "scores_sha256": "765fdf30f5dcd31f240f9fdbed4a2d80aa48812bb82eb4d2d28ac4d90e5118c3"
+    },
+    "weather_memory.s711.k125000": {
+      "model_sha256": "0dd636a563784fe3895d0d772dcad787f5930df79ea739cf5cf8ed275b6dbcbf",
+      "scores_sha256": "a78210fc6c2dc8e113af770f30016574e13bdde0a5f615db81674ac73254372f"
+    },
+    "control.s710.k375000": {
+      "model_sha256": "26b360802a752321a67159595220c5b0245b485ba89ee53a6174dd3d788ed0e5",
+      "scores_sha256": "2e3a5747761cd6ff50a1931c797ae003fcae66a01d37119b91e53074c0a0b6ab"
+    },
+    "weather.s711.k375000": {
+      "model_sha256": "19f039e01b17b91cf515417366438b0bfd91f54c52407ae2fea12fc66f4378a0",
+      "scores_sha256": "ae9db64b6e7272a62590c3cb16d70592cddfe59186f4e83224abfb821939fbc6"
+    },
+    "weather.s711.k125000": {
+      "model_sha256": "b8b9b2fb434753463e3ca32b1c6fa9b1c634b6e80b46b4115454838145113f11",
+      "scores_sha256": "4d0c90d08b8b39bf7a8f36f0823498453afcea31d4b04432a0b8afda7212a703"
+    },
+    "long_discount.s711.k125000": {
+      "model_sha256": "a1157c9d79f2058c7096e254d7e2a9dcb6f93872eb04d2a772f4be9372aea1ce",
+      "scores_sha256": "01fda1475071f31c757300daa632c51470475ecd42ccee2eb082bc9ee728e809"
+    },
+    "long_discount.s710.k125000": {
+      "model_sha256": "26f5115fdbcccb77b3220054c60a4039cae37092bdcd29acb27d8efb12c67a06",
+      "scores_sha256": "48b53ea507da0130bbcc19dbb6167b7b569a5c1bbafa3ace6fad3811c45f0686"
+    },
+    "control.s711.k375000": {
+      "model_sha256": "abe265e0a25ca931644f5f4a48fb68de8ddf8a765899d7a2f7b25e0574757992",
+      "scores_sha256": "5dc1cd4cb9cbd6f0d8dad6e86ca440ddf1dcac36ced7acbaad6a80831c48e64c"
+    },
+    "g01_recovery.s1011.k125000": {
+      "model_sha256": "711417bc98b309a371a37ad38971896ee07f31cd7d597bb93207b3186c0f1fd5",
+      "scores_sha256": "5a56e98d7ccaeff095dda2be5728746253db77fb24150573327831767cfaeacf"
+    },
+    "g01_memory.s1010.k500000": {
+      "model_sha256": "e27b032eb3c273950d1c6121af704bb7158c99a9638f2a8f956c3c9dd30ebada",
+      "scores_sha256": "2c7b06542a552712aa96ee8d57d0db52673a6a667fcc9eee8e78d15130fb51f8"
+    },
+    "route_learning.s810.k125000": {
+      "model_sha256": "6dcd16e5eeadd1b741dcb6428b783916fca00e7c8bd1078219f3729e4adb4a6f",
+      "scores_sha256": "cf9256e7d27f4f1c020d3f0a3cb7e40796799c38dc4a39e3a13584c1038cfd11"
+    },
+    "g02_reserve.s1020.k125000": {
+      "model_sha256": "875ebd26225a0094785d3a8dac0cf9e1e7832280c59a59eea7f61cc9d37498ea",
+      "scores_sha256": "73d007f8f836e7f4d1e271150613b643d91c58dbc6d9f8c88d477f66ea0e3f46"
+    },
+    "g02_sparse_wind.s1020.k500000": {
+      "model_sha256": "4ba634ee19df5431e89b99a496366eedf8db708bb64ff0d2f2d20938ae686f66",
+      "scores_sha256": "cf97119be25a326aa03c70ffbc9cdb5e9cdecf546c883edf86913ac41de294d6"
+    },
+    "g02_reserve.s1021.k500000": {
+      "model_sha256": "f19bae29a215b4a02b13ebac13c4ada2f847da6966ac63884213e5eecdbe3be3",
+      "scores_sha256": "494a97efe104c0e69fc71d89941dc880296f8ab31df82abcbbaa5dc79efba858"
+    },
+    "elite_equal_ppo.s1801.k125000": {
+      "model_sha256": "ad63ac59e6e22ddc550cad522d3dc702f902d16f22131d562db00d08863c7070",
+      "scores_sha256": "ba66c786fa1b545fbd0cfe6205504ddf8c668c1640c2ba7f9bce0b6156e97a56"
+    },
+    "g03_mild_updates.s1031.k500000": {
+      "model_sha256": "5e22481f924a5682243b92bdcd978eb5e1b0223888aa9cabd8f6e0c9a8a904a7",
+      "scores_sha256": "d99a3c10abbce85bf8905369c453ddec5917191256f2564d95dbf03a4532fa13"
+    },
+    "average_parent_ppo.s5311.k250000": {
+      "model_sha256": "443758a9260c79553dc22ef190f2fbb716950d5754291488dae80ea4430c8409",
+      "scores_sha256": "c316b54fd0299f537e9a6676adbde6066e86b0c7d4aaab15bb5529f43fbdc1d0"
+    },
+    "average_parent_ppo.s5310.k250000": {
+      "model_sha256": "278f30c8c5a88e1c0c96c626dc9b1d7a2416a4e8b18d9ec3fce854593efaf9af",
+      "scores_sha256": "d6e2a0caaf63bda0eb63b7c2f5008e9cbbbbb3f7b9771e26f015a8be38ef5f27"
+    },
+    "g03_slow_discount.s1030.k500000": {
+      "model_sha256": "6a9dbb1d0023eaa91cba0be0af637c893cfa9fa6875eca5fcd806e1b721185c0",
+      "scores_sha256": "be6ded4dffa152e0df9167817cf98109456fae4a1cf5c684970848a026c0e77b"
+    },
+    "memory_repeat.s713.k125000": {
+      "model_sha256": "c0d6403d4229b6f80aa128d9a33d66e59e47e5cca803403f2d65358f845a6bca",
+      "scores_sha256": "882993bc7fb7c8c224b22388580b6599cd9a1294ac5c24779226a4cda64e07d0"
+    },
+    "g04_wind_recovery.s1040.k500000": {
+      "model_sha256": "f1a0ac6cf7e9f8f2c4f754401b29ff18c1fad6872ee8e08896acf55cd0fd3655",
+      "scores_sha256": "3eecfdeecd6856ab157eb5a6b5fc30c06ad47eb8d13caa3f09d5de56aeb8bb8e"
+    },
+    "windtrial_sonde_log_mix.s7601.k125000": {
+      "model_sha256": "c77610a93e09fb79bc852158f50259ed52ee2f803ec2f508c84fb0ef791b7a21",
+      "scores_sha256": "7ee1ae645f15797d6add6ef182a531fe4116a3884002f3e9a3a0522288b91fc1"
+    },
+    "windtrial_sonde_mix.s7602.k500000": {
+      "model_sha256": "f0f9a60b03a686055117238a6a213a24ac62afa45541eb7d24b2d5b18390e843",
+      "scores_sha256": "b6d538faf956aa0b3e891acf455ea16c28649750474aac207b2af75b960ad80a"
+    },
+    "divert_ppo.s2602.k250000": {
+      "model_sha256": "55cd56f01cd018c6620b27f650d82e44a7ec02cf818d6003d0c3a7c0d98c703c",
+      "scores_sha256": "0cb786ca1c03e9a07f21fdfd317958c3b49b85748ba4e33efa58b0501ccd4d2d"
+    },
+    "g05_sparse_wind.s1051.k500000": {
+      "model_sha256": "ead7406ac29fea465f5ce1f359395c7d0645d64785cd46e517b2fd2646a2ca6b",
+      "scores_sha256": "e80d45766cd923169eebeddc7bb866b4c950e7d3b8c8748d2abd9447324365d2"
+    },
+    "mission_legacy_control.s7301.k500000": {
+      "model_sha256": "c855d46a181116c7e45e467dabefc2d945e111bd498d25f32b43ab31916e6d97",
+      "scores_sha256": "d78679c3907002ecffdc95a60f5ed665da18bedbaff3d4764ec362f155ea322c"
+    },
+    "terminal_clearance_strong.s7901.k500000": {
+      "model_sha256": "a6ac405cc8da30a2b0af5e9893f86d21b706e19f1a0db8dca114faa4f02f5895",
+      "scores_sha256": "03f16d69d2d71dd1c3984746d89364b0e74cc2d438851b1168daadccfebae3d0"
+    },
+    "windtrial_mixed.s7602.k125000": {
+      "model_sha256": "353f6a377fbd39d6be01a719e09d12897a91c15dad95b1d6209b32f5ed3a2178",
+      "scores_sha256": "06a84d941c52f68f8477994be9cfd91cd973937059c2c9ef023c6f9f64be3836"
+    },
+    "g06_reserve.s1060.k500000": {
+      "model_sha256": "8c099b36c20be416c9a1efc34836ad235f44e04ae8f6ce649dec688b37616725",
+      "scores_sha256": "45ea303fe1c37b9f0fcab187a69e6fc94f1750f96aab643206404e07f89e0da8"
+    },
+    "g06_reserve.s1061.k125000": {
+      "model_sha256": "9a2f24c7a89af48b016f69d25c4bb09bfd18981ad0c8d1d06b1ba070adbaa83f",
+      "scores_sha256": "881dc7db46e7411470fb9b27afa75fbfed849d2a5da426da4e7eb54056e479db"
+    },
+    "terminal_clearance_moderate.s7902.k500000": {
+      "model_sha256": "65153c33d51e26fd3abe41bd8f61fff7f022d0cacae1b4d0d342bf0bf78038f0",
+      "scores_sha256": "abcaec0256122a6bccbcd6452cf95ef674f4ae79e85fe91ab936db278e43716c"
+    },
+    "g07_reserve.s1071.k125000": {
+      "model_sha256": "d0032b2eedefabbd85d4855e0fc3fcb0cb31f2b08ed28cfc9421caae688bdef7",
+      "scores_sha256": "e4d6ca031a0882c6ac9c27c7f64c64f9d87cd666fc77d1743db2f1824a3f4ada"
+    },
+    "g07_slow_discount.s1070.k500000": {
+      "model_sha256": "d4ab438ad99e523f3d467ccd9b40ed1964ee02f1b21454c28c5e8d074913c30a",
+      "scores_sha256": "adb477978cd3c83f4098966be6a31f8085f2ff5f304cad48c0d754e1bc5b6d1e"
+    },
+    "terminal_clearance_strong.s7902.k500000": {
+      "model_sha256": "981caf29aed496492a916f92636d5d9db6ff7a4ce5d426bf307cfdb8aa91dc43",
+      "scores_sha256": "ada98b6499909157ea0027465f0e83a2028d3a9d5f476885fa178ddc0953e22c"
+    }
+  },
+  "whole_panel": {
+    "starts": 80,
+    "policies": 36,
+    "one_or_more_finished": 74,
+    "one_or_more_safe_finishes": 73,
+    "unwitnessed": [
+      {
+        "condition": "night:combined@changing",
+        "seed": "3307002"
+      },
+      {
+        "condition": "night:combined@changing",
+        "seed": "3307003"
+      },
+      {
+        "condition": "night:combined@changing",
+        "seed": "3307004"
+      },
+      {
+        "condition": "night:combined@changing",
+        "seed": "3307007"
+      },
+      {
+        "condition": "night:sparse@changing",
+        "seed": "3301000"
+      },
+      {
+        "condition": "night:sparse@changing",
+        "seed": "3301004"
+      }
+    ],
+    "per_policy": {
+      "cap": {
+        "finished": 38,
+        "missed_with_a_witness": 36,
+        "reserve_finishes": 34,
+        "missed_with_a_reserve_witness": 39,
+        "only_finish": 0
+      },
+      "warm": {
+        "finished": 42,
+        "missed_with_a_witness": 32,
+        "reserve_finishes": 37,
+        "missed_with_a_reserve_witness": 36,
+        "only_finish": 0
+      },
+      "weather_memory.s711.k375000": {
+        "finished": 40,
+        "missed_with_a_witness": 34,
+        "reserve_finishes": 36,
+        "missed_with_a_reserve_witness": 37,
+        "only_finish": 1
+      },
+      "weather_memory.s711.k125000": {
+        "finished": 46,
+        "missed_with_a_witness": 28,
+        "reserve_finishes": 41,
+        "missed_with_a_reserve_witness": 32,
+        "only_finish": 0
+      },
+      "control.s710.k375000": {
+        "finished": 41,
+        "missed_with_a_witness": 33,
+        "reserve_finishes": 40,
+        "missed_with_a_reserve_witness": 33,
+        "only_finish": 0
+      },
+      "weather.s711.k375000": {
+        "finished": 41,
+        "missed_with_a_witness": 33,
+        "reserve_finishes": 36,
+        "missed_with_a_reserve_witness": 37,
+        "only_finish": 0
+      },
+      "weather.s711.k125000": {
+        "finished": 41,
+        "missed_with_a_witness": 33,
+        "reserve_finishes": 38,
+        "missed_with_a_reserve_witness": 35,
+        "only_finish": 0
+      },
+      "long_discount.s711.k125000": {
+        "finished": 43,
+        "missed_with_a_witness": 31,
+        "reserve_finishes": 38,
+        "missed_with_a_reserve_witness": 35,
+        "only_finish": 0
+      },
+      "long_discount.s710.k125000": {
+        "finished": 37,
+        "missed_with_a_witness": 37,
+        "reserve_finishes": 33,
+        "missed_with_a_reserve_witness": 40,
+        "only_finish": 0
+      },
+      "control.s711.k375000": {
+        "finished": 45,
+        "missed_with_a_witness": 29,
+        "reserve_finishes": 38,
+        "missed_with_a_reserve_witness": 35,
+        "only_finish": 0
+      },
+      "g01_recovery.s1011.k125000": {
+        "finished": 42,
+        "missed_with_a_witness": 32,
+        "reserve_finishes": 34,
+        "missed_with_a_reserve_witness": 39,
+        "only_finish": 0
+      },
+      "g01_memory.s1010.k500000": {
+        "finished": 42,
+        "missed_with_a_witness": 32,
+        "reserve_finishes": 40,
+        "missed_with_a_reserve_witness": 33,
+        "only_finish": 0
+      },
+      "route_learning.s810.k125000": {
+        "finished": 39,
+        "missed_with_a_witness": 35,
+        "reserve_finishes": 34,
+        "missed_with_a_reserve_witness": 39,
+        "only_finish": 0
+      },
+      "g02_reserve.s1020.k125000": {
+        "finished": 43,
+        "missed_with_a_witness": 31,
+        "reserve_finishes": 39,
+        "missed_with_a_reserve_witness": 34,
+        "only_finish": 0
+      },
+      "g02_sparse_wind.s1020.k500000": {
+        "finished": 39,
+        "missed_with_a_witness": 35,
+        "reserve_finishes": 31,
+        "missed_with_a_reserve_witness": 42,
+        "only_finish": 0
+      },
+      "g02_reserve.s1021.k500000": {
+        "finished": 42,
+        "missed_with_a_witness": 32,
+        "reserve_finishes": 38,
+        "missed_with_a_reserve_witness": 35,
+        "only_finish": 0
+      },
+      "elite_equal_ppo.s1801.k125000": {
+        "finished": 40,
+        "missed_with_a_witness": 34,
+        "reserve_finishes": 36,
+        "missed_with_a_reserve_witness": 37,
+        "only_finish": 0
+      },
+      "g03_mild_updates.s1031.k500000": {
+        "finished": 43,
+        "missed_with_a_witness": 31,
+        "reserve_finishes": 41,
+        "missed_with_a_reserve_witness": 32,
+        "only_finish": 0
+      },
+      "average_parent_ppo.s5311.k250000": {
+        "finished": 41,
+        "missed_with_a_witness": 33,
+        "reserve_finishes": 38,
+        "missed_with_a_reserve_witness": 35,
+        "only_finish": 0
+      },
+      "average_parent_ppo.s5310.k250000": {
+        "finished": 46,
+        "missed_with_a_witness": 28,
+        "reserve_finishes": 43,
+        "missed_with_a_reserve_witness": 30,
+        "only_finish": 0
+      },
+      "g03_slow_discount.s1030.k500000": {
+        "finished": 48,
+        "missed_with_a_witness": 26,
+        "reserve_finishes": 37,
+        "missed_with_a_reserve_witness": 36,
+        "only_finish": 0
+      },
+      "memory_repeat.s713.k125000": {
+        "finished": 45,
+        "missed_with_a_witness": 29,
+        "reserve_finishes": 40,
+        "missed_with_a_reserve_witness": 33,
+        "only_finish": 0
+      },
+      "g04_wind_recovery.s1040.k500000": {
+        "finished": 42,
+        "missed_with_a_witness": 32,
+        "reserve_finishes": 37,
+        "missed_with_a_reserve_witness": 36,
+        "only_finish": 1
+      },
+      "windtrial_sonde_log_mix.s7601.k125000": {
+        "finished": 51,
+        "missed_with_a_witness": 23,
+        "reserve_finishes": 46,
+        "missed_with_a_reserve_witness": 27,
+        "only_finish": 0
+      },
+      "windtrial_sonde_mix.s7602.k500000": {
+        "finished": 48,
+        "missed_with_a_witness": 26,
+        "reserve_finishes": 43,
+        "missed_with_a_reserve_witness": 30,
+        "only_finish": 0
+      },
+      "divert_ppo.s2602.k250000": {
+        "finished": 53,
+        "missed_with_a_witness": 21,
+        "reserve_finishes": 51,
+        "missed_with_a_reserve_witness": 22,
+        "only_finish": 0
+      },
+      "g05_sparse_wind.s1051.k500000": {
+        "finished": 42,
+        "missed_with_a_witness": 32,
+        "reserve_finishes": 38,
+        "missed_with_a_reserve_witness": 35,
+        "only_finish": 0
+      },
+      "mission_legacy_control.s7301.k500000": {
+        "finished": 37,
+        "missed_with_a_witness": 37,
+        "reserve_finishes": 35,
+        "missed_with_a_reserve_witness": 38,
+        "only_finish": 0
+      },
+      "terminal_clearance_strong.s7901.k500000": {
+        "finished": 43,
+        "missed_with_a_witness": 31,
+        "reserve_finishes": 38,
+        "missed_with_a_reserve_witness": 35,
+        "only_finish": 0
+      },
+      "windtrial_mixed.s7602.k125000": {
+        "finished": 45,
+        "missed_with_a_witness": 29,
+        "reserve_finishes": 38,
+        "missed_with_a_reserve_witness": 35,
+        "only_finish": 0
+      },
+      "g06_reserve.s1060.k500000": {
+        "finished": 41,
+        "missed_with_a_witness": 33,
+        "reserve_finishes": 36,
+        "missed_with_a_reserve_witness": 37,
+        "only_finish": 0
+      },
+      "g06_reserve.s1061.k125000": {
+        "finished": 45,
+        "missed_with_a_witness": 29,
+        "reserve_finishes": 43,
+        "missed_with_a_reserve_witness": 30,
+        "only_finish": 0
+      },
+      "terminal_clearance_moderate.s7902.k500000": {
+        "finished": 48,
+        "missed_with_a_witness": 26,
+        "reserve_finishes": 45,
+        "missed_with_a_reserve_witness": 28,
+        "only_finish": 0
+      },
+      "g07_reserve.s1071.k125000": {
+        "finished": 39,
+        "missed_with_a_witness": 35,
+        "reserve_finishes": 33,
+        "missed_with_a_reserve_witness": 40,
+        "only_finish": 0
+      },
+      "g07_slow_discount.s1070.k500000": {
+        "finished": 43,
+        "missed_with_a_witness": 31,
+        "reserve_finishes": 42,
+        "missed_with_a_reserve_witness": 31,
+        "only_finish": 0
+      },
+      "terminal_clearance_strong.s7902.k500000": {
+        "finished": 51,
+        "missed_with_a_witness": 23,
+        "reserve_finishes": 47,
+        "missed_with_a_reserve_witness": 26,
+        "only_finish": 1
+      }
+    }
+  },
+  "conditions": {
+    "night:combined@changing": {
+      "starts": 8,
+      "policies": 36,
+      "one_or_more_finished": 4,
+      "one_or_more_safe_finishes": 3,
+      "unwitnessed": [
+        {
+          "condition": "night:combined@changing",
+          "seed": "3307002"
+        },
+        {
+          "condition": "night:combined@changing",
+          "seed": "3307003"
+        },
+        {
+          "condition": "night:combined@changing",
+          "seed": "3307004"
+        },
+        {
+          "condition": "night:combined@changing",
+          "seed": "3307007"
+        }
+      ],
+      "per_policy": {
+        "cap": {
+          "finished": 0,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "warm": {
+          "finished": 0,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "weather_memory.s711.k375000": {
+          "finished": 0,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "weather_memory.s711.k125000": {
+          "finished": 1,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "control.s710.k375000": {
+          "finished": 1,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "weather.s711.k375000": {
+          "finished": 1,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "weather.s711.k125000": {
+          "finished": 1,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "long_discount.s711.k125000": {
+          "finished": 1,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "long_discount.s710.k125000": {
+          "finished": 0,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "control.s711.k375000": {
+          "finished": 1,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "g01_recovery.s1011.k125000": {
+          "finished": 0,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g01_memory.s1010.k500000": {
+          "finished": 0,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "route_learning.s810.k125000": {
+          "finished": 1,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g02_reserve.s1020.k125000": {
+          "finished": 1,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g02_sparse_wind.s1020.k500000": {
+          "finished": 1,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g02_reserve.s1021.k500000": {
+          "finished": 2,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "elite_equal_ppo.s1801.k125000": {
+          "finished": 1,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g03_mild_updates.s1031.k500000": {
+          "finished": 0,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "average_parent_ppo.s5311.k250000": {
+          "finished": 0,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "average_parent_ppo.s5310.k250000": {
+          "finished": 1,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g03_slow_discount.s1030.k500000": {
+          "finished": 1,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "memory_repeat.s713.k125000": {
+          "finished": 2,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 1,
+          "only_finish": 0
+        },
+        "g04_wind_recovery.s1040.k500000": {
+          "finished": 0,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "windtrial_sonde_log_mix.s7601.k125000": {
+          "finished": 1,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "windtrial_sonde_mix.s7602.k500000": {
+          "finished": 2,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "divert_ppo.s2602.k250000": {
+          "finished": 0,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g05_sparse_wind.s1051.k500000": {
+          "finished": 1,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "mission_legacy_control.s7301.k500000": {
+          "finished": 0,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "terminal_clearance_strong.s7901.k500000": {
+          "finished": 0,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "windtrial_mixed.s7602.k125000": {
+          "finished": 0,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g06_reserve.s1060.k500000": {
+          "finished": 1,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g06_reserve.s1061.k125000": {
+          "finished": 1,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "terminal_clearance_moderate.s7902.k500000": {
+          "finished": 2,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 1,
+          "only_finish": 0
+        },
+        "g07_reserve.s1071.k125000": {
+          "finished": 0,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g07_slow_discount.s1070.k500000": {
+          "finished": 1,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "terminal_clearance_strong.s7902.k500000": {
+          "finished": 2,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 1
+        }
+      }
+    },
+    "night:long@changing": {
+      "starts": 8,
+      "policies": 36,
+      "one_or_more_finished": 8,
+      "one_or_more_safe_finishes": 8,
+      "unwitnessed": [],
+      "per_policy": {
+        "cap": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "warm": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "weather_memory.s711.k375000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "weather_memory.s711.k125000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "control.s710.k375000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "weather.s711.k375000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "weather.s711.k125000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 7,
+          "missed_with_a_reserve_witness": 1,
+          "only_finish": 0
+        },
+        "long_discount.s711.k125000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "long_discount.s710.k125000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "control.s711.k375000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g01_recovery.s1011.k125000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "g01_memory.s1010.k500000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "route_learning.s810.k125000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "g02_reserve.s1020.k125000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "g02_sparse_wind.s1020.k500000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "g02_reserve.s1021.k500000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 7,
+          "missed_with_a_reserve_witness": 1,
+          "only_finish": 0
+        },
+        "elite_equal_ppo.s1801.k125000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "g03_mild_updates.s1031.k500000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "average_parent_ppo.s5311.k250000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "average_parent_ppo.s5310.k250000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g03_slow_discount.s1030.k500000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "memory_repeat.s713.k125000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "g04_wind_recovery.s1040.k500000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "windtrial_sonde_log_mix.s7601.k125000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "windtrial_sonde_mix.s7602.k500000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "divert_ppo.s2602.k250000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 8,
+          "missed_with_a_reserve_witness": 0,
+          "only_finish": 0
+        },
+        "g05_sparse_wind.s1051.k500000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "mission_legacy_control.s7301.k500000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "terminal_clearance_strong.s7901.k500000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "windtrial_mixed.s7602.k125000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g06_reserve.s1060.k500000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g06_reserve.s1061.k125000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "terminal_clearance_moderate.s7902.k500000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g07_reserve.s1071.k125000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "g07_slow_discount.s1070.k500000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 7,
+          "missed_with_a_reserve_witness": 1,
+          "only_finish": 0
+        },
+        "terminal_clearance_strong.s7902.k500000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        }
+      }
+    },
+    "night:many@changing": {
+      "starts": 8,
+      "policies": 36,
+      "one_or_more_finished": 8,
+      "one_or_more_safe_finishes": 8,
+      "unwitnessed": [],
+      "per_policy": {
+        "cap": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "warm": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "weather_memory.s711.k375000": {
+          "finished": 3,
+          "missed_with_a_witness": 5,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "weather_memory.s711.k125000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "control.s710.k375000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "weather.s711.k375000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "weather.s711.k125000": {
+          "finished": 3,
+          "missed_with_a_witness": 5,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "long_discount.s711.k125000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "long_discount.s710.k125000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "control.s711.k375000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "g01_recovery.s1011.k125000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "g01_memory.s1010.k500000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "route_learning.s810.k125000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "g02_reserve.s1020.k125000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "g02_sparse_wind.s1020.k500000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "g02_reserve.s1021.k500000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "elite_equal_ppo.s1801.k125000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "g03_mild_updates.s1031.k500000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "average_parent_ppo.s5311.k250000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "average_parent_ppo.s5310.k250000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g03_slow_discount.s1030.k500000": {
+          "finished": 3,
+          "missed_with_a_witness": 5,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 6,
+          "only_finish": 0
+        },
+        "memory_repeat.s713.k125000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "g04_wind_recovery.s1040.k500000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "windtrial_sonde_log_mix.s7601.k125000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "windtrial_sonde_mix.s7602.k500000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "divert_ppo.s2602.k250000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "g05_sparse_wind.s1051.k500000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "mission_legacy_control.s7301.k500000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "terminal_clearance_strong.s7901.k500000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "windtrial_mixed.s7602.k125000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g06_reserve.s1060.k500000": {
+          "finished": 3,
+          "missed_with_a_witness": 5,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "g06_reserve.s1061.k125000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "terminal_clearance_moderate.s7902.k500000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g07_reserve.s1071.k125000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "g07_slow_discount.s1070.k500000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "terminal_clearance_strong.s7902.k500000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        }
+      }
+    },
+    "night:ordinary@changing": {
+      "starts": 8,
+      "policies": 36,
+      "one_or_more_finished": 8,
+      "one_or_more_safe_finishes": 8,
+      "unwitnessed": [],
+      "per_policy": {
+        "cap": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "warm": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "weather_memory.s711.k375000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "weather_memory.s711.k125000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 7,
+          "missed_with_a_reserve_witness": 1,
+          "only_finish": 0
+        },
+        "control.s710.k375000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "weather.s711.k375000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "weather.s711.k125000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "long_discount.s711.k125000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "long_discount.s710.k125000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "control.s711.k375000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "g01_recovery.s1011.k125000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g01_memory.s1010.k500000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "route_learning.s810.k125000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "g02_reserve.s1020.k125000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 7,
+          "missed_with_a_reserve_witness": 1,
+          "only_finish": 0
+        },
+        "g02_sparse_wind.s1020.k500000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g02_reserve.s1021.k500000": {
+          "finished": 3,
+          "missed_with_a_witness": 5,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "elite_equal_ppo.s1801.k125000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "g03_mild_updates.s1031.k500000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "average_parent_ppo.s5311.k250000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "average_parent_ppo.s5310.k250000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "g03_slow_discount.s1030.k500000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "memory_repeat.s713.k125000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "g04_wind_recovery.s1040.k500000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "windtrial_sonde_log_mix.s7601.k125000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "windtrial_sonde_mix.s7602.k500000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "divert_ppo.s2602.k250000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 7,
+          "missed_with_a_reserve_witness": 1,
+          "only_finish": 0
+        },
+        "g05_sparse_wind.s1051.k500000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "mission_legacy_control.s7301.k500000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "terminal_clearance_strong.s7901.k500000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "windtrial_mixed.s7602.k125000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g06_reserve.s1060.k500000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "g06_reserve.s1061.k125000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "terminal_clearance_moderate.s7902.k500000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "g07_reserve.s1071.k125000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g07_slow_discount.s1070.k500000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "terminal_clearance_strong.s7902.k500000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        }
+      }
+    },
+    "night:sparse@changing": {
+      "starts": 8,
+      "policies": 36,
+      "one_or_more_finished": 6,
+      "one_or_more_safe_finishes": 6,
+      "unwitnessed": [
+        {
+          "condition": "night:sparse@changing",
+          "seed": "3301000"
+        },
+        {
+          "condition": "night:sparse@changing",
+          "seed": "3301004"
+        }
+      ],
+      "per_policy": {
+        "cap": {
+          "finished": 1,
+          "missed_with_a_witness": 5,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 6,
+          "only_finish": 0
+        },
+        "warm": {
+          "finished": 2,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "weather_memory.s711.k375000": {
+          "finished": 3,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 1
+        },
+        "weather_memory.s711.k125000": {
+          "finished": 3,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "control.s710.k375000": {
+          "finished": 2,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "weather.s711.k375000": {
+          "finished": 2,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "weather.s711.k125000": {
+          "finished": 2,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "long_discount.s711.k125000": {
+          "finished": 2,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "long_discount.s710.k125000": {
+          "finished": 1,
+          "missed_with_a_witness": 5,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "control.s711.k375000": {
+          "finished": 3,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "g01_recovery.s1011.k125000": {
+          "finished": 3,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g01_memory.s1010.k500000": {
+          "finished": 2,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "route_learning.s810.k125000": {
+          "finished": 1,
+          "missed_with_a_witness": 5,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "g02_reserve.s1020.k125000": {
+          "finished": 2,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "g02_sparse_wind.s1020.k500000": {
+          "finished": 4,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g02_reserve.s1021.k500000": {
+          "finished": 2,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "elite_equal_ppo.s1801.k125000": {
+          "finished": 0,
+          "missed_with_a_witness": 6,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 6,
+          "only_finish": 0
+        },
+        "g03_mild_updates.s1031.k500000": {
+          "finished": 1,
+          "missed_with_a_witness": 5,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "average_parent_ppo.s5311.k250000": {
+          "finished": 2,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "average_parent_ppo.s5310.k250000": {
+          "finished": 3,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "g03_slow_discount.s1030.k500000": {
+          "finished": 2,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "memory_repeat.s713.k125000": {
+          "finished": 2,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "g04_wind_recovery.s1040.k500000": {
+          "finished": 4,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 1
+        },
+        "windtrial_sonde_log_mix.s7601.k125000": {
+          "finished": 3,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "windtrial_sonde_mix.s7602.k500000": {
+          "finished": 2,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "divert_ppo.s2602.k250000": {
+          "finished": 3,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g05_sparse_wind.s1051.k500000": {
+          "finished": 4,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "mission_legacy_control.s7301.k500000": {
+          "finished": 2,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "terminal_clearance_strong.s7901.k500000": {
+          "finished": 0,
+          "missed_with_a_witness": 6,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 6,
+          "only_finish": 0
+        },
+        "windtrial_mixed.s7602.k125000": {
+          "finished": 1,
+          "missed_with_a_witness": 5,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "g06_reserve.s1060.k500000": {
+          "finished": 1,
+          "missed_with_a_witness": 5,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "g06_reserve.s1061.k125000": {
+          "finished": 2,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "terminal_clearance_moderate.s7902.k500000": {
+          "finished": 2,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "g07_reserve.s1071.k125000": {
+          "finished": 2,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "g07_slow_discount.s1070.k500000": {
+          "finished": 1,
+          "missed_with_a_witness": 5,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "terminal_clearance_strong.s7902.k500000": {
+          "finished": 4,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        }
+      }
+    },
+    "night:wind@changing": {
+      "starts": 8,
+      "policies": 36,
+      "one_or_more_finished": 8,
+      "one_or_more_safe_finishes": 8,
+      "unwitnessed": [],
+      "per_policy": {
+        "cap": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "warm": {
+          "finished": 2,
+          "missed_with_a_witness": 6,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 7,
+          "only_finish": 0
+        },
+        "weather_memory.s711.k375000": {
+          "finished": 2,
+          "missed_with_a_witness": 6,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 6,
+          "only_finish": 0
+        },
+        "weather_memory.s711.k125000": {
+          "finished": 3,
+          "missed_with_a_witness": 5,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "control.s710.k375000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "weather.s711.k375000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "weather.s711.k125000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 6,
+          "only_finish": 0
+        },
+        "long_discount.s711.k125000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "long_discount.s710.k125000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "control.s711.k375000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "g01_recovery.s1011.k125000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "g01_memory.s1010.k500000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "route_learning.s810.k125000": {
+          "finished": 2,
+          "missed_with_a_witness": 6,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 6,
+          "only_finish": 0
+        },
+        "g02_reserve.s1020.k125000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "g02_sparse_wind.s1020.k500000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "g02_reserve.s1021.k500000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "elite_equal_ppo.s1801.k125000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "g03_mild_updates.s1031.k500000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "average_parent_ppo.s5311.k250000": {
+          "finished": 2,
+          "missed_with_a_witness": 6,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 6,
+          "only_finish": 0
+        },
+        "average_parent_ppo.s5310.k250000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g03_slow_discount.s1030.k500000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "memory_repeat.s713.k125000": {
+          "finished": 3,
+          "missed_with_a_witness": 5,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "g04_wind_recovery.s1040.k500000": {
+          "finished": 3,
+          "missed_with_a_witness": 5,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "windtrial_sonde_log_mix.s7601.k125000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "windtrial_sonde_mix.s7602.k500000": {
+          "finished": 3,
+          "missed_with_a_witness": 5,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "divert_ppo.s2602.k250000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "g05_sparse_wind.s1051.k500000": {
+          "finished": 2,
+          "missed_with_a_witness": 6,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 6,
+          "only_finish": 0
+        },
+        "mission_legacy_control.s7301.k500000": {
+          "finished": 3,
+          "missed_with_a_witness": 5,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "terminal_clearance_strong.s7901.k500000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "windtrial_mixed.s7602.k125000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "g06_reserve.s1060.k500000": {
+          "finished": 3,
+          "missed_with_a_witness": 5,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "g06_reserve.s1061.k125000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "terminal_clearance_moderate.s7902.k500000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "g07_reserve.s1071.k125000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "g07_slow_discount.s1070.k500000": {
+          "finished": 3,
+          "missed_with_a_witness": 5,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "terminal_clearance_strong.s7902.k500000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        }
+      }
+    },
+    "test:boss@reference": {
+      "starts": 8,
+      "policies": 36,
+      "one_or_more_finished": 8,
+      "one_or_more_safe_finishes": 8,
+      "unwitnessed": [],
+      "per_policy": {
+        "cap": {
+          "finished": 3,
+          "missed_with_a_witness": 5,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 6,
+          "only_finish": 0
+        },
+        "warm": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "weather_memory.s711.k375000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "weather_memory.s711.k125000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "control.s710.k375000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "weather.s711.k375000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "weather.s711.k125000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "long_discount.s711.k125000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "long_discount.s710.k125000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "control.s711.k375000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "g01_recovery.s1011.k125000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 6,
+          "only_finish": 0
+        },
+        "g01_memory.s1010.k500000": {
+          "finished": 3,
+          "missed_with_a_witness": 5,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "route_learning.s810.k125000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "g02_reserve.s1020.k125000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g02_sparse_wind.s1020.k500000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "g02_reserve.s1021.k500000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "elite_equal_ppo.s1801.k125000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g03_mild_updates.s1031.k500000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 7,
+          "missed_with_a_reserve_witness": 1,
+          "only_finish": 0
+        },
+        "average_parent_ppo.s5311.k250000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 7,
+          "missed_with_a_reserve_witness": 1,
+          "only_finish": 0
+        },
+        "average_parent_ppo.s5310.k250000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 7,
+          "missed_with_a_reserve_witness": 1,
+          "only_finish": 0
+        },
+        "g03_slow_discount.s1030.k500000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "memory_repeat.s713.k125000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "g04_wind_recovery.s1040.k500000": {
+          "finished": 2,
+          "missed_with_a_witness": 6,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 6,
+          "only_finish": 0
+        },
+        "windtrial_sonde_log_mix.s7601.k125000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "windtrial_sonde_mix.s7602.k500000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 8,
+          "missed_with_a_reserve_witness": 0,
+          "only_finish": 0
+        },
+        "divert_ppo.s2602.k250000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g05_sparse_wind.s1051.k500000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "mission_legacy_control.s7301.k500000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "terminal_clearance_strong.s7901.k500000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "windtrial_mixed.s7602.k125000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g06_reserve.s1060.k500000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g06_reserve.s1061.k125000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 7,
+          "missed_with_a_reserve_witness": 1,
+          "only_finish": 0
+        },
+        "terminal_clearance_moderate.s7902.k500000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "g07_reserve.s1071.k125000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "g07_slow_discount.s1070.k500000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "terminal_clearance_strong.s7902.k500000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        }
+      }
+    },
+    "test:dens_1@reference": {
+      "starts": 8,
+      "policies": 36,
+      "one_or_more_finished": 8,
+      "one_or_more_safe_finishes": 8,
+      "unwitnessed": [],
+      "per_policy": {
+        "cap": {
+          "finished": 3,
+          "missed_with_a_witness": 5,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 6,
+          "only_finish": 0
+        },
+        "warm": {
+          "finished": 0,
+          "missed_with_a_witness": 8,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 8,
+          "only_finish": 0
+        },
+        "weather_memory.s711.k375000": {
+          "finished": 1,
+          "missed_with_a_witness": 7,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 7,
+          "only_finish": 0
+        },
+        "weather_memory.s711.k125000": {
+          "finished": 2,
+          "missed_with_a_witness": 6,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 6,
+          "only_finish": 0
+        },
+        "control.s710.k375000": {
+          "finished": 2,
+          "missed_with_a_witness": 6,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 6,
+          "only_finish": 0
+        },
+        "weather.s711.k375000": {
+          "finished": 1,
+          "missed_with_a_witness": 7,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 7,
+          "only_finish": 0
+        },
+        "weather.s711.k125000": {
+          "finished": 1,
+          "missed_with_a_witness": 7,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 7,
+          "only_finish": 0
+        },
+        "long_discount.s711.k125000": {
+          "finished": 1,
+          "missed_with_a_witness": 7,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 8,
+          "only_finish": 0
+        },
+        "long_discount.s710.k125000": {
+          "finished": 1,
+          "missed_with_a_witness": 7,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 7,
+          "only_finish": 0
+        },
+        "control.s711.k375000": {
+          "finished": 3,
+          "missed_with_a_witness": 5,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "g01_recovery.s1011.k125000": {
+          "finished": 3,
+          "missed_with_a_witness": 5,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 7,
+          "only_finish": 0
+        },
+        "g01_memory.s1010.k500000": {
+          "finished": 2,
+          "missed_with_a_witness": 6,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 6,
+          "only_finish": 0
+        },
+        "route_learning.s810.k125000": {
+          "finished": 1,
+          "missed_with_a_witness": 7,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 8,
+          "only_finish": 0
+        },
+        "g02_reserve.s1020.k125000": {
+          "finished": 2,
+          "missed_with_a_witness": 6,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 6,
+          "only_finish": 0
+        },
+        "g02_sparse_wind.s1020.k500000": {
+          "finished": 2,
+          "missed_with_a_witness": 6,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 6,
+          "only_finish": 0
+        },
+        "g02_reserve.s1021.k500000": {
+          "finished": 2,
+          "missed_with_a_witness": 6,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 6,
+          "only_finish": 0
+        },
+        "elite_equal_ppo.s1801.k125000": {
+          "finished": 1,
+          "missed_with_a_witness": 7,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 7,
+          "only_finish": 0
+        },
+        "g03_mild_updates.s1031.k500000": {
+          "finished": 1,
+          "missed_with_a_witness": 7,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 7,
+          "only_finish": 0
+        },
+        "average_parent_ppo.s5311.k250000": {
+          "finished": 3,
+          "missed_with_a_witness": 5,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "average_parent_ppo.s5310.k250000": {
+          "finished": 1,
+          "missed_with_a_witness": 7,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 7,
+          "only_finish": 0
+        },
+        "g03_slow_discount.s1030.k500000": {
+          "finished": 2,
+          "missed_with_a_witness": 6,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 7,
+          "only_finish": 0
+        },
+        "memory_repeat.s713.k125000": {
+          "finished": 3,
+          "missed_with_a_witness": 5,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 7,
+          "only_finish": 0
+        },
+        "g04_wind_recovery.s1040.k500000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "windtrial_sonde_log_mix.s7601.k125000": {
+          "finished": 3,
+          "missed_with_a_witness": 5,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 7,
+          "only_finish": 0
+        },
+        "windtrial_sonde_mix.s7602.k500000": {
+          "finished": 3,
+          "missed_with_a_witness": 5,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "divert_ppo.s2602.k250000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g05_sparse_wind.s1051.k500000": {
+          "finished": 0,
+          "missed_with_a_witness": 8,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 8,
+          "only_finish": 0
+        },
+        "mission_legacy_control.s7301.k500000": {
+          "finished": 0,
+          "missed_with_a_witness": 8,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 8,
+          "only_finish": 0
+        },
+        "terminal_clearance_strong.s7901.k500000": {
+          "finished": 2,
+          "missed_with_a_witness": 6,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 6,
+          "only_finish": 0
+        },
+        "windtrial_mixed.s7602.k125000": {
+          "finished": 2,
+          "missed_with_a_witness": 6,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 6,
+          "only_finish": 0
+        },
+        "g06_reserve.s1060.k500000": {
+          "finished": 2,
+          "missed_with_a_witness": 6,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 6,
+          "only_finish": 0
+        },
+        "g06_reserve.s1061.k125000": {
+          "finished": 2,
+          "missed_with_a_witness": 6,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 6,
+          "only_finish": 0
+        },
+        "terminal_clearance_moderate.s7902.k500000": {
+          "finished": 2,
+          "missed_with_a_witness": 6,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 6,
+          "only_finish": 0
+        },
+        "g07_reserve.s1071.k125000": {
+          "finished": 0,
+          "missed_with_a_witness": 8,
+          "reserve_finishes": 0,
+          "missed_with_a_reserve_witness": 8,
+          "only_finish": 0
+        },
+        "g07_slow_discount.s1070.k500000": {
+          "finished": 2,
+          "missed_with_a_witness": 6,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 6,
+          "only_finish": 0
+        },
+        "terminal_clearance_strong.s7902.k500000": {
+          "finished": 1,
+          "missed_with_a_witness": 7,
+          "reserve_finishes": 1,
+          "missed_with_a_reserve_witness": 7,
+          "only_finish": 0
+        }
+      }
+    },
+    "test:width_250m@reference": {
+      "starts": 8,
+      "policies": 36,
+      "one_or_more_finished": 8,
+      "one_or_more_safe_finishes": 8,
+      "unwitnessed": [],
+      "per_policy": {
+        "cap": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 8,
+          "missed_with_a_reserve_witness": 0,
+          "only_finish": 0
+        },
+        "warm": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 8,
+          "missed_with_a_reserve_witness": 0,
+          "only_finish": 0
+        },
+        "weather_memory.s711.k375000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 8,
+          "missed_with_a_reserve_witness": 0,
+          "only_finish": 0
+        },
+        "weather_memory.s711.k125000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 8,
+          "missed_with_a_reserve_witness": 0,
+          "only_finish": 0
+        },
+        "control.s710.k375000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 7,
+          "missed_with_a_reserve_witness": 1,
+          "only_finish": 0
+        },
+        "weather.s711.k375000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 8,
+          "missed_with_a_reserve_witness": 0,
+          "only_finish": 0
+        },
+        "weather.s711.k125000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 8,
+          "missed_with_a_reserve_witness": 0,
+          "only_finish": 0
+        },
+        "long_discount.s711.k125000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 8,
+          "missed_with_a_reserve_witness": 0,
+          "only_finish": 0
+        },
+        "long_discount.s710.k125000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 8,
+          "missed_with_a_reserve_witness": 0,
+          "only_finish": 0
+        },
+        "control.s711.k375000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 8,
+          "missed_with_a_reserve_witness": 0,
+          "only_finish": 0
+        },
+        "g01_recovery.s1011.k125000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 8,
+          "missed_with_a_reserve_witness": 0,
+          "only_finish": 0
+        },
+        "g01_memory.s1010.k500000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 8,
+          "missed_with_a_reserve_witness": 0,
+          "only_finish": 0
+        },
+        "route_learning.s810.k125000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 8,
+          "missed_with_a_reserve_witness": 0,
+          "only_finish": 0
+        },
+        "g02_reserve.s1020.k125000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "g02_sparse_wind.s1020.k500000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "g02_reserve.s1021.k500000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 8,
+          "missed_with_a_reserve_witness": 0,
+          "only_finish": 0
+        },
+        "elite_equal_ppo.s1801.k125000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 8,
+          "missed_with_a_reserve_witness": 0,
+          "only_finish": 0
+        },
+        "g03_mild_updates.s1031.k500000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 8,
+          "missed_with_a_reserve_witness": 0,
+          "only_finish": 0
+        },
+        "average_parent_ppo.s5311.k250000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 8,
+          "missed_with_a_reserve_witness": 0,
+          "only_finish": 0
+        },
+        "average_parent_ppo.s5310.k250000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 8,
+          "missed_with_a_reserve_witness": 0,
+          "only_finish": 0
+        },
+        "g03_slow_discount.s1030.k500000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 8,
+          "missed_with_a_reserve_witness": 0,
+          "only_finish": 0
+        },
+        "memory_repeat.s713.k125000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 8,
+          "missed_with_a_reserve_witness": 0,
+          "only_finish": 0
+        },
+        "g04_wind_recovery.s1040.k500000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "windtrial_sonde_log_mix.s7601.k125000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 8,
+          "missed_with_a_reserve_witness": 0,
+          "only_finish": 0
+        },
+        "windtrial_sonde_mix.s7602.k500000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 8,
+          "missed_with_a_reserve_witness": 0,
+          "only_finish": 0
+        },
+        "divert_ppo.s2602.k250000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "g05_sparse_wind.s1051.k500000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 8,
+          "missed_with_a_reserve_witness": 0,
+          "only_finish": 0
+        },
+        "mission_legacy_control.s7301.k500000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 7,
+          "missed_with_a_reserve_witness": 1,
+          "only_finish": 0
+        },
+        "terminal_clearance_strong.s7901.k500000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 8,
+          "missed_with_a_reserve_witness": 0,
+          "only_finish": 0
+        },
+        "windtrial_mixed.s7602.k125000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 8,
+          "missed_with_a_reserve_witness": 0,
+          "only_finish": 0
+        },
+        "g06_reserve.s1060.k500000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 7,
+          "missed_with_a_reserve_witness": 1,
+          "only_finish": 0
+        },
+        "g06_reserve.s1061.k125000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 8,
+          "missed_with_a_reserve_witness": 0,
+          "only_finish": 0
+        },
+        "terminal_clearance_moderate.s7902.k500000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 8,
+          "missed_with_a_reserve_witness": 0,
+          "only_finish": 0
+        },
+        "g07_reserve.s1071.k125000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 8,
+          "missed_with_a_reserve_witness": 0,
+          "only_finish": 0
+        },
+        "g07_slow_discount.s1070.k500000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 8,
+          "missed_with_a_reserve_witness": 0,
+          "only_finish": 0
+        },
+        "terminal_clearance_strong.s7902.k500000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 8,
+          "missed_with_a_reserve_witness": 0,
+          "only_finish": 0
+        }
+      }
+    },
+    "test:wind_2@reference": {
+      "starts": 8,
+      "policies": 36,
+      "one_or_more_finished": 8,
+      "one_or_more_safe_finishes": 8,
+      "unwitnessed": [],
+      "per_policy": {
+        "cap": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "warm": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "weather_memory.s711.k375000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "weather_memory.s711.k125000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "control.s710.k375000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "weather.s711.k375000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "weather.s711.k125000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "long_discount.s711.k125000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "long_discount.s710.k125000": {
+          "finished": 3,
+          "missed_with_a_witness": 5,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "control.s711.k375000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "g01_recovery.s1011.k125000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "g01_memory.s1010.k500000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "route_learning.s810.k125000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g02_reserve.s1020.k125000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "g02_sparse_wind.s1020.k500000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 6,
+          "only_finish": 0
+        },
+        "g02_reserve.s1021.k500000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "elite_equal_ppo.s1801.k125000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g03_mild_updates.s1031.k500000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "average_parent_ppo.s5311.k250000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "average_parent_ppo.s5310.k250000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "g03_slow_discount.s1030.k500000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "memory_repeat.s713.k125000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g04_wind_recovery.s1040.k500000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "windtrial_sonde_log_mix.s7601.k125000": {
+          "finished": 8,
+          "missed_with_a_witness": 0,
+          "reserve_finishes": 8,
+          "missed_with_a_reserve_witness": 0,
+          "only_finish": 0
+        },
+        "windtrial_sonde_mix.s7602.k500000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "divert_ppo.s2602.k250000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 7,
+          "missed_with_a_reserve_witness": 1,
+          "only_finish": 0
+        },
+        "g05_sparse_wind.s1051.k500000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "mission_legacy_control.s7301.k500000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "terminal_clearance_strong.s7901.k500000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "windtrial_mixed.s7602.k125000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 3,
+          "missed_with_a_reserve_witness": 5,
+          "only_finish": 0
+        },
+        "g06_reserve.s1060.k500000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 4,
+          "missed_with_a_reserve_witness": 4,
+          "only_finish": 0
+        },
+        "g06_reserve.s1061.k125000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "terminal_clearance_moderate.s7902.k500000": {
+          "finished": 5,
+          "missed_with_a_witness": 3,
+          "reserve_finishes": 5,
+          "missed_with_a_reserve_witness": 3,
+          "only_finish": 0
+        },
+        "g07_reserve.s1071.k125000": {
+          "finished": 4,
+          "missed_with_a_witness": 4,
+          "reserve_finishes": 2,
+          "missed_with_a_reserve_witness": 6,
+          "only_finish": 0
+        },
+        "g07_slow_discount.s1070.k500000": {
+          "finished": 6,
+          "missed_with_a_witness": 2,
+          "reserve_finishes": 6,
+          "missed_with_a_reserve_witness": 2,
+          "only_finish": 0
+        },
+        "terminal_clearance_strong.s7902.k500000": {
+          "finished": 7,
+          "missed_with_a_witness": 1,
+          "reserve_finishes": 7,
+          "missed_with_a_reserve_witness": 1,
+          "only_finish": 0
+        }
+      }
+    }
+  }
+}
