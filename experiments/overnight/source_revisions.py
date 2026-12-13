@@ -36,6 +36,7 @@ REVISIONS = {
     "safe_speed_v1": "9e0ad0eb21d0cdb50674277404b0d96dbc579280",
     "sky_v1": "b4518a6065ee7b43e28fcc667413686d473e1626",
     "sounding_v1": "b42d06feb20c3f471dd59461c17183eb17684673",
+    "sparse_rescue_v1": "ef120511a5827df72b901603709d71fdf68ef5a0",
     "static_airframe_v1": "1aeb6841d63dd4d24e444ed1dd361d3e5a45d6c2",
     "streets_v1": "d687476c797546b4ea5b48a1b5b45f9e02a283c9",
     "supervisor_v1": "63318734d5098068313554c1b1ed711266f84220",
