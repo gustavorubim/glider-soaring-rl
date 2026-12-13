@@ -5,7 +5,7 @@ scripted thermal pilot. On the shifted set they each completed 92/210. The scrip
 kept 300 m clearance throughout 89 of those finishes, versus 82 for PPO. With
 deliberate climbing turns disabled, the scripted pilot finished 24/360 core
 courses and 9/210 shifted courses. All comparisons use the same physical
-launches, instrument readings, flight scorer and whole-route final-glide rule.
+launches, instrument models, flight scorer and whole-route final-glide rule.
 
 | On courses both pilots finished | Core (93 courses) | Shifted (68 courses) |
 |---|---:|---:|
