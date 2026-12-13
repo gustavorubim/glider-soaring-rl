@@ -725,3 +725,27 @@ Two seeds each of low-launch recovery and route-guided training follow at 500k s
 All failures and checkpoints remain in the local campaign ledger. Selection uses
 audited physical flight outcomes. Canonical and fresh sealed test results are withheld
 during search.
+
+### First screening and validation snapshot
+
+The capped reference finished 16/24 in screening and 38/80 on the separate ranking
+panel. The #14 warm start finished 14/24 and 42/80. The mixed-weather model with
+causal lift memory, training seed 711 at 125k, finished 46/80 with 34 landouts
+and 41 finishes maintaining 300 m throughout. The references had 42 and 38 landouts
+and 34 and 37 reserve-preserving finishes. Common successful flight time was 4.0%
+longer against the capped policy and 0.3% shorter against the warm start. Against the
+capped policy it gained 18 finishes and lost 10. At 375k the same seed finished 40/80.
+These are selection data. The independent confirmation and sealed tasks were still
+unopened when this snapshot was written.
+
+The next wave starts from a qualified validation parent and includes two independent
+training seeds per intervention. A separate training experiment captures complete
+training flights with causal instrument-based alternatives and smooth action perturbations,
+retains only matched successful rescues or faster, clearance-preserving finishes,
+and fits actors to these demonstrations with an unchanged-policy anchor. A second
+experiment compares plain PPO, randomly reflected cockpit presentation, and an
+auxiliary reflection-consistency update. No uplift from either method is established yet.
+
+[Training commands and run state](../docs/overnight-data/training.csv) ·
+[Checkpoint evaluations](../docs/overnight-data/evaluations.csv) ·
+[Protocol](../docs/overnight-generalization.md)

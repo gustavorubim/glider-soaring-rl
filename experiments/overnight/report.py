@@ -70,6 +70,7 @@ def main():
                     validation_finishes=round(float(x["success"]) * cfg["eval_episodes"]),
                     validation_n=cfg["eval_episodes"],
                     mean_progress=x["progress"],
+                    shaped_return=x.get("ret", ""),
                 )
             )
         training.append(
