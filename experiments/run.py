@@ -46,6 +46,9 @@ def parse():
     p.add_argument('--reward-mode', choices=['legacy', 'energy'], default='energy')
     p.add_argument('--energy-ld', type=float, default=20.0)
     p.add_argument('--time-penalty', type=float, default=0.01, help='energy reward: cost per second aloft')
+    p.add_argument('--race-clock', type=float, default=0., help='cost per full deadline budget, failures charged in full')
+    p.add_argument('--reserve-margin', type=float, default=150., help='target clearance above the landout floor (m)')
+    p.add_argument('--reserve-cost', type=float, default=0., help='maximum per-second cost for a clearance deficit')
     p.add_argument('--phi-cap', type=float, default=None, help='energy reward: cap the glide-surplus potential at this many km (no value for height beyond final glide)')
     p.add_argument('--pbrs', action='store_true', help='energy reward: exact potential-based shaping, gamma Phi\' - Phi, Phi = 0 at the end')
     p.add_argument('--energy-wind', action='store_true', help='energy reward: count distance to go in still-air metres (wind-aware)')
@@ -141,7 +144,9 @@ def make_vec(a, n, normalizer):
                        finish_bonus=a.finish_bonus, finish_time_bonus=a.finish_time_bonus, crash_penalty=a.crash_penalty,
                        energy_wind=getattr(a, 'energy_wind', False),
                        shaping_gamma=a.gamma if getattr(a, 'pbrs', False) else None,
-                       time_penalty=getattr(a, 'time_penalty', 0.01), phi_cap=getattr(a, 'phi_cap', None))
+                       time_penalty=getattr(a, 'time_penalty', 0.01), phi_cap=getattr(a, 'phi_cap', None),
+                       race_clock=getattr(a, 'race_clock', 0.), reserve_margin=getattr(a, 'reserve_margin', 150.),
+                       reserve_cost=getattr(a, 'reserve_cost', 0.))
         if a.obs == 'ego':
             e = EgocentricObservationWrapper(e, wind=getattr(a, 'ego_wind', False), cloud_map=getattr(a, 'cloud_map', False),
                                             wind_frame=getattr(a, 'wind_frame', 'heading'))
