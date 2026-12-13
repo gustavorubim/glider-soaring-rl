@@ -1336,3 +1336,13 @@ a reserve finish or increasing landouts. The mixed screen must retain finishes
 and reserve finishes within one, keep low exposure within the existing tolerance
 and stay within 5% on shared-finish time. The control starts from the same
 parent without teacher updates. The ranking flights supply no training examples.
+
+On the 29 July simulated flights through measured Tampa Bay wind profiles, the
+clearance-trained pilot completed 9/29 and preserved reserve on all nine. The
+capped and warm references each completed 9/29 with nine above reserve.
+The clearance pilot gained one task and lost one against capped PPO. On the
+eight shared finishes its mean elapsed ratio was 0.971, with 5.5 fewer minutes
+circling. On the same dates with log winds matched at 1 km it finished 13/29,
+again matching capped PPO, with ten versus eleven reserve-preserving finishes.
+The development ranking gain has not transferred to a higher July completion
+count. [Matched wind profiles, results and episode hashes](../docs/overnight-data/clearance-training-july.json)
