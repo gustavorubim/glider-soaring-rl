@@ -749,3 +749,34 @@ auxiliary reflection-consistency update. No uplift from either method is establi
 [Training commands and run state](../docs/overnight-data/training.csv) ·
 [Checkpoint evaluations](../docs/overnight-data/evaluations.csv) ·
 [Protocol](../docs/overnight-generalization.md)
+
+### Training directly against outcomes and checking the physical failure modes
+
+Two additional seeded comparisons start from the 125k lift-memory checkpoint.
+The terminal-only objective delivers zero until the independent scorer ends the
+episode. Every failure returns −1. A completed circuit returns 1, plus at most
+0.25 for time remaining and 0.25 for a full flight above reserve. The paired shaped
+arm adds only differences of a bounded potential with zero terminal potential and
+unit discount. Every episode checks that the full return plus the starting potential
+equals its independently adjudicated terminal payoff. A matched long-horizon PPO
+control retains the prior energy objective. All arms reset the critic to adapt to
+the return scale. These are training alternatives. All are scored by the same
+frozen physical evaluator and reference policies.
+
+An instrument-contact diagnostic reproduced 64 previously scored flights (two fixed
+policies, 32 tasks each). The capped reference landed out on 23 of the 32. In the
+last ten minutes of those landouts, 15 had no sustained strong netto contact, seven
+had contact without a captured climb, and one had a captured climb. The subsequent
+training-only teacher compares bounded, reachable diversions toward a distinctive
+observed cue with the parent pilot. It releases control on measured lift, approaching
+the target, dwindling height or expiry, and avoids repeatedly chasing a failed target.
+Only successful matched training flights meeting the same clearance and outcome
+filters can contribute positive labels. The initial cue map is a coarse cockpit
+input, and no true thermal coordinates are available to the teacher.
+
+The mutable-checkout diagnostic initially rejected a ten-second replay discrepancy.
+Controlled cache tests isolated a stale compiled flight step and the corrected public
+source reproduced all 8,763 sampled rows for the discrepant case. Both 32-flight
+diagnostics then matched the immutable source exactly. [Traces and checksums](../docs/overnight-data/numerical-parity.csv) ·
+[Contact measurements](../docs/overnight-data/contact-diagnostics.csv) ·
+[Neutral-reward and no-lift development checks](../docs/overnight-data/development-integrity.json)

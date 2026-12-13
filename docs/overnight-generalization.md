@@ -100,3 +100,23 @@ indications above 1 m/s, joining gaps of at most eight seconds. A captured conta
 lasts at least 30 seconds, yields at least 20 m of total-energy height and has at least
 15 banked seconds. These are descriptions of signals actually encountered. They do
 not establish that all nearby thermals were seen or could have been centred.
+
+Across 33,000 independently generated development courses (3,000 per family), no
+adjacent scoring cylinders overlapped. One many-turnpoint course had a non-adjacent
+overlap. The return finish always shares the start by design. The final comparison
+reconstructs each sealed course length and reports an additional subset excluding
+other cylinder overlaps. [Geometry sample](overnight-data/geometry-development.csv)
+
+Both the incumbent and the first lift-memory leader now reproduce all 32 instrumented
+development flights each from the immutable scoring engine, including their contact
+statistics. [Instrument diagnostics](overnight-data/contact-diagnostics.csv)
+
+### Reproducing the starting experiments
+
+`experiments/overnight/initialize.py --root <fresh-output> --warm-dir <PR14-model-dir>`
+materializes the archived source worktrees, trains both matched seeds of the first
+four arms, scores the three specified checkpoints per run and prepares the recovery
+and route-guided runs. Use `--prepare-only` to verify the source revisions and inputs.
+Run `experiments/overnight/campaign.py --help` for the search and end-time arguments.
+The local run used overlapping initial training and screening. The frozen weights,
+seeds and episode definitions are the units of comparison.

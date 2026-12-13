@@ -105,10 +105,15 @@ def main():
             scores.append(dict(panel=panel.name, checkpoint=path.stem, **s))
     write(out / "evaluations.csv", scores)
     teaching = []
-    for path in sorted((root / "imitation").glob("*/demonstrations.csv")):
+    for path in sorted(
+        path
+        for family in ("imitation", "cross_experts", "diversions")
+        for path in (root / family).glob("*/demonstrations.csv")
+    ):
         for row in read_rows(path):
             teaching.append(
                 dict(
+                    family=path.parent.parent.name,
                     training_seed=path.parent.name,
                     scenario_seed=row["seed"],
                     method=row["kind"],

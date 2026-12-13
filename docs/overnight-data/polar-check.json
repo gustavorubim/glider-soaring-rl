@@ -1,0 +1,26 @@
+[
+  {
+    "mass_kg": 450,
+    "minimum_in_commanded_range_mps": 0.5865896714976401,
+    "min_sink_speed_mps": 20.0,
+    "best_modeled_ld": 35.37302772387409,
+    "best_modeled_ld_speed_mps": 22.92,
+    "sink_at_34_mps": 1.2756574689327727
+  },
+  {
+    "mass_kg": 500,
+    "minimum_in_commanded_range_mps": 0.6063393223911937,
+    "min_sink_speed_mps": 20.0,
+    "best_modeled_ld": 35.37302792770963,
+    "best_modeled_ld_speed_mps": 24.16,
+    "sink_at_34_mps": 1.1942144385355646
+  },
+  {
+    "mass_kg": 550,
+    "minimum_in_commanded_range_mps": 0.6300013447053755,
+    "min_sink_speed_mps": 20.0,
+    "best_modeled_ld": 35.373028604378256,
+    "best_modeled_ld_speed_mps": 25.34,
+    "sink_at_34_mps": 1.1319928889279034
+  }
+]

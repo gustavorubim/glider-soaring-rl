@@ -90,6 +90,9 @@ def main():
     for c in all_c:
         if digest(c["model"]) != c["sha256"] or digest(c["config"]) != c["config_sha256"]:
             raise ValueError("checkpoint changed")
+    from overnight.provenance import verify_training
+
+    provenance = verify_training(root, pick)
     required = (
         "street_challenge.json",
         "polar_challenge.json",
@@ -99,16 +102,46 @@ def main():
     for name in required:
         if not (root / name).exists():
             raise ValueError(f"missing {name}")
+    import run
+
+    from overnight.course_geometry import geometry
+    from soaring_rl.envs.task_generator import build_task
+
+    geometries = []
     all_rows = []
     report = {}
     by_condition = []
     for panel in ("core", "stress", "general", "streets", "polar"):
         data = {c["name"]: table(root, panel, c) for c in all_c}
+        from overnight.figures import draw
+
+        draw(
+            data,
+            ["Capped PPO", "Warm start", "Locked candidate"],
+            f"{panel.capitalize()} flights completed",
+            EXP.parent / "docs/media/overnight_general" / (panel + ".png"),
+        )
         rr = data[pick["name"]]
+        specs = {(label, str(seed)): level for label, level, _, seed in cases(panel)}
+        clean_ids = set()
+        for x in rr:
+            key = (x["condition"], x["seed"])
+            sampler = run.level_cfg(specs[key])["task_sampler"]
+            draw = sampler(np.random.default_rng(int(x["seed"])))
+            geom = geometry(build_task(draw["turnpoints"]))
+            if abs(geom["km"] - float(x["km"])) > 1e-8:
+                raise ValueError("independent course-length reconstruction differs")
+            geometries.append(dict(panel=panel, condition=key[0], seed=key[1], **geom))
+            if geom["overlapping_pairs"] == 0:
+                clean_ids.add(key)
         report[panel] = dict(
             scores={name: measure(rows) for name, rows in data.items()},
             paired={ref["name"]: compare(data[ref["name"]], rr) for ref in refs},
         )
+        report[panel]["geometry_sensitivity"] = {
+            name: measure([x for x in rows if (x["condition"], x["seed"]) in clean_ids])
+            for name, rows in data.items()
+        }
         for name, rows in data.items():
             for r in rows:
                 all_rows.append(dict(panel=panel, policy=name, **r))
@@ -130,6 +163,7 @@ def main():
 
     write("sealed-episodes.csv", all_rows)
     write("conditions.csv", by_condition)
+    write("sealed-geometry.csv", geometries)
     integrity = json.loads((root / "integrity_challenge.json").read_text())
     for c in all_c:
         checks = integrity[c["name"]]
@@ -221,6 +255,7 @@ def main():
         out / "qualification.json",
         dict(
             decision=qualification,
+            provenance=provenance,
             panels=report,
             independent_integrity=integrity,
             replication_rank=repeat_stats,
