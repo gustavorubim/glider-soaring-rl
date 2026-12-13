@@ -1,0 +1,59 @@
+{
+  "circuit": {
+    "seed": 88130010,
+    "panel": "changing",
+    "cases": [
+      [
+        "completion",
+        "original"
+      ],
+      [
+        "87110000-original",
+        "original"
+      ],
+      [
+        "87110000-adaptive",
+        "adaptive"
+      ]
+    ],
+    "seconds": 6511
+  },
+  "gain": {
+    "seed": 89150028,
+    "panel": "shifted",
+    "cases": [
+      [
+        "completion",
+        "original"
+      ],
+      [
+        "87110000-original",
+        "original"
+      ],
+      [
+        "87110000-adaptive",
+        "adaptive"
+      ]
+    ],
+    "seconds": 6397
+  },
+  "loss": {
+    "seed": 88130034,
+    "panel": "changing",
+    "cases": [
+      [
+        "completion",
+        "original"
+      ],
+      [
+        "87110000-original",
+        "original"
+      ],
+      [
+        "87110000-adaptive",
+        "adaptive"
+      ]
+    ],
+    "seconds": 8345
+  }
+}

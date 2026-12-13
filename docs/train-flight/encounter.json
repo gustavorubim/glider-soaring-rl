@@ -1,0 +1,19 @@
+{
+  "seed": 92110002,
+  "cases": [
+    [
+      "completion",
+      "original"
+    ],
+    [
+      "87110000-adaptive",
+      "adaptive"
+    ],
+    [
+      "completion",
+      "tracker"
+    ]
+  ],
+  "seconds": 120,
+  "radius": 100
+}

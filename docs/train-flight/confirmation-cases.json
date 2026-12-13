@@ -1,0 +1,32 @@
+{
+  "combined": {
+    "seed": 94150018,
+    "seconds": 7435,
+    "panel": "changing",
+    "arms": [
+      "original",
+      "tracker",
+      "hybrid"
+    ]
+  },
+  "combined-gain": {
+    "seed": 94150008,
+    "seconds": 5993,
+    "panel": "changing",
+    "arms": [
+      "original",
+      "tracker",
+      "hybrid"
+    ]
+  },
+  "combined-loss": {
+    "seed": 94120006,
+    "seconds": 3775,
+    "panel": "changing",
+    "arms": [
+      "original",
+      "tracker",
+      "hybrid"
+    ]
+  }
+}
