@@ -1416,3 +1416,18 @@ particular courses that exposed the sensitivity. The policy, training budgets
 and aircraft-response settings were fixed before inspecting these comparisons.
 The 0.8 m/s² speed limit is a simulator assumption. This experiment does not
 fit that number or the commanded-speed controller to an actual ASK-21 flight.
+
+With the original vertical update, slowing the speed response changed the
+clearance pilot from 22 to 19 finishes and capped PPO from 19 to 19 on 32
+reference-weather starts. At the original 2.0 m/s² response limit, changing
+only the vertical update reduced each pilot's count by 13, to nine and six.
+Under both changes together the counts were 13 and 16.
+[All four combinations, safety outcomes and matched trials](../docs/overnight-data/aircraft-response.md#which-part-of-the-response-changed-completion)
+
+Five of 48 matched sparse training flights at seed 9601 supplied qualifying
+demonstrations. Each was a reserve-preserving rescue. On 32 new sparse
+starts the fixed imitation student finished ten with nine above reserve, against
+four with three above reserve for the original policy. Seven courses improved
+and one regressed. On 24 other mixed starts the student finished 15 versus 12
+and took 4.0% longer on eleven shared finishes. It entered the matched PPO
+continuation. [Training and development outcomes by seed](../docs/overnight-data/sparse-rescue-development.json)

@@ -1,0 +1,236 @@
+{
+  "cap": {
+    "scores": {
+      "reference": {
+        "n": 32,
+        "finished": 19,
+        "safe": 17,
+        "landouts": 13,
+        "timeouts": 0,
+        "low_s": 100.3125,
+        "cost": 0.7866763510711037,
+        "reserve_deadline_cost": 0.809005598128877,
+        "progress": 0.8104929058030484,
+        "max_cl": 1.5000000000000013,
+        "max_energy_error": 0.0
+      },
+      "energy_exchange": {
+        "n": 32,
+        "finished": 16,
+        "safe": 13,
+        "landouts": 16,
+        "timeouts": 0,
+        "low_s": 197.875,
+        "cost": 0.8652818288317358,
+        "reserve_deadline_cost": 0.8884910879524035,
+        "progress": 0.7634015347565257,
+        "max_cl": 1.5000000000000016,
+        "max_energy_error": 4.2432724001173483e-13
+      },
+      "slow_reference_altitude": {
+        "n": 32,
+        "finished": 19,
+        "safe": 19,
+        "landouts": 13,
+        "timeouts": 0,
+        "low_s": 116.375,
+        "cost": 0.7831936257659038,
+        "reserve_deadline_cost": 0.7831936257659038,
+        "progress": 0.8005985615224727,
+        "max_cl": 1.5000000000000013,
+        "max_energy_error": 0.0
+      },
+      "fast_energy_exchange": {
+        "n": 32,
+        "finished": 6,
+        "safe": 6,
+        "landouts": 17,
+        "timeouts": 9,
+        "low_s": 168.78125,
+        "cost": 0.9334955470914174,
+        "reserve_deadline_cost": 0.9334955470914174,
+        "progress": 0.6335385037901541,
+        "max_cl": 1.5000000000000016,
+        "max_energy_error": 4.3837156127324306e-13
+      }
+    },
+    "effects": {
+      "slower_acceleration_with_reference_altitude": {
+        "wins": 4,
+        "losses": 4,
+        "common": 15,
+        "elapsed_ratio": 0.9764202633351237,
+        "circle_minutes_delta": -4.903333333333333
+      },
+      "slower_acceleration_with_energy_altitude": {
+        "wins": 13,
+        "losses": 3,
+        "common": 3,
+        "elapsed_ratio": 1.1308588413630445,
+        "circle_minutes_delta": -0.03888888888888906
+      },
+      "energy_altitude_with_fast_acceleration": {
+        "wins": 0,
+        "losses": 13,
+        "common": 6,
+        "elapsed_ratio": 1.0377640483963815,
+        "circle_minutes_delta": 8.416666666666666
+      },
+      "energy_altitude_with_slow_acceleration": {
+        "wins": 2,
+        "losses": 5,
+        "common": 14,
+        "elapsed_ratio": 1.1607525923197815,
+        "circle_minutes_delta": 12.886904761904763
+      }
+    },
+    "vs_cap": {
+      "reference": {
+        "wins": 0,
+        "losses": 0,
+        "common": 19,
+        "elapsed_ratio": 1.0,
+        "circle_minutes_delta": 0.0
+      },
+      "energy_exchange": {
+        "wins": 0,
+        "losses": 0,
+        "common": 16,
+        "elapsed_ratio": 1.0,
+        "circle_minutes_delta": 0.0
+      },
+      "slow_reference_altitude": {
+        "wins": 0,
+        "losses": 0,
+        "common": 19,
+        "elapsed_ratio": 1.0,
+        "circle_minutes_delta": 0.0
+      },
+      "fast_energy_exchange": {
+        "wins": 0,
+        "losses": 0,
+        "common": 6,
+        "elapsed_ratio": 1.0,
+        "circle_minutes_delta": 0.0
+      }
+    },
+    "result_sha256": "f4097381713e86769b5e51d8ea810cc8f3f4ccc6c33cc8af2faaa567791f935e"
+  },
+  "terminal_clearance_strong.s7902.k500000": {
+    "scores": {
+      "reference": {
+        "n": 32,
+        "finished": 22,
+        "safe": 22,
+        "landouts": 10,
+        "timeouts": 0,
+        "low_s": 85.375,
+        "cost": 0.7258382434704989,
+        "reserve_deadline_cost": 0.7258382434704989,
+        "progress": 0.8346895923671357,
+        "max_cl": 1.5000000000000013,
+        "max_energy_error": 0.0
+      },
+      "energy_exchange": {
+        "n": 32,
+        "finished": 13,
+        "safe": 12,
+        "landouts": 18,
+        "timeouts": 1,
+        "low_s": 147.25,
+        "cost": 0.8657285907626413,
+        "reserve_deadline_cost": 0.8756183015942781,
+        "progress": 0.7289096358088267,
+        "max_cl": 1.5000000000000013,
+        "max_energy_error": 4.4075854077618715e-13
+      },
+      "slow_reference_altitude": {
+        "n": 32,
+        "finished": 19,
+        "safe": 19,
+        "landouts": 13,
+        "timeouts": 0,
+        "low_s": 99.5,
+        "cost": 0.7971191701810222,
+        "reserve_deadline_cost": 0.7971191701810222,
+        "progress": 0.8445536202260469,
+        "max_cl": 1.5000000000000013,
+        "max_energy_error": 0.0
+      },
+      "fast_energy_exchange": {
+        "n": 32,
+        "finished": 9,
+        "safe": 7,
+        "landouts": 19,
+        "timeouts": 4,
+        "low_s": 168.5625,
+        "cost": 0.90801875163224,
+        "reserve_deadline_cost": 0.9305036420411321,
+        "progress": 0.6260251477777353,
+        "max_cl": 1.5000000000000016,
+        "max_energy_error": 4.4680925626039425e-13
+      }
+    },
+    "effects": {
+      "slower_acceleration_with_reference_altitude": {
+        "wins": 3,
+        "losses": 6,
+        "common": 16,
+        "elapsed_ratio": 1.0990314196599382,
+        "circle_minutes_delta": 5.655208333333333
+      },
+      "slower_acceleration_with_energy_altitude": {
+        "wins": 6,
+        "losses": 2,
+        "common": 7,
+        "elapsed_ratio": 0.9841584104677323,
+        "circle_minutes_delta": -9.65
+      },
+      "energy_altitude_with_fast_acceleration": {
+        "wins": 0,
+        "losses": 13,
+        "common": 9,
+        "elapsed_ratio": 1.1142956619957403,
+        "circle_minutes_delta": 16.812962962962963
+      },
+      "energy_altitude_with_slow_acceleration": {
+        "wins": 2,
+        "losses": 8,
+        "common": 11,
+        "elapsed_ratio": 1.0554053586931436,
+        "circle_minutes_delta": 3.983333333333334
+      }
+    },
+    "vs_cap": {
+      "reference": {
+        "wins": 6,
+        "losses": 3,
+        "common": 16,
+        "elapsed_ratio": 0.9234463344860763,
+        "circle_minutes_delta": -7.646875
+      },
+      "energy_exchange": {
+        "wins": 3,
+        "losses": 6,
+        "common": 10,
+        "elapsed_ratio": 0.9450595046466154,
+        "circle_minutes_delta": -5.701666666666667
+      },
+      "slow_reference_altitude": {
+        "wins": 3,
+        "losses": 3,
+        "common": 16,
+        "elapsed_ratio": 1.0415572068900714,
+        "circle_minutes_delta": 1.7916666666666667
+      },
+      "fast_energy_exchange": {
+        "wins": 5,
+        "losses": 2,
+        "common": 4,
+        "elapsed_ratio": 0.9610799204123035,
+        "circle_minutes_delta": -4.116666666666666
+      }
+    },
+    "result_sha256": "be66b62198ed89a9681e039917314a582d2c84f011e36a81be83f8227c150cd4"
+  }
+}

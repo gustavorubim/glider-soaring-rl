@@ -32,3 +32,26 @@ the course in 65.2 minutes, spent 13.3 minutes circling and stayed above 594 m.
 With the coupled response, it landed out at 31.5 minutes after 1.4 minutes of
 circling. The glider, pilot weights, launch and weather are matched apart from
 the stated speed and altitude update. [Paired flight replay](../media/overnight_general/reference-aircraft.gif)
+
+## Which part of the response changed completion?
+
+Two PPO pilots each flew all four combinations on the same 32 development
+courses. The original and fully coupled arms reproduced the earlier study on
+the scored endpoint fields for every flight. Counts in parentheses are finishes
+that maintained the 300 m reserve throughout.
+
+| Vertical update | Airspeed change limit | Capped PPO finishes (reserve) | Clearance-trained finishes (reserve) |
+|---|---:|---:|---:|
+| Original | 2.0 m/s² | 19 (17) | 22 (22) |
+| Original | 0.8 m/s² | 19 (19) | 19 (19) |
+| Energy exchange | 2.0 m/s² | 6 (6) | 9 (7) |
+| Energy exchange | 0.8 m/s² | 16 (13) | 13 (12) |
+
+At the faster acceleration limit, switching to the energy-based altitude update
+lost 13 finishes for each policy and gained none. At the slower acceleration
+limit, it cost the clearance pilot six finishes net, with two gains and eight
+losses. The slower response alone cost it three finishes net under the original
+altitude update. The two settings interact. These tests isolate the vertical
+update as implemented, which changes both the kinetic-energy accounting and the
+integration of vertical speed. [All 256 flights](response-factors-episodes.csv) ·
+[Paired effects at each fixed setting](response-factors-development.json)
