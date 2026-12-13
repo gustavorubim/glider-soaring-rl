@@ -807,3 +807,34 @@ cylinders. Thermal centres use the recorded wind displacement on every displayed
 copies at map edges. Changing-sky cases use the live column strengths. The 20 fps replay samples
 more frequently in stronger winds to keep neighbouring frames close in ground coordinates.
 [Gallery and scored cases](../README.md#watch-the-completion-pilot-fly)
+
+## Generalist pilot review, 13 December 2026
+
+Local diagnostic on `codex/generalist-pilot-review` from `c93394c`. Windows, Python 3.12.8,
+Torch 2.6.0+cu124, Stable-Baselines3 2.9.0a2, Gymnasium 1.4.0, NumPy 2.5.5 and Numba 0.68.1.
+Deterministic CPU inference with one Torch thread. Both frozen packaged pilots used route
+guidance. No training, checkpoint selection or release scoring.
+
+```powershell
+$env:OMP_NUM_THREADS = "1"
+$env:MKL_NUM_THREADS = "1"
+uv run python docs/generalist-review/replay.py
+uv run python docs/generalist-review/replay.py --motion
+```
+
+The default output is `experiments/results/generalist-review/`. Supply the same fresh
+`--out` directory to both commands for another run. Each refuses to overwrite its own CSV.
+Each family used its listed base seed and the next two integers. The motion pass repeated
+only the base seed for each pilot. Reserve these cases for development.
+
+| Level | Sky | Base seed | Completion finishes | Cruise finishes |
+|---|---|---:|---:|---:|
+| test:boss | reference | 82131000 | 3/3 | 3/3 |
+| night:many | shifted | 82132000 | 0/3 | 2/3 |
+| night:sparse | shifted | 82133000 | 1/3 | 2/3 |
+| night:wind | shifted | 82134000 | 1/3 | 2/3 |
+
+All other outcomes were landouts. Four completion and seven cruise finishes held the 300 m
+reserve. All 12 starting fingerprints matched across pilots. All eight repeats matched the
+original records on shared fields. The [review](../docs/generalist-review/README.md) gives the
+measurement definitions, individual cases and limits of this small sample.
