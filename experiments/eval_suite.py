@@ -52,7 +52,7 @@ def run_bucket(a, k, name):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--model'); p.add_argument('--config'); p.add_argument('--pilot', action='store_true')
-    p.add_argument('--speed-guidance', choices=['off', 'final', 'cruise'], help='override the stored model guidance')
+    p.add_argument('--speed-guidance', choices=['off', 'final', 'cruise', 'route'], help='override the stored model guidance')
     p.add_argument('--ceiling', type=float, default=1600.0); p.add_argument('--lift-on', type=float, default=0.8)
     p.add_argument('--max-climb', type=int, default=400)
     p.add_argument('--episodes', type=int, default=20); p.add_argument('--out', required=True)

@@ -627,3 +627,28 @@ for seed in 0 1; do
 done
 uv run python experiments/speed_study.py --out "$out" --jobs 9
 ```
+
+**Validation outcome and follow-up.** The final-glide rule and the incumbent each finished
+37/48, landed out 11 times, and kept 36 finishes above reserve throughout. The rule saved
+13.0% elapsed time and 8.7 minutes of circling on those 37 paired finishes. All 48 flights
+had exactly the same below-reserve seconds with either policy. The aggregate numerator was
+2,530 seconds, while total flight time fell from 542,869 to 486,704 seconds. Consequently
+the below-reserve share rose from 0.47% to 0.52% and no candidate qualified under the
+original rule. The fixed final-glide diagnostic went forward. The altitude-band cruise
+rule saved 28.4% on its common finishes and finished 20/48 with 28 landouts.
+
+The separately identified follow-up, `route`, extends the glide calculation across every
+remaining waypoint. It budgets for each leg's projected headwind and crosswind using the
+current sensed wind, a 250 m allowance per leg and 35 m height per intermediate turn.
+It still hands control back to PPO whenever the remaining route fails the budget. It
+was specified after validation and before evaluating its held-out outcomes. Run
+`experiments/speed_study.py --out "$out" --jobs 4 --route-followup` to reproduce its
+48 validation and 510 benchmark flights. The initial selection is kept as recorded.
+
+For an additional check on simulator dependence, replay the incumbent and the two
+glide rules on 30 fresh boss tasks at seeds 880000–880029 on this branch and on
+the aircraft model from draft PR 14 at `ed8c29a`. Use `experiments/speed_eval.py
+--model models/cloud_map_agent_cap/model.zip --config models/cloud_map_agent_cap/config.json
+--bucket boss --first-seed 880000 --episodes 30 --mode <off|final|route> --out <csv>`.
+Add `--sim-root <PR14-checkout>` for the independent simulator replay. These flights
+use the same weights and starting conditions and are separate from selection.

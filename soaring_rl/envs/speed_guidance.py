@@ -11,8 +11,8 @@ class SpeedGuidance(gym.ActionWrapper):
 
     def __init__(self, env, mode, reserve_margin=150.0):
         super().__init__(env)
-        if mode not in ("final", "cruise") or reserve_margin <= 0:
-            raise ValueError("expected final or cruise guidance and a positive reserve")
+        if mode not in ("final", "cruise", "route") or reserve_margin <= 0:
+            raise ValueError("expected final, cruise or route guidance and a positive reserve")
         self.mode = mode
         self.reserve_alt = env.unwrapped.min_altitude + reserve_margin
         glider = env.unwrapped.glider
@@ -23,7 +23,18 @@ class SpeedGuidance(gym.ActionWrapper):
 
     def reset(self, **kwargs):
         self.final_active = self.cruise_active = False
-        return super().reset(**kwargs)
+        obs, info = super().reset(**kwargs)
+        self.legs = []
+        if self.mode == "route":
+            wps = self.unwrapped.task.waypoints
+            for origin, target in zip(wps, wps[1:]):
+                dx, dy = target.x - origin.x, target.y - origin.y
+                distance = math.hypot(dx, dy)
+                # Plan through intermediate centres; only the finish radius is credited.
+                length = max(0.0, distance - (target.radius if target.is_finish else 0.0)) + 250.0
+                bearing = math.atan2(dx, dy)
+                self.legs.append((length, math.sin(bearing), math.cos(bearing)))
+        return obs, info
 
     @staticmethod
     def track_command(heading, bearing, crosswind, speed, best_ld_speed):
@@ -42,23 +53,37 @@ class SpeedGuidance(gym.ActionWrapper):
         # Hysteresis leaves the RL pilot in charge of low-altitude recovery.
         if self.mode == "cruise":
             self.cruise_active = reserve >= (600.0 if self.cruise_active else 950.0)
-        if not wp.is_finish and not self.cruise_active:
+        if not wp.is_finish and not self.cruise_active and self.mode != "route":
             return action
         dx, dy = wp.x - state.x, wp.y - state.y
         bearing = math.atan2(dx, dy)
         wx, wy = e.sensed_wind(state.alt)
         sn, cs = math.sin(bearing), math.cos(bearing)
         along, cross = wx * sn + wy * cs, wx * cs - wy * sn
-        if wp.is_finish:
-            # Finish cylinder entry, plus 250 m of travel for the initial turn.
-            distance = max(0.0, math.hypot(dx, dy) - wp.radius) + 250.0
+        if wp.is_finish or self.mode == "route":
+            distance = max(0.0, math.hypot(dx, dy) - (wp.radius if wp.is_finish else 0.0)) + 250.0
+            tail = self.legs[task.current_waypoint_idx :] if self.mode == "route" else ()
+            remaining = [(length, wx * ux + wy * uy, wx * uy - wy * ux) for length, ux, uy in tail]
             # Keep a buffer for wind error and sink beyond the still-air polar.
             budget = reserve - (80.0 if self.final_active else 150.0)
+            budget -= 35.0 * len(tail)  # height allowance for turns at intermediate waypoints
             for speed, sink in self.speeds:
                 if abs(cross) >= speed:
                     continue
                 groundspeed = math.sqrt(speed**2 - cross**2) + along - 1.0
-                if groundspeed > 0 and distance * (sink + 0.12) <= budget * groundspeed:
+                if groundspeed <= 0 or distance * (sink + 0.12) > budget * groundspeed:
+                    continue
+                available = budget - distance * (sink + 0.12) / groundspeed
+                for length, tailwind, crosswind in remaining:
+                    if abs(crosswind) >= speed:
+                        break
+                    ground = math.sqrt(speed**2 - crosswind**2) + tailwind - 1.0
+                    if ground <= 0:
+                        break
+                    available -= length * (sink + 0.12) / ground
+                    if available < 0:
+                        break
+                else:
                     self.final_active = True
                     return self.track_command(
                         state.heading, bearing, cross, speed, e.glider.V_BEST_LD

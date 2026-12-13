@@ -122,3 +122,18 @@ def test_selection_rejects_speed_bought_with_failures_or_low_flights():
             limit_s=7200,
         )
         paired([r], [dict(r, wind=1.0)])
+
+
+def test_route_guidance_budgets_the_leg_after_the_current_turnpoint():
+    e = SoaringEnv(task_distance_km=10, wind_speed=0, wind_sensor="exact")
+    w = SpeedGuidance(e, "route")
+    w.reset(seed=8)
+    e.task.started = True
+    e.task.current_waypoint_idx = len(e.task.waypoints) - 2
+    wp = e.task.current_waypoint
+    e.state.x, e.state.y = wp.x, wp.y - 1200
+    a = np.array([-0.75, -0.9], np.float32)
+    e.state.alt = 520
+    assert w.action(a) is a  # next turn is close, but the home leg needs lift
+    e.state.alt = 1900
+    assert w.action(a)[1] > 0

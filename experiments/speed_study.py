@@ -25,7 +25,7 @@ models = {}
 
 
 def policy_files(name, out):
-    if name in ("incumbent", "final", "cruise"):
+    if name in ("incumbent", "final", "cruise", "route"):
         return (
             INCUMBENT / "model.zip",
             INCUMBENT / "config.json",
@@ -63,7 +63,7 @@ def schedule(pool, out, split, plan):
     jobs = []
     # Shard long episodes across CPU cores. Simulation seeds and weights stay fixed.
     for name, bucket, count in plan:
-        base = (100000 if split == "validation" else 30000) + 1000 * BUCKETS.index(bucket)
+        base = (100000 if split.endswith("validation") else 30000) + 1000 * BUCKETS.index(bucket)
         for off in range(0, count, 3):
             jobs.append((out, split, name, bucket, base + off, min(3, count - off)))
     jobs.sort(key=lambda j: (j[3] not in ("km_300", "km_200"), j[4], j[2]))
@@ -158,8 +158,18 @@ def main():
         "--out", type=Path, required=True, help="parent directory of completed training runs"
     )
     p.add_argument("--jobs", type=int, default=8)
+    p.add_argument(
+        "--route-followup",
+        action="store_true",
+        help="replay the separately declared whole-route follow-up",
+    )
     a = p.parse_args()
     out = a.out.resolve()
+    if a.route_followup:
+        with ProcessPoolExecutor(a.jobs) as pool:
+            schedule(pool, out, "route_validation", [("route", b, 8) for b in VAL_BUCKETS])
+            schedule(pool, out, "route_test", [("route", b, 30) for b in REAL_BUCKETS])
+        return
     manifest = {}
     for name in POLICIES:
         model, cfg, mode = policy_files(name, out)
