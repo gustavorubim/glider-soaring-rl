@@ -188,6 +188,8 @@ def main():
         ("terminal-clearance-fixed-ranking.json", "terminal-clearance-fixed-ranking.json"),
         ("clearance-recipe-repetitions.json", "clearance-recipe-repetitions.json"),
         ("clearance-cockpit-development.json", "clearance-cockpit-development.json"),
+        ("static-airframe-development.json", "static-airframe-development.json"),
+        ("static-airframe-training.json", "static-airframe-training.json"),
         ("action-channel-development.json", "action-channel-development.json"),
         ("terminal-clearance-development.json", "terminal-clearance-development.json"),
         ("instrument-availability.json", "instrument-availability.json"),
@@ -209,6 +211,16 @@ def main():
     ):
         if (root / local).exists():
             (out / public).write_text((root / local).read_text())
+    if (root / "static-airframe-development.json").exists():
+        from overnight.lab import digest
+
+        flights = []
+        for path in sorted((root / "static-airframe").glob("*.csv")):
+            receipt = json.loads(path.with_suffix(".json").read_text())
+            if receipt["result_sha256"] != digest(path):
+                raise ValueError("aircraft sensitivity flight records changed")
+            flights.extend(dict(policy=path.stem, **row) for row in read_rows(path))
+        write(out / "static-airframe-episodes.csv", flights)
     blend = {
         p.parent.name: json.loads(p.read_text())
         for p in sorted((root / "clearance-teacher").glob("seed*/teacher.json"))
