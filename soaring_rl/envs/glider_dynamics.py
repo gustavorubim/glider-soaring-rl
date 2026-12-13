@@ -19,7 +19,7 @@ import numpy as np
 # change a deterministic policy's closed-loop trajectory on identical seeds.
 @numba.njit(
     "float64(float64, float64, float64, float64, float64, float64, float64)",
-    fastmath=True,
+    fastmath=False,
     cache=False,
 )
 def _supported_bank(bank, airspeed, mass, area, rho, gravity, cl_max):

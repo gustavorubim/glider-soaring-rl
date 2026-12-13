@@ -1630,3 +1630,9 @@ compilation with the flight kernel's arithmetic and no disk cache reproduced
 the original times in both cache states. The frozen weights and registered
 benchmark scores retain their original identities.
 [Reproduction, isolation and repair](../docs/overnight-data/runtime-replay.md#final-package-and-lift-kernel-cache-check)
+
+### Final aircraft replay check
+
+The strict float64 bank limiter reproduced the scoring-engine endpoints on 80 of 80
+starts across four frozen pilots. The exact seeds, model and result hashes, outcome
+and elapsed-time pairs are in [the replay check](../docs/overnight-data/final-shipping-kernel.json).

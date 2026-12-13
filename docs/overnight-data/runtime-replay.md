@@ -70,3 +70,9 @@ pilots with a copy of the old cache and an empty cache reproduced the original
 times on all six flights. This change affects compilation of the existing lift
 formula. All sealed scores refer to their original immutable scoring engines.
 [Controlled cache comparisons, binary settings and flight outcomes](lift-kernel-cache-check.json)
+
+The final cold-cache check covered 20 starts for each of four frozen pilots. Strict
+float64 arithmetic in the lift limiter with disk caching disabled reproduced all 80
+scored endpoints, including elapsed seconds. The enclosing flight step retains its
+original arithmetic settings. The earlier package receipt records the pre-fix revision.
+[Final 80-flight check](final-shipping-kernel.json) · [Earlier fresh installs](final-package-replays.json)
