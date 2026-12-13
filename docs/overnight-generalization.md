@@ -240,3 +240,38 @@ differences also have paired bootstrap intervals. Their denominator is the numbe
 of shared finishes in each resample. Intervals for deadline-charged time, low
 seconds and reserve-preserving finish rate include every launch. [Development
 estimates](overnight-data/wave-four-comparison.json) · [Runnable speed checkpoint](../models/overnight_speed_candidate/README.md)
+
+### Field comparison on recorded sailplane tracks
+
+The field study uses all six public club-class daily archives listed by Aeroklub
+Nitra for the 2012 Pribina Cup. It reads valid IGC fixes and calculates ground
+track curvature, straight-segment ground speed, climb in sustained turns, and time
+per revolution. The source archives stay local. The evidence package includes
+hashes, selection counts and derived measurements. A separate source is the FFVP
+meteorology commission's anonymized extraction of 395,694 NetCoupe flights from
+2004–2022, released for further analysis. It reports optimized cross-country speed
+by distance class. Neither source participates in training, rewards or selection.
+[Competition archive](https://www.pribinacup.sk/2012/igc-files/) ·
+[FFVP data release](https://www.volavoile.net/topic/14587-analyse-des-vols-d%C3%A9pos%C3%A9s-sur-la-netcoupe-entre-2004-et-2022/)
+
+The simulated comparison includes all 80 ranking starts for each of the capped,
+frozen speed and seed-7601 log-wind pilots. Each replay must match its separately
+scored fingerprint, outcome, waypoint count, elapsed time and low seconds. A shared
+GPS-only estimator filters and processes real and simulated tracks. It ignores
+true thermal positions, simulator bank angles and task reward. The field comparison
+includes sensitivity to turn threshold, recorder cadence and the set of simulated
+flights meeting the duration and span filter. No ground-clearance comparison is
+made from pressure or GPS altitude alone.
+
+With the six organizer ZIPs and the FFVP comma-separated download named
+`netcoupe.csv` in `DATA`, these commands regenerate the study.
+
+```bash
+python experiments/overnight/recorded_flights.py --sources "$DATA" --out "$RUN/empirical-comparison"
+for pilot in cap control.s711.k375000 windtrial_sonde_log_mix.s7601.k125000; do
+  python experiments/overnight/simulated_tracks.py --root "$RUN" --engine "$RUN/snapshots/audit_v1" \
+    --policy "$pilot" --out "$RUN/empirical-comparison/$pilot.csv"
+done
+python experiments/overnight/behaviour_report.py --root "$RUN" --out docs/overnight-data \
+  --image docs/media/overnight_general/flight-behaviour.png
+```
