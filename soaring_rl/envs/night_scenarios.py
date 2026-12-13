@@ -53,6 +53,9 @@ NIGHT_LEVELS = {
 NIGHT_LEVELS.update(
     recovery=NightTasks((ORDINARY, SPARSE, WIND, EASY, COMBINED), recovery_fraction=0.40),
     departure=NightTasks((ORDINARY, SPARSE, WIND, EASY, LONG), recovery_fraction=0.18),
+    still=NightTasks(
+        (replace(BOSS, total_km=(100.0, 140.0), thermal_density=(0.0, 0.0), wind_speed=(0.0, 0.0)),)
+    ),
     balanced=NightTasks((CURRICULUM_HARD, ORDINARY, SPARSE, WIND, LONG, EASY, MANY)),
     difficult=NightTasks((ORDINARY, SPARSE, SPARSE, WIND, WIND, COMBINED, EASY)),
     broad=NightTasks((BOSS, ORDINARY, CURRICULUM_HARD, COMBINED, MANY, LONG)),

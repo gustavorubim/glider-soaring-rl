@@ -95,6 +95,20 @@ class AuditedFlight(gym.Wrapper):
         ):
             raise ValueError("ordered turnpoint mismatch")
         self.metrics.step(info, wp, e.dt)
+        dx = s.x - old.x - 0.5 * (s.vx + old.vx) * e.dt
+        dy = s.y - old.y - 0.5 * (s.vy + old.vy) * e.dt
+        if math.hypot(dx, dy) > 1e-6:
+            raise ValueError("ground displacement inconsistent with integrated velocity")
+        before = math.hypot(old.vx - s.wind_x, old.vy - s.wind_y)
+        accel_limit = 0.8 if e.changing_sky else 2.0
+        if abs(s.airspeed - before) > accel_limit * e.dt + 1e-7:
+            raise ValueError("airspeed change exceeds the speed-command response")
+        expected_turn = g.G * math.tan(s.bank) / s.airspeed if s.airspeed > 1 else 0.0
+        if (
+            abs(s.yaw_rate - expected_turn) > 1e-7
+            or abs(math.remainder(s.heading - old.heading - s.yaw_rate * e.dt, 2 * math.pi)) > 1e-7
+        ):
+            raise ValueError("heading change inconsistent with aerodynamic turn")
         speed = s.airspeed
         load = 1.0 / math.cos(s.bank)
         cl = g.MASS * g.G * load / (0.5 * g.RHO * speed**2 * g.WING_AREA)

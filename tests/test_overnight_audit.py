@@ -62,3 +62,16 @@ def test_discovery_confirmation_and_sealed_seeds_are_disjoint():
         seeds = {seed for _, _, _, seed in cases(panel)}
         assert len(seeds) == n and seen.isdisjoint(seeds)
         seen.update(seeds)
+
+
+def test_teleport_invalidates_an_otherwise_ordinary_step():
+    class ArtificialDisplacement(gym.Wrapper):
+        def step(self, action):
+            obs, r, done, trunc, info = self.env.step(action)
+            self.unwrapped.state.x += 300
+            return obs, r, done, trunc, info
+
+    e = AuditedFlight(ArtificialDisplacement(SoaringEnv()))
+    e.reset(seed=3)
+    with pytest.raises(ValueError, match="ground displacement"):
+        e.step(np.zeros(2))

@@ -53,7 +53,7 @@ def main():
     p.add_argument("--out", type=Path, required=True)
     p.add_argument(
         "--panel",
-        choices=["screen", "rank", "confirm", "general", "core", "stress", "streets"],
+        choices=["screen", "rank", "confirm", "general", "core", "stress", "streets", "null"],
         required=True,
     )
     p.add_argument("--mode", choices=["off", "route"], default="route")

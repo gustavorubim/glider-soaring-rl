@@ -27,6 +27,7 @@ PANELS = {
     "rank": (RANK, 8, 3300000),
     "confirm": (CONFIRM, 12, 3700000),
     "general": (GENERAL, 30, 4900000),
+    "null": ([("night:still", "changing")], 12, 5900000),
 }
 
 
