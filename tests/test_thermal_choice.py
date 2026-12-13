@@ -5,7 +5,13 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
+from overnight.clearance_teacher import cruise_fraction  # noqa: E402
 from overnight.thermal_choice import ClimbDecision, qualifies  # noqa: E402
+
+
+def test_cruise_weight_moves_continuously_from_recovery_to_fast():
+    assert [cruise_fraction(x) for x in (-1, 450, 650, 850, 3000)] == [0, 0, 0.5, 1, 1]
+    assert np.all(np.diff([cruise_fraction(h) for h in range(300, 1000)]) >= 0)
 
 
 def test_thermal_fork_needs_a_sustained_turn_and_reserve():
