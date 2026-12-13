@@ -1120,3 +1120,12 @@ on log winds matched to the recorded 1 km vector finished 10 and 12. The same
 log-trained models finished 12 and 11 on the July log-profile twins. The larger
 ranking result at 125k and the 500k July comparison answer different questions.
 [All arms and paired dates](../docs/overnight-data/july-wind.md)
+
+Across the 28 policies with complete ranking results after wave five, at least
+one pilot finished 73/80 courses, and at least one finished 72/80 above reserve
+throughout. The highest individual finish count was 53. Five of the seven
+courses without an observed finish were in the combined-stress family and two
+in the sparse family. These are lower bounds on the number of solvable tasks.
+Pooling different policies' results does not produce a deployable 73-finish
+pilot. The final report computes the same overlap for the precommitted pilots
+on matched sealed flights. [Ranking witnesses and missed opportunities](../docs/overnight-data/ranking-witnesses.json)

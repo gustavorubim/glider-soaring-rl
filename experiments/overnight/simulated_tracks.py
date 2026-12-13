@@ -37,6 +37,13 @@ def main():
     p.add_argument("--engine", type=Path, required=True)
     p.add_argument("--policy", required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--panel", choices=("rank", "general"), default="rank")
+    p.add_argument(
+        "--reference", type=Path, help="verified combined score receipt for a sealed panel"
+    )
+    p.add_argument(
+        "--per-condition", type=int, help="use this many chronological seeds from every condition"
+    )
     p.add_argument(
         "--native-step",
         type=int,
@@ -46,6 +53,10 @@ def main():
     )
     a = p.parse_args()
     root, engine = a.root.resolve(), a.engine.resolve()
+    if a.panel == "general" and (not (root / "locked.json").exists() or a.reference is None):
+        p.error("shifted-flight replay needs a policy lock and verified sealed scores")
+    if a.per_condition is not None and a.per_condition < 1:
+        p.error("per-condition count must be positive")
     sys.path[:0] = [str(engine / "experiments"), str(engine), str(Path(__file__).resolve().parent)]
     import run
     from lab import digest, read_rows
@@ -55,10 +66,11 @@ def main():
 
     torch.set_num_threads(1)
     c = json.loads((root / "state.json").read_text())["registry"][a.policy]
-    path = root / "bench/rank" / (a.policy + ".csv")
+    path = a.reference if a.reference is not None else root / "bench/rank" / (a.policy + ".csv")
     receipt = json.loads(path.with_suffix(".json").read_text())
     if (
         digest(path) != receipt["result_sha256"]
+        or receipt["identity"]["panel"] != a.panel
         or receipt["identity"]["model"] != digest(c["model"])
         or receipt["identity"]["config"] != digest(c["config"])
         or receipt["identity"]["engine"] != str(engine)
@@ -68,10 +80,11 @@ def main():
     cfg = json.loads(Path(c["config"]).read_text())
     model = PPO.load(c["model"], device="cpu")
     groups = {}
-    for label, level, sky, seed in cases("rank"):
+    for label, level, sky, seed in cases(a.panel):
         groups.setdefault((label, level, sky), []).append(seed)
     rows = []
     for (label, level, sky), seeds in groups.items():
+        seeds = seeds[: a.per_condition]
         vec = run.make_vec(
             SimpleNamespace(
                 **{**cfg, "level": level, "sky_profile": sky, "speed_guidance": "route"}

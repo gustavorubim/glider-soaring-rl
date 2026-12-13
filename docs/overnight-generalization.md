@@ -264,6 +264,13 @@ includes sensitivity to turn threshold, recorder cadence and the set of simulate
 flights meeting the duration and span filter. No ground-clearance comparison is
 made from pressure or GPS altitude alone.
 
+After lock, the general candidate, speed candidate and capped reference are also
+replayed on the first five seeds of every shifted generalization family, 35 starts
+per distinct policy. Their original sealed episode records must exist first. The
+same detector, one-second input cadence and eligibility filters apply. This
+provides a behavioural comparison for the actual frozen choices even if the
+eventual general candidate differs from the earlier development leader.
+
 With the six organizer ZIPs and the FFVP comma-separated download named
 `netcoupe.csv` in `DATA`, these commands regenerate the study.
 

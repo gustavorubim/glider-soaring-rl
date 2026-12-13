@@ -1,0 +1,579 @@
+{
+  "completed_waves": 5,
+  "five_named_pilots": {
+    "starts": 80,
+    "policies": 5,
+    "one_or_more_finished": 66,
+    "one_or_more_safe_finishes": 64,
+    "unwitnessed": [
+      {
+        "condition": "night:combined@changing",
+        "seed": "3307000"
+      },
+      {
+        "condition": "night:combined@changing",
+        "seed": "3307001"
+      },
+      {
+        "condition": "night:combined@changing",
+        "seed": "3307002"
+      },
+      {
+        "condition": "night:combined@changing",
+        "seed": "3307003"
+      },
+      {
+        "condition": "night:combined@changing",
+        "seed": "3307004"
+      },
+      {
+        "condition": "night:combined@changing",
+        "seed": "3307006"
+      },
+      {
+        "condition": "night:combined@changing",
+        "seed": "3307007"
+      },
+      {
+        "condition": "night:sparse@changing",
+        "seed": "3301000"
+      },
+      {
+        "condition": "night:sparse@changing",
+        "seed": "3301004"
+      },
+      {
+        "condition": "night:sparse@changing",
+        "seed": "3301005"
+      },
+      {
+        "condition": "night:sparse@changing",
+        "seed": "3301007"
+      },
+      {
+        "condition": "night:wind@changing",
+        "seed": "3302003"
+      },
+      {
+        "condition": "test:dens_1@reference",
+        "seed": "3308004"
+      },
+      {
+        "condition": "test:dens_1@reference",
+        "seed": "3308005"
+      }
+    ],
+    "per_policy": {
+      "cap": {
+        "finished": 38,
+        "missed_with_a_witness": 28,
+        "reserve_finishes": 34,
+        "missed_with_a_reserve_witness": 30,
+        "only_finish": 0
+      },
+      "warm": {
+        "finished": 42,
+        "missed_with_a_witness": 24,
+        "reserve_finishes": 37,
+        "missed_with_a_reserve_witness": 27,
+        "only_finish": 0
+      },
+      "control.s711.k375000": {
+        "finished": 45,
+        "missed_with_a_witness": 21,
+        "reserve_finishes": 38,
+        "missed_with_a_reserve_witness": 26,
+        "only_finish": 1
+      },
+      "windtrial_sonde_log_mix.s7601.k125000": {
+        "finished": 51,
+        "missed_with_a_witness": 15,
+        "reserve_finishes": 46,
+        "missed_with_a_reserve_witness": 18,
+        "only_finish": 3
+      },
+      "divert_ppo.s2602.k250000": {
+        "finished": 53,
+        "missed_with_a_witness": 13,
+        "reserve_finishes": 51,
+        "missed_with_a_reserve_witness": 13,
+        "only_finish": 5
+      }
+    }
+  },
+  "ranked_pilots": {
+    "starts": 80,
+    "policies": 28,
+    "one_or_more_finished": 73,
+    "one_or_more_safe_finishes": 72,
+    "unwitnessed": [
+      {
+        "condition": "night:combined@changing",
+        "seed": "3307000"
+      },
+      {
+        "condition": "night:combined@changing",
+        "seed": "3307002"
+      },
+      {
+        "condition": "night:combined@changing",
+        "seed": "3307003"
+      },
+      {
+        "condition": "night:combined@changing",
+        "seed": "3307004"
+      },
+      {
+        "condition": "night:combined@changing",
+        "seed": "3307007"
+      },
+      {
+        "condition": "night:sparse@changing",
+        "seed": "3301000"
+      },
+      {
+        "condition": "night:sparse@changing",
+        "seed": "3301004"
+      }
+    ],
+    "per_policy": {
+      "cap": {
+        "finished": 38,
+        "missed_with_a_witness": 35,
+        "reserve_finishes": 34,
+        "missed_with_a_reserve_witness": 38,
+        "only_finish": 0
+      },
+      "warm": {
+        "finished": 42,
+        "missed_with_a_witness": 31,
+        "reserve_finishes": 37,
+        "missed_with_a_reserve_witness": 35,
+        "only_finish": 0
+      },
+      "weather_memory.s711.k375000": {
+        "finished": 40,
+        "missed_with_a_witness": 33,
+        "reserve_finishes": 36,
+        "missed_with_a_reserve_witness": 36,
+        "only_finish": 1
+      },
+      "weather_memory.s711.k125000": {
+        "finished": 46,
+        "missed_with_a_witness": 27,
+        "reserve_finishes": 41,
+        "missed_with_a_reserve_witness": 31,
+        "only_finish": 0
+      },
+      "control.s710.k375000": {
+        "finished": 41,
+        "missed_with_a_witness": 32,
+        "reserve_finishes": 40,
+        "missed_with_a_reserve_witness": 32,
+        "only_finish": 0
+      },
+      "weather.s711.k375000": {
+        "finished": 41,
+        "missed_with_a_witness": 32,
+        "reserve_finishes": 36,
+        "missed_with_a_reserve_witness": 36,
+        "only_finish": 0
+      },
+      "weather.s711.k125000": {
+        "finished": 41,
+        "missed_with_a_witness": 32,
+        "reserve_finishes": 38,
+        "missed_with_a_reserve_witness": 34,
+        "only_finish": 0
+      },
+      "long_discount.s711.k125000": {
+        "finished": 43,
+        "missed_with_a_witness": 30,
+        "reserve_finishes": 38,
+        "missed_with_a_reserve_witness": 34,
+        "only_finish": 0
+      },
+      "long_discount.s710.k125000": {
+        "finished": 37,
+        "missed_with_a_witness": 36,
+        "reserve_finishes": 33,
+        "missed_with_a_reserve_witness": 39,
+        "only_finish": 0
+      },
+      "control.s711.k375000": {
+        "finished": 45,
+        "missed_with_a_witness": 28,
+        "reserve_finishes": 38,
+        "missed_with_a_reserve_witness": 34,
+        "only_finish": 0
+      },
+      "g01_recovery.s1011.k125000": {
+        "finished": 42,
+        "missed_with_a_witness": 31,
+        "reserve_finishes": 34,
+        "missed_with_a_reserve_witness": 38,
+        "only_finish": 0
+      },
+      "g01_memory.s1010.k500000": {
+        "finished": 42,
+        "missed_with_a_witness": 31,
+        "reserve_finishes": 40,
+        "missed_with_a_reserve_witness": 32,
+        "only_finish": 0
+      },
+      "route_learning.s810.k125000": {
+        "finished": 39,
+        "missed_with_a_witness": 34,
+        "reserve_finishes": 34,
+        "missed_with_a_reserve_witness": 38,
+        "only_finish": 0
+      },
+      "g02_reserve.s1020.k125000": {
+        "finished": 43,
+        "missed_with_a_witness": 30,
+        "reserve_finishes": 39,
+        "missed_with_a_reserve_witness": 33,
+        "only_finish": 0
+      },
+      "g02_sparse_wind.s1020.k500000": {
+        "finished": 39,
+        "missed_with_a_witness": 34,
+        "reserve_finishes": 31,
+        "missed_with_a_reserve_witness": 41,
+        "only_finish": 1
+      },
+      "g02_reserve.s1021.k500000": {
+        "finished": 42,
+        "missed_with_a_witness": 31,
+        "reserve_finishes": 38,
+        "missed_with_a_reserve_witness": 34,
+        "only_finish": 0
+      },
+      "elite_equal_ppo.s1801.k125000": {
+        "finished": 40,
+        "missed_with_a_witness": 33,
+        "reserve_finishes": 36,
+        "missed_with_a_reserve_witness": 36,
+        "only_finish": 0
+      },
+      "g03_mild_updates.s1031.k500000": {
+        "finished": 43,
+        "missed_with_a_witness": 30,
+        "reserve_finishes": 41,
+        "missed_with_a_reserve_witness": 31,
+        "only_finish": 0
+      },
+      "average_parent_ppo.s5311.k250000": {
+        "finished": 41,
+        "missed_with_a_witness": 32,
+        "reserve_finishes": 38,
+        "missed_with_a_reserve_witness": 34,
+        "only_finish": 0
+      },
+      "average_parent_ppo.s5310.k250000": {
+        "finished": 46,
+        "missed_with_a_witness": 27,
+        "reserve_finishes": 43,
+        "missed_with_a_reserve_witness": 29,
+        "only_finish": 0
+      },
+      "g03_slow_discount.s1030.k500000": {
+        "finished": 48,
+        "missed_with_a_witness": 25,
+        "reserve_finishes": 37,
+        "missed_with_a_reserve_witness": 35,
+        "only_finish": 0
+      },
+      "memory_repeat.s713.k125000": {
+        "finished": 45,
+        "missed_with_a_witness": 28,
+        "reserve_finishes": 40,
+        "missed_with_a_reserve_witness": 32,
+        "only_finish": 0
+      },
+      "g04_wind_recovery.s1040.k500000": {
+        "finished": 42,
+        "missed_with_a_witness": 31,
+        "reserve_finishes": 37,
+        "missed_with_a_reserve_witness": 35,
+        "only_finish": 1
+      },
+      "windtrial_sonde_log_mix.s7601.k125000": {
+        "finished": 51,
+        "missed_with_a_witness": 22,
+        "reserve_finishes": 46,
+        "missed_with_a_reserve_witness": 26,
+        "only_finish": 0
+      },
+      "windtrial_sonde_mix.s7602.k500000": {
+        "finished": 48,
+        "missed_with_a_witness": 25,
+        "reserve_finishes": 43,
+        "missed_with_a_reserve_witness": 29,
+        "only_finish": 0
+      },
+      "divert_ppo.s2602.k250000": {
+        "finished": 53,
+        "missed_with_a_witness": 20,
+        "reserve_finishes": 51,
+        "missed_with_a_reserve_witness": 21,
+        "only_finish": 0
+      },
+      "g05_sparse_wind.s1051.k500000": {
+        "finished": 42,
+        "missed_with_a_witness": 31,
+        "reserve_finishes": 38,
+        "missed_with_a_reserve_witness": 34,
+        "only_finish": 0
+      },
+      "mission_legacy_control.s7301.k500000": {
+        "finished": 37,
+        "missed_with_a_witness": 36,
+        "reserve_finishes": 35,
+        "missed_with_a_reserve_witness": 37,
+        "only_finish": 0
+      }
+    }
+  },
+  "with_script": {
+    "starts": 80,
+    "policies": 29,
+    "one_or_more_finished": 73,
+    "one_or_more_safe_finishes": 72,
+    "unwitnessed": [
+      {
+        "condition": "night:combined@changing",
+        "seed": "3307000"
+      },
+      {
+        "condition": "night:combined@changing",
+        "seed": "3307002"
+      },
+      {
+        "condition": "night:combined@changing",
+        "seed": "3307003"
+      },
+      {
+        "condition": "night:combined@changing",
+        "seed": "3307004"
+      },
+      {
+        "condition": "night:combined@changing",
+        "seed": "3307007"
+      },
+      {
+        "condition": "night:sparse@changing",
+        "seed": "3301000"
+      },
+      {
+        "condition": "night:sparse@changing",
+        "seed": "3301004"
+      }
+    ],
+    "per_policy": {
+      "cap": {
+        "finished": 38,
+        "missed_with_a_witness": 35,
+        "reserve_finishes": 34,
+        "missed_with_a_reserve_witness": 38,
+        "only_finish": 0
+      },
+      "warm": {
+        "finished": 42,
+        "missed_with_a_witness": 31,
+        "reserve_finishes": 37,
+        "missed_with_a_reserve_witness": 35,
+        "only_finish": 0
+      },
+      "weather_memory.s711.k375000": {
+        "finished": 40,
+        "missed_with_a_witness": 33,
+        "reserve_finishes": 36,
+        "missed_with_a_reserve_witness": 36,
+        "only_finish": 1
+      },
+      "weather_memory.s711.k125000": {
+        "finished": 46,
+        "missed_with_a_witness": 27,
+        "reserve_finishes": 41,
+        "missed_with_a_reserve_witness": 31,
+        "only_finish": 0
+      },
+      "control.s710.k375000": {
+        "finished": 41,
+        "missed_with_a_witness": 32,
+        "reserve_finishes": 40,
+        "missed_with_a_reserve_witness": 32,
+        "only_finish": 0
+      },
+      "weather.s711.k375000": {
+        "finished": 41,
+        "missed_with_a_witness": 32,
+        "reserve_finishes": 36,
+        "missed_with_a_reserve_witness": 36,
+        "only_finish": 0
+      },
+      "weather.s711.k125000": {
+        "finished": 41,
+        "missed_with_a_witness": 32,
+        "reserve_finishes": 38,
+        "missed_with_a_reserve_witness": 34,
+        "only_finish": 0
+      },
+      "long_discount.s711.k125000": {
+        "finished": 43,
+        "missed_with_a_witness": 30,
+        "reserve_finishes": 38,
+        "missed_with_a_reserve_witness": 34,
+        "only_finish": 0
+      },
+      "long_discount.s710.k125000": {
+        "finished": 37,
+        "missed_with_a_witness": 36,
+        "reserve_finishes": 33,
+        "missed_with_a_reserve_witness": 39,
+        "only_finish": 0
+      },
+      "control.s711.k375000": {
+        "finished": 45,
+        "missed_with_a_witness": 28,
+        "reserve_finishes": 38,
+        "missed_with_a_reserve_witness": 34,
+        "only_finish": 0
+      },
+      "g01_recovery.s1011.k125000": {
+        "finished": 42,
+        "missed_with_a_witness": 31,
+        "reserve_finishes": 34,
+        "missed_with_a_reserve_witness": 38,
+        "only_finish": 0
+      },
+      "g01_memory.s1010.k500000": {
+        "finished": 42,
+        "missed_with_a_witness": 31,
+        "reserve_finishes": 40,
+        "missed_with_a_reserve_witness": 32,
+        "only_finish": 0
+      },
+      "route_learning.s810.k125000": {
+        "finished": 39,
+        "missed_with_a_witness": 34,
+        "reserve_finishes": 34,
+        "missed_with_a_reserve_witness": 38,
+        "only_finish": 0
+      },
+      "g02_reserve.s1020.k125000": {
+        "finished": 43,
+        "missed_with_a_witness": 30,
+        "reserve_finishes": 39,
+        "missed_with_a_reserve_witness": 33,
+        "only_finish": 0
+      },
+      "g02_sparse_wind.s1020.k500000": {
+        "finished": 39,
+        "missed_with_a_witness": 34,
+        "reserve_finishes": 31,
+        "missed_with_a_reserve_witness": 41,
+        "only_finish": 1
+      },
+      "g02_reserve.s1021.k500000": {
+        "finished": 42,
+        "missed_with_a_witness": 31,
+        "reserve_finishes": 38,
+        "missed_with_a_reserve_witness": 34,
+        "only_finish": 0
+      },
+      "elite_equal_ppo.s1801.k125000": {
+        "finished": 40,
+        "missed_with_a_witness": 33,
+        "reserve_finishes": 36,
+        "missed_with_a_reserve_witness": 36,
+        "only_finish": 0
+      },
+      "g03_mild_updates.s1031.k500000": {
+        "finished": 43,
+        "missed_with_a_witness": 30,
+        "reserve_finishes": 41,
+        "missed_with_a_reserve_witness": 31,
+        "only_finish": 0
+      },
+      "average_parent_ppo.s5311.k250000": {
+        "finished": 41,
+        "missed_with_a_witness": 32,
+        "reserve_finishes": 38,
+        "missed_with_a_reserve_witness": 34,
+        "only_finish": 0
+      },
+      "average_parent_ppo.s5310.k250000": {
+        "finished": 46,
+        "missed_with_a_witness": 27,
+        "reserve_finishes": 43,
+        "missed_with_a_reserve_witness": 29,
+        "only_finish": 0
+      },
+      "g03_slow_discount.s1030.k500000": {
+        "finished": 48,
+        "missed_with_a_witness": 25,
+        "reserve_finishes": 37,
+        "missed_with_a_reserve_witness": 35,
+        "only_finish": 0
+      },
+      "memory_repeat.s713.k125000": {
+        "finished": 45,
+        "missed_with_a_witness": 28,
+        "reserve_finishes": 40,
+        "missed_with_a_reserve_witness": 32,
+        "only_finish": 0
+      },
+      "g04_wind_recovery.s1040.k500000": {
+        "finished": 42,
+        "missed_with_a_witness": 31,
+        "reserve_finishes": 37,
+        "missed_with_a_reserve_witness": 35,
+        "only_finish": 1
+      },
+      "windtrial_sonde_log_mix.s7601.k125000": {
+        "finished": 51,
+        "missed_with_a_witness": 22,
+        "reserve_finishes": 46,
+        "missed_with_a_reserve_witness": 26,
+        "only_finish": 0
+      },
+      "windtrial_sonde_mix.s7602.k500000": {
+        "finished": 48,
+        "missed_with_a_witness": 25,
+        "reserve_finishes": 43,
+        "missed_with_a_reserve_witness": 29,
+        "only_finish": 0
+      },
+      "divert_ppo.s2602.k250000": {
+        "finished": 53,
+        "missed_with_a_witness": 20,
+        "reserve_finishes": 51,
+        "missed_with_a_reserve_witness": 21,
+        "only_finish": 0
+      },
+      "g05_sparse_wind.s1051.k500000": {
+        "finished": 42,
+        "missed_with_a_witness": 31,
+        "reserve_finishes": 38,
+        "missed_with_a_reserve_witness": 34,
+        "only_finish": 0
+      },
+      "mission_legacy_control.s7301.k500000": {
+        "finished": 37,
+        "missed_with_a_witness": 36,
+        "reserve_finishes": 35,
+        "missed_with_a_reserve_witness": 37,
+        "only_finish": 0
+      },
+      "scripted_thermal": {
+        "finished": 30,
+        "missed_with_a_witness": 43,
+        "reserve_finishes": 27,
+        "missed_with_a_reserve_witness": 45,
+        "only_finish": 0
+      }
+    }
+  }
+}

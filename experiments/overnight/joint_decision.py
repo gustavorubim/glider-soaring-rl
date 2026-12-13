@@ -13,6 +13,8 @@ EXP = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(EXP), str(EXP.parent)]
 from overnight.figures import draw  # noqa: E402
 from overnight.lab import digest, measure, read_rows, save  # noqa: E402
+from overnight.qualify import compare  # noqa: E402
+from overnight.witnesses import witnessed  # noqa: E402
 
 
 def align(groups):
@@ -93,6 +95,7 @@ def main():
         raise ValueError("missing comparison pilot")
     indexed = align(record)
     all_panels = {}
+    primary_pairs = []
     conditions = []
     for panel in ("core", "general", "stress", "streets", "polar", "soundings"):
         by = {n: {k: r for k, r in indexed[n].items() if k[0] == panel} for n in labels}
@@ -106,7 +109,26 @@ def main():
         all_panels[panel] = dict(
             starts={n: measure(v) for n, v in data.items()}, common=common_flights(by)
         )
+        all_panels[panel]["witnessed"] = witnessed(data)
         if panel in ("core", "general"):
+            for n in dict.fromkeys((name, fast)):
+                for ref in ("cap", "warm"):
+                    pair = compare(data[ref], data[n])
+                    primary_pairs.append(
+                        dict(
+                            panel=panel,
+                            policy=n,
+                            reference=ref,
+                            completion_sign_p=pair["paired_sign_p"],
+                            elapsed_ratio=pair["elapsed_ratio"],
+                            shared_finishes=pair["common"],
+                            elapsed_ci95=pair["flight_bootstrap_ci95"]["shared_elapsed_ratio"],
+                            circling_delta_min=pair["circle_minutes_delta"],
+                            circling_ci95=pair["flight_bootstrap_ci95"][
+                                "shared_circling_delta_min"
+                            ],
+                        )
+                    )
             draw(
                 data,
                 list(labels.values()),
@@ -118,6 +140,7 @@ def main():
         main_recommendation=general["decision"]["tag"],
         speed_recommendation=speed["decision"],
         panels=all_panels,
+        primary_paired_comparisons=primary_pairs,
     )
     save(out / "joint-comparison.json", public)
     with (out / "joint-conditions.csv").open("w", newline="") as f:
@@ -168,7 +191,39 @@ def main():
         "",
         "[Paired general comparison](scorecard.md) · [Paired speed comparison](speed-scorecard.md) · [Every condition](joint-conditions.csv) · [Run commands](training.csv)",
     ]
+    lines.extend(
+        [
+            "",
+            "### Which missed courses another pilot completed?",
+            "",
+            "A witness is an actual completed run on the identical course and weather. The count across pilots describes overlap, and cannot be achieved by choosing a pilot after seeing the outcome.",
+            "",
+            "| Panel | Courses | At least one finish | At least one finish always above reserve | General pilot missed with a witness | Speed pilot missed with a witness |",
+            "|---|---:|---:|---:|---:|---:|",
+        ]
+    )
+    for panel, values in all_panels.items():
+        coverage = values["witnessed"]
+        lines.append(
+            f"| {panel} | {coverage['starts']} | {coverage['one_or_more_finished']} | {coverage['one_or_more_safe_finishes']} | {coverage['per_policy'][name]['missed_with_a_witness']} | {coverage['per_policy'][fast]['missed_with_a_witness']} |"
+        )
     (out / "decision.md").write_text("\n".join(lines) + "\n")
+    with (out / "decision.md").open("a") as f:
+        f.write(
+            "\n### Paired completion and speed uncertainty\n\nThe completion p-value uses discordant outcomes. The elapsed interval is a paired bootstrap on shared finishes. A completion p-value alone provides no time interval. The conservative two-nomination completion threshold is 0.025.\n\n"
+        )
+        f.write(
+            "| Panel | Candidate | Reference | Completion p | Shared finishes | Elapsed ratio (95% interval) |\n|---|---|---|---:|---:|---:|\n"
+        )
+        for v in primary_pairs:
+            ci = v["elapsed_ci95"]
+            timing = "—" if ci is None else f"{v['elapsed_ratio']:.3f} ({ci[0]:.3f}–{ci[1]:.3f})"
+            f.write(
+                f"| {v['panel']} | {labels[v['policy']]} | {labels[v['reference']]} | {v['completion_sign_p']:.3g} | {v['shared_finishes']} | {timing} |\n"
+            )
+        f.write(
+            "\n[Locked-pilot flight behaviour and recorder-matched comparison](locked-flight-behaviour.md)\n"
+        )
     if (out / "reproduce-selected.md").exists():
         with (out / "decision.md").open("a") as f:
             f.write(
