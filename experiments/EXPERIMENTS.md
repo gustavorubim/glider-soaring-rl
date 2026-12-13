@@ -1372,3 +1372,6 @@ it accepts shifted seeds only on its discovery screen. The dedicated
 `sparse_discovery.py` entry point runs the originally specified 32 fresh
 starts against the same archived flight engine with reward hidden and leaves
 the official panel definitions intact.
+The discovery runner's first launch then encountered a missing reporting
+module in the original flight-engine checkout. It now writes its receipts with
+the Python standard library. Both startup failures occurred before simulation.

@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import hashlib
 import json
 import subprocess
 import sys
@@ -34,7 +35,6 @@ def main():
         raise ValueError("sparse discovery requires the registered reference scoring engine")
     sys.path[:0] = [str(eng / "experiments"), str(eng)]
     from overnight.bench import replay
-    from overnight.lab import digest, save
 
     torch.set_num_threads(1)
     model = PPO.load(a.model, device="cpu")
@@ -54,15 +54,16 @@ def main():
         writer.writeheader()
         writer.writerows(rows)
     temp.replace(a.out)
-    save(
-        a.out.with_suffix(".json"),
-        dict(
-            model_sha256=digest(a.model),
-            config_sha256=digest(a.config),
-            episodes=len(rows),
-            result_sha256=digest(a.out),
-        ),
+    receipt = dict(
+        model_sha256=hashlib.sha256(a.model.read_bytes()).hexdigest(),
+        config_sha256=hashlib.sha256(a.config.read_bytes()).hexdigest(),
+        episodes=len(rows),
+        result_sha256=hashlib.sha256(a.out.read_bytes()).hexdigest(),
     )
+    receipt_path = a.out.with_suffix(".json")
+    temp = receipt_path.with_suffix(".json.tmp")
+    temp.write_text(json.dumps(receipt, indent=2) + "\n")
+    temp.replace(receipt_path)
 
 
 if __name__ == "__main__":
