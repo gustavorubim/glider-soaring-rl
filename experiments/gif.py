@@ -175,7 +175,7 @@ def main():
                 readout = (f"{end}\nt aloft {res['flight_time_s']:5.0f} s\n"
                            f"progress {res['progress']:5.0%}\nclimbed {res['total_climb_m']:5.0f} m")
                 if 'circle_s' in res:
-                    readout += f"\ncircling {res['circle_s']/60:4.0f} min\nmin AGL {res['min_agl']:5.0f} m"
+                    readout += f"\ncircling {res['circle_s']/60:4.0f} min\nmin AGL {res['min_agl']:5.1f} m"
             else:
                 readout = (f't aloft {n-1:5d} s\nalt     {t[n-1,2]:5.0f} m\n'
                            f'climb   {t[n-1,4]:+5.1f} m/s\nbank    {np.degrees(t[n-1,3]):+5.0f} deg\n'
