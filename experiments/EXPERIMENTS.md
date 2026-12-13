@@ -554,3 +554,76 @@ The bucket definitions and seeds do not change, so earlier numbers still compare
 `experiments/eval_suite.py --set core|stress` runs each set. This also supersedes the
 conclusion of PR 11 (keep #9 as the deployed agent): PR 12's capped potential beats #9 on the
 held-out sweep (227 against 171 of 510) and on validation.
+
+## Speed with a ground-clearance reserve
+
+**Question.** Can the agent finish the circuit sooner, spend less time circling and preserve
+its ground margin? The baseline is the published capped agent on main at `b036790`, using the
+original ASK-21 simulator. In this study the reserve target is 300 m AGL, 150 m above the
+simulator's landout floor. Both policies can continue flying below the reserve until they
+reach the floor. Terrain is flat. The reserve is an experimental target, not an operational
+recommendation.
+
+**Learned objectives.** Every run starts from the same capped weights. Train the incumbent
+objective, a race clock, and the race clock with a reserve cost at two seeds (0 and 1).
+The race clock charges 240 reward units times elapsed fraction of the task's deadline.
+On a landout it also charges the remaining fraction. The undiscounted extra clock cost
+therefore equals 240 for either kind of failure. A finish costs only its elapsed fraction.
+The reserve term charges up to 0.20 reward units per second, proportional to the squared
+fraction of the 150 m reserve deficit. Neither term taxes a banked turn just for taking lift.
+The existing capped energy shaping, PPO discount and main simulator deadline handling
+remain part of training. Each comparison uses the checkpoint saved at exactly 250k steps.
+
+**Glide guidance.** The `final` mode hands control to a heading and speed controller only
+on the last leg when a direct glide to the finish cylinder is affordable. It tests the
+fastest commanded airspeed from 34, 32, 30, 28, 26 and 24 m/s. The estimate uses the level
+polar, current position, heading, known waypoint, cylinder radius and sensed wind. It adds
+250 m for the initial turn and 0.12 m/s sink, subtracts 1 m/s from predicted along-track
+groundspeed and initially requires 150 m above the reserve in the predicted arrival.
+While active it keeps an 80 m buffer. If no tested glide can
+preserve the buffer, control returns to the learned pilot. The `cruise` variant also flies
+directly at 30 m/s when above 1,250 m AGL, handing control back below 900 m AGL. The
+policies receive no thermal coordinates. Guidance is inference-time control and can be
+applied to unchanged PPO weights.
+
+**Selection.** Use eight tasks from each of boss, dens_1, wind_2, width_250m, km_100 and
+km_200, starting at 100000 + 1000 times the repository bucket index. Compare the incumbent,
+its two guidance variants, both seeds of all three training objectives, and final guidance
+on both reserve-trained seeds. Eligible candidates must preserve or increase both finishes
+and finishes that stayed above reserve, with no increase in landouts, number of flights
+dipping below reserve, or pooled fraction of time below reserve. They must also improve
+mean deadline fraction scored across all tasks (charge each failure a full deadline), save
+at least 1% mean paired elapsed time, and reduce mean circling minutes on common finishes.
+Choose the largest mean percentage time saving among eligible candidates. If none passes,
+the standalone final glide remains a fixed diagnostic. Independently, retain a pure PPO
+variant and its same-seed equal-budget control on a smaller test panel.
+
+**Measurements.** A circling run has at least 270° of continuous same-direction heading
+change at 15° bank or more. All seconds of a qualifying run count, including sinking turns.
+Straight on course means bank under 15° and ground track within 15° of the next waypoint.
+Mean paired percentage saved is the mean of (baseline time − candidate time) / baseline
+time on tasks both finish. Current and terminal altitude are sampled after each one-second
+step. Floor crossings take precedence over finishes on the same step. Incumbent, final
+guidance and the selection receive all 360 core and 150 stress tasks. Secondary policies
+receive ten standard seeds per core condition.
+
+```bash
+out=experiments/results/speed_study
+for seed in 0 1; do
+    for arm in control clock reserve; do
+        case "$arm" in
+            control) set -- ;;
+            clock) set -- --race-clock 240 ;;
+            reserve) set -- --race-clock 240 --reserve-margin 150 --reserve-cost 0.20 ;;
+        esac
+        uv run python experiments/run.py --out "$out" --name "$arm" --seed "$seed" \
+            --algo mlp --obs ego --frame-stack 4 --ego-wind --cloud-map --wind-frame course \
+            --energy-ld 34 --energy-wind --phi-cap 0 --level currhard \
+            --init-model models/cloud_map_agent_cap/model.zip --lr 1e-5 --ent-coef 0 \
+            --n-epochs 10 --n-steps 2048 --clip-range 0.2 --eval-level test:boss \
+            --timesteps 250000 --eval-every 250000 --eval-episodes 1 \
+            --eval-seed-base 25000 --save-evals "$@"
+    done
+done
+uv run python experiments/speed_study.py --out "$out" --jobs 9
+```
