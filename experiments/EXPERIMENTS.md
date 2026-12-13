@@ -1003,3 +1003,47 @@ Across 324 non-development starts both Hybrid and Route plan had 192 finishes an
 Promote only the opt-in route plan as the next simulation baseline. The first-decision,
 drill and course plots are generated from the recorded data. Research proposal only for
 the flight-computer and pilot-response studies.
+
+## 2026-12-13 · Flight computer and simulated response
+
+Local main fast-forwarded through fda9c0b, preserving all five earlier studies. Research
+branch codex/flight-computer-trials, implementation 0c4c3b5. [Results](../docs/flight-computer/README.md)
+and [methods and full commands](../docs/flight-computer/methods.md). No aircraft or live equipment.
+From the root run Python on each script under experiments in this order, with one numerical
+thread per worker. The actual evaluation pools used 7 workers for hardware and 14 for screen,
+equivalent to the CLI commands below.
+
+```
+python experiments/fc_sources.py
+python experiments/fc_train.py
+python experiments/fc_eval.py hardware
+python experiments/fc_eval.py screen
+python experiments/fc_filters.py
+python experiments/fc_center.py
+python experiments/fc_legs.py
+python experiments/fc_choice.py 9
+python experiments/fc_confirm.py
+python experiments/fc_followup.py
+python experiments/fc_score.py hardware screen confirm advice
+python experiments/fc_explorer.py
+python experiments/fc_visuals.py center branches scorecard replay
+```
+
+Seeds 108110000 through 108150000 in 10000 increments, 65536 steps each on shifted currhard.
+Three matched seeds for ten masks, two more each for base and no_center. Course bases 110110000
+and 111110000 for screening, 112110000 and 113110000 for sensor and speed, 114110000 and
+115110000 for confirmation. Encounter seeds 116110000 to 116110239, fixed leg RNG 117110000.
+Filters and decision forks reuse the energy study's disjoint source blocks. The first attempted
+launch of the decision runner preceded creation of its file. The completed fc_choice runner
+verified 127 unchanged continuations exactly. Full immediate departure lost eight finishes and
+rescued three in 63 eligible extension cases. An extra turn lost six and rescued three. The
+learned adviser saved one but did not demonstrate a reliable deadline improvement.
+All three centering methods captured 77/192 nonblank encounters. The short fine-tune with
+every feature scored worse than the matched extra-training control on screening.
+
+Fresh confirmation used the median pilots 108150000-base and 108130000-no_center.
+Route had 75 finishes and 70 reserve finishes. The instrument policy had 78 and 73 but
+took 3.54% longer and circled 3.54 minutes more on shared finishes. Neither panel cleared
+the paired endpoint gates. The no-cloud and cautious MacCready diagnostics finished only
+64 and 66 courses respectively. Retain Route, keep experiments on this branch. All 135
+tests and Ruff passed. The offline explorer was checked over all 252 selections.

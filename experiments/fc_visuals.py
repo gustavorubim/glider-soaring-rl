@@ -129,7 +129,7 @@ def scorecard():
         a.set_ylim(4.6, -0.6)
         a.grid(axis="y", visible=False)
         for j, (_, r) in enumerate(h.iterrows()):
-            color = [BLUE, GRAY, TEAL, "#7c5ea5", GOLD][j]
+            color = [BLUE, TEAL, GOLD, "#7c5ea5", GRAY][j]
             if i < 2:
                 a.barh(j, r[key], height=0.46, color=color)
                 a.text(r[key] + 2, j, str(int(r[key])), va="center", weight="bold")
