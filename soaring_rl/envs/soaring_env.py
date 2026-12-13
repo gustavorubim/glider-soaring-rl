@@ -80,6 +80,7 @@ class SoaringEnv(gym.Env):
         reserve_cost: float = 0.0,
         sky_profile: str = "reference",
         altimeter_bias_m: float = 0.0,
+        altimeter_bias_range_m: float = 0.0,
     ):
         """
         Initialize soaring environment.
@@ -111,6 +112,10 @@ class SoaringEnv(gym.Env):
         if not math.isfinite(altimeter_bias_m):
             raise ValueError("altimeter bias must be finite")
         self.altimeter_bias_m = float(altimeter_bias_m)
+        if not math.isfinite(altimeter_bias_range_m) or altimeter_bias_range_m < 0:
+            raise ValueError("altimeter error range must be finite and nonnegative")
+        self.altimeter_bias_range_m = float(altimeter_bias_range_m)
+        self._episode_altimeter_offset = 0.0
         self.changing_sky = False
         self.reward_mode = reward_mode
         self.energy_ld = energy_ld
@@ -284,6 +289,11 @@ class SoaringEnv(gym.Env):
         # Create thermal field
         bounds = self.task.get_bounds(margin=10000)
         th_seed = int(self._np_random.integers(0, 2**31))
+        if self.altimeter_bias_range_m:
+            baro_rng = np.random.default_rng([th_seed, 83177])
+            self._episode_altimeter_offset = baro_rng.uniform(-self.altimeter_bias_range_m, self.altimeter_bias_range_m)
+        else:
+            self._episode_altimeter_offset = 0.0
         self._weather_rng = np.random.default_rng([th_seed, 2301])
         sounding = self.sky_profile.startswith("sonde_") and (self.sky_profile not in ("sonde_mix","sonde_log_mix") or
                     np.random.default_rng([th_seed,4863]).random()<.50)
@@ -410,7 +420,7 @@ class SoaringEnv(gym.Env):
     @property
     def pilot_altitude(self):
         indicated = self._sensed_alt if self.changing_sky else self.state.alt
-        return indicated + self.altimeter_bias_m
+        return indicated + self.altimeter_bias_m + self._episode_altimeter_offset
 
     @property
     def pilot_climb(self):

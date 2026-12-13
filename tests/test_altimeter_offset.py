@@ -24,3 +24,18 @@ def test_altimeter_offset_changes_indicated_clearance_without_changing_the_aircr
         oa, ra, _, _, _ = a.step(act)
         ob, rb, _, _, _ = b.step(act)
         assert ra == rb
+
+
+def test_training_altimeter_noise_is_seeded_and_independent_of_weather():
+    a = SoaringEnv(sky_profile="changing", task_distance_km=5, altimeter_bias_range_m=25)
+    b = SoaringEnv(sky_profile="changing", task_distance_km=5)
+    errors = []
+    for seed in (4002, 4003, 4002):
+        a.reset(seed=seed)
+        b.reset(seed=seed)
+        assert a.state == b.state and a.max_time == b.max_time
+        np.testing.assert_array_equal(a.thermals._thermal_strength, b.thermals._thermal_strength)
+        np.testing.assert_array_equal(a.cues.s, b.cues.s)
+        errors.append(a.pilot_altitude - b.pilot_altitude)
+    assert errors[0] == errors[2] and errors[0] != errors[1]
+    assert all(-25 <= x <= 25 for x in errors)

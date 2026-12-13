@@ -89,6 +89,7 @@ def parse():
     p.add_argument('--reflection-weight',type=float,default=.35)
     p.add_argument('--pilot-memory', action='store_true', help='append causal lift and drift history to each ego frame')
     p.add_argument('--train-cloudless-probability',type=float,default=0.,help="fraction of training flights with all cloud cues absent")
+    p.add_argument('--train-altimeter-range-m',type=float,default=0.,help='independent uniform indicated-altitude error per training flight, plus or minus this many metres')
     p.add_argument('--sky-profile', choices=['reference','mixed','changing','shifted','sonde_train','sonde_mix','sonde_log_mix'], default='reference')
     p.add_argument('--level', default='easy')
     p.add_argument('--eval-level', default=None, help='level for the periodic validation (default: --level)')
@@ -188,7 +189,8 @@ def make_vec(a, n, normalizer, training=False):
                        shaping_gamma=a.gamma if getattr(a, 'pbrs', False) else None,
                        time_penalty=getattr(a, 'time_penalty', 0.01), phi_cap=getattr(a, 'phi_cap', None),
                        race_clock=getattr(a, 'race_clock', 0.), reserve_margin=getattr(a, 'reserve_margin', 150.),
-                       reserve_cost=getattr(a, 'reserve_cost', 0.),altimeter_bias_m=getattr(a,'altimeter_bias_m',0.))
+                       reserve_cost=getattr(a, 'reserve_cost', 0.),altimeter_bias_m=getattr(a,'altimeter_bias_m',0.),
+                       altimeter_bias_range_m=getattr(a,'train_altimeter_range_m',0.) if training else 0.)
         if getattr(a,'mission_objective','off')!='off':
             from overnight.mission import MissionReward
             e = MissionReward(e,a.mission_objective,getattr(a,'mission_clearance_weight',0.),getattr(a,'mission_clearance_mode','capped'),getattr(a,'mission_safe_speed',None),getattr(a,'mission_dense_clearance',False))
