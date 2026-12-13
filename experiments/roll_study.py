@@ -227,6 +227,7 @@ def flight(job, control=Control, sky="shifted", levels=LEVELS, load=policy):
             thermals=thermals,
             bounds=bounds,
             meta=json.dumps(meta),
+            **(logger.extra_trace() if hasattr(type(logger), "extra_trace") else {}),
         )
     os.replace(tmp, dest)
     return row
