@@ -60,6 +60,10 @@ def collect():
     final["model_sha256"] = final.agent.map(hashes)
     df = pd.concat([*early, final], ignore_index=True)
     assert len(df) == 192 and df.groupby("seed").fingerprint.nunique().max() == 1
+    cases = final.drop_duplicates("seed").set_index("seed")
+    for field in ("level", "sky"):
+        df[field] = df.seed.map(cases[field])
+        assert df[field].notna().all()
     df["finish"] = (df.outcome == "finished").astype(int)
     df.to_csv(REPORT / "learning.csv", index=False)
     print(df.groupby(["agent", "steps"])[["finish", "safe", "score_time"]].mean().round(4))

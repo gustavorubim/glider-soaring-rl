@@ -1,6 +1,10 @@
 # Packaged pilots
 
-The public evaluator loads each model together with its saved configuration and flight controller.
+The [autonomous pilot](autonomous_pilot/) uses its own 88-channel sensor adapter. Run
+`uv run python experiments/full_pilot_bench.py fly` from the repository root. See the
+[training and flight study](../docs/full-pilot/README.md) for the selection rule and tests.
+
+The release evaluator loads each model together with its saved configuration and flight controller.
 Use `--agent completion` for the eight-frame pilot with route guidance and `--agent cruise` for
 the clearance-trained alternative. The `baseline` and `unassisted` profiles isolate upgrades from
 the capped parent and the effect of route guidance. See the [release benchmark](../README.md#benchmark)

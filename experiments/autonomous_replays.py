@@ -53,7 +53,8 @@ class Weather:
         # The changing sky renews every 5 seconds at the beginning of the physics step.
         t = 5 * (max(0, i - 1) // 5)
         strength = self.mean[idx] * (1 + 0.75 * np.sin(self.phase[idx] + t * self.freq[idx]))
-        return pos, self.radius[idx], strength
+        active = strength > 0
+        return pos[active], self.radius[idx][active], strength[active]
 
 
 def choose(rows):
@@ -191,6 +192,10 @@ class Scene:
             marks = project(self.wp[:, :2])
             for a, b in zip(marks, marks[1:]):
                 dashed(d, a, b)
+            # Crossing the cylinder edge completes the course, even far from its centre.
+            fx, fy = marks[-1]
+            r = self.wp[-1, 2] * scale
+            d.ellipse((fx - r, fy - r, fx + r, fy + r), outline=GOLD, width=2)
         path = project(self.xy[max(0, i - 100) if local else 0 : i + 1])
         if len(path) > 1:
             d.line(
