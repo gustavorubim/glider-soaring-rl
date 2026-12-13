@@ -31,5 +31,38 @@
       "elapsed_ratio": 0.8693947893266121,
       "circle_minutes_delta": -5.33
     }
+  },
+  "windtrial_sonde_log_mix.s7601.k125000": {
+    "standalone": {
+      "n": 80,
+      "finished": 49,
+      "safe": 44,
+      "landouts": 29,
+      "timeouts": 2,
+      "low_s": 106.15,
+      "cost": 0.8041454961004049,
+      "progress": 0.851652360302827,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.4486636596730023e-13
+    },
+    "guided": {
+      "n": 80,
+      "finished": 51,
+      "safe": 46,
+      "landouts": 29,
+      "timeouts": 0,
+      "low_s": 106.15,
+      "cost": 0.7484329397818548,
+      "progress": 0.853644686305538,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.4486636596730023e-13
+    },
+    "guidance_effect": {
+      "wins": 2,
+      "losses": 0,
+      "common": 49,
+      "elapsed_ratio": 0.8806655726364716,
+      "circle_minutes_delta": -6.738095238095238
+    }
   }
 }

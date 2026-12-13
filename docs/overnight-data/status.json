@@ -1,13 +1,13 @@
 {
-  "recorded_utc": "2026-12-13T04:32:57.629637+00:00",
+  "recorded_utc": "2026-12-13T04:49:34.454375+00:00",
   "phase": "screen wave 5",
   "completed_waves": 4,
-  "training_runs": 104,
-  "completed_training": 97,
-  "completed_ppo_env_steps": 41107456,
-  "completed_training_run_seconds": 51166.9,
-  "completed_training_seeds": 36,
-  "scored_panels": 250,
+  "training_runs": 105,
+  "completed_training": 104,
+  "completed_ppo_env_steps": 44900352,
+  "completed_training_run_seconds": 60551.2,
+  "completed_training_seeds": 39,
+  "scored_panels": 289,
   "ranking": {
     "cap": {
       "n": 80,

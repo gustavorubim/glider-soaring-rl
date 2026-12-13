@@ -76,6 +76,7 @@ def main():
         "outcome_search.py",
         "thermal_choice.py",
         "clearance_teacher.py",
+        "whole_flight.py",
     }
     for event in events:
         command = event.get("command", [])
@@ -157,7 +158,7 @@ def main():
     teaching = []
     for path in sorted(
         path
-        for family in ("imitation", "cross_experts", "diversions")
+        for family in ("imitation", "cross_experts", "diversions", "cruise-study")
         for path in (root / family).glob("*/demonstrations.csv")
     ):
         for row in read_rows(path):
@@ -188,9 +189,17 @@ def main():
         ("matched-wind-validation.json", "matched-wind-validation.json"),
         ("extra-standalone-development.json", "additional-standalone-pilots.json"),
         ("cruise-teacher-outcomes.json", "cruise-teacher-outcomes.json"),
+        ("actor-anchor-development.json", "actor-anchor-development.json"),
+        ("whole-flight-development.json", "whole-flight-development.json"),
     ):
         if (root / local).exists():
             (out / public).write_text((root / local).read_text())
+    blend = {
+        p.parent.name: json.loads(p.read_text())
+        for p in sorted((root / "clearance-teacher").glob("seed*/teacher.json"))
+    }
+    if blend:
+        (out / "clearance-teacher-results.json").write_text(json.dumps(blend, indent=2) + "\n")
     controls = []
     for path in sorted((root / "scripted-pilots").glob("*/scores.json")):
         controls.extend(

@@ -967,3 +967,35 @@ The fast, lower-exposure and blended policies finished 41, 40 and 41 of the same
 reserve. The blend averaged 126.3 low seconds per launch against 117.4 for the
 fast parent. No blended student was fitted for this seed. The specified parent
 control and independent second training seed still run.
+
+### Retaining earlier skills during harder training
+
+The actor-anchoring study starts from the 51/80 log-wind checkpoint, with seeds
+8301 and 8302 on the difficult mixed-sky distribution. After each block of PPO
+optimizer updates it restores 0%, 3.5% or 10% of the distance in actor parameters
+toward their starting values. The critic remains free to adapt. The loss and task
+reward are shared by all three arms. Each receives 500k steps; fixed endpoints
+are compared over 48 development tasks. The study also records the action drift
+and policy KL divergence on the same 4,096 observations sampled from previously
+saved training flights. The full-anchor regression check restores the exact actor
+even after the final update while allowing the critic to learn.
+
+### Policy gradients from complete flight outcomes
+
+A separate study delivers zero step rewards and trains from the independent
+terminal payoff alone. Three stochastic copies of one policy attempt each
+training scenario with identical physical conditions. Each flight's payoff is
+compared with the other two on the same task. All-failure groups contribute
+zero advantage. The training log retains their flights. A uniform reservoir
+of actions per flight, weighted to reflect its full length, is used in a clipped
+actor update. The Gaussian exploration scale stays fixed. There is no value
+bootstrap at a rollout boundary.
+
+Seeds 8401 and 8402 start from the same 51/80 checkpoint. Each planned seed uses
+four updates of eight matched tasks with three flights per task. The PPO control
+gets the same terminal payoff, initial policy and training domain. Its budget
+rounds upward to the next complete 8,192-step PPO rollout. The groups and ordinary
+PPO draw their training tasks differently. Both direct learners are evaluated on
+the same 48 new development tasks, and then receive matched 250k-step conventional
+PPO continuations when the full-flight method has a nonzero update. A two-flight
+smoke group in which both pilots landed out produced exactly zero optimizer steps.
