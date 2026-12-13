@@ -302,3 +302,16 @@ done
 python experiments/overnight/behaviour_report.py --root "$RUN" --out docs/overnight-data \
   --image docs/media/overnight_general/flight-behaviour.png
 ```
+
+### Supplemental locked aircraft-response check
+
+After the 32-course development reversal and before checkpoint confirmation, a
+separate set of 32 starts was reserved at a seed shift of 900,000,000 from the
+four reference-weather ranking families. After lock, the general nominee, speed
+nominee and both references each fly both aircraft responses on each start.
+The task, launch, weather and weights are paired. One response exchanges kinetic
+energy for altitude and has a slower command limit. The six original decision
+panels and their promotion criteria keep their predeclared definitions. This
+additional test measures whether the development sensitivity recurs on unseen
+courses for the actual frozen pilots. Its entry point checks the model and
+config digests against the lock before running a flight.
