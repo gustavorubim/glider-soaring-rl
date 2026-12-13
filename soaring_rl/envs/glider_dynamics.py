@@ -14,7 +14,14 @@ import numba
 import numpy as np
 
 
-@numba.njit(cache=True)
+# Compile the aerodynamic lift limit independently of the fast-math flight step.
+# A lazily cached specialization can otherwise depend on its first caller and
+# change a deterministic policy's closed-loop trajectory on identical seeds.
+@numba.njit(
+    "float64(float64, float64, float64, float64, float64, float64, float64)",
+    fastmath=False,
+    cache=False,
+)
 def _supported_bank(bank, airspeed, mass, area, rho, gravity, cl_max):
     """Bank attainable in a coordinated steady glide at this horizontal airspeed."""
     max_load = 0.5 * rho * airspeed**2 * area * cl_max / (mass * gravity)
@@ -23,7 +30,9 @@ def _supported_bank(bank, airspeed, mass, area, rho, gravity, cl_max):
 
 
 # JIT-compiled core dynamics computation
-@numba.jit(nopython=True, cache=True, fastmath=True)
+# The flight step calls another compiled helper. Recompile this small kernel per
+# process to avoid consuming stale native code after a simulator revision changes.
+@numba.jit(nopython=True, cache=False, fastmath=True)
 def _step_dynamics_jit(
     # Current state
     x: float, y: float, alt: float,
@@ -39,6 +48,8 @@ def _step_dynamics_jit(
     v_stall: float, v_ne: float, v_best_ld: float,
     cd0: float, k: float, cl_max: float,
     mass: float, wing_area: float, rho: float, g: float,
+    energy_exchange: bool = False,
+    command_acceleration: float = 0.0,
 ) -> tuple:
     """
     JIT-compiled glider dynamics step.
@@ -70,6 +81,7 @@ def _step_dynamics_jit(
     airspeed_y = vy - wind_y
     airspeed = np.hypot(airspeed_x, airspeed_y)
 
+    initial_airspeed = airspeed
     # Speed control via pitch
     target_speed = v_best_ld + pitch_cmd * 10.0
     if target_speed < v_stall + 2.0:
@@ -80,10 +92,11 @@ def _step_dynamics_jit(
     # Smooth speed change
     speed_error = target_speed - airspeed
     speed_change = speed_error * 0.5
-    if speed_change > 2.0:
-        speed_change = 2.0
-    elif speed_change < -2.0:
-        speed_change = -2.0
+    limit = command_acceleration if command_acceleration > 0.0 else (0.8 if energy_exchange else 2.0)
+    if speed_change > limit:
+        speed_change = limit
+    elif speed_change < -limit:
+        speed_change = -limit
     speed_change *= dt
 
     # This point-mass model only flies coordinated glides. Limit the achieved bank
@@ -147,6 +160,13 @@ def _step_dynamics_jit(
     new_x = x + (vx + new_vx) * 0.5 * dt
     new_y = y + (vy + new_vy) * 0.5 * dt
     new_alt = alt + (vz + new_vz) * 0.5 * dt
+
+    if energy_exchange:
+        # Integrate the total-energy height budget over this time step. Speeding up
+        # spends height and slowing down returns at most the kinetic energy removed.
+        exchange = (airspeed**2 - initial_airspeed**2) / (2.0 * g)
+        new_alt = alt + new_vz * dt - exchange
+        new_vz -= exchange / dt
 
     if new_alt < 0.0:
         new_alt = 0.0
@@ -279,8 +299,28 @@ class GliderDynamics:
             dt: Simulation timestep (seconds)
             altitude_density_correction: Adjust air density with altitude
         """
+        self.energy_exchange = False
+        self.acceleration_override = None
         self.dt = dt
         self.altitude_density_correction = altitude_density_correction
+
+    @property
+    def command_acceleration(self) -> float:
+        """Maximum commanded airspeed change in m/s² for this speed response."""
+        if self.acceleration_override is not None:
+            return self.acceleration_override
+        return 0.8 if self.energy_exchange else 2.0
+
+    def use_headline_polar(self):
+        """Alternative still-air polar matching ASK-21 headline figures at an assumed 500 kg."""
+        ld, min_sink, nominal_mass = 34.0, .65, 500.0
+        # w(V) = A*V^3 + B/V, best L/D = 1/(2 sqrt(A*B)).
+        # At minimum sink B/V = 3*A*V^3.
+        v_min = min_sink * ld * math.sqrt(3.) / 2.
+        a = min_sink/(4.*v_min**3)
+        b = 1./(4.*ld**2*a)
+        self.CD0 = a*2.*nominal_mass*self.G/(self.RHO*self.WING_AREA)
+        self.K = b*self.RHO*self.WING_AREA/(2.*nominal_mass*self.G)
 
     def get_air_density(self, altitude: float) -> float:
         """
@@ -426,7 +466,7 @@ class GliderDynamics:
             self.MAX_BANK, self.MAX_BANK_RATE,
             self.V_STALL, self.V_NE, self.V_BEST_LD,
             self.CD0, self.K, self.CL_MAX,
-            self.MASS, self.WING_AREA, self.RHO, self.G,
+            self.MASS, self.WING_AREA, self.RHO, self.G, self.energy_exchange, self.command_acceleration,
         )
 
         new_x, new_y, new_alt, new_vx, new_vy, new_vz, new_bank, new_heading, new_roll_rate, new_yaw_rate = result

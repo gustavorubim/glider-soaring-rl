@@ -53,7 +53,10 @@ def run_bucket(a, k, name):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('--model'); p.add_argument('--config'); p.add_argument('--pilot', action='store_true')
+    from profiles import AGENTS, profile
+    policy = p.add_mutually_exclusive_group()
+    policy.add_argument('--agent', choices=AGENTS)
+    policy.add_argument('--model'); p.add_argument('--config'); p.add_argument('--pilot', action='store_true')
     p.add_argument('--reserve-margin', type=float, help='override reserve in metres above the landout floor')
     p.add_argument('--speed-guidance', choices=['off', 'final', 'cruise', 'route'], help='override the stored model guidance')
     p.add_argument('--ceiling', type=float, default=1600.0); p.add_argument('--lift-on', type=float, default=0.8)
@@ -64,6 +67,15 @@ def main():
     p.add_argument('--set', choices=['core', 'stress', 'real', 'phase2'], default='core', help='bucket set, unless --buckets is given')
     p.add_argument('--buckets', nargs='*', default=None)
     a = p.parse_args()
+    if a.pilot and (a.agent or a.model or a.config):
+        p.error('--pilot is a separate controller')
+    if not a.pilot and not a.model:
+        if a.config:
+            p.error('named agents supply their own config')
+        model, config, guidance = profile(a.agent or 'completion')
+        a.model, a.config = str(model), str(config)
+        if a.speed_guidance is None:
+            a.speed_guidance = guidance
     if a.pilot and (a.speed_guidance is not None or a.reserve_margin is not None):
         p.error('guidance and reserve overrides apply to learned policies')
     if not a.buckets:

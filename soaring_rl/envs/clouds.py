@@ -36,8 +36,10 @@ class Cues:
 
 
 def make_cues(field, rng: np.random.Generator, p_detect=P_DETECT, jitter=JITTER_M,
-              strength_sigma=STRENGTH_SIGMA, false_frac=FALSE_FRAC) -> Cues:
+              strength_sigma=STRENGTH_SIGMA, false_frac=FALSE_FRAC, reference_strengths=None) -> Cues:
     tx, ty, ts = field._thermal_x, field._thermal_y, field._thermal_strength
+    if reference_strengths is not None:
+        ts = reference_strengths
     n = len(tx)
     keep = rng.random(n) < p_detect
     k = int(keep.sum())

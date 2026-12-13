@@ -29,6 +29,7 @@ def _compute_total_lift_jit(
     thermal_base_alt: np.ndarray,
     thermal_top_alt: np.ndarray,
     thermal_active: np.ndarray,
+    period_x: float = 0.0, period_y: float = 0.0,
 ) -> float:
     """
     JIT-compiled thermal lift computation.
@@ -46,6 +47,9 @@ def _compute_total_lift_jit(
         # Distance to thermal center
         dx = x - thermal_x[i]
         dy = y - thermal_y[i]
+        if period_x > 0:
+            dx -= period_x * np.rint(dx / period_x)
+            dy -= period_y * np.rint(dy / period_y)
         r = np.sqrt(dx * dx + dy * dy)
 
         radius = thermal_radius[i]

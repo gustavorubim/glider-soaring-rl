@@ -1,4 +1,15 @@
-# Trained models
+# Packaged pilots
+
+The public evaluator loads each model together with its saved configuration and flight controller.
+Use `--agent completion` for the eight-frame pilot with route guidance and `--agent cruise` for
+the clearance-trained alternative. The `baseline` and `unassisted` profiles isolate upgrades from
+the capped parent and the effect of route guidance. See the [release benchmark](../README.md#benchmark)
+and [clearance training lineage](overnight_general_candidate/reproduce-selected.md).
+
+## Historical checkpoints and scores
+
+The tables below record the simulator and selection conditions used at the time of each study.
+The release benchmark reruns the selected weights on the integrated aircraft.
 
 Each folder holds a Stable-Baselines3 PPO checkpoint (`model.zip`) and the `config.json` of the
 run that produced it. The config sets the observation layout (egocentric, 4-frame stack, wind,
@@ -10,7 +21,7 @@ cloud map), so pass it to every evaluation script.
 | `cloud_map_agent_course/` | Same weights as `cloud_map_agent`, wind inputs read in the course frame (no retraining); 171 of 510 held-out sweep tasks against 140 (158 core / 13 stress) | vario, rough wind estimate along / across the course, 7 x 7 cloud map | 3.2 MB |
 | `cloud_map_agent_ft/` | `cloud_map_agent_course` fine-tuned for 500k steps on harder skies with a wind-aware potential (run o22 seed 0); 204 of 510 held-out sweep tasks against 140, but slower in wide thermals (185 core / 19 stress) | as `cloud_map_agent_course` | 3.2 MB |
 | `cloud_map_agent_cap/` | Course-frame fine-tune with the potential capped at final glide (run o25 seed 1, 750k steps), picked on hard and easy validation skies; 227 of 510 held-out sweep tasks against 140, and no wide-thermal timeouts (211 core / 16 stress) | as `cloud_map_agent_course` | 3.2 MB |
-| `cloud_map_agent_fs8/` | **Current agent.** `cloud_map_agent_cap` widened to 8 stacked frames (older 4 start at zero weight) and fine-tuned with the same recipe (run o55 seed 0, 1M steps); 251 of 510 held-out sweep tasks (231 core / 20 stress) | as `cloud_map_agent_course`, over 8 frames | 4.8 MB |
+| `cloud_map_agent_fs8/` | Eight-frame checkpoint. `cloud_map_agent_cap` widened to 8 stacked frames (older 4 start at zero weight) and fine-tuned with the same recipe (run o55 seed 0, 1M steps); 251 of 510 held-out sweep tasks (231 core / 20 stress) | as `cloud_map_agent_course`, over 8 frames | 4.8 MB |
 | `general_agent/` | Earlier general agent (phase 2, run g4 at 3.5M steps) | exact lift at the glider, exact wind | 2.0 MB |
 
 Core is the 12 realistic held-out buckets (360 tasks) and stress the other 5 (150 tasks); see

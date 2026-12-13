@@ -4,12 +4,13 @@ from pathlib import Path
 
 import gymnasium as gym
 import numpy as np
+import pytest
 import torch
 from stable_baselines3 import PPO
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / 'experiments'))
-from run import deepen_stack  # noqa: E402
+from run import deepen_stack, source_stack  # noqa: E402
 
 
 def test_deepened_policy_acts_like_the_source():
@@ -32,3 +33,13 @@ def test_deepened_policy_acts_like_the_source():
         v8 = dst.policy.predict_values(torch.tensor(x))
         v4 = src.policy.predict_values(torch.tensor(x[:, per * 4:]))
     assert torch.allclose(v8, v4)
+
+
+def test_source_layout_is_inferred_and_conflicting_layouts_fail(tmp_path):
+    path = tmp_path / "model.zip"
+    (tmp_path / "config.json").write_text('{"frame_stack":4}')
+    assert source_stack(path, 0, 252, 504, 8) == 4
+    with pytest.raises(ValueError, match="conflicts"):
+        source_stack(path, 8, 252, 504, 8)
+    with pytest.raises(ValueError, match="supply"):
+        source_stack(tmp_path / "unknown" / "model.zip", 0, 252, 504, 8)
