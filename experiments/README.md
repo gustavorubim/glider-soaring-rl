@@ -29,6 +29,18 @@ All stages use four environments, 2,048 steps per rollout per environment, ten P
 and clipping at 0.2. Scores and weights depend on the simulator revision and runtime.
 On this branch the checkpoints fly with the revised dynamics and deadline.
 
+> **These commands do not reliably reproduce the shipped agents.** The chain is very sensitive to the
+> seed and the runtime. Rerun from a clean directory on the workstation that trained it, the first
+> stage (r3, seed 0) finished 2 of 20 validation tasks at 1M steps. The original run recorded 8 of 20,
+> and its seeds 1 and 2 recorded 2 and 6. A clean retrain through the capped stage on the revised
+> simulator (PR 14) finished 2 of 360 core tasks. The committed checkpoints under `models/` are the
+> reference. To build on them, fine-tune from a shipped checkpoint, train several seeds, keep every
+> checkpoint and select on the validation seeds, as every gain in `EXPERIMENTS.md` was found.
+>
+> Evaluations of the same checkpoint also differ by a few tasks between machines. On identical core
+> tasks, the `completion` profile finished 227 of 360 on the release Mac and 220 on the Windows
+> workstation (217 against 220 without guidance). Compare agents on one machine.
+
 ```bash
 out=experiments/results/retrain
 uv run python experiments/run.py --out "$out" --name r3 --seed 0 --algo mlp --obs ego --frame-stack 4 --ego-wind --cloud-map \
