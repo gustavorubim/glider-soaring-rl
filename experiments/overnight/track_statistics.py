@@ -84,6 +84,8 @@ def track_metrics(points, turn_threshold=3.0):
     if math.hypot(np.ptp(x[use]), np.ptp(y[use])) < 15000:
         return None, "span below 15 km"
     begin, end = first + 600, last - 300
+    native_edges = good & (t[:-1] >= begin) & (t[1:] <= end)
+    native_seconds = dt[native_edges].sum()
     gross_s = turn_s = revolutions = climbing_s = gain = straight_s = 0.0
     straight_speeds = []
     for lo, hi in runs(good.astype(int)):
@@ -126,6 +128,9 @@ def track_metrics(points, turn_threshold=3.0):
         return None, "coverage below 90%"
     return dict(
         airborne_min=(last - first) / 60,
+        fraction_native_seconds_at_one_hz=float(dt[native_edges & (dt == 1)].sum() / native_seconds)
+        if native_seconds
+        else 0.0,
         analysed_min=gross_s / 60,
         circling_pct=100 * turn_s / gross_s,
         rising_circle_pct=100 * climbing_s / gross_s,

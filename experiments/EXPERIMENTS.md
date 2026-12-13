@@ -999,3 +999,46 @@ PPO draw their training tasks differently. Both direct learners are evaluated on
 the same 48 new development tasks, and then receive matched 250k-step conventional
 PPO continuations when the full-flight method has a nonzero update. A two-flight
 smoke group in which both pilots landed out produced exactly zero optimizer steps.
+
+### Successful flights can still spend a long time low
+
+The capped, warm, frozen speed and log-wind pilots dipped below 300 m on 46,
+43, 42 and 34 of the 80 ranking starts. Among completed flights, the counts
+were 4/38, 5/42, 7/45 and 5/51. Two finishes for each new candidate included
+more than five minutes below reserve. None of the capped pilot's finishes did.
+On the 33 courses that both the log-wind and capped pilots finished, the log-wind
+pilot introduced three reserve breaches, recovered one and accumulated an average
+of 40.1 additional low seconds. Of its 18 additional finishes, 17 stayed above
+reserve. These counts distinguish genuine rescues from deterioration on courses
+the reference already completed. [All clearance comparisons](../docs/overnight-data/ranking-clearance.json)
+
+Independent telemetry replays matched every below-reserve finish for all four
+pilots. On seed 3300007, a 134 km boss course, the log-wind pilot spent **974
+consecutive seconds** below 300 m and reached 171 m. The capped pilot finished
+with five seconds below reserve and a minimum of 296 m. The speed alternative's
+longest uninterrupted low spell on a ranking finish was 704 seconds. [Paired
+replay](../docs/media/overnight_general/reserve-breach.gif) · [Every low spell](../docs/overnight-data/ranking-low-spells.json)
+
+Training seeds 8601 and 8602 therefore compare three terminal objectives from the
+log-wind parent. They use zero additional clearance cost, the earlier capped cost,
+or a bounded cost combining duration and depth. The last costs 0.70 times the
+sum of 65% × `seconds / (seconds + 180)` and 35% × the maximum fraction of the
+150 m reserve buffer consumed. Longer and deeper low flights continue to receive
+a higher cost. All genuine finishes still outrank all failures. Each arm receives
+500k steps, with matched validation on 48 new tasks. These tasks exclude the
+illustrated ranking case and all final-test seeds.
+
+### Behaviour measured from recorded sailplane tracks
+
+All 240 development replays of the capped, frozen speed and log-wind pilots
+reproduced the independently scored episodes. The field study processed 187 public
+competition logs, of which 157 passed the duration, span and coverage checks. Only
+11 logged at one-second intervals for at least 90% of valid in-window recording
+time, across five days. At this cadence median circling time was 42.6% in the
+field cohort and 54.1%, 54.8% and 56.8% for eligible flights of the three simulated
+pilots. Recorded rising circles gained 1.33 m/s, against 0.63, 0.61 and 0.64 m/s
+in simulation. Aircraft, weather and terrain differed. Thinning 61 denser field
+records to roughly eight-second fixes reduced measured circling share by a median
+of 12.7 percentage points. A second set of independently verified replays tests
+the cadence effect on the simulated paths. [Field comparison, sources, sample
+counts and sensitivity checks](../docs/overnight-data/flight-behaviour.md)

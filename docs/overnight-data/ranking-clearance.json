@@ -1,0 +1,167 @@
+{
+  "cap": {
+    "starts": 80,
+    "starts_below_reserve": 46,
+    "finishes": 38,
+    "finishes_below_reserve": 4,
+    "finishes_over_one_minute_low": 1,
+    "finishes_over_five_minutes_low": 0,
+    "mean_low_s_on_finishes": 4.605263157894737,
+    "max_low_s_on_finish": 108.0,
+    "worst_low_finish": {
+      "condition": "test:dens_1@reference",
+      "seed": "3308003",
+      "min_agl_m": 200.45745275804595
+    },
+    "vs_cap": {
+      "shared": 38,
+      "new_breaches": 0,
+      "recovered_reserve": 0,
+      "shared_mean_low_s_delta": 0.0,
+      "shared_largest_low_s_increase": 0.0,
+      "rescued": 0,
+      "rescued_after_breach": 0
+    },
+    "vs_warm": {
+      "shared": 27,
+      "new_breaches": 2,
+      "recovered_reserve": 2,
+      "shared_mean_low_s_delta": -12.185185185185185,
+      "shared_largest_low_s_increase": 59.0,
+      "rescued": 11,
+      "rescued_after_breach": 2
+    }
+  },
+  "warm": {
+    "starts": 80,
+    "starts_below_reserve": 43,
+    "finishes": 42,
+    "finishes_below_reserve": 5,
+    "finishes_over_one_minute_low": 5,
+    "finishes_over_five_minutes_low": 2,
+    "mean_low_s_on_finishes": 29.047619047619047,
+    "max_low_s_on_finish": 391.0,
+    "worst_low_finish": {
+      "condition": "test:wind_2@reference",
+      "seed": "3304002",
+      "min_agl_m": 185.26370493392008
+    },
+    "vs_cap": {
+      "shared": 27,
+      "new_breaches": 2,
+      "recovered_reserve": 2,
+      "shared_mean_low_s_delta": 12.185185185185185,
+      "shared_largest_low_s_increase": 293.0,
+      "rescued": 15,
+      "rescued_after_breach": 3
+    },
+    "vs_warm": {
+      "shared": 42,
+      "new_breaches": 0,
+      "recovered_reserve": 0,
+      "shared_mean_low_s_delta": 0.0,
+      "shared_largest_low_s_increase": 0.0,
+      "rescued": 0,
+      "rescued_after_breach": 0
+    }
+  },
+  "control.s711.k375000": {
+    "starts": 80,
+    "starts_below_reserve": 42,
+    "finishes": 45,
+    "finishes_below_reserve": 7,
+    "finishes_over_one_minute_low": 5,
+    "finishes_over_five_minutes_low": 2,
+    "mean_low_s_on_finishes": 41.62222222222222,
+    "max_low_s_on_finish": 750.0,
+    "worst_low_finish": {
+      "condition": "night:wind@changing",
+      "seed": "3302002",
+      "min_agl_m": 176.90647912077242
+    },
+    "vs_cap": {
+      "shared": 32,
+      "new_breaches": 1,
+      "recovered_reserve": 2,
+      "shared_mean_low_s_delta": 17.4375,
+      "shared_largest_low_s_increase": 704.0,
+      "rescued": 13,
+      "rescued_after_breach": 5
+    },
+    "vs_warm": {
+      "shared": 33,
+      "new_breaches": 5,
+      "recovered_reserve": 4,
+      "shared_mean_low_s_delta": 3.878787878787879,
+      "shared_largest_low_s_increase": 704.0,
+      "rescued": 12,
+      "rescued_after_breach": 2
+    }
+  },
+  "windtrial_sonde_log_mix.s7601.k125000": {
+    "starts": 80,
+    "starts_below_reserve": 34,
+    "finishes": 51,
+    "finishes_below_reserve": 5,
+    "finishes_over_one_minute_low": 4,
+    "finishes_over_five_minutes_low": 2,
+    "mean_low_s_on_finishes": 30.686274509803923,
+    "max_low_s_on_finish": 974.0,
+    "worst_low_finish": {
+      "condition": "test:boss@reference",
+      "seed": "3300007",
+      "min_agl_m": 171.19950231430522
+    },
+    "vs_cap": {
+      "shared": 33,
+      "new_breaches": 3,
+      "recovered_reserve": 1,
+      "shared_mean_low_s_delta": 40.09090909090909,
+      "shared_largest_low_s_increase": 969.0,
+      "rescued": 18,
+      "rescued_after_breach": 1
+    },
+    "vs_warm": {
+      "shared": 40,
+      "new_breaches": 1,
+      "recovered_reserve": 4,
+      "shared_mean_low_s_delta": -4.4,
+      "shared_largest_low_s_increase": 974.0,
+      "rescued": 11,
+      "rescued_after_breach": 3
+    }
+  },
+  "g03_slow_discount.s1030.k500000": {
+    "starts": 80,
+    "starts_below_reserve": 43,
+    "finishes": 48,
+    "finishes_below_reserve": 11,
+    "finishes_over_one_minute_low": 9,
+    "finishes_over_five_minutes_low": 4,
+    "mean_low_s_on_finishes": 79.70833333333333,
+    "max_low_s_on_finish": 1074.0,
+    "worst_low_finish": {
+      "condition": "test:wind_2@reference",
+      "seed": "3304007",
+      "min_agl_m": 154.61495408712204
+    },
+    "vs_cap": {
+      "shared": 30,
+      "new_breaches": 5,
+      "recovered_reserve": 2,
+      "shared_mean_low_s_delta": 87.43333333333334,
+      "shared_largest_low_s_increase": 1074.0,
+      "rescued": 18,
+      "rescued_after_breach": 5
+    },
+    "vs_warm": {
+      "shared": 37,
+      "new_breaches": 7,
+      "recovered_reserve": 3,
+      "shared_mean_low_s_delta": 37.648648648648646,
+      "shared_largest_low_s_increase": 737.0,
+      "rescued": 11,
+      "rescued_after_breach": 4
+    }
+  }
+}

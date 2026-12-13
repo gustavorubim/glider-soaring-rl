@@ -37,6 +37,13 @@ def main():
     p.add_argument("--engine", type=Path, required=True)
     p.add_argument("--policy", required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument(
+        "--native-step",
+        type=int,
+        choices=(1, 8),
+        default=1,
+        help="native position sampling period before the common detector",
+    )
     a = p.parse_args()
     root, engine = a.root.resolve(), a.engine.resolve()
     sys.path[:0] = [str(engine / "experiments"), str(engine), str(Path(__file__).resolve().parent)]
@@ -94,7 +101,7 @@ def main():
                 ):
                     raise ValueError("behavioural replay differs from scoring")
                 for threshold in (2.0, 3.0, 4.0):
-                    m, reason = track_metrics(trace.finished, threshold)
+                    m, reason = track_metrics(trace.finished[:: a.native_step], threshold)
                     rows.append(
                         dict(
                             policy=a.policy,

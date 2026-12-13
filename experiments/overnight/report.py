@@ -191,6 +191,7 @@ def main():
         ("cruise-teacher-outcomes.json", "cruise-teacher-outcomes.json"),
         ("actor-anchor-development.json", "actor-anchor-development.json"),
         ("whole-flight-development.json", "whole-flight-development.json"),
+        ("tail-clearance-development.json", "tail-clearance-development.json"),
     ):
         if (root / local).exists():
             (out / public).write_text((root / local).read_text())

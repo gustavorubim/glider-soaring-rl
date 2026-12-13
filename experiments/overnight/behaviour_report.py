@@ -28,6 +28,7 @@ METRICS = (
     "airborne_min",
 )
 HUMAN = "Nitra club-class logs"
+MATCHED = "Nitra 1 Hz logs"
 
 
 def read(path):
@@ -67,6 +68,9 @@ def main():
             return
         time.sleep(20)
     cohort = {HUMAN: read(src / "club-flights.csv")}
+    cohort[MATCHED] = [
+        x for x in cohort[HUMAN] if float(x["fraction_native_seconds_at_one_hz"]) >= 0.90
+    ]
     for n, label in POLICIES.items():
         all_rows = read(src / (n + ".csv"))
         if len(all_rows) != 240:
@@ -138,7 +142,7 @@ def main():
         )
         writer.writeheader()
         writer.writerows(sim)
-    labels = list(primary)
+    labels = [MATCHED, *POLICIES.values()]
     colors = ["#394851", "#337a82", "#7064a1", "#b66b32"]
     fig, axes = plt.subplots(1, 3, figsize=(11, 3.1), layout="constrained", sharey=True)
     for ax, (key, title) in zip(
@@ -164,7 +168,7 @@ def main():
         ax.margins(x=0.16)
     axes[0].set_yticks(range(len(labels)), [f"{label} ({len(primary[label])})" for label in labels])
     fig.suptitle(
-        "Recorded and simulated flight behaviour · median and middle 50% of eligible tracks",
+        "Circling and cruise at one-second recording cadence · median and middle 50%",
         fontsize=13,
     )
     a.image.parent.mkdir(parents=True, exist_ok=True)
@@ -179,19 +183,23 @@ def main():
     text = [
         "# Recorded and simulated flight behaviour",
         "",
-        "The same GPS-track estimator was applied to the club-class recorder files and replays of the ranking pilots. The table gives medians of per-flight values. All qualifying flights are included, whether or not a simulated task finished.",
+        "The same GPS-track estimator was applied to the club-class recorder files and replays of the ranking pilots. The table gives medians of per-flight values. The primary field cohort logged at one-second intervals for at least 90% of valid in-window recording time, matching the native one-second simulation. The full, mixed-cadence field population appears separately. Simulated landouts and finishes both enter when the track qualifies.",
         "",
         "| Cohort | Eligible / recorded | " + " | ".join(t for _, t in columns) + " |",
         "|---|---:|---:|---:|---:|---:|",
     ]
-    for label in labels:
+    for label in [MATCHED, *POLICIES.values(), HUMAN]:
         record = stats["3.0"][label]
         values = [
             f"{record[k]['q25_median_q75'][1]:.1f}" if record[k]["n"] else "—" for k, _ in columns
         ]
-        total = sum(q["flight_files"] for q in source["archives"]) if label == HUMAN else 80
+        total = (
+            sum(q["flight_files"] for q in source["archives"]) if label in (HUMAN, MATCHED) else 80
+        )
         text.append(f"| {label} | {len(primary[label])}/{total} | " + " | ".join(values) + " |")
     text += [
+        "",
+        f"Recorder cadence materially changes the estimate. Thinning denser field records to approximately eight-second fixes changed median circling share by {result['thinned_dense_field']['delta']['circling_pct']['q25_median_q75'][1]:.1f} percentage points in the {len(coarse)} logs accepted both ways. Field and simulation cohorts still differ in aircraft, terrain and weather.",
         "",
         "![Recorded and simulated flight behaviour](../media/overnight_general/flight-behaviour.png)",
         "",

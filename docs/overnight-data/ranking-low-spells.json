@@ -1,0 +1,344 @@
+{
+  "windtrial_sonde_log_mix.s7601.k125000": [
+    {
+      "policy": "windtrial_sonde_log_mix.s7601.k125000",
+      "condition": "test:boss@reference",
+      "seed": "3300002",
+      "min_alt_m": 292.45571025755123,
+      "low_s": 8.0,
+      "longest_low_s": 8.0,
+      "spells": [
+        [
+          16861.0,
+          16869.0
+        ]
+      ]
+    },
+    {
+      "policy": "windtrial_sonde_log_mix.s7601.k125000",
+      "condition": "test:boss@reference",
+      "seed": "3300007",
+      "min_alt_m": 171.19950231430522,
+      "low_s": 974.0,
+      "longest_low_s": 974.0,
+      "spells": [
+        [
+          6898.0,
+          7872.0
+        ]
+      ]
+    },
+    {
+      "policy": "windtrial_sonde_log_mix.s7601.k125000",
+      "condition": "night:wind@changing",
+      "seed": "3302007",
+      "min_alt_m": 239.93915586787563,
+      "low_s": 70.0,
+      "longest_low_s": 70.0,
+      "spells": [
+        [
+          4073.0,
+          4143.0
+        ]
+      ]
+    },
+    {
+      "policy": "windtrial_sonde_log_mix.s7601.k125000",
+      "condition": "test:dens_1@reference",
+      "seed": "3308002",
+      "min_alt_m": 172.61475060639134,
+      "low_s": 335.0,
+      "longest_low_s": 335.0,
+      "spells": [
+        [
+          3424.0,
+          3759.0
+        ]
+      ]
+    },
+    {
+      "policy": "windtrial_sonde_log_mix.s7601.k125000",
+      "condition": "test:dens_1@reference",
+      "seed": "3308007",
+      "min_alt_m": 233.44191170927917,
+      "low_s": 178.0,
+      "longest_low_s": 178.0,
+      "spells": [
+        [
+          7512.0,
+          7690.0
+        ]
+      ]
+    }
+  ],
+  "cap": [
+    {
+      "policy": "cap",
+      "condition": "test:boss@reference",
+      "seed": "3300007",
+      "min_alt_m": 295.7065842927017,
+      "low_s": 5.0,
+      "longest_low_s": 5.0,
+      "spells": [
+        [
+          13818.0,
+          13823.0
+        ]
+      ]
+    },
+    {
+      "policy": "cap",
+      "condition": "night:sparse@changing",
+      "seed": "3301003",
+      "min_alt_m": 243.53934642723772,
+      "low_s": 59.0,
+      "longest_low_s": 59.0,
+      "spells": [
+        [
+          2671.0,
+          2730.0
+        ]
+      ]
+    },
+    {
+      "policy": "cap",
+      "condition": "night:wind@changing",
+      "seed": "3302001",
+      "min_alt_m": 298.7814118010921,
+      "low_s": 3.0,
+      "longest_low_s": 1.0,
+      "spells": [
+        [
+          8753.0,
+          8754.0
+        ],
+        [
+          8759.0,
+          8760.0
+        ],
+        [
+          8761.0,
+          8762.0
+        ]
+      ]
+    },
+    {
+      "policy": "cap",
+      "condition": "test:dens_1@reference",
+      "seed": "3308003",
+      "min_alt_m": 200.45745275804595,
+      "low_s": 108.0,
+      "longest_low_s": 108.0,
+      "spells": [
+        [
+          5789.0,
+          5897.0
+        ]
+      ]
+    }
+  ],
+  "control.s711.k375000": [
+    {
+      "policy": "control.s711.k375000",
+      "condition": "test:boss@reference",
+      "seed": "3300007",
+      "min_alt_m": 276.4068969454381,
+      "low_s": 26.0,
+      "longest_low_s": 26.0,
+      "spells": [
+        [
+          12486.0,
+          12512.0
+        ]
+      ]
+    },
+    {
+      "policy": "control.s711.k375000",
+      "condition": "night:sparse@changing",
+      "seed": "3301006",
+      "min_alt_m": 169.78914808619277,
+      "low_s": 119.0,
+      "longest_low_s": 119.0,
+      "spells": [
+        [
+          5209.0,
+          5328.0
+        ]
+      ]
+    },
+    {
+      "policy": "control.s711.k375000",
+      "condition": "night:wind@changing",
+      "seed": "3302002",
+      "min_alt_m": 176.90647912077242,
+      "low_s": 750.0,
+      "longest_low_s": 308.0,
+      "spells": [
+        [
+          5734.0,
+          5894.0
+        ],
+        [
+          6784.0,
+          7061.0
+        ],
+        [
+          7779.0,
+          8087.0
+        ],
+        [
+          8094.0,
+          8099.0
+        ]
+      ]
+    },
+    {
+      "policy": "control.s711.k375000",
+      "condition": "test:wind_2@reference",
+      "seed": "3304001",
+      "min_alt_m": 212.9173009727409,
+      "low_s": 704.0,
+      "longest_low_s": 704.0,
+      "spells": [
+        [
+          5002.0,
+          5706.0
+        ]
+      ]
+    },
+    {
+      "policy": "control.s711.k375000",
+      "condition": "test:wind_2@reference",
+      "seed": "3304004",
+      "min_alt_m": 222.17316461239997,
+      "low_s": 99.0,
+      "longest_low_s": 99.0,
+      "spells": [
+        [
+          13914.0,
+          14013.0
+        ]
+      ]
+    },
+    {
+      "policy": "control.s711.k375000",
+      "condition": "night:many@changing",
+      "seed": "3306000",
+      "min_alt_m": 276.53484233425183,
+      "low_s": 30.0,
+      "longest_low_s": 30.0,
+      "spells": [
+        [
+          673.0,
+          703.0
+        ]
+      ]
+    },
+    {
+      "policy": "control.s711.k375000",
+      "condition": "night:many@changing",
+      "seed": "3306004",
+      "min_alt_m": 172.07397044952097,
+      "low_s": 145.0,
+      "longest_low_s": 143.0,
+      "spells": [
+        [
+          4644.0,
+          4646.0
+        ],
+        [
+          4649.0,
+          4792.0
+        ]
+      ]
+    }
+  ],
+  "warm": [
+    {
+      "policy": "warm",
+      "condition": "test:boss@reference",
+      "seed": "3300004",
+      "min_alt_m": 287.1052342325237,
+      "low_s": 66.0,
+      "longest_low_s": 66.0,
+      "spells": [
+        [
+          5607.0,
+          5673.0
+        ]
+      ]
+    },
+    {
+      "policy": "warm",
+      "condition": "night:wind@changing",
+      "seed": "3302007",
+      "min_alt_m": 207.78974792493517,
+      "low_s": 100.0,
+      "longest_low_s": 85.0,
+      "spells": [
+        [
+          3193.0,
+          3203.0
+        ],
+        [
+          3208.0,
+          3213.0
+        ],
+        [
+          3214.0,
+          3299.0
+        ]
+      ]
+    },
+    {
+      "policy": "warm",
+      "condition": "test:wind_2@reference",
+      "seed": "3304002",
+      "min_alt_m": 185.26370493392008,
+      "low_s": 391.0,
+      "longest_low_s": 391.0,
+      "spells": [
+        [
+          1983.0,
+          2374.0
+        ]
+      ]
+    },
+    {
+      "policy": "warm",
+      "condition": "test:wind_2@reference",
+      "seed": "3304003",
+      "min_alt_m": 223.66322771016308,
+      "low_s": 293.0,
+      "longest_low_s": 293.0,
+      "spells": [
+        [
+          1030.0,
+          1323.0
+        ]
+      ]
+    },
+    {
+      "policy": "warm",
+      "condition": "night:many@changing",
+      "seed": "3306006",
+      "min_alt_m": 184.1988418300227,
+      "low_s": 370.0,
+      "longest_low_s": 218.0,
+      "spells": [
+        [
+          7290.0,
+          7327.0
+        ],
+        [
+          7334.0,
+          7552.0
+        ],
+        [
+          9261.0,
+          9376.0
+        ]
+      ]
+    }
+  ]
+}

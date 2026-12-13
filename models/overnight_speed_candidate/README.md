@@ -18,6 +18,10 @@ uv run python experiments/eval_model.py \
 
 The command writes one row per flight with the terminal outcome. Add `--speed-guidance off` to fly the learned policy alone on the same seeds.
 
+Seven of the 45 ranking finishes dipped below the target reserve, compared with
+four of 38 for the capped reference. The longest uninterrupted low spell on a
+speed-candidate finish lasted 704 seconds. [Paired clearance measurements](../../docs/overnight-data/ranking-clearance.json)
+
 The packaged archive was checked through this command. The first flight finished in
 10,287 simulated seconds. The second and third landed out at 7,260 and 11,703 seconds.
 These three flights check the package and command; the performance comparison uses
