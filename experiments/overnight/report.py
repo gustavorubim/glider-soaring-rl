@@ -192,6 +192,9 @@ def main():
         ("actor-anchor-development.json", "actor-anchor-development.json"),
         ("whole-flight-development.json", "whole-flight-development.json"),
         ("tail-clearance-development.json", "tail-clearance-development.json"),
+        ("safe-clock-development.json", "safe-clock-development.json"),
+        ("diversion-fixed-validation.json", "diversion-fixed-validation.json"),
+        ("altimeter-sensitivity.json", "altimeter-sensitivity.json"),
     ):
         if (root / local).exists():
             (out / public).write_text((root / local).read_text())

@@ -1042,3 +1042,30 @@ records to roughly eight-second fixes reduced measured circling share by a media
 of 12.7 percentage points. A second set of independently verified replays tests
 the cadence effect on the simulated paths. [Field comparison, sources, sample
 counts and sensitivity checks](../docs/overnight-data/flight-behaviour.md)
+
+### The fifth wave gains completions at a time cost
+
+The cue-diversion student at seed 2602 and 250k PPO steps finished **53/80**,
+with 23 landouts and four timeouts. Of the 53 finishes, 51 stayed above reserve.
+Mean low exposure was 95.1 seconds per launch. On the 33 shared finishes with
+the capped pilot, it took 16.4% longer and circled for 13.8 additional minutes
+on average. Against the warm start it took 12.2% longer on 35 shared finishes.
+It missed the time gate against both. One of its two below-reserve finishes
+accumulated 1,084 low seconds on seed 3300007. A fixed-budget ranking comparison
+includes both diversion training seeds and both matched PPO controls before
+attributing the gain to the demonstrations.
+
+Seeds 8701 and 8702 test whether the 53-finish parent can learn faster flights
+without buying speed by going low. Every physical failure receives −1. In the
+baseline, every finish receives a clock bonus of 0.25 times unused time fraction.
+Two alternatives pay the bonus only for a completely reserve-preserving finish,
+with weights 0.25 and 1.0. All three preserve a separate 0.25 reserve bonus
+and the same bounded potential with unit discount. Each arm uses 375k PPO steps
+and the same starting actor, optimizer settings and 48-task discovery comparison.
+
+The altitude-sensitivity study independently replays the capped, speed and
+51-finish pilots on all 80 ranking starts at indicated offsets of −25, 0 and
++25 m. The glider, winds, thermals, true altitude and endpoint scorer are fixed.
+Both the egocentric actor and the common glide controller see the indicated
+altitude. All zero-offset outcomes must exactly reproduce the canonical ranking
+before interpreting the offset runs. These are simulated instrument interventions.
