@@ -259,7 +259,7 @@ def main():
         elif row.get("reproduction"):
             lines += ["", row["reproduction"].capitalize() + "."]
         lines.append("")
-    (out / "reproduce-selected.md").write_text("\n".join(lines) + "\n")
+    (out / "reproduce-selected.md").write_text("\n".join(lines).rstrip() + "\n")
     if not a.development_policy:
         save(
             root / "lineage.ready.json",

@@ -223,6 +223,36 @@ def final_panel(root, engine, chosen, panel, jobs):
     return data
 
 
+def publish_lock(root, locked):
+    """Publish the checkpointed nomination and its event, including after a restart."""
+    path = root / "locked.json"
+    if path.exists():
+        if json.loads(path.read_text()) != locked:
+            raise ValueError("persisted nomination conflicts with the checkpoint")
+    else:
+        save(path, locked)
+    log = root / "events.jsonl"
+    if log.exists():
+        with log.open() as f:
+            for line in f:
+                record = json.loads(line)
+                if record.get("status") == "candidate_locked":
+                    if (
+                        record.get("candidate") != locked["candidate"]
+                        or record.get("eligible") != locked["eligible"]
+                        or record.get("locked_utc") != locked["utc"]
+                    ):
+                        raise ValueError("nomination event conflicts with the checkpoint")
+                    return
+    event(
+        root,
+        "candidate_locked",
+        candidate=locked["candidate"],
+        eligible=locked["eligible"],
+        locked_utc=locked["utc"],
+    )
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", type=Path, required=True)
@@ -245,6 +275,9 @@ def main():
         if status.exists()
         else dict(generation=0, rank={}, family_history={})
     )
+    existing_lock = root / "locked.json"
+    if existing_lock.is_file() and state.get("locked") != json.loads(existing_lock.read_text()):
+        raise ValueError("cannot resume search across an existing nomination")
     event(root, "supervisor_start", pid=os.getpid(), search_until=a.search_until, until=a.until)
     while not (root / "initial_candidates.json").exists():
         save(
@@ -439,8 +472,7 @@ def main():
             candidate=selected, eligible=bool(valid), utc=datetime.now(timezone.utc).isoformat()
         )
         checkpoint("locked before test")
-        save(root / "locked.json", state["locked"])
-        event(root, "candidate_locked", **state["locked"])
+    publish_lock(root, state["locked"])
     chosen = [registry["cap"], registry["warm"], state["locked"]["candidate"]]
     replicate_pool = ThreadPoolExecutor(1)
     replicas = replicate_pool.submit(replicate, root, engine, chosen[-1])

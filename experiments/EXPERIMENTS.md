@@ -1511,3 +1511,23 @@ and 45 for matched continuations without imitation. Reserve-preserving finishes
 were 41 and 41 versus 38 and 40. On finishes shared with the starting pilot,
 the PPO students took 7.7% and 9.6% more time. Training improved the targeted
 sparse screen at a cost elsewhere. [All six fixed checkpoints](../docs/overnight-data/fixed-sparse-ranking.json)
+
+### Independent confirmation and frozen candidates
+
+At 09:54:45 UTC on December 13, the supervisor locked the strong-clearance PPO
+checkpoint from seed 7902 at 500k steps. The search had finished ten waves and
+ranked 47 checkpoints. On 144 independent confirmation courses this policy
+finished 83 and preserved 300 m throughout 76. Capped PPO finished 76 with
+65 above reserve, and the warm start finished 67 with 55 above reserve. The
+candidate gained 18 finishes and lost 11 versus capped. On their 65 shared
+finishes it took 1.3% less time and circled 4.9 minutes less. This confirmation
+set selected the model. The frozen speed nomination remains seed 711 at 375k.
+[Hashes, timestamps and all confirmation results](../docs/overnight-data/general-nomination.json) ·
+[Exact training ancestry](../docs/overnight-data/reproduce-selected.md)
+
+After persisting the checkpoint and nomination file, the supervisor passed the
+lock timestamp twice to its event logger and exited. The watchdog restarted it
+from the persisted state. The model and configuration hashes match the original
+lock, and the recovery proceeded directly to sealed scoring. The source now
+writes the lock timestamp as a distinct event field and can complete an
+interrupted publication without duplicating the event or replacing the nominee.
