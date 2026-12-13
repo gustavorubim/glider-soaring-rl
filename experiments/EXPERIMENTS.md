@@ -1047,3 +1047,19 @@ took 3.54% longer and circled 3.54 minutes more on shared finishes. Neither pane
 the paired endpoint gates. The no-cloud and cautious MacCready diagnostics finished only
 64 and 66 courses respectively. Retain Route, keep experiments on this branch. All 135
 tests and Ruff passed. The offline explorer was checked over all 252 selections.
+
+## 2026-12-13 · Autonomous instrument pipeline
+
+Research branch codex/autonomous-pilot-inputs. Added a data-only panel and per-episode
+calculators. The unassisted policy owns bank and speed throughout training and evaluation.
+[Methods and scores](../docs/autonomous/README.md). Run from the root with one torch thread per worker.
+
+```sh
+python experiments/autonomous.py compare --name cockpit-v1 --groups none all sensors+filter+performance --workers 15
+python experiments/check_autonomous.py experiments/results/autonomous/cockpit-v1/flights-122110000-1.csv
+```
+
+Training seeds 121110000, 121120000 and 121130000, 65,536 steps per model. One course per
+family at each of 122110000 changing and 123110000 shifted. Basic inputs and the three-group
+mask each finished 19/36, all four groups 17/36. No consistent performance gain. No promotion.
+11,510 command pairs matched exactly through physics on three full replays. All 141 tests passed.

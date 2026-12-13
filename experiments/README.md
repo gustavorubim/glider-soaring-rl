@@ -1,5 +1,11 @@
 # Soaring experiments
 
+## Train an autonomous pilot
+
+Use the [pilot observation pipeline](../docs/autonomous/README.md) to compare instrument groups
+with PPO controlling bank and speed for the entire flight. This opt-in simulator experiment
+keeps the packaged profiles unchanged.
+
 ## Train and score the release agents
 
 Use the named profiles and the fixed panel runner in the [project README](../README.md).
