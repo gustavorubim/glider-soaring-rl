@@ -24,7 +24,7 @@ GALLERY = [
     ("density-1", "Moderate density", "test:dens_1", "changing"),
     ("density-2", "Dense sky", "test:dens_2", "changing"),
     ("realistic-sky", "Realistic sky", "test:boss", "changing"),
-    ("long-course", "Long out-and-return", "test:km_200", "changing"),
+    ("long-course", "Long circuit", "test:km_200", "changing"),
     ("wind", "4 m/s surface wind", "test:wind_4", "changing"),
     ("turnpoints", "Multi-turnpoint course", "night:many", "shifted"),
     ("thermal-streets", "Thermal streets", "night:ordinary", "streets"),

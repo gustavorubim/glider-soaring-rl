@@ -1,0 +1,6 @@
+agent,starts,finishes,reserve_finishes,landouts,timeouts,low_s,deadline_cost,median_min,median_speed,median_circle_pct
+autonomous,120,61,51,59,0,154.9,0.7674911,119.9,45.12816,29.0728
+completion,120,55,48,65,0,196.05,0.7646672,99.1,49.20286,27.09857
+panel-parent,120,57,54,63,0,151.1667,0.8072695,121.3667,41.50319,26.00589
+route,120,73,67,47,0,114.8,0.7095708,119.0333,47.40443,34.48811
+unassisted,120,55,48,65,0,196.05,0.8056603,125.0167,43.87522,26.83642

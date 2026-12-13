@@ -12,11 +12,14 @@ import stable_baselines3
 import torch
 from autonomous_replays import OUT, choose
 from full_pilot_bench import ARMS, PACKAGE, REFERENCES, REPORT, digest, starts, study
+from full_pilot_train import SEED, STEPS
 from PIL import Image
+from pilot_learning_curve import SNAPSHOTS, first_cases
 
 
 def check_table(stage, names):
-    df = pd.read_csv(REPORT / f"{stage}.csv")
+    # "null" is the catalogue's no-lift panel. Only empty cells are missing.
+    df = pd.read_csv(REPORT / f"{stage}.csv", keep_default_na=False, na_values=[""])
     actual = set(
         df[["panel", "condition", "level", "sky", "seed", "agent"]].itertuples(
             index=False, name=None
@@ -32,6 +35,29 @@ def check_table(stage, names):
     assert (df.score_time[~finished] == 1).all()
     assert df.energy_error.notna().all() and df.energy_error.max() < 1e-6
     return df
+
+
+def check_learning(validation, candidates):
+    curve = pd.read_csv(REPORT / "learning.csv")
+    seeds = {case[-1] for case in first_cases()}
+    expected = {(arm, step, seed) for arm in ARMS for step in (*SNAPSHOTS, STEPS) for seed in seeds}
+    assert len(curve) == len(expected)
+    assert set(curve[["agent", "steps", "seed"]].itertuples(index=False, name=None)) == expected
+    assert curve.groupby(["agent", "steps"]).model_sha256.nunique().eq(1).all()
+    assert curve.groupby("seed").fingerprint.nunique().eq(1).all()
+    final = curve[curve.steps == STEPS]
+    for arm in ARMS:
+        info = candidates[arm]
+        settings = info["settings"]
+        assert settings["steps"] == STEPS and settings["seed"] == SEED
+        assert settings["speed_guidance"] == "off" and settings["arm"] == arm
+        assert final[final.agent == arm].model_sha256.eq(info["sha256"]).all()
+    keys = ["seed", "agent"]
+    values = ["fingerprint", "outcome", "seconds", "safe", "score_time"]
+    pd.testing.assert_frame_equal(
+        final.set_index(keys)[values].sort_index(),
+        validation[validation.seed.isin(seeds)].set_index(keys)[values].sort_index(),
+    )
 
 
 def check_gallery(df):
@@ -77,6 +103,7 @@ def main():
     check_gallery(gallery)
     assert sweep[sweep.panel == "null"].outcome.ne("finished").all()
     data = json.loads((REPORT / "selection.json").read_text())
+    check_learning(validation, data["candidates"])
     rank = validation.groupby("agent").agg(cost=("score_time", "mean"), reserve=("safe", "sum"))
     winner = rank.sort_values(["cost", "reserve"], ascending=[True, False]).index[0]
     assert data["selected"] == winner and data["candidates"][winner]["sha256"] == digest(
@@ -100,6 +127,7 @@ def main():
         *REPORT.glob("*.csv"),
         REPORT / "pairs.json",
         REPORT / "selection.json",
+        REPORT / "protocol.md",
         *[
             study.ROOT / "experiments" / k
             for k in (
@@ -114,6 +142,7 @@ def main():
                 "pilot_panel.py",
                 "fc_instruments.py",
                 "autonomous.py",
+                "flight_eval.py",
                 "energy_control.py",
                 "phase_bank.py",
                 "flight_assist.py",

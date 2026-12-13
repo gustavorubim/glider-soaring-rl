@@ -135,7 +135,7 @@ An interrupted run can resume with the same command and output directory. The nu
 matters for closed-loop trajectories. The [manifest](manifest.json) records the published run.
 
 - [All flights, compressed CSV](flights.csv.gz) · [Panel outcomes](summary.csv) · [All conditions](conditions.csv)
-- [All paired comparisons](pairs.csv) · [Paired replay cases](../../media/release/cases.json) · [Solo finishes and thermal-density replays in the project README](../../../README.md#watch-the-completion-pilot-fly)
+- [All paired comparisons](pairs.csv) · [Paired replay cases](../../media/release/cases.json) · [Release gallery flight records](../../media/completion/cases.json)
 
 To regenerate the solo gallery from the published scores, run the following from the repository root:
 

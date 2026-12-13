@@ -1,10 +1,11 @@
 # Glider Soaring RL
 
-A reinforcement-learning pilot flies a simulated ASK-21 around cross-country courses. It has to find
-lift, round every turnpoint in order and reach the finish before time runs out. When it has enough
-height to glide home, a route controller can take over and fly directly to the next turnpoint.
+An autonomous PPO pilot flies a simulated ASK-21 across country. It has to find lift, decide
+when to leave a thermal and round every turnpoint before the deadline. The network commands
+bank and target airspeed every second, including on final glide. It sees simulated instruments,
+navigation data and imperfect cloud cues. The simulator keeps the true lift field hidden.
 
-[Watch the completion pilot fly in different thermal densities](#watch-the-completion-pilot-fly).
+[Watch nine flights](#watch-the-pilots-fly) · [Autonomous flight study](docs/full-pilot/README.md) · [Trained pilot](models/autonomous_pilot/)
 
 ## Pipeline overview
 
@@ -17,7 +18,12 @@ flowchart TD
     SIM --> DEMO["Scripted pilot demonstrations"]
     DEMO --> BC["Supervised warm start<br/>imitate bank and speed commands"]
     BC --> PPO["PPO curriculum in SoaringEnv"]
-    PPO --> MODELS["Packaged pilots and route guidance"]
+    PPO --> MODELS["Release pilots with route guidance"]
+    SIM --> SENSE["Simulated cockpit and optional flight calculations"]
+    SENSE --> TRAIN["Autonomous PPO training"]
+    PPO -->|"initial weights for three runs"| TRAIN
+    TRAIN -->|"validation"| AUTO["Frozen autonomous pilot"]
+    AUTO --> EVAL
     MODELS --> EVAL["Paired benchmark, scorecard and flight GIFs"]
     DB -->|"human flight sequences"| LSTM["Original baseline<br/>LSTM behavioural cloning, then recurrent PPO"]
     DB -->|"detected thermal locations"| TP["Optional thermal prediction<br/>ERA5 weather and U-Net"]
@@ -34,20 +40,50 @@ informed the simulator's thermal sizes and strengths. The packaged pilots fly fr
 weights and simulator configuration. [Data collection and schema](docs/data-pipeline.md) ·
 [How the final policy is built](#how-the-final-policy-is-built)
 
-## Fly the packaged agent
+## Fly the autonomous pilot
 
 ```bash
 uv sync --dev
+uv run python experiments/full_pilot_bench.py fly --level night:ordinary --sky changing --seed 139110000
+```
+
+This command prints the audited outcome of a single simulated flight. The [training and replay
+instructions](docs/full-pilot/README.md) cover the complete study. For the release pilot with
+route guidance, use the original evaluator.
+
+```bash
 uv run python experiments/eval_model.py --agent completion --level test:boss \
     --eval-episodes 30 --eval-seed-base 39000 --trajectories --out experiments/results/boss
 ```
 
 The default `completion` profile loads the eight-frame PPO checkpoint and whole-route glide guidance. [Checkpoint and configuration](models/cloud_map_agent_fs8/)
 
-## Flight results
+## Autonomous flight results
+
+The latest pilot finished **61 of 120** new courses. It started from the unassisted
+eight-frame weights and trained for 1,507,328 additional simulator steps. The basic cockpit
+and cloud inputs won validation. Its optional thermal, filtering, energy and performance
+calculations are disabled.
+
+| Pilot | Changing weather | Shifted weather | Finished | Stayed ≥300 m throughout and finished |
+|---|---:|---:|---:|---:|
+| **Autonomous PPO** | **45/60** | **16/60** | **61/120** | **51/120** |
+| Parent with the same sensors | 44/60 | 13/60 | 57/120 | 54/120 |
+| Original unassisted | 40/60 | 15/60 | 55/120 | 48/120 |
+| Completion with route guidance | 40/60 | 15/60 | 55/120 | 48/120 |
+| Hybrid + Route | 49/60 | 24/60 | 73/120 | 67/120 |
+
+The new pilot averaged 9.7 minutes faster on the 50 tasks it and its sensor-matched parent
+both finished. Its four extra finishes came with three fewer reserve finishes. The 95% paired
+interval for the completion difference spans −3.3 to +10.0 percentage points. With one training
+seed per recipe, the results support further testing. The release default remains `completion`.
+
+[Selection, matched flights and all 2,338 catalogue starts](docs/full-pilot/README.md)
+
+## Earlier completion benchmark
 
 **Comparison with the previous simulator.** PR 18 published **241/360** core finishes for these same
-weights and guidance. The current result is **14 fewer**. Replaying PR 18 on this Mac produced
+weights and guidance. The release measured **14 fewer**. Replaying PR 18 on macOS produced
 248/360 physically valid finishes, versus 227/360 on the corrected aircraft. Across identical
 starts, the release gained 35 finishes and lost 56. The full scorecard also measures the effect of route guidance on this aircraft.
 [Same-machine comparison and changed flights](docs/benchmark/latest/README.md#why-the-previous-release-scored-higher)
@@ -70,71 +106,96 @@ the median fraction of the flight spent circling was 27%.
 Strong wind and sparse lift still cause frequent landouts. [Full scorecard, failure breakdowns and per-flight data](docs/benchmark/latest/README.md)
 
 <a id="watch-the-pilots-fly"></a>
+<a id="watch-the-completion-pilot-fly"></a>
 
-## Watch the completion pilot fly
+## Watch the autonomous pilot fly
 
-Each replay holds the full circuit in view from launch to finish. The dark dot is the glider, the teal
-line is its flown track, and the dashed line joins the turnpoints. The axes mark ground directions throughout the flight.
-Green discs show the simulator’s thermal columns moving with the wind on the same map. Their radii are drawn to scale and darker
-green indicates stronger columns. The altitude trace below shows where the pilot gained or spent
-height. All nine flights use the same eight-frame `completion` pilot with route guidance.
+The teal track follows the glider around the dashed course. The right map follows the aircraft
+across a 1.6 km window. Both maps face north. Green discs show simulated thermals for the viewer
+only. The gold ring marks the finish cylinder. The replay slows during a 48-second circling climb.
+Watch the altitude trace to see when the pilot trades height for distance.
 
-### Thermal density sweep
+Each condition has 30 separate gallery starts. The replay shows the finish nearest the median
+successful time, or the median attempt if none finished. The counts below include all attempts.
+They come from a different draw than the benchmark.
 
-The pilot finished **1/30** courses at 0.5 thermals/km², **10/30** at 1 thermal/km², and **23/30**
-at 2 thermals/km². Each GIF shows the successful flight closest to the median finish time in its
-density bucket. The buckets use the same task distribution and different course and weather seeds.
+### Thermal density
 
-**Sparse sky · 0.5 thermals/km²**
+**Sparse sky · 0.5 thermals/km² · 1/30 finished**
 
-59 km in 68.0 minutes, including 13.8 minutes circling. Seed 42018 was the only finish in this bucket.
+Finished in 51.2 minutes over 50.3 km, with 10.7 minutes circling. Seed 136110025.
 
-![A sparse sky with moving thermal columns and the pilot completing a 59 km course](docs/media/completion/density-05.gif)
+![Sparse sky · 0.5 thermals/km² flight with course track, close-up of the glider and altitude history](docs/media/autonomous/density-05.gif)
 
-**Moderate density · 1 thermal/km²**
+**Moderate density · 1 thermal/km² · 4/30 finished**
 
-102 km in 154.2 minutes, including 65.7 minutes circling. Seed 41016.
+Finished in 102.8 minutes over 92.9 km, with 24.1 minutes circling. Seed 136120004.
 
-![The completion pilot finding lift and finishing a 102 km course at one thermal per square kilometre](docs/media/completion/density-1.gif)
+![Moderate density · 1 thermal/km² flight with course track, close-up of the glider and altitude history](docs/media/autonomous/density-1.gif)
 
-**Dense sky · 2 thermals/km²**
+**Dense sky · 2 thermals/km² · 17/30 finished**
 
-87 km in 133.2 minutes, including 22.7 minutes circling. Seed 40008.
+Finished in 132.7 minutes over 112.5 km, with 39.2 minutes circling. Seed 136130017.
 
-![Drifting thermals on the full 87 km circuit, with the completed flight track](docs/media/completion/density-2.gif)
+![Dense sky · 2 thermals/km² flight with course track, close-up of the glider and altitude history](docs/media/autonomous/density-2.gif)
 
-### Other completed tasks
-
-**Long out-and-return** · 194 km in 351.4 minutes, seed 54011.
-
-![The pilot following moving thermals on a 194 km out-and-return](docs/media/completion/long-course.gif)
-
-**Thermal streets** · 88 km in 119.8 minutes, seed 5500002.
-
-![The glider finishing an 88 km course in organized bands of lift](docs/media/completion/thermal-streets.gif)
-
-**Measured Tampa winds** · 50 km in 57.8 minutes, seed 7500006.
-
-![Drifting simulated thermals and a completed 50 km flight in measured Tampa winds](docs/media/completion/measured-wind.gif)
+### Wind, weather and longer tasks
 
 <details>
-<summary>Three more finishes in a realistic sky, surface wind and a multi-turnpoint course</summary>
+<summary>Realistic sky · 18/30 finished</summary>
 
-**Realistic sky** · 109 km in 155.4 minutes, seed 39003.
+Finished in 117.7 minutes over 84.2 km, with 35.1 minutes circling. Seed 136140011.
 
-![The pilot completing a 109 km course in a realistic sky](docs/media/completion/realistic-sky.gif)
-
-**4 m/s surface wind** · 84 km in 140.8 minutes, seed 50002.
-
-![The pilot completing an 84 km course in 4 m/s surface wind](docs/media/completion/wind.gif)
-
-**Multi-turnpoint course** · 96 km in 107.3 minutes, seed 4904008.
-
-![The pilot following all turnpoints and finishing a 96 km course](docs/media/completion/turnpoints.gif)
+![Realistic sky flight with course track, close-up of the glider and altitude history](docs/media/autonomous/realistic-sky.gif)
 
 </details>
 
-[Flight records for every GIF](docs/media/completion/cases.json) · [Results for all benchmark conditions](docs/benchmark/latest/conditions.csv)
+<details>
+<summary>Long circuit · 12/30 finished</summary>
+
+Finished in 266.2 minutes over 211.5 km, with 95.0 minutes circling. Seed 136150021.
+
+![Long circuit flight with course track, close-up of the glider and altitude history](docs/media/autonomous/long-course.gif)
+
+</details>
+
+<details>
+<summary>4 m/s surface wind · 5/30 finished</summary>
+
+Finished in 122.3 minutes over 79.7 km, with 41.2 minutes circling. Seed 136160010.
+
+![4 m/s surface wind flight with course track, close-up of the glider and altitude history](docs/media/autonomous/wind.gif)
+
+</details>
+
+<details>
+<summary>Multi-turnpoint course · 15/30 finished</summary>
+
+Finished in 135.6 minutes over 120.0 km, with 32.3 minutes circling. Seed 136170027.
+
+![Multi-turnpoint course flight with course track, close-up of the glider and altitude history](docs/media/autonomous/turnpoints.gif)
+
+</details>
+
+<details>
+<summary>Thermal streets · 21/30 finished</summary>
+
+Finished in 110.7 minutes over 93.8 km, with 43.0 minutes circling. Seed 136180003.
+
+![Thermal streets flight with course track, close-up of the glider and altitude history](docs/media/autonomous/thermal-streets.gif)
+
+</details>
+
+<details>
+<summary>Measured Tampa winds · 9/30 finished</summary>
+
+Finished in 121.8 minutes over 84.3 km, with 35.1 minutes circling. Seed 136190017.
+
+![Measured Tampa winds flight with course track, close-up of the glider and altitude history](docs/media/autonomous/measured-wind.gif)
+
+</details>
+
+[Flight records and GIF hashes](docs/media/autonomous/cases.json) · [All 270 gallery starts](docs/full-pilot/gallery.csv) · [Benchmark by condition](docs/full-pilot/conditions.csv)
 
 ## Technical setup
 
@@ -148,7 +209,7 @@ The score also tracks whether the aircraft stayed at or above 300 m for the whol
 **What the pilot sees.** PPO sees the course, cockpit instruments, a lagged noisy variometer, an
 estimated wind along and across the course, and a coarse 7 × 7 grid of cloud cues. Clouds can be
 displaced, absent above real lift, or present in sinking air. The default pilot stacks eight frames.
-Route guidance uses the polar, estimated wind and remaining legs to pick an affordable speed between
+In the assisted release profiles, route guidance uses the polar, estimated wind and remaining legs to pick an affordable speed between
 24 and 34 m/s. It keeps a height allowance for turns, sink and wind error. PPO retains control when
 the estimated height budget cannot cover the route.
 
@@ -162,6 +223,13 @@ to the same terminal payoff up to a start-state constant. The release simulator 
 expiry as a terminal failure.
 
 ## How the final policy is built
+
+The [autonomous study](docs/full-pilot/protocol.md) trains four policies for 1,507,328 steps
+each at eight frames of 88 inputs. One starts from random weights. Three continue from the
+eight-frame checkpoint below, with different sets of additional flight calculations enabled.
+All four control the entire flight. Validation uses only the final update of each run.
+
+### Release checkpoint lineage
 
 The supervised stage uses behavioural cloning. A scripted pilot flew 200 simulated demonstrations
 on seeds 0–199 and finished 140. The actor learned its bank and speed commands by minimizing
@@ -220,6 +288,8 @@ The individual stages are also available in `scripts/train_il.py` and `scripts/t
 [Original architecture](docs/architecture.md) · [Training walkthrough](docs/training-guide.md)
 
 ## Benchmark
+
+The following command compares the historical release profiles. For the autonomous pilot, see the [matched tests and catalogue sweep](docs/full-pilot/README.md).
 
 ```bash
 uv run python experiments/benchmark.py --jobs 8 --out experiments/results/release

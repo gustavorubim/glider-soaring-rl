@@ -1,0 +1,5 @@
+agent,starts,finishes,reserve_finishes,landouts,timeouts,low_s,deadline_cost,median_min,median_speed,median_circle_pct
+basic,36,20,17,16,0,154.1667,0.7536529,111.975,42.86669,29.44835
+instruments,36,16,15,20,0,120.2778,0.7931627,108.3167,46.24193,31.71359
+navigation,36,17,13,19,0,152.2778,0.7597885,104.05,51.10588,27.60612
+scratch,36,0,0,36,0,262.5,1,,,

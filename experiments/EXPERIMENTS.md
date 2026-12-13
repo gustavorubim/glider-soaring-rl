@@ -1063,3 +1063,44 @@ Training seeds 121110000, 121120000 and 121130000, 65,536 steps per model. One c
 family at each of 122110000 changing and 123110000 shifted. Basic inputs and the three-group
 mask each finished 19/36, all four groups 17/36. No consistent performance gain. No promotion.
 11,510 command pairs matched exactly through physics on three full replays. All 141 tests passed.
+
+## 2026-12-13 · Full-budget autonomous PPO and README flights
+
+Ran four 1,507,328-step recipes on shared training seed 130110000. One Torch thread per
+worker. Changing and shifted validation bases 131110000 and 132110000, held-out bases
+133110000 and 134110000, gallery bases 136110000 + 10000 × index. The wide sweep used
+the repository catalogue seeds with [documented adaptations](../docs/full-pilot/protocol.md).
+The diagnostic snapshots ran during training. The independent reference flights also ran
+in parallel. Commands below are shown in reproducible order.
+
+```sh
+python experiments/full_pilot_train.py
+python experiments/pilot_learning_curve.py --step 262144
+python experiments/pilot_learning_curve.py --step 524288
+python experiments/pilot_learning_curve.py --step 1048576
+python experiments/full_pilot_bench.py references --workers 5
+python experiments/full_pilot_bench.py select --workers 19
+python experiments/pilot_learning_curve.py
+python experiments/full_pilot_bench.py test --workers 19
+python experiments/full_pilot_bench.py gallery --workers 19
+python experiments/full_pilot_bench.py sweep --workers 19
+python experiments/autonomous_replays.py --workers 3
+python experiments/full_pilot_report.py
+python experiments/full_pilot_bench.py fly --level night:ordinary --sky changing --seed 139110000
+python -m pytest -q
+ruff check .
+```
+
+The basic continuation finished 20/36 validation courses and won on deadline cost.
+Navigation finished 17/36 and all calculations 16/36. The random-start policy landed out
+on every validation task. On 120 held-out launches, the winner finished 61 with 51 above
+the reserve throughout. Its sensor-matched parent finished 57 with 54 above reserve.
+Hybrid + Route finished 73 with 67 above reserve. No release change. The 2,338-start
+catalogue included just two stress finishes and no false finishes in the no-lift control.
+The separate gallery yielded 102/270 finishes. Regenerated all nine replays after fixing
+a long-circuit label and marking the finish cylinder. The CLI smoke flight completed all
+three points in 9,051 seconds. The first report check rejected 12 launches because pandas interpreted the literal
+panel name `null` as missing. Preserved the label on import, added a regression check and
+verified all flight sets without changing any scores. All 148 tests passed.
+
+[Full study, limitations and flight data](../docs/full-pilot/README.md) · [Packaged weights](../models/autonomous_pilot/)
