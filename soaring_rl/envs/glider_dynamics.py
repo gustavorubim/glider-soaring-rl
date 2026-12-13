@@ -294,6 +294,17 @@ class GliderDynamics:
         self.dt = dt
         self.altitude_density_correction = altitude_density_correction
 
+    def use_headline_polar(self):
+        """Alternative still-air polar matching ASK-21 headline figures at an assumed 500 kg."""
+        ld, min_sink, nominal_mass = 34.0, .65, 500.0
+        # w(V) = A*V^3 + B/V, best L/D = 1/(2 sqrt(A*B)).
+        # At minimum sink B/V = 3*A*V^3.
+        v_min = min_sink * ld * math.sqrt(3.) / 2.
+        a = min_sink/(4.*v_min**3)
+        b = 1./(4.*ld**2*a)
+        self.CD0 = a*2.*nominal_mass*self.G/(self.RHO*self.WING_AREA)
+        self.K = b*self.RHO*self.WING_AREA/(2.*nominal_mass*self.G)
+
     def get_air_density(self, altitude: float) -> float:
         """
         Get air density at altitude.

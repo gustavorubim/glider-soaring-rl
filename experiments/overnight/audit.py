@@ -33,6 +33,8 @@ def fingerprint(e):
     ]
     if e.changing_sky:
         blocks.extend([e._phase, e._frequency, [e._climb_lag, e._drift_height]])
+    if e.sky_profile == "polar":
+        blocks.append([e.glider.CD0, e.glider.K])
     if e.sky_profile == "streets":
         blocks.extend([e.thermals.wave, [e.thermals.contrast, e.thermals.amplitude]])
     for x in blocks:

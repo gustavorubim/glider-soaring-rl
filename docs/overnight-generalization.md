@@ -60,3 +60,20 @@ finite initial height. The locked policy must not complete it by cycling its spe
 Additional instrumented replays independently check integrated ground displacement,
 commanded-speed response and coordinated turn rate. The test suite deliberately supplies
 a false finish and an artificial displacement and requires the scorer to reject both.
+
+### Aircraft-polar sensitivity
+
+A scan of the original 500 kg model over the commanded 20–34 m/s range yielded best
+glide 35.37 at 24.16 m/s and minimum sink 0.606 m/s at the 20 m/s lower command limit.
+The manufacturer lists a best glide ratio of 34, minimum sink of 0.65 m/s and wing
+area of 17.95 m². The nominal simulation is somewhat optimistic against those
+headline figures. The loading/conditions of the published targets are not specified
+in that comparison. [Alexander Schleicher ASK 21 technical data](https://www.alexander-schleicher.de/en/flugzeuge/ask-21/)
+
+A separate held-out polar matches both published target values at an explicitly
+assumed 500 kg reference mass. It preserves the command mapping, task, sampled
+loading and sensor streams. The pilot's route-glide table is still the original
+nominal table. After lock, both references and the selected policy fly paired shifted
+weather under the two drag polars on ordinary, windy and long courses at 30 new
+seeds starting at 6500000. This is an aircraft-model sensitivity check. A match to
+two extrema does not validate the complete polar or establish real-flight transfer.

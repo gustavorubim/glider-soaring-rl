@@ -32,6 +32,13 @@ PANELS = {
 
 
 def cases(panel):
+    if panel == "polar":
+        return [
+            (f"night:{name}@{profile}", f"night:{name}", profile, 6500000 + 1000 * k + i)
+            for k, name in enumerate(("ordinary", "wind", "long"))
+            for profile in ("shifted", "polar")
+            for i in range(10)
+        ]
     if panel == "streets":
         return [
             (f"night:{name}@{profile}", f"night:{name}", profile, 5500000 + 1000 * k + i)

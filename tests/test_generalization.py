@@ -102,3 +102,22 @@ def test_street_field_has_near_zero_plane_mean_including_sink_rings():
     vals = np.array([f.get_lift(x, y, 900.0) for x in coords for y in coords])
     assert abs(vals.mean()) < 0.012
     assert vals.min() < -0.1 and vals.max() > 0.5
+
+
+def test_alternative_polar_matches_published_still_air_targets_at_assumed_reference_mass():
+    g = GliderDynamics()
+    g.MASS = 500.0
+    g.use_headline_polar()
+    min_speed = 0.65 * 34 * math.sqrt(3.0) / 2.0
+    best_speed = min_speed * 3.0**0.25
+    assert g.get_sink_rate(min_speed, 0.0) == pytest.approx(0.65)
+    assert best_speed / g.get_sink_rate(best_speed, 0.0) == pytest.approx(34.0)
+    a, b = [
+        SoaringEnv(task_sampler=NIGHT_LEVELS["ordinary"], sky_profile=profile)
+        for profile in ("shifted", "polar")
+    ]
+    for e in (a, b):
+        e.reset(seed=840)
+    assert a.glider.MASS == b.glider.MASS and a.state.alt == b.state.alt
+    assert a.glider.CD0 != b.glider.CD0
+    np.testing.assert_array_equal(a.cues.s, b.cues.s)

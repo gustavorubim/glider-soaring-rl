@@ -104,7 +104,7 @@ class SoaringEnv(gym.Env):
         super().__init__()
         if reward_mode not in ("energy", "legacy"):
             raise ValueError(f"Unknown reward_mode: {reward_mode}")
-        if sky_profile not in ("reference", "mixed", "changing", "shifted", "streets"):
+        if sky_profile not in ("reference", "mixed", "changing", "shifted", "streets", "polar"):
             raise ValueError(f"unknown sky profile {sky_profile}")
         self.sky_profile = sky_profile
         self.changing_sky = False
@@ -280,9 +280,11 @@ class SoaringEnv(gym.Env):
         bounds = self.task.get_bounds(margin=10000)
         th_seed = int(self._np_random.integers(0, 2**31))
         self._weather_rng = np.random.default_rng([th_seed, 2301])
-        self.changing_sky = self.sky_profile in ("changing","shifted","streets") or (
+        self.changing_sky = self.sky_profile in ("changing","shifted","streets","polar") or (
             self.sky_profile == "mixed" and self._weather_rng.random() < .65)
         self.glider.energy_exchange = self.changing_sky
+        self.glider.CD0, self.glider.K = GliderDynamics.CD0, GliderDynamics.K
+        if self.sky_profile=="polar":self.glider.use_headline_polar()
         self.glider.MASS = GliderDynamics.MASS
         field_cls=ThermalField
         if self.sky_profile=='streets':
@@ -299,7 +301,7 @@ class SoaringEnv(gym.Env):
         self._sensor_rng = np.random.default_rng([th_seed, 7])
         launch_alt = self.start_altitude
         if self.changing_sky:
-            shifted = self.sky_profile in ('shifted','streets')
+            shifted = self.sky_profile in ('shifted','streets','polar')
             wr = self._weather_rng
             launch_alt = float(wr.uniform(650 if shifted else 750, 1250))
             self.glider.MASS *= float(wr.uniform(.90,1.10))
