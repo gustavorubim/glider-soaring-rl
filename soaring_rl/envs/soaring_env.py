@@ -325,6 +325,11 @@ class SoaringEnv(gym.Env):
 
         self._drift_off = np.zeros(2)
 
+        drill = self.task_meta.get('recovery_launch', False)
+        if drill:
+            launch_alt = self._weather_rng.uniform(525.,875.)
+            if self.changing_sky:
+                self._baro = self._sensed_alt = launch_alt
         # Initialize glider state at start waypoint
         start_wp = self.task.waypoints[0]
         initial_heading = self._np_random.uniform(0, 2 * np.pi)
@@ -343,6 +348,17 @@ class SoaringEnv(gym.Env):
             heading=initial_heading,
         )
 
+        if drill:
+            # Training-only reset distribution. The pilot still has to navigate
+            # every cylinder and never receives the thermal centre or the reset tag.
+            x, y = self.thermals._thermal_x, self.thermals._thermal_y
+            nearby = np.flatnonzero((x-start_wp.x)**2+(y-start_wp.y)**2 < 1300.**2)
+            if len(nearby):
+                k = self._weather_rng.choice(nearby)
+                az = self._weather_rng.uniform(0.,2.*math.pi)
+                r = self.thermals._thermal_radius[k]*self._weather_rng.uniform(.65,1.6)
+                self.state.x = x[k]+r*math.sin(az)
+                self.state.y = y[k]+r*math.cos(az)
         # Reset tracking
         self.time = 0.0
         self.episode_reward = 0.0

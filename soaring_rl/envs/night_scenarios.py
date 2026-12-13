@@ -9,12 +9,15 @@ from .task_generator import BOSS, CURRICULUM_HARD, TaskDistribution
 class NightTasks:
     families: tuple[TaskDistribution, ...]
     mirror: bool = True
+    recovery_fraction: float = 0.0
 
     def __call__(self, rng):
         distribution = self.families[int(rng.integers(len(self.families)))]
         cfg = distribution(rng)
         if self.mirror and rng.random() < 0.5:
             cfg["turnpoints"] = [(-x, y) for x, y in cfg["turnpoints"]]
+        if self.recovery_fraction:
+            cfg["recovery_launch"] = rng.random() < self.recovery_fraction
         return cfg
 
 
@@ -48,6 +51,8 @@ NIGHT_LEVELS = {
     }.items()
 }
 NIGHT_LEVELS.update(
+    recovery=NightTasks((ORDINARY, SPARSE, WIND, EASY, COMBINED), recovery_fraction=0.40),
+    departure=NightTasks((ORDINARY, SPARSE, WIND, EASY, LONG), recovery_fraction=0.18),
     balanced=NightTasks((CURRICULUM_HARD, ORDINARY, SPARSE, WIND, LONG, EASY, MANY)),
     difficult=NightTasks((ORDINARY, SPARSE, SPARSE, WIND, WIND, COMBINED, EASY)),
     broad=NightTasks((BOSS, ORDINARY, CURRICULUM_HARD, COMBINED, MANY, LONG)),
