@@ -252,7 +252,8 @@ meteorology commission's anonymized extraction of 395,694 NetCoupe flights from
 2004–2022, released for further analysis. It reports optimized cross-country speed
 by distance class. Neither source participates in training, rewards or selection.
 [Competition archive](https://www.pribinacup.sk/2012/igc-files/) ·
-[FFVP data release](https://www.volavoile.net/topic/14587-analyse-des-vols-d%C3%A9pos%C3%A9s-sur-la-netcoupe-entre-2004-et-2022/)
+[FFVP data release](https://www.volavoile.net/topic/14587-analyse-des-vols-d%C3%A9pos%C3%A9s-sur-la-netcoupe-entre-2004-et-2022/) ·
+[Anonymized CSV](https://drive.google.com/file/d/1cbXVjZjYmzr2scB7aZoNEhhrFkjPwuoi/view)
 
 The simulated comparison includes all 80 ranking starts for each of the capped,
 frozen speed and seed-7601 log-wind pilots. Each replay must match its separately

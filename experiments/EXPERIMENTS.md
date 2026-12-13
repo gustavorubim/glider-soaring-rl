@@ -929,3 +929,41 @@ per launch rose from 115.3 to 195.6. There were 25 intact-only and eight cloudle
 finishes. On the 20 it completed both ways, it took 23.7% less time and circled
 22.8 fewer minutes without the cloud cues. Cloudless-mix training therefore
 proceeded under the previously recorded rule. [Matched results](../docs/overnight-data/first-cloudless-comparison.json)
+
+### Cruise-speed experiments
+
+Two training seeds (8201, 8202) test pitch-only teachers starting from the 51/80
+log-wind checkpoint. Both leave the learned bank command intact. Their interventions
+apply only in established wings-level cruise aligned with the next waypoint,
+with at least 400 m of indicated clearance above the floor, and stop for a turn
+or strong measured lift. The range teacher uses the nominal sink polar and the
+estimated along- and crosswind. The speed-to-fly teacher also uses filtered
+indicated vertical air motion and an estimate of the next climb derived from recent
+turning climbs. At each feasible speed it compares predicted forward ground speed
+with the sum of effective sink and expected climb. At lower clearance or long after
+the last climb the estimate becomes more conservative. The FAA describes these
+inputs to speed-to-fly decisions. [Glider Flying Handbook, chapter 7](https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/glider_handbook/faa-h-8083-13a.pdf#page=132)
+
+Each seed uses 72 new matched training courses, with all parent, range and
+speed-to-fly outcomes recorded. Only improved finishes meeting the clearance
+checks supply teacher actions for a student. The student and original parent
+then receive 250k matched PPO steps. Final scoring uses the same route guidance
+as for all other learned pilots. [Auxiliary training commands](../docs/overnight-data/auxiliary-training-commands.csv)
+
+### Negative controls and changes in failure mode
+
+With intact inputs the unassisted memory pilot finished 45/80. Removing its
+eight derived memory channels alone yielded 43 finishes. Removing its wind
+estimate yielded 46 finishes, 24 landouts and ten timeouts, and increased
+mean relative elapsed time by 6.4% on the 33 common finishes. Removing both
+variometer channels together with the derived lift memory produced 80 landouts.
+Altitude history remained available. Wind and lift effects therefore differ
+even when the same learned weights and physical seeds are used. [All paired
+interventions](../docs/overnight-data/instrument-availability.json)
+
+The first clearance-blending teacher also failed its training-only budget gate.
+The fast, lower-exposure and blended policies finished 41, 40 and 41 of the same
+72 new courses at seed 7801. Of these, 40, 38 and 36 respectively stayed above
+reserve. The blend averaged 126.3 low seconds per launch against 117.4 for the
+fast parent. No blended student was fitted for this seed. The specified parent
+control and independent second training seed still run.

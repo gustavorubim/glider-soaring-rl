@@ -159,10 +159,19 @@ def main():
     )
     p.add_argument("--training-level", default="night:departure")
     a = p.parse_args()
+    if a.cruise_exploration and (a.search_exploration or a.expert_model):
+        p.error("choose one exploration teacher family")
     a.out.mkdir(parents=True, exist_ok=False)
     torch.set_num_threads(1)
     torch.manual_seed(a.seed)
     cfg = json.loads(a.config.read_text())
+    if a.cruise_exploration and not (
+        cfg.get("ego_wind")
+        and cfg.get("wind_frame") == "course"
+        and cfg.get("obs") == "ego"
+        and cfg.get("frame_stack") == 4
+    ):
+        p.error("pitch-only teachers require a four-frame egocentric policy with course wind")
     cfg.update(
         level=a.training_level,
         eval_level="night:ordinary",

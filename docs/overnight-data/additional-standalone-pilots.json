@@ -1,0 +1,35 @@
+{
+  "control.s711.k375000": {
+    "standalone": {
+      "n": 80,
+      "finished": 45,
+      "safe": 38,
+      "landouts": 35,
+      "timeouts": 0,
+      "low_s": 130.5625,
+      "cost": 0.7962912641642244,
+      "progress": 0.787521676633715,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.550804177938517e-13
+    },
+    "guided": {
+      "n": 80,
+      "finished": 45,
+      "safe": 38,
+      "landouts": 35,
+      "timeouts": 0,
+      "low_s": 130.5625,
+      "cost": 0.7474743377508255,
+      "progress": 0.787521676633715,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.550804177938517e-13
+    },
+    "guidance_effect": {
+      "wins": 0,
+      "losses": 0,
+      "common": 45,
+      "elapsed_ratio": 0.8693947893266121,
+      "circle_minutes_delta": -5.33
+    }
+  }
+}

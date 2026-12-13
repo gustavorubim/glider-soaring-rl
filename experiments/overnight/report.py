@@ -66,6 +66,35 @@ def main():
     def clean(s):
         return str(s).replace(str(root), "$RUN").replace(sys.executable, "python")
 
+    auxiliary = []
+    ended = {
+        (e.get("job"), e.get("pid")): e for e in events if e["status"] in ("finished", "failed")
+    }
+    helpers = {
+        "outcome_imitation.py",
+        "average.py",
+        "outcome_search.py",
+        "thermal_choice.py",
+        "clearance_teacher.py",
+    }
+    for event in events:
+        command = event.get("command", [])
+        if event["status"] != "started" or not any(Path(arg).name in helpers for arg in command):
+            continue
+        terminal = ended.get((event["job"], event["pid"]), {})
+        auxiliary.append(
+            dict(
+                job=event["job"],
+                start_utc=event["utc"],
+                end_utc=terminal.get("utc", ""),
+                status=terminal.get("status", "running"),
+                exit_code=terminal.get("exit_code", ""),
+                working_directory=clean(event["cwd"]),
+                command=" ".join(command_argument(x, root) for x in command),
+            )
+        )
+    write(out / "auxiliary-training-commands.csv", auxiliary)
+
     for path in sorted((root / "trials").glob("*/seed*/config.json")):
         cfg = json.loads(path.read_text())
         run = cfg["name"]
@@ -156,6 +185,9 @@ def main():
         ("terminal-clearance-development.json", "terminal-clearance-development.json"),
         ("instrument-availability.json", "instrument-availability.json"),
         ("cloudless-development.json", "cloudless-development.json"),
+        ("matched-wind-validation.json", "matched-wind-validation.json"),
+        ("extra-standalone-development.json", "additional-standalone-pilots.json"),
+        ("cruise-teacher-outcomes.json", "cruise-teacher-outcomes.json"),
     ):
         if (root / local).exists():
             (out / public).write_text((root / local).read_text())
