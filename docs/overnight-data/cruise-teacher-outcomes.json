@@ -60,5 +60,67 @@
       },
       "selected": 21
     }
+  },
+  "8202": {
+    "base": {
+      "n": 72,
+      "finished": 51,
+      "safe": 46,
+      "landouts": 19,
+      "timeouts": 2,
+      "low_s": 94.79166666666667,
+      "cost": 0.7433981422814276,
+      "progress": 0.8714525695089831,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.5402570592045777e-13,
+      "vs_parent": {
+        "wins": 0,
+        "losses": 0,
+        "common": 51,
+        "elapsed_ratio": 1.0,
+        "circle_minutes_delta": 0.0
+      },
+      "selected": 0
+    },
+    "range_speed": {
+      "n": 72,
+      "finished": 49,
+      "safe": 48,
+      "landouts": 19,
+      "timeouts": 4,
+      "low_s": 78.47222222222223,
+      "cost": 0.7868803404235621,
+      "progress": 0.863655770059327,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.534705944081452e-13,
+      "vs_parent": {
+        "wins": 8,
+        "losses": 10,
+        "common": 41,
+        "elapsed_ratio": 1.085766431179442,
+        "circle_minutes_delta": -1.1621951219512194
+      },
+      "selected": 12
+    },
+    "maccready_speed": {
+      "n": 72,
+      "finished": 44,
+      "safe": 43,
+      "landouts": 23,
+      "timeouts": 5,
+      "low_s": 81.47222222222223,
+      "cost": 0.7660946499419282,
+      "progress": 0.8170934642300057,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.566347300283269e-13,
+      "vs_parent": {
+        "wins": 4,
+        "losses": 11,
+        "common": 40,
+        "elapsed_ratio": 0.978658346748005,
+        "circle_minutes_delta": -2.71625
+      },
+      "selected": 20
+    }
   }
 }

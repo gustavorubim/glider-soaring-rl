@@ -1,0 +1,224 @@
+{
+  "blue_control_ppo.s8001.k500000": {
+    "mask": "clouds",
+    "sha256": "28ce2742c02fe6d90b7467b69b8c48afa99081e7754cd809d06dc5dac81538eb",
+    "model_sha256": "0f318e1aeb7250c492c371a2980a57434585ed9b3ccd15a68f85168e63efe9b7",
+    "reference_sha256": "c942955514c3e4159160e7561fca83e24853627f875ecf3cde16799c07bd2cac",
+    "results": {
+      "n": 80,
+      "finished": 24,
+      "safe": 22,
+      "landouts": 56,
+      "timeouts": 0,
+      "low_s": 168.8,
+      "cost": 0.887101874407258,
+      "progress": 0.6803442434610236,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.476419235288631e-13
+    },
+    "intact": {
+      "n": 80,
+      "finished": 39,
+      "safe": 33,
+      "landouts": 34,
+      "timeouts": 7,
+      "low_s": 155.5625,
+      "cost": 0.8547749954744629,
+      "progress": 0.7975529561131722,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.553024623987767e-13
+    },
+    "vs_intact": {
+      "wins": 9,
+      "losses": 24,
+      "common": 15,
+      "elapsed_ratio": 0.8779734143176638,
+      "circle_minutes_delta": -19.127777777777776
+    }
+  },
+  "blue_mixed_ppo.s8001.k500000": {
+    "mask": "clouds",
+    "sha256": "1ea69cbc13d415de01302f27153ecb21caff460b5199a7fdb7c9e419016a0412",
+    "model_sha256": "6dfae76df04c8443fb8babb1c7b5cba20bd892af1ccfb9a752f93bb31582d899",
+    "reference_sha256": "a82c8ba64ad56612c39ac68f1a83286874883b162e41f9d4b3f854454aa4d57b",
+    "results": {
+      "n": 80,
+      "finished": 23,
+      "safe": 21,
+      "landouts": 56,
+      "timeouts": 1,
+      "low_s": 180.55,
+      "cost": 0.8987608679464901,
+      "progress": 0.6588881902489914,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.5208281562736374e-13
+    },
+    "intact": {
+      "n": 80,
+      "finished": 36,
+      "safe": 32,
+      "landouts": 39,
+      "timeouts": 5,
+      "low_s": 124.8125,
+      "cost": 0.8591943384275554,
+      "progress": 0.7675109670197117,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.505285033928885e-13
+    },
+    "vs_intact": {
+      "wins": 10,
+      "losses": 23,
+      "common": 13,
+      "elapsed_ratio": 0.8899427220317422,
+      "circle_minutes_delta": -23.712820512820514
+    }
+  },
+  "blue_control_ppo.s8002.k500000": {
+    "mask": "clouds",
+    "sha256": "5072adb659fe6689e24e516780983317ead9ea89b06817526c111f90ae59c2f9",
+    "model_sha256": "49664c635e0c6ce059481884032d57ce948217c7e3a3d5e2ebc02d97b1354857",
+    "reference_sha256": "5077e7d3473d56ea330d0ae9e7fbc4148f0181d8e683045be4276251f3fd08eb",
+    "results": {
+      "n": 80,
+      "finished": 26,
+      "safe": 18,
+      "landouts": 54,
+      "timeouts": 0,
+      "low_s": 183.3,
+      "cost": 0.8766569299015163,
+      "progress": 0.658820187532133,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.4009240696141205e-13
+    },
+    "intact": {
+      "n": 80,
+      "finished": 29,
+      "safe": 28,
+      "landouts": 42,
+      "timeouts": 9,
+      "low_s": 139.9125,
+      "cost": 0.8966807266358705,
+      "progress": 0.7329994583164449,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.558575739110893e-13
+    },
+    "vs_intact": {
+      "wins": 10,
+      "losses": 13,
+      "common": 16,
+      "elapsed_ratio": 0.7647269738759465,
+      "circle_minutes_delta": -26.927083333333332
+    }
+  },
+  "blue_mixed_ppo.s8002.k500000": {
+    "mask": "clouds",
+    "sha256": "e753b0e753a77552fde58e7faded2902b5bf334f597f11999c3d514700accc91",
+    "model_sha256": "76858c8cc9d33fbc55ec489dac7783b0b963adc39ab62bc2eb2665fc9a1612c5",
+    "reference_sha256": "2281c8dde576e88309455e265d2cb244a8bca9ac602cfa7c422149424b2f6a99",
+    "results": {
+      "n": 80,
+      "finished": 27,
+      "safe": 23,
+      "landouts": 53,
+      "timeouts": 0,
+      "low_s": 171.35,
+      "cost": 0.8675530828016244,
+      "progress": 0.70834212764438,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.614642001854463e-13
+    },
+    "intact": {
+      "n": 80,
+      "finished": 39,
+      "safe": 34,
+      "landouts": 37,
+      "timeouts": 4,
+      "low_s": 141.975,
+      "cost": 0.8513337757468347,
+      "progress": 0.7674354591047629,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.3942627314663696e-13
+    },
+    "vs_intact": {
+      "wins": 7,
+      "losses": 19,
+      "common": 20,
+      "elapsed_ratio": 0.8375452981149437,
+      "circle_minutes_delta": -16.245
+    }
+  },
+  "blue_control_ppo.s8003.k500000": {
+    "mask": "clouds",
+    "sha256": "4ac63c9a2a2a4a2bfeef0a208fb1b537dd495330d9429c83583647f12dcb3219",
+    "model_sha256": "e6862c4aefe4a6567c78407c3bf2320ba332f3b311141a6ce6be18bda68e996c",
+    "reference_sha256": "1358f1da9fd7b63b8b893dc722991abc594fce88c2d057733afd749d264535e2",
+    "results": {
+      "n": 80,
+      "finished": 18,
+      "safe": 17,
+      "landouts": 62,
+      "timeouts": 0,
+      "low_s": 186.7125,
+      "cost": 0.9111698150111424,
+      "progress": 0.6223174805053602,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.405364961712621e-13
+    },
+    "intact": {
+      "n": 80,
+      "finished": 36,
+      "safe": 33,
+      "landouts": 39,
+      "timeouts": 5,
+      "low_s": 129.4375,
+      "cost": 0.8543289078643989,
+      "progress": 0.8194617575493325,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.1888714719107156e-13
+    },
+    "vs_intact": {
+      "wins": 4,
+      "losses": 22,
+      "common": 14,
+      "elapsed_ratio": 0.8602099140734593,
+      "circle_minutes_delta": -23.38095238095238
+    }
+  },
+  "blue_mixed_ppo.s8003.k500000": {
+    "mask": "clouds",
+    "sha256": "2e7e5b5ad86948ec8ab5ad9c2d74152009585cdb2584c016d6e2f37d6610c803",
+    "model_sha256": "016e4fe49499780a59362dde96357c44e886cd7202e74ae80ca55179c27b1b5b",
+    "reference_sha256": "3e5106a20a805221eadeed64df04c72a47eb09b9395b858bc56a6254845c41b5",
+    "results": {
+      "n": 80,
+      "finished": 24,
+      "safe": 23,
+      "landouts": 55,
+      "timeouts": 1,
+      "low_s": 161.6375,
+      "cost": 0.8921666402158575,
+      "progress": 0.7041656257574971,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.533040609544514e-13
+    },
+    "intact": {
+      "n": 80,
+      "finished": 29,
+      "safe": 28,
+      "landouts": 43,
+      "timeouts": 8,
+      "low_s": 153.625,
+      "cost": 0.8789242592829564,
+      "progress": 0.7473019022949914,
+      "max_cl": 1.5000000000000018,
+      "max_energy_error": 4.716227408607665e-13
+    },
+    "vs_intact": {
+      "wins": 9,
+      "losses": 14,
+      "common": 15,
+      "elapsed_ratio": 0.858172929820914,
+      "circle_minutes_delta": -15.444444444444445
+    }
+  }
+}

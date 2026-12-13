@@ -1,0 +1,306 @@
+{
+  "results": {
+    "divert_ppo.s2602.k250000": {
+      "scores": {
+        "n": 48,
+        "finished": 32,
+        "safe": 29,
+        "landouts": 16,
+        "timeouts": 0,
+        "low_s": 141.08333333333334,
+        "cost": 0.762297039586523,
+        "reserve_deadline_cost": 0.78878289447873,
+        "progress": 0.8293250907368429,
+        "max_cl": 1.5000000000000013,
+        "max_energy_error": 4.4669823395793173e-13
+      },
+      "exposure": {
+        "starts": 48,
+        "starts_below_reserve": 19,
+        "finishes": 32,
+        "finishes_below_reserve": 3,
+        "finishes_over_one_minute_low": 3,
+        "finishes_over_five_minutes_low": 0,
+        "mean_low_s_on_finishes": 18.15625,
+        "max_low_s_on_finish": 265.0,
+        "worst_low_finish": {
+          "condition": "night:wind@changing",
+          "seed": "85202002",
+          "min_agl_m": 224.41426174762432
+        }
+      },
+      "vs_recipient": {
+        "wins": 0,
+        "losses": 0,
+        "common": 32,
+        "elapsed_ratio": 1.0,
+        "circle_minutes_delta": 0.0
+      },
+      "vs_speed": {
+        "wins": 10,
+        "losses": 8,
+        "common": 22,
+        "elapsed_ratio": 1.2049482013519395,
+        "circle_minutes_delta": 18.618939393939392
+      }
+    },
+    "control.s711.k375000": {
+      "scores": {
+        "n": 48,
+        "finished": 30,
+        "safe": 25,
+        "landouts": 18,
+        "timeouts": 0,
+        "low_s": 132.16666666666666,
+        "cost": 0.7028167268554517,
+        "reserve_deadline_cost": 0.7544840023710229,
+        "progress": 0.8091815881590526,
+        "max_cl": 1.5000000000000016,
+        "max_energy_error": 4.5341508325691393e-13
+      },
+      "exposure": {
+        "starts": 48,
+        "starts_below_reserve": 23,
+        "finishes": 30,
+        "finishes_below_reserve": 5,
+        "finishes_over_one_minute_low": 5,
+        "finishes_over_five_minutes_low": 1,
+        "mean_low_s_on_finishes": 29.933333333333334,
+        "max_low_s_on_finish": 469.0,
+        "worst_low_finish": {
+          "condition": "night:long@changing",
+          "seed": "85205001",
+          "min_agl_m": 214.89630962969025
+        }
+      },
+      "vs_recipient": {
+        "wins": 8,
+        "losses": 10,
+        "common": 22,
+        "elapsed_ratio": 0.8560196341147753,
+        "circle_minutes_delta": -18.618939393939392
+      },
+      "vs_speed": {
+        "wins": 0,
+        "losses": 0,
+        "common": 30,
+        "elapsed_ratio": 1.0,
+        "circle_minutes_delta": 0.0
+      }
+    },
+    "projected_bank": {
+      "scores": {
+        "n": 48,
+        "finished": 30,
+        "safe": 25,
+        "landouts": 18,
+        "timeouts": 0,
+        "low_s": 118.91666666666667,
+        "cost": 0.7137292562027064,
+        "reserve_deadline_cost": 0.7695123665370612,
+        "progress": 0.8146644258431517,
+        "max_cl": 1.5000000000000016,
+        "max_energy_error": 4.3942627314663696e-13
+      },
+      "exposure": {
+        "starts": 48,
+        "starts_below_reserve": 23,
+        "finishes": 30,
+        "finishes_below_reserve": 5,
+        "finishes_over_one_minute_low": 5,
+        "finishes_over_five_minutes_low": 0,
+        "mean_low_s_on_finishes": 29.3,
+        "max_low_s_on_finish": 300.0,
+        "worst_low_finish": {
+          "condition": "test:boss@reference",
+          "seed": "85200002",
+          "min_agl_m": 176.10322463705376
+        }
+      },
+      "vs_recipient": {
+        "wins": 7,
+        "losses": 9,
+        "common": 23,
+        "elapsed_ratio": 0.8463894999891176,
+        "circle_minutes_delta": -18.753623188405797
+      },
+      "vs_speed": {
+        "wins": 8,
+        "losses": 8,
+        "common": 22,
+        "elapsed_ratio": 1.0075778835324247,
+        "circle_minutes_delta": -0.7818181818181817
+      },
+      "vs_direct_channel": {
+        "wins": 12,
+        "losses": 6,
+        "common": 18,
+        "elapsed_ratio": 0.9753718111854508,
+        "circle_minutes_delta": -0.01759259259259276
+      },
+      "fixed_observation_validation": {
+        "channel": "bank",
+        "train_samples": 8192,
+        "validation_samples": 8192,
+        "train_sha256": "c87ddab4ccc2122f29bfa1d45e54319f9ee91ef5b679875e9bcec068adc0b35b",
+        "validation_sha256": "c80dbcc2f351a841ea88a033f988b100863cf25d783ab7b7310de169aa2ec5dd",
+        "before_rmse": 0.0675855204463005,
+        "after_rmse": 0.03696855902671814,
+        "unchanged_channel_bitwise": true,
+        "regularization": 0.0001
+      }
+    },
+    "projected_pitch": {
+      "scores": {
+        "n": 48,
+        "finished": 30,
+        "safe": 25,
+        "landouts": 16,
+        "timeouts": 2,
+        "low_s": 116.83333333333333,
+        "cost": 0.7697087206612433,
+        "reserve_deadline_cost": 0.8071661420524132,
+        "progress": 0.8153820133838742,
+        "max_cl": 1.5000000000000016,
+        "max_energy_error": 4.539701947692265e-13
+      },
+      "exposure": {
+        "starts": 48,
+        "starts_below_reserve": 22,
+        "finishes": 30,
+        "finishes_below_reserve": 5,
+        "finishes_over_one_minute_low": 3,
+        "finishes_over_five_minutes_low": 1,
+        "mean_low_s_on_finishes": 21.2,
+        "max_low_s_on_finish": 384.0,
+        "worst_low_finish": {
+          "condition": "test:wind_2@reference",
+          "seed": "85104001",
+          "min_agl_m": 162.79606679884105
+        }
+      },
+      "vs_recipient": {
+        "wins": 6,
+        "losses": 8,
+        "common": 24,
+        "elapsed_ratio": 1.0185824623999333,
+        "circle_minutes_delta": 0.5958333333333333
+      },
+      "vs_speed": {
+        "wins": 9,
+        "losses": 9,
+        "common": 21,
+        "elapsed_ratio": 1.1808072779877818,
+        "circle_minutes_delta": 17.445238095238096
+      },
+      "vs_direct_channel": {
+        "wins": 8,
+        "losses": 5,
+        "common": 22,
+        "elapsed_ratio": 1.0183131376309043,
+        "circle_minutes_delta": 0.2575757575757577
+      },
+      "fixed_observation_validation": {
+        "channel": "pitch",
+        "train_samples": 8192,
+        "validation_samples": 8192,
+        "train_sha256": "c87ddab4ccc2122f29bfa1d45e54319f9ee91ef5b679875e9bcec068adc0b35b",
+        "validation_sha256": "c80dbcc2f351a841ea88a033f988b100863cf25d783ab7b7310de169aa2ec5dd",
+        "before_rmse": 0.05945364385843277,
+        "after_rmse": 0.045287325978279114,
+        "unchanged_channel_bitwise": true,
+        "regularization": 0.0001
+      }
+    },
+    "fast_pitch": {
+      "scores": {
+        "n": 48,
+        "finished": 27,
+        "safe": 25,
+        "landouts": 20,
+        "timeouts": 1,
+        "low_s": 230.85416666666666,
+        "cost": 0.8056981607006113,
+        "reserve_deadline_cost": 0.8248746899650881,
+        "progress": 0.8238575313635716,
+        "max_cl": 1.5000000000000013,
+        "max_energy_error": 4.518607710224387e-13
+      },
+      "exposure": {
+        "starts": 48,
+        "starts_below_reserve": 22,
+        "finishes": 27,
+        "finishes_below_reserve": 2,
+        "finishes_over_one_minute_low": 1,
+        "finishes_over_five_minutes_low": 1,
+        "mean_low_s_on_finishes": 26.51851851851852,
+        "max_low_s_on_finish": 714.0,
+        "worst_low_finish": {
+          "condition": "night:sparse@changing",
+          "seed": "85201002",
+          "min_agl_m": 167.14286065586992
+        }
+      },
+      "vs_recipient": {
+        "wins": 6,
+        "losses": 11,
+        "common": 21,
+        "elapsed_ratio": 1.0199628244149137,
+        "circle_minutes_delta": -2.5849206349206346
+      },
+      "vs_speed": {
+        "wins": 7,
+        "losses": 10,
+        "common": 20,
+        "elapsed_ratio": 1.2466146878833437,
+        "circle_minutes_delta": 16.1675
+      }
+    },
+    "fast_bank": {
+      "scores": {
+        "n": 48,
+        "finished": 24,
+        "safe": 22,
+        "landouts": 24,
+        "timeouts": 0,
+        "low_s": 130.66666666666666,
+        "cost": 0.7580315437451575,
+        "reserve_deadline_cost": 0.7784446467450814,
+        "progress": 0.7545754789598667,
+        "max_cl": 1.5000000000000016,
+        "max_energy_error": 4.460876112943879e-13
+      },
+      "exposure": {
+        "starts": 48,
+        "starts_below_reserve": 26,
+        "finishes": 24,
+        "finishes_below_reserve": 2,
+        "finishes_over_one_minute_low": 2,
+        "finishes_over_five_minutes_low": 0,
+        "mean_low_s_on_finishes": 13.125,
+        "max_low_s_on_finish": 167.0,
+        "worst_low_finish": {
+          "condition": "night:ordinary@changing",
+          "seed": "85203001",
+          "min_agl_m": 229.77334453283808
+        }
+      },
+      "vs_recipient": {
+        "wins": 6,
+        "losses": 14,
+        "common": 18,
+        "elapsed_ratio": 0.8478021045439988,
+        "circle_minutes_delta": -20.700925925925926
+      },
+      "vs_speed": {
+        "wins": 6,
+        "losses": 12,
+        "common": 18,
+        "elapsed_ratio": 0.9756512238699941,
+        "circle_minutes_delta": -2.4824074074074076
+      }
+    }
+  },
+  "eligible": [],
+  "warm_start": null
+}

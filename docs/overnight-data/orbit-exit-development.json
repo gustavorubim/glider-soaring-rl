@@ -1,0 +1,64 @@
+{
+  "8801": {
+    "parent_sha256": "55cd56f01cd018c6620b27f650d82e44a7ec02cf818d6003d0c3a7c0d98c703c",
+    "scores": {
+      "0": {
+        "n": 64,
+        "finished": 36,
+        "safe": 35,
+        "landouts": 20,
+        "timeouts": 8,
+        "low_s": 75.0625,
+        "cost": 0.8352501044076126,
+        "progress": 0.8092681882480116,
+        "max_cl": 1.5000000000000013,
+        "max_energy_error": 4.587441537751147e-13
+      },
+      "1": {
+        "n": 64,
+        "finished": 34,
+        "safe": 33,
+        "landouts": 22,
+        "timeouts": 8,
+        "low_s": 113.234375,
+        "cost": 0.8172794372452268,
+        "progress": 0.7997697843964124,
+        "max_cl": 1.5000000000000016,
+        "max_energy_error": 4.558575739110893e-13
+      },
+      "2": {
+        "n": 64,
+        "finished": 37,
+        "safe": 32,
+        "landouts": 20,
+        "timeouts": 7,
+        "low_s": 68.453125,
+        "cost": 0.8219378223721432,
+        "progress": 0.8184607209723398,
+        "max_cl": 1.5000000000000016,
+        "max_energy_error": 4.503064587879635e-13
+      }
+    },
+    "paired": {
+      "1": {
+        "wins": 2,
+        "losses": 4,
+        "common": 32,
+        "elapsed_ratio": 0.9309741946554493,
+        "circle_minutes_delta": -6.227604166666667
+      },
+      "2": {
+        "wins": 2,
+        "losses": 1,
+        "common": 35,
+        "elapsed_ratio": 0.9731272239424292,
+        "circle_minutes_delta": -2.5157142857142856
+      }
+    },
+    "selected": null,
+    "intervened_flights": {
+      "1": 39,
+      "2": 16
+    }
+  }
+}

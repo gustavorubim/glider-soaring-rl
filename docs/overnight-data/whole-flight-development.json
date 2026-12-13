@@ -1,0 +1,114 @@
+{
+  "8401": {
+    "gradient_env_steps": 743921,
+    "ppo_env_steps": 745472,
+    "updates": [
+      {
+        "update": 1,
+        "env_steps": 200863,
+        "samples": 9216,
+        "kl": 0.001873443485237658,
+        "steps": 108
+      },
+      {
+        "update": 2,
+        "env_steps": 419990,
+        "samples": 9216,
+        "kl": 0.0034027507063001394,
+        "steps": 108
+      },
+      {
+        "update": 3,
+        "env_steps": 597191,
+        "samples": 9216,
+        "kl": 0.002236166736111045,
+        "steps": 108
+      },
+      {
+        "update": 4,
+        "env_steps": 743921,
+        "samples": 9216,
+        "kl": 0.002398114651441574,
+        "steps": 108
+      }
+    ],
+    "comparison": {
+      "windtrial_sonde_log_mix.s7601.k125000": {
+        "n": 48,
+        "finished": 31,
+        "safe": 28,
+        "landouts": 17,
+        "timeouts": 0,
+        "low_s": 138.39583333333334,
+        "cost": 0.7327198970642691,
+        "progress": 0.8532823633889844,
+        "max_cl": 1.5000000000000016,
+        "max_energy_error": 4.5141668181258865e-13,
+        "vs_parent": {
+          "wins": 0,
+          "losses": 0,
+          "common": 31,
+          "elapsed_ratio": 1.0,
+          "circle_minutes_delta": 0.0
+        }
+      },
+      "whole_flight_gradient.s8401.update4": {
+        "n": 48,
+        "finished": 27,
+        "safe": 24,
+        "landouts": 21,
+        "timeouts": 0,
+        "low_s": 132.58333333333334,
+        "cost": 0.7651202759367992,
+        "progress": 0.8293479064275436,
+        "max_cl": 1.5000000000000016,
+        "max_energy_error": 4.445332990599127e-13,
+        "vs_parent": {
+          "wins": 5,
+          "losses": 9,
+          "common": 22,
+          "elapsed_ratio": 1.021376404264425,
+          "circle_minutes_delta": -1.227272727272727
+        }
+      },
+      "whole_flight_gradient.s8401.update1": {
+        "n": 48,
+        "finished": 30,
+        "safe": 29,
+        "landouts": 18,
+        "timeouts": 0,
+        "low_s": 133.3125,
+        "cost": 0.7334684382164286,
+        "progress": 0.868364605522003,
+        "max_cl": 1.5000000000000016,
+        "max_energy_error": 4.3021142204224816e-13,
+        "vs_parent": {
+          "wins": 7,
+          "losses": 8,
+          "common": 23,
+          "elapsed_ratio": 1.0165409212410803,
+          "circle_minutes_delta": -3.1818840579710144
+        }
+      },
+      "whole_flight_control.s8401.final": {
+        "n": 48,
+        "finished": 23,
+        "safe": 21,
+        "landouts": 25,
+        "timeouts": 0,
+        "low_s": 168.125,
+        "cost": 0.7896304317956526,
+        "progress": 0.7805780926533217,
+        "max_cl": 1.5000000000000013,
+        "max_energy_error": 4.428402089473593e-13,
+        "vs_parent": {
+          "wins": 5,
+          "losses": 13,
+          "common": 18,
+          "elapsed_ratio": 0.9685379156460638,
+          "circle_minutes_delta": -6.357407407407408
+        }
+      }
+    }
+  }
+}

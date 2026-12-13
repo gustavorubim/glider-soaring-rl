@@ -1346,3 +1346,22 @@ circling. On the same dates with log winds matched at 1 km it finished 13/29,
 again matching capped PPO, with ten versus eleven reserve-preserving finishes.
 The development ranking gain has not transferred to a higher July completion
 count. [Matched wind profiles, results and episode hashes](../docs/overnight-data/clearance-training-july.json)
+
+### Completion and speed without the glide controller
+
+With guidance off for every pilot, the clearance-trained PPO finished 51/80 and
+kept reserve on 47. It gained 18 and lost five finishes against the unassisted
+capped PPO. Across their 33 shared finishes it took 7.1% less time and circled
+7.7 fewer minutes. The learned policy also finished all the same courses after
+enabling the final-glide controller. The controller reduced elapsed time by a
+further 11.8% and circling by 4.0 minutes on those 51 finishes.
+[All weight-by-controller comparisons](../docs/overnight-data/clearance-training-guidance.json)
+
+On 48 fresh development courses, the original diversion pilot finished 32 with
+29 reserve-preserving finishes. Directly giving it the speed pilot's bank
+command saved 20.7 minutes of circling on shared finishes but reduced completions
+to 24, including 22 above reserve. Swapping only the target-speed command
+finished 27, including 25 above reserve. Fitting the bank command into one
+action-head row recovered 30 finishes, 25 above reserve, and took 15.4% less
+time on shared finishes. Both projected students missed the preset criteria
+for a PPO continuation. [Originals, direct swaps and projections](../docs/overnight-data/action-channel-development.json)
