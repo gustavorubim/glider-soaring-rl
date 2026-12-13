@@ -960,3 +960,46 @@ reversals by 76% and took 9.4% longer on 48 shared finishes. Both panels cleared
 the behavior thresholds. Promote as the opt-in research baseline and keep the
 packaged default unchanged. Replay with `uv run python experiments/fly_hybrid.py --compare`
 on seed 94150018. Raw files and checkpoints stay under ignored experiment results.
+
+## Energy-aware departure and cross-country planning · 2026-12-13
+
+Branch `codex/energy-departure-planning` from 2f8307e. [Study report and replays](../docs/energy/README.md),
+[course manifest](../docs/energy/manifest.json), [route-only extension](../docs/energy/extension/manifest.json)
+and [follow-up experiment design](../docs/energy/flight-computer.md). Commands use the project environment.
+
+```powershell
+$env:OMP_NUM_THREADS="1"
+$env:MKL_NUM_THREADS="1"
+$env:OPENBLAS_NUM_THREADS="1"
+$env:NUMBA_NUM_THREADS="1"
+uv run python experiments/energy_study.py --jobs 22
+uv run python experiments/energy_drills.py
+uv run python experiments/energy_replay.py --stage development --jobs 5
+uv run python experiments/energy_replay.py --stage confirmation --jobs 16
+uv run python experiments/energy_scores.py
+uv run python experiments/energy_extension.py --jobs 17
+uv run python experiments/energy_validation.py
+uv run python experiments/energy_visuals.py
+uv run python experiments/energy_drill_plot.py
+uv run python experiments/energy_events.py
+uv run python experiments/fly_energy.py --level night:many --sky changing --seed 96150025
+```
+
+Development bases 94110000 and 95110000, fresh bases 96110000 and 97110000. Each family
+starts 10000 later. Exact accepted task seeds in the manifests. Drills 98110000–98110023
+repeated across matched scenarios. Regression test 99110000. Paired bootstrap seeds
+94032 and 94034 with 20000 draws. The five-way screen used the same frozen Completion
+weights and 1 Hz Hybrid controller. Reused 118 baseline records and reproduced two exactly.
+The first logger at 88af9d9 lost mode labels at terminal auto-reset. Captured metadata before
+reset and replayed all 1200 sets of network requests through the physics, audit and controllers.
+All populated original arrays matched. Regression test added.
+
+Combined ranked best on development deadline fraction but had 69/120 fresh finishes vs
+73 for Hybrid, with one timeout. Departure alone also finished 69. Cloud detours finished
+66. Route planning matched every finish and reserve flag. Added 102 new courses per panel
+(bases 100110000 and 101110000) because paired binary intervals collapsed at zero.
+Across 324 non-development starts both Hybrid and Route plan had 192 finishes and
+178 reserve finishes. Route plan saved 2.74% paired time but arrived 62.6 m lower.
+Promote only the opt-in route plan as the next simulation baseline. The first-decision,
+drill and course plots are generated from the recorded data. Research proposal only for
+the flight-computer and pilot-response studies.
