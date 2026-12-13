@@ -22,11 +22,17 @@ from matplotlib.patches import Circle
 
 
 class Trace(gym.Wrapper):
+    def __init__(self, env, observe=None):
+        super().__init__(env)
+        self.observe = observe
+
     def reset(self, **kw):
         obs, info = super().reset(**kw)
         e = self.unwrapped
         self.wps = [(p.x, p.y, p.radius) for p in e.task.waypoints]
         self.track = [(0.0, e.state.x, e.state.y, e.state.alt, e.state.airspeed, 0.0, 0.0)]
+        if self.observe is not None:
+            self.observe(e)
         return obs, info
 
     def step(self, action):
@@ -36,6 +42,8 @@ class Trace(gym.Wrapper):
         self.track.append(
             (e.time, s.x, s.y, s.alt, s.airspeed, math.degrees(s.bank), e.pilot_climb)
         )
+        if self.observe is not None:
+            self.observe(e)
         if t or h:
             self.completed = (np.array(self.track), self.wps, info["audit"])
         return obs, r, t, h, info
@@ -53,6 +61,7 @@ def record(
     *,
     energy_exchange=False,
     pilot_kind="ppo",
+    observe=None,
 ):
     if pilot_kind not in ("ppo", "thermal", "direct"):
         raise ValueError("unrecognized replay pilot")
@@ -66,7 +75,7 @@ def record(
     raw = vec
     while hasattr(raw, "venv"):
         raw = raw.venv
-    trace = Trace(audit(raw.envs[0]))
+    trace = Trace(audit(raw.envs[0]), observe=observe)
     raw.envs[0] = trace
     try:
         if pilot_kind == "ppo":
