@@ -46,14 +46,14 @@ FIELDS = (
 ).split()
 
 
-def launches():
+def launches(base=BASE, count=20, levels=LEVELS):
     # Interleave families and select geometry using only the task sampler before any flight.
     groups = []
-    for k, (family, level) in enumerate(LEVELS.items()):
+    for k, (family, level) in enumerate(levels.items()):
         sample = run.level_cfg(level)["task_sampler"]
-        seed = BASE + 10000 * k
+        seed = base + 10000 * k
         group = []
-        for j in range(20):
+        for j in range(count):
             n = (3 if family == "many" else 1) + (j + k) % 3
             while True:
                 cfg = sample(np.random.default_rng(seed))
@@ -155,12 +155,12 @@ def policy(name):
     return model, cfg, mode
 
 
-def flight(job):
+def flight(job, control=Control, sky="shifted", levels=LEVELS):
     family, seed, n, name, arm, out, verify = job
     model, cfg, mode = policy(name)
-    level = LEVELS[family]
+    level = levels[family]
     args = SimpleNamespace(
-        **{**cfg, "level": level, "sky_profile": "shifted", "speed_guidance": mode}
+        **{**cfg, "level": level, "sky_profile": sky, "speed_guidance": mode}
     )
     vec = run.make_vec(args, 1, None)
     raw = vec
@@ -169,7 +169,7 @@ def flight(job):
     guide = raw.envs[0]
     while not isinstance(guide, SpeedGuidance):
         guide = guide.env
-    logger = Control(guide, arm)
+    logger = control(guide, arm)
     guide.env = logger
     raw.envs[0] = AuditedFlight(raw.envs[0], zero_reward=True)
     try:
@@ -208,7 +208,7 @@ def flight(job):
         vec.close()
         guide.env = logger.env
     if verify and arm == "original":
-        (ref,) = replay(model, cfg, (family, level, "shifted", [seed]), mode, True)
+        (ref,) = replay(model, cfg, (family, level, sky, [seed]), mode, True)
         if any(ref[k] != v for k, v in audit.items()):
             raise ValueError("logging changed baseline")
     assert trace.shape == (int(audit["seconds"]), len(FIELDS))
