@@ -554,3 +554,47 @@ The bucket definitions and seeds do not change, so earlier numbers still compare
 `experiments/eval_suite.py --set core|stress` runs each set. This also supersedes the
 conclusion of PR 11 (keep #9 as the deployed agent): PR 12's capped potential beats #9 on the
 held-out sweep (227 against 171 of 510) and on validation.
+
+## Eight stacked frames (`models/cloud_map_agent_fs8/`)
+
+Every fine-tune of `cloud_map_agent_cap` that changed the reward, curriculum or discount (finish-time
+bonus o47/o49, long courses o51, more wind o52, sparse skies o53, γ 0.998 o54) and every weight
+average landed at 64 to 78 of 160 on validation, level with the agent itself (76). The remaining
+failures (narrow thermals behind a 2 s vario lag, searching) look like a memory limit: the policy sees
+only 4 s of readings. So the next run changed what the agent sees instead.
+
+`run.py --frame-stack 8 --init-frame-stack 4 --init-model models/cloud_map_agent_cap/model.zip`
+puts the source weights on the newest 4 frames and zeros on the older 4 (`deepen_stack`); the
+deeper policy starts with exactly the source's actions and values (`tests/test_frame_stack.py`).
+Same recipe as `cloud_map_agent_cap` otherwise: `--level currhard --phi-cap 0 --energy-wind
+--wind-frame course --lr 1e-5 --ent-coef 0 --n-epochs 10`, 1.5M steps.
+
+| Run | Seeds | Best validation (of 160, seeds 100000 + 1000 k) |
+|---|---|---|
+| o55: 8 frames, lr 1e-5 | 0 to 7 | **82** (seed 0 at 1M); other seeds 63 to 77 (seeds 4 to 7 scored up to 500k or 750k so far) |
+| o56: 16 frames, lr 1e-5 | 0, 1 | 77 (seed 1 at 750k) |
+| o57: 8 frames, lr 3e-5 | 0 to 3 | 71 |
+| o58: 16 frames, lr 3e-5 | 0, 1 | 65 |
+| `cloud_map_agent_cap` | | 76 |
+
+o55 seed 0 at 1M was the best of about 30 checkpoints, so it was checked on two fresh validation
+sets (8 buckets, seeds 200000 + 1000 k at 20 per bucket and 300000 + 1000 k at 40 per bucket):
+
+| Checkpoint | Fresh, of 480 | Paired against `_cap` (only it / only `_cap`) |
+|---|---|---|
+| **o55 seed 0, 1M** | **247** | 74 / 34, p < 0.001 |
+| o56 seed 1, 750k | 220 | 61 / 48, p = 0.25 |
+| o49 seed 0, 750k | 221 | 73 / 59, p = 0.26 |
+| weight average E | 220 | 64 / 51, p = 0.26 |
+| `cloud_map_agent_cap` | 207 | |
+
+Held-out sweep (30 per bucket, seeds 30000 + 1000 k), run once after the pick: **231 of 360 core**
+(`_cap` 211) and **20 of 150 stress** (16); 251 of 510 in all. Paired against `_cap`: 61 / 41 on
+core (p = 0.06), 74 / 50 on all 510 (p = 0.04); against `cloud_map_agent` 113 / 14 on core
+(p = 2e-20). Gains are in wind (2 m/s 19 → 23, 4 m/s 1 → 4) and length (200 km 13 → 21, 300 km
+10 → 15); the one clear loss is boss (23 → 19, 8 / 4 paired). On flights both agents finish, speed
+(33.2 against 33.1 km/h) and climb per km (36.3 against 36.1 m) are the same. It crashes less (102
+against 132 core) and times out more (27 against 17).
+
+Caveat: the gain belongs to this checkpoint, not reliably to the recipe. Of 8 seeds of o55 only seed
+0 clearly beat `_cap` on validation, and 16 frames or a higher learning rate did no better.

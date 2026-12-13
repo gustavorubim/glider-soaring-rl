@@ -82,7 +82,8 @@ column uses the physics above and whether any agent has finished such a task.
 | main (`cloud_map_agent`) | 132 | 197 | 31 | 8 |
 | #9 (`cloud_map_agent_course`) | 158 | 183 | 19 | 13 |
 | #10 (`cloud_map_agent_ft`) | 185 | 129 | 46 | 19 |
-| **#12 (`cloud_map_agent_cap`)** | **211** | 132 | 17 | 16 |
+| #12 (`cloud_map_agent_cap`) | 211 | 132 | 17 | 16 |
+| **#14 (`cloud_map_agent_fs8`, added later)** | **231** | 102 | 27 | **20** |
 
 On the core set, paired on the same tasks (only the other agent finished / only #12 finished):
 
