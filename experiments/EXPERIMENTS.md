@@ -1069,3 +1069,25 @@ The altitude-sensitivity study independently replays the capped, speed and
 Both the egocentric actor and the common glide controller see the indicated
 altitude. All zero-offset outcomes must exactly reproduce the canonical ranking
 before interpreting the offset runs. These are simulated instrument interventions.
+
+### Repeating the frozen speed recipe
+
+Both additional training seeds matched the original source, parent weights and
+training settings. At the predeclared 375k checkpoint, seed 18111 finished 45/80
+with 42 reserve-preserving finishes, and seed 18112 finished 37/80 with 33.
+Relative elapsed times on shared finishes against capped PPO were 1.032 and
+0.993. On the same panel the two original training seeds, 710 and 711, finished
+41 and 45, with time ratios of 1.107 and 0.958. Only the originally nominated
+seed 711 improved both completion and common-finish time over both references.
+All four use the same ranking courses. The final evaluation still tests the
+precommitted weights. [Complete seed-level comparisons](../docs/overnight-data/speed-repetition-ranking.json)
+
+An offline turning diagnostic also replays the first four ranking seeds in the
+ordinary, sparse, wind and combined changing-sky families. For each complete
+banked revolution, it samples the same flown turn shape at its actual location
+and with its centre translated to as many as three nearby active core locations
+within 600 m. Both calculations use the same frozen weather and altitude.
+The aircraft cannot perform such a translation in flight. This is an analysis
+of available lift in the simulator. The policy and its training reward receive
+none of the core locations or translated lift measurements, and the instrumented
+flights must reproduce their scored endpoints.

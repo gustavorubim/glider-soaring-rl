@@ -2,7 +2,7 @@
 
 This PPO checkpoint continues the capped pilot on the original `currhard` training distribution. The saved deployment configuration adds whole-route final-glide guidance. The checkpoint was frozen before the final comparison.
 
-On the 80 development ranking flights it finished 45, landed out 35 times, and completed 38 flights while remaining above 300 m throughout. Capped PPO with the same guidance finished 38 and preserved reserve on 34. On their 32 shared finishes the speed candidate took 4.2% less time and circled 5.9 fewer minutes on average. The larger independent test and two new training-seed replications determine how well these figures transfer. [Nomination and hashes](../../docs/overnight-data/speed-nomination.json)
+On the 80 development ranking flights it finished 45, landed out 35 times, and completed 38 flights while remaining above 300 m throughout. Capped PPO with the same guidance finished 38 and preserved reserve on 34. On their 32 shared finishes the speed candidate took 4.2% less time and circled 5.9 fewer minutes on average. The two predeclared training repeats finished 45 and 37. Their shared-finish time ratios to the capped reference were 1.032 and 0.993. Neither repeat reproduced both the selected checkpoint’s higher completion and shorter time. The fixed checkpoint advances to the independent final test. [All four training seeds](../../docs/overnight-data/speed-repetition-ranking.json) [Nomination and hashes](../../docs/overnight-data/speed-nomination.json)
 
 ## Fly the checkpoint
 
