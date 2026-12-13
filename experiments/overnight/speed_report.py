@@ -145,22 +145,22 @@ def main():
                     f"Seed {k[1]} in {k[0]} is the shared core finish nearest the median time ratio. [Replay](../media/overnight_general/locked-speed-comparison.gif)",
                 ]
             )
-        if not alerts:
-            model_dir = EXP.parent / "models/overnight_speed_candidate"
-            model_dir.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(nomination["model"], model_dir / "model.zip")
-            cfg = json.loads(Path(nomination["config"]).read_text())
-            cfg.update(
-                sky_profile="reference",
-                speed_guidance="route",
-                out="experiments/results/night_20261212",
-                bc_demos=None,
-                selected_candidate=name,
-                qualification=speed["decision"],
-            )
-            save(model_dir / "config.json", cfg)
-            if digest(model_dir / "model.zip") != nomination["sha256"]:
-                raise ValueError("packaged speed weights differ")
+    if not alerts:
+        model_dir = EXP.parent / "models/overnight_speed_candidate"
+        model_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(nomination["model"], model_dir / "model.zip")
+        cfg = json.loads(Path(nomination["config"]).read_text())
+        cfg.update(
+            sky_profile="reference",
+            speed_guidance="route",
+            out="experiments/results/night_20261212",
+            bc_demos=None,
+            selected_candidate=name,
+            qualification=speed["decision"],
+        )
+        save(model_dir / "config.json", cfg)
+        if digest(model_dir / "model.zip") != nomination["sha256"]:
+            raise ValueError("packaged speed weights differ")
     lines.extend(
         [
             "",

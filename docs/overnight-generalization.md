@@ -234,3 +234,9 @@ comparison. The stricter speed claim requires the criteria above on both primary
 panels against both original references, with exact paired p below 0.025 for each
 comparison. This accounts conservatively for the two nominated candidates. Weather
 transfer and independent-seed performance are reported alongside those results.
+
+The exact paired test concerns completion. Elapsed-time ratios and circling-time
+differences also have paired bootstrap intervals. Their denominator is the number
+of shared finishes in each resample. Intervals for deadline-charged time, low
+seconds and reserve-preserving finish rate include every launch. [Development
+estimates](overnight-data/wave-four-comparison.json) · [Runnable speed checkpoint](../models/overnight_speed_candidate/README.md)

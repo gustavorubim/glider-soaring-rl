@@ -189,6 +189,10 @@ def main():
         locked_eligible=selected.get("eligible"),
     )
     (out / "status.json").write_text(json.dumps(status, indent=2) + "\n")
+    if state.get("rank"):
+        from overnight.rank_tradeoffs import publish
+
+        publish(root, out, EXP.parent / "docs/media/overnight_general/ranked-policies.png")
     print(
         f"{status['phase']}: {status['completed_training']}/{len(training)} training jobs complete, {len(scores)} scored evaluations"
     )

@@ -32,3 +32,27 @@ def test_opposite_weather_effects_cancel_inside_each_matched_course():
     ]
     d = paired_completion_uncertainty(left, right)
     assert d["paired_sign_p"] == 1 and d["paired_bootstrap_ci95_pp"] == [0.0, 0.0]
+
+
+def test_flight_intervals_separate_shared_finishes_from_all_launches():
+    a = dict(
+        condition="ordinary",
+        seed=1,
+        outcome="finished",
+        seconds=1000,
+        circle_s=180,
+        score_time=0.5,
+        low_s=0,
+        safe=1,
+    )
+    b = dict(a, seconds=900, circle_s=120, score_time=0.45)
+    results = paired_completion_uncertainty([a], [b])["flight_bootstrap_ci95"]
+    assert results["shared_elapsed_ratio"] == pytest.approx([0.9, 0.9])
+    assert results["shared_circling_delta_min"] == [-1, -1]
+    assert results["all_launch_deadline_cost_delta"] == pytest.approx([-0.05, -0.05])
+    results = paired_completion_uncertainty(
+        [a], [dict(b, outcome="landed_out", score_time=1, safe=0)]
+    )["flight_bootstrap_ci95"]
+    assert results["shared_elapsed_ratio"] is None and results[
+        "all_launch_deadline_cost_delta"
+    ] == [0.5, 0.5]

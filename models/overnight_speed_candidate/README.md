@@ -1,0 +1,40 @@
+# Overnight speed candidate
+
+This PPO checkpoint continues the capped pilot on the original `currhard` training distribution. The saved deployment configuration adds whole-route final-glide guidance. The checkpoint was frozen before the final comparison.
+
+On the 80 development ranking flights it finished 45, landed out 35 times, and completed 38 flights while remaining above 300 m throughout. Capped PPO with the same guidance finished 38 and preserved reserve on 34. On their 32 shared finishes the speed candidate took 4.2% less time and circled 5.9 fewer minutes on average. The larger independent test and two new training-seed replications determine how well these figures transfer. [Nomination and hashes](../../docs/overnight-data/speed-nomination.json)
+
+## Fly the checkpoint
+
+From the repository root, run the packaged model on three development flights.
+
+```bash
+uv run python experiments/eval_model.py \
+  --model models/overnight_speed_candidate/model.zip \
+  --config models/overnight_speed_candidate/config.json \
+  --level test:boss --eval-episodes 3 --eval-seed-base 91000000 \
+  --out experiments/results/speed-candidate-demo
+```
+
+The command writes one row per flight with the terminal outcome. Add `--speed-guidance off` to fly the learned policy alone on the same seeds.
+
+The packaged archive was checked through this command. The first flight finished in
+10,287 simulated seconds. The second and third landed out at 7,260 and 11,703 seconds.
+These three flights check the package and command; the performance comparison uses
+the separately identified ranking and final panels.
+
+## Training provenance
+
+The source commit was `d198b4ca00f5848f893c3faa0d9d3ebb789c6776`. In a clean checkout of that revision, this command produces the intermediate archive at `experiments/results/speed-reproduction/control/seed711/ckpt/model_375000.zip`.
+
+```bash
+uv run python experiments/run.py --name control --seed 711 \
+  --out experiments/results/speed-reproduction --algo mlp --obs ego --frame-stack 4 \
+  --ego-wind --cloud-map --wind-frame course --energy-ld 34 --energy-wind --phi-cap 0 \
+  --level currhard --init-model models/cloud_map_agent_cap/model.zip \
+  --lr 1e-5 --ent-coef 0 --n-epochs 10 --n-steps 2048 --clip-range 0.2 \
+  --eval-level test:boss --timesteps 750000 --eval-every 125000 \
+  --eval-episodes 2 --eval-seed-base 25000 --save-evals --threads 1
+```
+
+The shipped archive has SHA-256 `abe265e0a25ca931644f5f4a48fb68de8ddf8a765899d7a2f7b25e0574757992`. SB3 archive metadata and training results can vary between environments.

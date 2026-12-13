@@ -1,0 +1,222 @@
+{
+  "control.s711.k375000": {
+    "scores": {
+      "n": 80,
+      "finished": 45,
+      "safe": 38,
+      "landouts": 35,
+      "timeouts": 0,
+      "low_s": 130.5625,
+      "cost": 0.7474743377508255,
+      "progress": 0.787521676633715,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.550804177938517e-13
+    },
+    "paired": {
+      "cap": {
+        "wins": 13,
+        "losses": 6,
+        "common": 32,
+        "elapsed_ratio": 0.9584523830404564,
+        "circle_minutes_delta": -5.929166666666666,
+        "shared_flight_efficiency": {
+          "common_finishes": 32,
+          "elapsed_min_delta": -7.982291666666667,
+          "circling_min_delta": -5.929166666666666,
+          "straight_share_delta_pp": 1.8038510291676646,
+          "course_speed_delta_kmh": 2.045325940192789,
+          "flown_km_delta": -8.497899205894967,
+          "minimum_alt_delta_m": -14.715859724299577
+        },
+        "delta_percentage_points": 8.75,
+        "paired_bootstrap_ci95_pp": [
+          -1.25,
+          18.75
+        ],
+        "paired_sign_p": 0.1670684814453125,
+        "independent_seeds": 80,
+        "paired_launches": 80,
+        "flight_bootstrap_ci95": {
+          "shared_elapsed_ratio": [
+            0.9248566711004214,
+            0.9935202621508413
+          ],
+          "shared_circling_delta_min": [
+            -10.20053856136448,
+            -2.089848214285715
+          ],
+          "all_launch_deadline_cost_delta": [
+            -0.09820190041851166,
+            -0.004225306437155731
+          ],
+          "all_launch_low_seconds_delta": [
+            -30.525,
+            28.675624999999993
+          ],
+          "all_launch_reserve_finish_delta_pp": [
+            -3.75,
+            13.75
+          ]
+        },
+        "gate": true
+      },
+      "warm": {
+        "wins": 12,
+        "losses": 9,
+        "common": 33,
+        "elapsed_ratio": 0.9446665205422016,
+        "circle_minutes_delta": -9.784848484848485,
+        "shared_flight_efficiency": {
+          "common_finishes": 33,
+          "elapsed_min_delta": -11.07777777777778,
+          "circling_min_delta": -9.784848484848485,
+          "straight_share_delta_pp": 3.808483903426844,
+          "course_speed_delta_kmh": 2.936759037600451,
+          "flown_km_delta": -13.647345842656447,
+          "minimum_alt_delta_m": -6.18264908728563
+        },
+        "delta_percentage_points": 3.75,
+        "paired_bootstrap_ci95_pp": [
+          -6.25,
+          13.75
+        ],
+        "paired_sign_p": 0.6636238098144531,
+        "independent_seeds": 80,
+        "paired_launches": 80,
+        "flight_bootstrap_ci95": {
+          "shared_elapsed_ratio": [
+            0.9024710883103916,
+            0.9878873250735682
+          ],
+          "shared_circling_delta_min": [
+            -13.950104166666666,
+            -6.16149404761905
+          ],
+          "all_launch_deadline_cost_delta": [
+            -0.09002006691667382,
+            0.0030647268842890012
+          ],
+          "all_launch_low_seconds_delta": [
+            -127.2896875,
+            24.061562499999834
+          ],
+          "all_launch_reserve_finish_delta_pp": [
+            -11.25,
+            12.5
+          ]
+        },
+        "gate": true
+      }
+    }
+  },
+  "windtrial_sonde_log_mix.s7601.k125000": {
+    "scores": {
+      "n": 80,
+      "finished": 51,
+      "safe": 46,
+      "landouts": 29,
+      "timeouts": 0,
+      "low_s": 106.15,
+      "cost": 0.7484329397818548,
+      "progress": 0.853644686305538,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.4486636596730023e-13
+    },
+    "paired": {
+      "cap": {
+        "wins": 18,
+        "losses": 5,
+        "common": 33,
+        "elapsed_ratio": 1.0482865841485438,
+        "circle_minutes_delta": 8.555050505050506,
+        "shared_flight_efficiency": {
+          "common_finishes": 33,
+          "elapsed_min_delta": 9.669191919191915,
+          "circling_min_delta": 8.555050505050506,
+          "straight_share_delta_pp": 0.7232257980535325,
+          "course_speed_delta_kmh": -1.1400787116376458,
+          "flown_km_delta": 12.559424019286537,
+          "minimum_alt_delta_m": -29.273470110132052
+        },
+        "delta_percentage_points": 16.25,
+        "paired_bootstrap_ci95_pp": [
+          6.25,
+          26.25
+        ],
+        "paired_sign_p": 0.010622024536132812,
+        "independent_seeds": 80,
+        "paired_launches": 80,
+        "flight_bootstrap_ci95": {
+          "shared_elapsed_ratio": [
+            0.9975039366648969,
+            1.1015995051935712
+          ],
+          "shared_circling_delta_min": [
+            3.8423365660919546,
+            14.219550420168067
+          ],
+          "all_launch_deadline_cost_delta": [
+            -0.09736048483843532,
+            -0.0013313977704933657
+          ],
+          "all_launch_low_seconds_delta": [
+            -65.96343750000001,
+            17.590624999999953
+          ],
+          "all_launch_reserve_finish_delta_pp": [
+            5.0,
+            26.25
+          ]
+        },
+        "gate": true
+      },
+      "warm": {
+        "wins": 11,
+        "losses": 2,
+        "common": 40,
+        "elapsed_ratio": 1.0134197349257574,
+        "circle_minutes_delta": 0.22916666666666657,
+        "shared_flight_efficiency": {
+          "common_finishes": 40,
+          "elapsed_min_delta": -0.5000000000000033,
+          "circling_min_delta": 0.22916666666666624,
+          "straight_share_delta_pp": 3.006163976795936,
+          "course_speed_delta_kmh": 0.3557875328592763,
+          "flown_km_delta": -0.44186037676082107,
+          "minimum_alt_delta_m": 23.27504125394697
+        },
+        "delta_percentage_points": 11.25,
+        "paired_bootstrap_ci95_pp": [
+          3.75,
+          20.0
+        ],
+        "paired_sign_p": 0.0224609375,
+        "independent_seeds": 80,
+        "paired_launches": 80,
+        "flight_bootstrap_ci95": {
+          "shared_elapsed_ratio": [
+            0.9520594074242683,
+            1.0774275972292022
+          ],
+          "shared_circling_delta_min": [
+            -4.01150459991442,
+            4.060281862745097
+          ],
+          "all_launch_deadline_cost_delta": [
+            -0.08203529547209494,
+            -0.004101685850117016
+          ],
+          "all_launch_low_seconds_delta": [
+            -149.80062500000003,
+            -0.1606250000000273
+          ],
+          "all_launch_reserve_finish_delta_pp": [
+            2.5,
+            20.0
+          ]
+        },
+        "gate": true
+      }
+    }
+  }
+}
