@@ -810,3 +810,38 @@ simulated course. The memory pilot took 84.4 minutes against 94.1, spent 9.5
 minutes circling against 11.8 and reached a minimum of 538 m against 635 m.
 The pilots shared the same measured wind, simulated lift and launch. The date
 was chosen chronologically before either result was known. [Replay](../docs/media/overnight_general/first-july-sounding.gif) · [Episode records](../docs/overnight-data/first-july-sounding.csv)
+
+### Contributions of the learned pilot and final-glide controller
+
+With route guidance disabled on the same 80 ranking flights, the capped, warm and
+seed-711 memory policies finish 38, 40 and 45 tasks. With guidance enabled they
+finish 38, 42 and 46. The memory agent averages 15.6% less time and 7.6 fewer
+minutes circling across the 45 flights it completes both ways. Ground exposure
+and landout counts are unchanged for this comparison. The flight nearest the
+median time ratio is seed 3309004, a 132 km course. The same weights finish in
+279.6 minutes alone and 243.8 minutes with final-glide guidance. [Ablation](../docs/overnight-data/guidance-ablation.json) · [Paired replay](../docs/media/overnight_general/guidance-median.gif)
+
+### Testing when to leave an established climb
+
+The training pilot first flies each new course alone. At its first sustained turn
+of at least 210°, with indicated lift and over 500 m above the landout floor, two
+counterfactuals replay the same prefix. Each reuses the task seed, all actions
+before that decision and an SHA-256 check over every prefix observation. One tracks
+the next waypoint at a commanded 29 m/s for up to 50 seconds. The other extends
+the current turn for up to 50 seconds. Both return control to the same learned pilot
+for the remainder, and the independent scorer supplies the actual terminal outcome.
+The environment reward is zeroed throughout data collection.
+
+A lesson must finish the course with at least the parent's reserve status and no
+extra seconds below reserve. If the parent also finishes, a lesson must save at
+least 2% of its elapsed time. Only actions inside a successful intervention are
+imitated. Ordinary parent actions elsewhere anchor the policy. Each seed with at
+least five qualifying decisions also gets matched 250k-step PPO fine-tunes starting
+from the student and from the unchanged parent. Collection uses 96 new training
+courses per seed, 7701 and 7702. Each configuration uses the same 24-task screening
+block with seed shift 45000000. The parent is `weather_memory.s711.k125000`.
+
+```bash
+python experiments/overnight/thermal_choice.py --model "$PARENT_MODEL" \
+  --config "$PARENT_CONFIG" --out "$RUN/thermal-decisions/seed7701" --seed 7701 --tasks 96
+```

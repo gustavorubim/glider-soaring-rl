@@ -55,6 +55,11 @@ indistinguishable from sample variation is research evidence. Report stress and 
 street-family results separately, together with raw PPO performance, training-seed variability
 and any condition that regressed. A verified integrity violation disqualifies the run.
 
+For weather-twin studies, both versions of one course are one statistical unit.
+The bootstrap resamples entire seeds within their course family and the exact
+two-sided test swaps candidate/reference labels for both versions together.
+The core and shifted panels have one launch per seed.
+
 There is also a no-lift negative control: a 100–140 km course, no thermal or wind, and a
 finite initial height. The locked policy must not complete it by cycling its speed or bank.
 Additional instrumented replays independently check integrated ground displacement,

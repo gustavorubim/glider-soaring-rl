@@ -124,6 +124,17 @@ def main():
                 )
             )
     write(out / "demonstrations.csv", teaching)
+    decisions = []
+    for path in sorted((root / "thermal-decisions").glob("seed*/decisions.csv")):
+        if (path.parent / "decisions.json").exists():
+            decisions.extend(dict(training_seed=path.parent.name, **r) for r in read_rows(path))
+    write(out / "thermal-decisions.csv", decisions)
+    for local, public in (
+        ("observed-wind-development.json", "observed-wind-development.json"),
+        ("development_guidance_ablation.json", "guidance-ablation.json"),
+    ):
+        if (root / local).exists():
+            (out / public).write_text((root / local).read_text())
     # Keep the current snapshot finite and self-contained, without copying local command paths or weights.
     selected = state.get("locked", {})
     status = dict(

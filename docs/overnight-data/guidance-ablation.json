@@ -1,0 +1,143 @@
+{
+  "cap": {
+    "raw": {
+      "n": 80,
+      "finished": 38,
+      "safe": 34,
+      "landouts": 42,
+      "timeouts": 0,
+      "low_s": 132.7125,
+      "cost": 0.8456024457080221,
+      "progress": 0.7743706927291782,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.530820163495264e-13
+    },
+    "guided": {
+      "n": 80,
+      "finished": 38,
+      "safe": 34,
+      "landouts": 42,
+      "timeouts": 0,
+      "low_s": 132.7125,
+      "cost": 0.7984584711554018,
+      "progress": 0.7743706927291782,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.530820163495264e-13
+    },
+    "guidance_effect": {
+      "wins": 0,
+      "losses": 0,
+      "common": 38,
+      "elapsed_ratio": 0.861505082123618,
+      "circle_minutes_delta": -5.935964912280702
+    },
+    "raw_vs_cap": {
+      "wins": 0,
+      "losses": 0,
+      "common": 38,
+      "elapsed_ratio": 1.0,
+      "circle_minutes_delta": 0.0
+    },
+    "raw_vs_warm": {
+      "wins": 13,
+      "losses": 15,
+      "common": 25,
+      "elapsed_ratio": 1.0031334323891155,
+      "circle_minutes_delta": -6.656666666666666
+    }
+  },
+  "warm": {
+    "raw": {
+      "n": 80,
+      "finished": 40,
+      "safe": 35,
+      "landouts": 38,
+      "timeouts": 2,
+      "low_s": 172.975,
+      "cost": 0.834566276512949,
+      "progress": 0.7671888428052046,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.4297898682543746e-13
+    },
+    "guided": {
+      "n": 80,
+      "finished": 42,
+      "safe": 37,
+      "landouts": 38,
+      "timeouts": 0,
+      "low_s": 172.975,
+      "cost": 0.790947615198424,
+      "progress": 0.7696807150359809,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.4297898682543746e-13
+    },
+    "guidance_effect": {
+      "wins": 2,
+      "losses": 0,
+      "common": 40,
+      "elapsed_ratio": 0.8886325879670756,
+      "circle_minutes_delta": -6.729166666666667
+    },
+    "raw_vs_cap": {
+      "wins": 15,
+      "losses": 13,
+      "common": 25,
+      "elapsed_ratio": 1.0117272155956465,
+      "circle_minutes_delta": 6.656666666666666
+    },
+    "raw_vs_warm": {
+      "wins": 0,
+      "losses": 0,
+      "common": 40,
+      "elapsed_ratio": 1.0,
+      "circle_minutes_delta": 0.0
+    }
+  },
+  "weather_memory.s711.k125000": {
+    "raw": {
+      "n": 80,
+      "finished": 45,
+      "safe": 40,
+      "landouts": 34,
+      "timeouts": 1,
+      "low_s": 115.325,
+      "cost": 0.8314191893041183,
+      "progress": 0.7728453445363141,
+      "max_cl": 1.5000000000000016,
+      "max_energy_error": 4.503064587879635e-13
+    },
+    "guided": {
+      "n": 80,
+      "finished": 46,
+      "safe": 41,
+      "landouts": 34,
+      "timeouts": 0,
+      "low_s": 115.325,
+      "cost": 0.7651880182516245,
+      "progress": 0.7736572021759305,
+      "max_cl": 1.5000000000000013,
+      "max_energy_error": 4.503064587879635e-13
+    },
+    "guidance_effect": {
+      "wins": 1,
+      "losses": 0,
+      "common": 45,
+      "elapsed_ratio": 0.8444576865865948,
+      "circle_minutes_delta": -7.632962962962963
+    },
+    "raw_vs_cap": {
+      "wins": 18,
+      "losses": 11,
+      "common": 27,
+      "elapsed_ratio": 1.0622093147341283,
+      "circle_minutes_delta": 6.490123456790124
+    },
+    "raw_vs_warm": {
+      "wins": 13,
+      "losses": 8,
+      "common": 32,
+      "elapsed_ratio": 1.0563839360404392,
+      "circle_minutes_delta": 2.2666666666666666
+    }
+  }
+}

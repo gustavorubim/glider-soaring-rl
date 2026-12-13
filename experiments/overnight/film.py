@@ -41,10 +41,10 @@ class Trace(gym.Wrapper):
         return obs, r, t, h, info
 
 
-def record(run, audit, cand, level, sky, seed, expected):
+def record(run, audit, cand, level, sky, seed, expected, mode="route"):
     cfg = json.loads(Path(cand["config"]).read_text())
     vec = run.make_vec(
-        SimpleNamespace(**{**cfg, "level": level, "sky_profile": sky, "speed_guidance": "route"}),
+        SimpleNamespace(**{**cfg, "level": level, "sky_profile": sky, "speed_guidance": mode}),
         1,
         None,
     )
@@ -76,6 +76,7 @@ def record(run, audit, cand, level, sky, seed, expected):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--registry", type=Path, required=True)
+    p.add_argument("--modes", nargs=2, choices=("off", "route"), default=("route", "route"))
     p.add_argument("--engine", type=Path, required=True)
     p.add_argument(
         "--scores", type=Path, required=True, help="directory of one scored CSV per policy"
@@ -98,12 +99,12 @@ def main():
         a.condition.split("@") if "@" in a.condition else ("test:" + a.condition, "reference")
     )
     flights = []
-    for n in a.policies:
+    for n, mode in zip(a.policies, a.modes, strict=True):
         rows = csv.DictReader((a.scores / (n + ".csv")).open())
         expected = next(
             x for x in rows if x["seed"] == str(a.seed) and x["condition"] == a.condition
         )
-        flights.append(record(run, AuditedFlight, registry[n], level, sky, a.seed, expected))
+        flights.append(record(run, AuditedFlight, registry[n], level, sky, a.seed, expected, mode))
     if flights[0][2]["fingerprint"] != flights[1][2]["fingerprint"]:
         raise ValueError("different skies")
     fig = plt.figure(figsize=(10.5, 6.7), dpi=100)

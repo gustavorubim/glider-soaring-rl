@@ -3,7 +3,6 @@
 import argparse
 import csv
 import json
-import math
 import shutil
 import sys
 from pathlib import Path
@@ -47,30 +46,9 @@ def compare(reference, rows):
 
     stats = paired(reference, rows)
     stats["shared_flight_efficiency"] = shared_efficiency(reference, rows)
-    left = {(r["condition"], r["seed"]): r for r in reference}
-    strata = {}
-    for b in rows:
-        a = left[b["condition"], b["seed"]]
-        strata.setdefault(b["condition"], []).append(
-            int(b["outcome"] == "finished") - int(a["outcome"] == "finished")
-        )
-    rng = np.random.default_rng(7122026)
-    samples = np.zeros(6000)
-    for values in strata.values():
-        samples += rng.choice(values, size=(len(samples), len(values)), replace=True).sum(axis=1)
-    stats["delta_percentage_points"] = 100 * (stats["wins"] - stats["losses"]) / len(rows)
-    stats["paired_bootstrap_ci95_pp"] = np.percentile(
-        samples * 100 / len(rows), [2.5, 97.5]
-    ).tolist()
-    n = stats["wins"] + stats["losses"]
-    stats["paired_sign_p"] = (
-        min(
-            1.0,
-            2 * sum(math.comb(n, k) for k in range(min(stats["wins"], stats["losses"]) + 1)) / 2**n,
-        )
-        if n
-        else 1.0
-    )
+    from overnight.uncertainty import paired_completion_uncertainty
+
+    stats.update(paired_completion_uncertainty(reference, rows))
     stats["gate"] = gate(reference, rows)
     return stats
 
