@@ -1,0 +1,46 @@
+"""Validation panels and a separately locked independently seeded qualification split."""
+
+from soaring_rl.envs.task_generator import CORE_BUCKETS, REAL_BUCKETS, STRESS_BUCKETS
+
+# Families, clock, weather generator and seed disjointness are fixed for the campaign.
+SCREEN = [
+    ("test:boss", "reference"),
+    ("night:sparse", "changing"),
+    ("night:wind", "changing"),
+    ("night:ordinary", "changing"),
+    ("test:wind_2", "reference"),
+    ("night:long", "changing"),
+]
+RANK = SCREEN + [
+    ("night:many", "changing"),
+    ("night:combined", "changing"),
+    ("test:dens_1", "reference"),
+    ("test:width_250m", "reference"),
+]
+CONFIRM = RANK + [("night:ordinary", "shifted"), ("night:wind", "shifted")]
+GENERAL = [
+    ("night:" + x, "shifted")
+    for x in ("ordinary", "sparse", "wind", "long", "many", "combined", "easy")
+]
+PANELS = {
+    "screen": (SCREEN, 4, 3100000),
+    "rank": (RANK, 8, 3300000),
+    "confirm": (CONFIRM, 12, 3700000),
+    "general": (GENERAL, 30, 4900000),
+}
+
+
+def cases(panel):
+    if panel in ("core", "stress"):
+        names = CORE_BUCKETS if panel == "core" else STRESS_BUCKETS
+        return [
+            (name, "test:" + name, "reference", 39000 + 1000 * list(REAL_BUCKETS).index(name) + i)
+            for name in names
+            for i in range(30)
+        ]
+    families, n, base = PANELS[panel]
+    return [
+        (f"{level}@{sky}", level, sky, base + 1000 * k + i)
+        for k, (level, sky) in enumerate(families)
+        for i in range(n)
+    ]

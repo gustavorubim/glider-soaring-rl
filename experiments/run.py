@@ -73,6 +73,7 @@ def parse():
     p.add_argument('--bc-demos', default=str(REPO / 'experiments/results/demos_fs4.npz'))
     p.add_argument('--init-model', help='MLP only: start from this model.zip (e.g. from pretrain_demos.py)')
     p.add_argument('--bc', action='store_true', help='init recurrent policy from checkpoints/bc')
+    p.add_argument('--speed-guidance',choices=['off','route'],default='off', help='optional glide controller during rollouts')
     p.add_argument('--pilot-memory', action='store_true', help='append causal lift and drift history to each ego frame')
     p.add_argument('--sky-profile', choices=['reference','mixed','changing','shifted'], default='reference')
     p.add_argument('--level', default='easy')
