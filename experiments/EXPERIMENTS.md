@@ -838,3 +838,42 @@ All other outcomes were landouts. Four completion and seven cruise finishes held
 reserve. All 12 starting fingerprints matched across pilots. All eight repeats matched the
 original records on shared fields. The [review](../docs/generalist-review/README.md) gives the
 measurement definitions, individual cases and limits of this small sample.
+
+## Paired flight behavior and roll control
+
+13 December 2026 on `codex/flight-behavior-smooth-control`, based on `51d95e9`. Frozen
+Completion and Cruise with route guidance. Original, 50% previous bank target and a
+two-second hold of both commands. [Report, replays and scores](../docs/roll-study/README.md).
+No training, selection of weights or change to either default pilot.
+
+Six shifted families, 20 starts per family. Base seed 83110000 plus 10000 per family in
+ordinary/sparse/wind/narrow/many/combined order. Walk forward until the next required
+turnpoint count is reached using only the sampler. The [manifest](../docs/roll-study/manifest.json)
+lists all 120 accepted seeds, input hashes and versions. Keep these as development seeds.
+Windows, one Torch thread per worker. A local 3,000-call batch-one timing of deterministic
+Completion prediction on a zero observation after 100 warm-up calls measured 266 µs CPU
+and 1,420 µs CUDA on an RTX 4070. We used the CPU for scoring.
+
+From the repository root in a fresh checkout with the study dependencies installed, run
+
+```powershell
+$env:OMP_NUM_THREADS = "1"
+$env:MKL_NUM_THREADS = "1"
+$env:OPENBLAS_NUM_THREADS = "1"
+$env:NUMBA_NUM_THREADS = "1"
+uv run python experiments/roll_study.py --smoke --jobs 20 --out experiments/results/roll-study
+uv run python experiments/roll_study.py --jobs 22
+uv run python experiments/roll_analysis.py --repeat experiments/results/roll-study
+uv run python experiments/roll_scorecard.py
+uv run python experiments/roll_replays.py
+```
+
+The full screen used a separate directory and reran all 12 smoke starts. It took 558 s for
+720 flights on this machine. All 72 repeated records matched, including the traces. The
+baseline audit agreed with the uninstrumented benchmark on the first start for each agent.
+Raw archives and turn events stay under ignored `experiments/results/roll-screen/`.
+The original, filter and hold finished 34/34/29 of 120 for Completion and 29/28/29 for
+Cruise respectively. All six failed every narrow-lift course. The bank filter cut
+bank travel on every paired flight but increased paired completion time. Neither
+treatment qualified for promotion. Four-second reversals and heading-window tests
+were added for sensitivity analysis. Paired bootstrap seed 94031.
