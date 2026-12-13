@@ -74,6 +74,7 @@ def parse():
     p.add_argument('--init-model', help='MLP only: start from this model.zip (e.g. from pretrain_demos.py)')
     p.add_argument('--bc', action='store_true', help='init recurrent policy from checkpoints/bc')
     p.add_argument('--speed-guidance',choices=['off','route'],default='off', help='optional glide controller during rollouts')
+    p.add_argument('--group-sampling',choices=['off','uniform','failure','frontier'],default='off',help='sample training families using previous audited training outcomes')
     p.add_argument('--mission-objective',choices=['off','terminal','potential'],default='off',help='independently scored full-episode objective; requires gamma=1')
     p.add_argument('--fresh-critic',action='store_true',help='retain actor weights but reinitialize critic for a changed return scale')
     p.add_argument('--replay-bank', help='training-only matched successful-recovery scenario bank')
@@ -149,6 +150,11 @@ def _with(dist, **kw):
 
 
 def make_vec(a, n, normalizer, training=False):
+    curriculum = None
+    if training and getattr(a,'group_sampling','off')!='off':
+        from overnight.group_curriculum import GroupCurriculum
+        curriculum=GroupCurriculum(a.group_sampling, Path(a.out)/a.name/f'seed{a.seed}'/'group_episodes.csv',
+                                   getattr(a,'lift_sensor',None),getattr(a,'wind_sensor',None))
     def f():
         kw = level_cfg(a.level)
         for f in ('lift_sensor', 'wind_sensor'):
@@ -156,6 +162,8 @@ def make_vec(a, n, normalizer, training=False):
                 kw[f] = getattr(a, f)
                 if 'task_sampler' in kw:   # the sampler's per-task value would win, so override it there
                     kw['task_sampler'] = _with(kw['task_sampler'], **{f: getattr(a, f)})
+        if curriculum is not None:
+            kw['task_sampler']=curriculum
         e = SoaringEnv(**kw, sky_profile=getattr(a,'sky_profile','reference'), reward_mode=a.reward_mode, energy_ld=a.energy_ld,
                        finish_bonus=a.finish_bonus, finish_time_bonus=a.finish_time_bonus, crash_penalty=a.crash_penalty,
                        energy_wind=getattr(a, 'energy_wind', False),
@@ -166,6 +174,12 @@ def make_vec(a, n, normalizer, training=False):
         if getattr(a,'mission_objective','off')!='off':
             from overnight.mission import MissionReward
             e = MissionReward(e,a.mission_objective)
+        if curriculum is not None:
+            from overnight.group_curriculum import ObserveTrainingGroup
+            if getattr(a,'mission_objective','off')=='off':
+                from overnight.audit import AuditedFlight
+                e=AuditedFlight(e)
+            e=ObserveTrainingGroup(e,curriculum)
         guidance = getattr(a, 'speed_guidance', 'off')
         if guidance != 'off':
             from soaring_rl.envs.speed_guidance import SpeedGuidance
