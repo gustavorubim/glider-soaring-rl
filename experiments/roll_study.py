@@ -155,9 +155,9 @@ def policy(name):
     return model, cfg, mode
 
 
-def flight(job, control=Control, sky="shifted", levels=LEVELS):
+def flight(job, control=Control, sky="shifted", levels=LEVELS, load=policy):
     family, seed, n, name, arm, out, verify = job
-    model, cfg, mode = policy(name)
+    model, cfg, mode = load(name)
     level = levels[family]
     args = SimpleNamespace(
         **{**cfg, "level": level, "sky_profile": sky, "speed_guidance": mode}
