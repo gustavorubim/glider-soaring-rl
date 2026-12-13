@@ -315,3 +315,12 @@ panels and their promotion criteria keep their predeclared definitions. This
 additional test measures whether the development sensitivity recurs on unseen
 courses for the actual frozen pilots. Its entry point checks the model and
 config digests against the lock before running a flight.
+
+The timed post-lock challenge also retains a flight-level record for each of
+its blocks. Each block draws four fresh starts in each of the six discovery
+families. Capped PPO, the warm reference and the frozen general nominee fly all
+24. The qualification report verifies the seed sequence, source checkout,
+aircraft and policy config, model and result hashes, post-lock execution event,
+scored outcome count and cross-policy launch fingerprints before aggregating
+the blocks. The four ordinary-weather reward-suppression flights in each block
+are an integrity check and count once in the full-block performance sample.

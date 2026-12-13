@@ -6,7 +6,6 @@ import json
 import shutil
 import sys
 from pathlib import Path
-from statistics import mean
 
 import numpy as np
 
@@ -314,20 +313,33 @@ def main():
     for c in repeats:
         rows = read_rows(root / "bench/rank" / (c["name"] + ".csv"))
         repeat_stats[c["name"]] = dict(model_sha256=c["sha256"], **measure(rows))
-    challenge_files = sorted((root / "challenges").glob("*.json"))
-    if not challenge_files:
-        raise ValueError("missing fresh post-lock challenge blocks")
+    from overnight.fresh_challenges import verified_flights
+
+    blocks = state["challenge_blocks"]
+    fresh = verified_flights(root, all_c, blocks)
     extra = {}
     for c in all_c:
-        samples = [json.loads(f.read_text())["scores"][c["name"]] for f in challenge_files]
+        stats = measure(fresh[c["name"]])
         extra[c["name"]] = dict(
-            blocks=len(samples),
-            episodes=sum(x["n"] for x in samples),
-            finished=sum(x["finished"] for x in samples),
-            safe=sum(x["safe"] for x in samples),
-            landouts=sum(x["landouts"] for x in samples),
-            mean_cost=mean(x["cost"] for x in samples),
+            blocks=blocks,
+            episodes=stats["n"],
+            finished=stats["finished"],
+            safe=stats["safe"],
+            landouts=stats["landouts"],
+            mean_cost=stats["cost"],
         )
+    fresh_summary = dict(
+        blocks=blocks,
+        scores={name: measure(records) for name, records in fresh.items()},
+        candidate_vs_reference={
+            ref["name"]: compare(fresh[ref["name"]], fresh[pick["name"]]) for ref in refs
+        },
+    )
+    save(out / "fresh-challenges.json", fresh_summary)
+    write(
+        "fresh-challenge-episodes.csv",
+        [dict(policy=name, **row) for name, rs in fresh.items() for row in rs],
+    )
     save(
         out / "qualification.json",
         dict(
