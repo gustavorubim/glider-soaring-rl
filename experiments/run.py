@@ -147,6 +147,10 @@ def make_vec(a, n, normalizer):
                        time_penalty=getattr(a, 'time_penalty', 0.01), phi_cap=getattr(a, 'phi_cap', None),
                        race_clock=getattr(a, 'race_clock', 0.), reserve_margin=getattr(a, 'reserve_margin', 150.),
                        reserve_cost=getattr(a, 'reserve_cost', 0.))
+        guidance = getattr(a, 'speed_guidance', 'off')
+        if guidance != 'off':
+            from soaring_rl.envs.speed_guidance import SpeedGuidance
+            e = SpeedGuidance(e, guidance, getattr(a, 'reserve_margin', 150.))
         if a.obs == 'ego':
             e = EgocentricObservationWrapper(e, wind=getattr(a, 'ego_wind', False), cloud_map=getattr(a, 'cloud_map', False),
                                             wind_frame=getattr(a, 'wind_frame', 'heading'))
