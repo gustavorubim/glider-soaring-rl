@@ -50,3 +50,23 @@ experiments/results/replay-venv/bin/python experiments/eval_model.py --model mod
 ```
 
 [Exact tested versions](replay-versions-macos-arm64.txt) · [All paired replays](versioned-environment-replays.csv) · [Version-matched summary](versioned-environment.json)
+
+### Final package and lift-kernel cache check
+
+A clean install at the first packaged-model revision reproduced all nine demo
+outcomes with both dependency profiles. With the recorded package versions,
+two finish times on seed 91000002 differed from the scoring run. Capped PPO
+finished at 14,507 s instead of 14,581 s and the general nominee at 11,340 s
+instead of 12,121 s. The scoring interpreter reproduced the same differences
+using a new compilation cache. Reusing a copy of the original cache on exactly
+the same checkout reproduced the original times.
+
+For the general nominee, restoring only the cached lift-limiter specialization
+reproduced 12,121 s. Restoring only the thermal field, gust or wind-profile
+kernel yielded 11,340 s in each case. The published limiter now compiles at
+import with one explicit float64 signature, the flight kernel's arithmetic
+mode and disk caching disabled. Replaying the affected capped and general
+pilots with a copy of the old cache and an empty cache reproduced the original
+times on all six flights. This change affects compilation of the existing lift
+formula. All sealed scores refer to their original immutable scoring engines.
+[Controlled cache comparisons, binary settings and flight outcomes](lift-kernel-cache-check.json)

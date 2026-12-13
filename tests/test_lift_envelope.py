@@ -99,3 +99,20 @@ def test_landout_classification_survives_auto_reset(monkeypatch):
     rows, _ = run.evaluate(LevelFlight(), a, None, False)
     assert rows[0]['flight_time_s'] > e.max_time
     assert (rows[0]['success'], rows[0]['crash'], rows[0]['timeout']) == (0, 1, 0)
+
+
+def test_lift_limit_uses_one_eager_signature_in_python_and_the_flight_kernel():
+    import numba
+
+    from soaring_rl.envs.glider_dynamics import _supported_bank
+
+    assert _supported_bank.signatures == [(numba.float64,) * 7]
+    assert _supported_bank.targetoptions["fastmath"] is True
+
+    @numba.njit(fastmath=True)
+    def from_flight(speed):
+        return _supported_bank(1.0, speed, 500.0, 17.95, 1.225, 9.81, 1.5)
+
+    for speed in np.linspace(18.0, 25.0, 64):
+        direct = _supported_bank(1.0, speed, 500.0, 17.95, 1.225, 9.81, 1.5)
+        assert direct == from_flight(speed)

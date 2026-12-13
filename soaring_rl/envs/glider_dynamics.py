@@ -14,7 +14,14 @@ import numba
 import numpy as np
 
 
-@numba.njit(cache=True)
+# Compile the aerodynamic lift limit independently of the fast-math flight step.
+# A lazily cached specialization can otherwise depend on its first caller and
+# change a deterministic policy's closed-loop trajectory on identical seeds.
+@numba.njit(
+    "float64(float64, float64, float64, float64, float64, float64, float64)",
+    fastmath=True,
+    cache=False,
+)
 def _supported_bank(bank, airspeed, mass, area, rho, gravity, cl_max):
     """Bank attainable in a coordinated steady glide at this horizontal airspeed."""
     max_load = 0.5 * rho * airspeed**2 * area * cl_max / (mass * gravity)

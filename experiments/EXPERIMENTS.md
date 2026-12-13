@@ -1622,3 +1622,11 @@ time. [Definitions, both panels and matched flight replay](../docs/overnight-dat
 ### End of the overnight window
 
 The campaign completed ten search waves and 208 PPO runs with 90,718,208 PPO environment steps, including repetitions. All four frozen pilots flew 1,014 scored flights apiece across six registered panels. The general and speed promotion assessments are **research candidate only** and **research candidate only** respectively. The timed post-lock set contributed 52 additional blocks. The general pilot completed 774/1248 starts, capped completed 726 and warm completed 735 on the same courses. [Final decision](../docs/overnight-data/decision.md) · [Complete training commands](../docs/overnight-data/training.csv) · [Verification and exceptions](../docs/overnight-data/qualification.json)
+
+The final clean-package verification exposed a cache-sensitive lift limiter in
+two demonstration durations. All finishes and landouts agreed. Single-kernel
+restoration isolated the discrepancy to the cached bank limiter. Eager float64
+compilation with the flight kernel's arithmetic and no disk cache reproduced
+the original times in both cache states. The frozen weights and registered
+benchmark scores retain their original identities.
+[Reproduction, isolation and repair](../docs/overnight-data/runtime-replay.md#final-package-and-lift-kernel-cache-check)
