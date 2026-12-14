@@ -1,5 +1,58 @@
 # Soaring experiments
 
+## Active training and comparison workflow
+
+Run these commands from the repository root after `uv sync --dev`.
+The [two packaged pilots](../models/README.md) are always included in a paired
+comparison. Training writes new checkpoints and never replaces either reference.
+
+| `train --strategy` | New policy inputs | Action and initialization |
+|---|---|---|
+| `autonomous` | Eight 88-channel frames with the optional feature groups masked | Full bank and speed at 1 Hz, random initialization |
+| `cockpit` | Eight frames of 107 visual cockpit channels plus seven weather and declaration values | Full bank and speed at 1 Hz, random initialization |
+| `residual` (default) | Current 107-channel cockpit, two PPO commands and seven weather and declaration values | A new policy adjusts frozen 1 Hz PPO every four seconds |
+
+The seven values are forecast east and north wind, boundary layer depth, cloud
+fraction, heating, declared distance and time budget. Direct training uses
+the same compact network recipes for comparisons. The release PPO checkpoint
+has its own [original training recipe](../docs/full-pilot/README.md).
+
+```bash
+uv run python experiments/pilots.py train --run rich --strategy cockpit --algorithms ppo sac recurrent-ppo td3 --seeds 1 2 3
+uv run python experiments/pilots.py train --run basic --strategy autonomous --algorithms ppo sac recurrent-ppo td3 --seeds 1 2 3
+uv run python experiments/pilots.py compare --runs basic rich --panel validation --out view-validation
+uv run python experiments/pilots.py train --run adjustments --strategy residual --algorithms sac sac-balanced sac-recovery sac-both ppo ppo-manager --seeds 1 2 3
+uv run python experiments/pilots.py compare --runs adjustments --panel validation --out adjustment-validation
+```
+
+- `sac-balanced` mixes uniform and event-balanced replay, `sac-recovery`
+  adds low starts to uniform SAC, and `sac-both` combines both changes.
+  `ppo-manager` is residual-only and changes turn gain and speed every 32 s.
+  Recurrent PPO retains LSTM state within each flight only.
+- The default budget is 131,072 nominal flight seconds per algorithm and seed.
+  Direct control uses one decision per second. Residual control has fewer
+  decisions under the same nominal flight budget. Actual seconds, training
+  updates, replay counts and hashes are in each run's `run.json`. Use
+  `--seconds 8192 --seeds 1` for a quick wiring check. Use `--workers`
+  to set local processes, each with one Torch thread.
+- IDs 0–2999 map to separate million-seed blocks beginning at
+  400000000 + ID × 1000000. Match IDs across methods. Only development
+  weather is sampled for training. The demo panel has two separate starts,
+  validation has 16 starts on one date, confirmation (`confirm`) has 28
+  new starts on development dates, and `test` replays 48 starts on two
+  test dates. The test panel has already informed research decisions.
+  Use fresh held-out dates before promotion.
+- Outputs live in ignored `experiments/results/pilots/<name>/`. The
+  comparison verifies checkpoint and observation contracts, then writes
+  `lock.json`, `flights.csv` and `scores.json`. Count physical finishes,
+  finishes above the 300 m reserve throughout, 150 m floor exits and
+  timeouts. Compare course speed and circling on shared finishes only.
+  The [study report](../docs/day-study/README.md) explains the limitations.
+
+## Historical recipes and checkpoints
+
+The following sections reproduce earlier studies and release models.
+
 ## Train an autonomous pilot
 
 Use the [pilot observation pipeline](../docs/autonomous/README.md) to compare instrument groups

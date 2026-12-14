@@ -37,7 +37,7 @@ def run_bucket(a, k, name):
     out = Path(a.out) / name
     if (out / 'summary.json').exists() and not a.force:
         previous = json.loads((out / 'summary.json').read_text())
-        if (previous.get('agent') == 'autonomous') != (a.agent == 'autonomous'):
+        if previous.get('agent') != a.agent:
             raise ValueError('Cached results use a different pilot. Use a new output folder or --force.')
         return
     base = ['--level', f'test:{name}', '--eval-episodes', str(a.episodes), '--eval-seed-base', str(a.seed_base + 1000 * k),
@@ -59,7 +59,7 @@ def main():
     p = argparse.ArgumentParser()
     from profiles import AGENTS
     policy = p.add_mutually_exclusive_group()
-    policy.add_argument('--agent', choices=['autonomous', *AGENTS], help='default: autonomous')
+    policy.add_argument('--agent', choices=['autonomous', 'cockpit', *AGENTS], help='default: autonomous')
     policy.add_argument('--model'); p.add_argument('--config'); p.add_argument('--pilot', action='store_true')
     p.add_argument('--reserve-margin', type=float, help='override reserve in metres above the landout floor')
     p.add_argument('--speed-guidance', choices=['off', 'final', 'cruise', 'route'], help='override the stored model guidance')

@@ -21,7 +21,7 @@ def parse_args():
     p = argparse.ArgumentParser()
     from profiles import AGENTS
     source = p.add_mutually_exclusive_group()
-    source.add_argument('--agent', choices=['autonomous', *AGENTS], help='packaged agent profile (default: autonomous)')
+    source.add_argument('--agent', choices=['autonomous', 'cockpit', *AGENTS], help='packaged agent profile (default: autonomous)')
     source.add_argument('--model')
     p.add_argument('--config', help='config.json of the run (for env/obs settings)')
     p.add_argument('--algo', default='recurrent'); p.add_argument('--obs', default='legacy'); p.add_argument('--reward-mode', default='legacy')
@@ -39,7 +39,7 @@ def parse_args():
             p.error('--config applies to --model; named agents supply their own config')
         from profiles import profile
         a.agent = a.agent or 'autonomous'
-        if a.agent == 'autonomous':
+        if a.agent in ('autonomous', 'cockpit'):
             from profiles import MODELS
             if a.speed_guidance not in (None, 'off') or a.reserve_margin is not None:
                 p.error('autonomous has no external speed or reserve controller')
@@ -53,7 +53,7 @@ def parse_args():
             a.lift_sensor, a.wind_sensor = ((None, None) if a.level.startswith('night:')
                                             else ('vario', 'estimate'))
             _, config, guidance = profile('unassisted')
-            model = MODELS / 'autonomous_pilot' / 'model.zip'
+            model = MODELS / f'{a.agent}_pilot' / 'model.zip'
         else:
             model, config, guidance = profile(a.agent)
         a.model, a.config = str(model), str(config)
@@ -67,6 +67,10 @@ def evaluation_args(a):
                finish_bonus=300.0, finish_time_bonus=0.0, crash_penalty=100.0, ego_wind=False, cloud_map=False)
     if a.config:
         cfg.update(json.loads(Path(a.config).read_text()))
+    if getattr(a, 'agent', None) == 'cockpit':
+        from day_train import FlightView
+        cfg.update(obs='pilot', algo='sac', frame_stack=1, instrument_wrapper=FlightView,
+                   mission_objective='off')
     if getattr(a, 'agent', None) == 'autonomous':
         from functools import partial
 
@@ -102,7 +106,11 @@ def main():
         from sb3_contrib import RecurrentPPO as M
     else:
         from stable_baselines3 import PPO as M
-    model = M.load(a.model, device='cpu')
+    if a.agent == 'cockpit':
+        from day_train import load_cockpit
+        model = load_cockpit()
+    else:
+        model = M.load(a.model, device='cpu')
     norm = R.load_normalizer(str(R.REPO / 'checkpoints/bc/normalizer.npz')) if ns.obs == 'legacy' else None
     rows, trajs = R.evaluate(model, ns, norm, rec, trajectories=a.trajectories)
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)

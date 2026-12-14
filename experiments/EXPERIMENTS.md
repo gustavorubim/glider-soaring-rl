@@ -1427,3 +1427,44 @@ starts. A multiprocessing replay-class warning was fixed by explicit
 restoration. All 384 affected scored flights reproduced. Final suite
 223 passed, Ruff clean. Training and test seeds were never used to tune
 the fixed preflight model.
+
+## Consolidated pilot interfaces
+
+Keep autonomous PPO as the release. Package only the balanced-replay SAC
+validation representative (323000000) as the opt-in cockpit adjustment.
+The other learned policies remain recipes and results. The separate
+solver, EKF, weather variants and planning ablations remain research tools.
+[Current commands](README.md#active-training-and-comparison-workflow) ·
+[Archived decisions](../docs/history/pilot-studies.md).
+
+Training smoke checks on seed ID 51 (451000000 onwards) used only
+development days. These deliberately short runs test saving, loading and
+scoring. All ten direct controllers failed both demo tasks, so the smoke
+runs do not establish comparative flying quality. Demo seeds 361000000
+and 361000001 are separate from validation, confirmation and test.
+
+```bash
+python experiments/pilots.py train --strategy autonomous --run check-autonomous --seeds 51 --algorithms ppo sac recurrent-ppo td3 sac-balanced --seconds 1024 --workers 6
+python experiments/pilots.py train --strategy cockpit --run check-cockpit --seeds 51 --algorithms ppo sac recurrent-ppo td3 sac-balanced --seconds 1024 --workers 6
+python experiments/pilots.py train --strategy residual --run check-residual --seeds 51 --algorithms ppo sac recurrent-ppo td3 sac-balanced sac-recovery sac-both ppo-manager --seconds 8192 --workers 6
+python experiments/pilots.py compare --out check-paired --panel demo --runs check-autonomous check-cockpit check-residual --workers 7
+python experiments/pilots.py compare --out check-replay --panel test --workers 10
+python experiments/pilots.py compare --out cleancli --panel demo --workers 2
+python experiments/eval_suite.py --agent cockpit --buckets boss width_100m --episodes 1 --jobs 2 --seed-base 363000000 --out experiments/results/integration/legacy
+python experiments/eval_model.py --agent cockpit --level night:ordinary --eval-seed-base 363100000 --eval-episodes 2 --out experiments/results/integration/public
+python -m pytest -q
+ruff check .
+```
+
+The public comparison reproduced the same 96 individual flight records
+for the two packaged references on the existing forecast test. Checked
+fingerprints, atmosphere, outcome, reserve, time, height, course length,
+circling, straight flight, path distance, energy error and bank travel.
+Autonomous finished 27/48 (17 reserve, 21 floor exits, zero timeouts).
+Cockpit finished 35/48 (25 reserve, 13 floor exits, zero timeouts).
+On 24 shared finishes the cockpit checkpoint averaged +0.75 km/h and
++0.98 min circling. This is a reproduction of the selected seed on two
+dates. The prior three-seed mean remains 31.7 finishes. The two ordinary
+legacy trials finished, the boss trial finished and the 100 m stress
+trial hit the floor. No change to the default or the historical GIFs.
+231 tests passed and Ruff was clean.

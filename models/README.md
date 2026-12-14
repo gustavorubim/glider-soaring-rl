@@ -1,5 +1,9 @@
 # Packaged pilots
 
+The opt-in [cockpit pilot](cockpit_pilot/) combines the frozen autonomous motor
+with balanced-replay SAC and simulated flight computer inputs. Use
+`--agent cockpit` or [compare both references](../experiments/README.md#active-training-and-comparison-workflow).
+
 The [autonomous pilot](autonomous_pilot/) is the default for `eval_model.py` and
 `eval_suite.py`. It uses its own 88-channel sensor adapter. Run
 `uv run python experiments/full_pilot_bench.py fly` from the repository root. See the
