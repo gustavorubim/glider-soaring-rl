@@ -1,0 +1,8 @@
+# Preserve the exact bytes of the seasonal study's frozen inputs and output hashes.
+experiments/season*.py text eol=lf
+experiments/day_train.py text eol=crlf
+experiments/day_extensions.py text eol=crlf
+docs/season/*.json text eol=crlf
+docs/season/*.csv text eol=crlf
+docs/season/weather.csv text eol=lf
+docs/season/protocol.md text eol=lf

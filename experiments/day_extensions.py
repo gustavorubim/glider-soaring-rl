@@ -75,8 +75,8 @@ class Evolving(Day):
         super()._age_thermals(time)
 
 
-def divert(audit, mode):
-    panel = audit.env
+def divert(audit, mode, *, panel=None):
+    panel = audit.env if panel is None else panel
     e = panel.unwrapped
     a = panel.frame.panel
     points = [(0.0, 0.0)]

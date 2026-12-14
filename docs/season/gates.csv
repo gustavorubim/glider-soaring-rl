@@ -1,0 +1,11 @@
+name,advance,test,confirm,challenge,regression
+ppo,False,True,False,False,False
+lstm,False,True,True,True,False
+sac,False,True,False,False,False
+td3,False,True,False,False,True
+balanced,False,True,False,False,False
+recovery,False,True,False,False,True
+both,False,True,False,False,False
+manager,False,True,False,True,True
+direct_ppo,False,False,False,False,False
+direct_sac,False,False,False,False,False

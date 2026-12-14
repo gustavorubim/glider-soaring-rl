@@ -141,7 +141,10 @@ class FlightView(gym.ObservationWrapper):
     def reset(self, **kwargs):
         self.motor = Motor() if self.strategy == "residual" else None
         self.stack = np.zeros(self.observation_space.shape, np.float32)
-        self.ctx = context(self.case) if self.case is not None else None
+        if isinstance(self.case, np.ndarray):
+            self.ctx = self.case.copy()
+        else:
+            self.ctx = context(self.case) if self.case is not None else None
         return super().reset(**kwargs)
 
     def observation(self, obs):
@@ -253,12 +256,12 @@ def create(env):
     )
 
 
-def train(job, *, strategy="residual", budget=BUDGET, folder=OUT):
+def train(job, *, strategy="residual", budget=BUDGET, folder=OUT, factory=Practice):
     arm, s = job
     path = folder / f"{arm}-{s}.zip"
     t = time.monotonic()
     cpu = time.process_time()
-    env = Practice(arm, s, strategy, budget)
+    env = factory(arm, s, strategy, budget)
     model = create(env)
     model.learn(budget // env.cadence)
     assert env.decisions * env.cadence == budget

@@ -1468,3 +1468,68 @@ dates. The prior three-seed mean remains 31.7 finishes. The two ordinary
 legacy trials finished, the boss trial finished and the 100 m stress
 trial hit the floor. No change to the default or the historical GIFs.
 231 tests passed and Ruff was clean.
+
+## 2026-12-14 · Forecast-declared Florida benchmark
+
+Branch `codex/realistic-flight-benchmark`. [Protocol](../docs/season/protocol.md),
+[results](../docs/season/README.md) and [hashes](../docs/season/manifest.json).
+Keep the two packaged pilot weights unchanged. Use a single Torch thread per worker.
+The following are stage commands from the study checkout. Use the isolated wrapper
+in the [experiment guide](README.md#seasonal-forecast-benchmark) to repeat them.
+
+```bash
+python experiments/season_weather.py
+python experiments/season_train.py prepare
+python experiments/season.py calibrate --workers 14
+python experiments/season.py freeze
+python experiments/season_train.py train --workers 20
+python experiments/season_score.py probability options --workers 5
+python experiments/season_fixed.py --workers 5
+python experiments/season_train.py train --workers 2
+python experiments/season_score.py validation confirm test challenge stress regression --workers 15
+python experiments/season_report.py
+python experiments/season_visual.py
+python -m pytest -q --tb=short
+ruff check .
+```
+
+Cached HRRR extracts use numcodecs 0.16.3 for download only. 162 of 180
+dates met the timestamp check. The 2023-only training extract matched the
+full inventory. A separate `season_repeat.py preview01 --preview` reproduced
+the offer file byte for byte. The working Windows environment used
+`PYTHONPATH` with the repo and experiments directory, and set
+`OMP_NUM_THREADS`, `MKL_NUM_THREADS` and `OPENBLAS_NUM_THREADS` to 1.
+
+Thermal calibration used 371000000 + 1000 × observed date index + 0…7,
+384 simulated 30-minute windows including early exits. Policy training
+used 381000000, 382000000 and 383000000 plus episode index, with each
+recipe resetting the sequence. 131072 nominal simulator seconds each.
+Direct PPO seed 383000000 ran out of memory during rollout allocation.
+It was retrained from initialization in isolation with the same factory,
+seed and budget. Its hash and source were verified before the two-worker
+resume collected all 30 terminal records. The top-level training wall time
+is for this collection pass. Per-run timings describe the successful jobs.
+An earlier shell startup also failed during memory pressure and was retried.
+
+The probability, validation, confirmation and test seeds use offsets
+372000000, 373000000, 374000000 and 375000000 plus the zero-based index
+in the sorted available calendar. Options, challenge and stress reuse test
+cases deliberately. The exploratory fixed-distance control uses those
+same indices even on declined days. Regression uses 376000000 + 10000 × sky
+index + 100 × family index + 0…1. Paired 10000-draw bootstrap seed 377000000.
+Separate test fixtures use 378000001–2. During training 1040 validation
+and primary jobs were cached early using the same scorer and [partial
+checkpoint lock](../docs/season/early.json). The original queued evaluation
+stopped at the absent training manifest. The resumed evaluation used
+the complete lock and remaining cases. Across nine panels there were
+2684 scored flights, including 120 exploratory fixed-distance controls.
+
+The day screen separated the fixed-distance results but the sizing rule
+reduced both reference pilots' completed distance. The compact thermal fit
+lost on the independent track checks. Direct SAC finished zero of 105
+primary flights, direct PPO six. Balanced replay with recovery finished
+61/105, yet its representative finished only 1/6 on confirmation. See the
+[full gate table](../docs/season/gates.csv) for all ten training recipes.
+Recurrent PPO passed the primary, confirmation and challenge checks,
+but its 12 reserve finishes on 24 legacy tasks fell short of cockpit's
+13. No promotion. All 244 tests passed and Ruff was clean.

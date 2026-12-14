@@ -1,5 +1,23 @@
 # Soaring experiments
 
+## Seasonal forecast benchmark
+
+Use this [Florida study](../docs/season/README.md) to measure the two packaged
+pilots and ten training recipes on tasks declared from forecasts. Keep challenge,
+stress and legacy flights separate from the primary result. Reproduce the
+calendar or the complete study with a fresh alphanumeric name for each invocation.
+
+```bash
+uv run python experiments/season_repeat.py preview --preview
+uv run python experiments/season_repeat.py study01 --workers 12
+```
+
+Each command makes an isolated copy under `experiments/results/season-repeats/`
+and uses the archived forecast inputs offline. The complete study trains 30
+checkpoints. Its reports and figures go under `<name>/docs/season/`. The internal
+stage scripts write to the report directory of the checkout they run in.
+Use the wrapper to avoid overwriting published results.
+
 ## Active training and comparison workflow
 
 Run these commands from the repository root after `uv sync --dev`.

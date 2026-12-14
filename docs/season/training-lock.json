@@ -1,0 +1,9 @@
+{
+  "experiments/season_train.py": "802b025abd1a30385851cc741c90c3282eb0570a06e5ff19d3418e9d8947740e",
+  "experiments/season.py": "ebf9cf00e07065f977380dc390088f8022c47692f22b13a7c06288da3af25b78",
+  "experiments/day_train.py": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c",
+  "models/autonomous_pilot/model.zip": "be1e00eb61582deb07b21864bf5d2dbf3c10b37a5a8ccc3b6c68d2ef9143f416",
+  "models/cockpit_pilot/model.zip": "c171effea071e381546fb240b77e366e96bf83edf34cfa2e2ea8131a66621e0e",
+  "docs/season/calibration.json": "23cffd9f3d50e1933d5251a5be6697cced1ccfa146c098f24a10146ba100779b",
+  "docs/season/training-weather.csv": "72c52e2cf18b35fad7e7549844ea19a8641eae925367c0ba4ebaa494c419f8fa"
+}

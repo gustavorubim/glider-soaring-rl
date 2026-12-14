@@ -1,0 +1,14 @@
+{
+  "autonomous": 0,
+  "cockpit": 0,
+  "ppo": 382000000,
+  "lstm": 382000000,
+  "sac": 383000000,
+  "td3": 381000000,
+  "balanced": 382000000,
+  "recovery": 382000000,
+  "both": 381000000,
+  "manager": 382000000,
+  "direct_ppo": 382000000,
+  "direct_sac": 382000000
+}

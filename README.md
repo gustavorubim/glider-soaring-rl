@@ -26,6 +26,14 @@ To fly one pilot on the existing synthetic benchmark, use `eval_model.py` or
 
 ## Keep benchmarking
 
+The [seasonal Florida benchmark](docs/season/README.md) separates forecast-selected
+tasks from challenge, stress and legacy tests. On a fixed 60 km task, autonomous
+finished 21 of 35 accepted dates and 2 of 25 declined dates. Cockpit finished
+19 and 4, respectively. Asking for 83 km on average on those accepted dates
+reduced both completion and credited distance for both pilots. See the
+[scorecard](docs/season/scorecard.png), [flight paths](docs/season/flights.png)
+and [offline reproduction steps](experiments/README.md#seasonal-forecast-benchmark).
+
 ```bash
 uv run python experiments/pilots.py train --run trial --strategy residual --algorithms ppo sac sac-balanced recurrent-ppo td3 --seeds 1 2 3
 uv run python experiments/pilots.py compare --runs trial --panel validation --out trial-validation

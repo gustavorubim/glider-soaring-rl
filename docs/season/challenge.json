@@ -1,0 +1,33 @@
+{
+  "inputs": {
+    "experiments/season_train.py": "802b025abd1a30385851cc741c90c3282eb0570a06e5ff19d3418e9d8947740e",
+    "experiments/season.py": "ebf9cf00e07065f977380dc390088f8022c47692f22b13a7c06288da3af25b78",
+    "experiments/day_train.py": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c",
+    "models/autonomous_pilot/model.zip": "be1e00eb61582deb07b21864bf5d2dbf3c10b37a5a8ccc3b6c68d2ef9143f416",
+    "models/cockpit_pilot/model.zip": "c171effea071e381546fb240b77e366e96bf83edf34cfa2e2ea8131a66621e0e",
+    "docs/season/calibration.json": "23cffd9f3d50e1933d5251a5be6697cced1ccfa146c098f24a10146ba100779b",
+    "docs/season/training-weather.csv": "72c52e2cf18b35fad7e7549844ea19a8641eae925367c0ba4ebaa494c419f8fa",
+    "weather.csv": "05c18c1e0fbbe88086eaf1762cbd49b13f09b67cd7947d21f5058e8f10c2d732",
+    "offers.csv": "e5569f33ca788cc9fb931919f9aa8fb0e63c9e37e68bf874d1ef91dc6be33b49",
+    "calibration.json": "23cffd9f3d50e1933d5251a5be6697cced1ccfa146c098f24a10146ba100779b",
+    "training-lock.json": "db6693241f6d1acf72173510436fdceda1415ccc49b74acc7a696589e8287b27",
+    "season_score.py": "4c8b60f525586c3a5fec8e4e27f3f267931238da735131cef32255848b3ecfdb",
+    "day_extensions.py": "277d699987d9a3f8719d676120c0dab25383898f03f8c0ac333cf8ea0839df57",
+    "season_weather.py": "f94fb5c5380d65b413d9cb4b5f3f5ee2a8daa46f0518a75388a8976b84c31caa"
+  },
+  "models": {
+    "autonomous-0": "be1e00eb61582deb07b21864bf5d2dbf3c10b37a5a8ccc3b6c68d2ef9143f416",
+    "balanced-382000000": "ee537f0c8d1dd9196bec4c7c69a2d5c6728ee42b74e0c859da25f564a0cbec7c",
+    "both-381000000": "a45d34d8d73125889d0ebd55b1ae783d0c691fcab6e756b1a55fc331f574a2d5",
+    "cockpit-0": "c171effea071e381546fb240b77e366e96bf83edf34cfa2e2ea8131a66621e0e",
+    "direct_ppo-382000000": "b65a9b8adce3a41ca24b894098be22cb9d45fdb8e3963eae6d3bf65fe85a4efc",
+    "direct_sac-382000000": "d66ae3ab08d400f2b8507c345be3604c138008a1b1f29d5503b873f4a8f69fdd",
+    "lstm-382000000": "578dc150cfd2461d9af447fe9c484e690ebc2664f615b6a460bf9acf1a180d39",
+    "manager-382000000": "748a15cb0d4925b5ed7ef0d153ff6c35de95b713a168c483a0d67fea14dc8729",
+    "ppo-382000000": "af90d25dcfc9e25a5038952acbabfb1e0dd6039f7e59b67595f350691173c8f6",
+    "recovery-382000000": "b5cacb341c9d4467d5754e2c12077a2011c38456134920e8f9c3274a7671d9ba",
+    "sac-383000000": "3fcf2fe437da8f1fa050429262d1f6cb2a7830b61f1aed5f23d10b9f62460722",
+    "td3-381000000": "a35351f2de82940325f75711e869ba6cfeb28244faf2fbb3b9e4505396c86d16"
+  },
+  "jobs": 420
+}
