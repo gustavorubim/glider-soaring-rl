@@ -1,0 +1,4 @@
+name,promote,primary,confirm,fading,legacy,bound_autonomous,bound_strategic
+mixed,False,True,False,False,False,False,False
+predictive,False,False,False,False,False,False,False
+combined,False,False,True,False,False,False,False

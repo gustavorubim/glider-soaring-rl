@@ -1,0 +1,206 @@
+{
+  "inputs": {
+    "docs/stride/protocol.md": "c6bce0cfb518395818c3054b90ede4d701a9a92d322001ff5a4f44f1df37d798",
+    "experiments/stride_train.py": "a72935a57515153538c1763a7d9120e917c6399ee077d8cffa54ed6b7ddb0c78",
+    "experiments/venture_train.py": "d4358183194a95dfe1c676de0e28f073917886fc2c4129508d721354da3f48d4",
+    "experiments/horizon_train.py": "ba9b5d5ff6a075da164209fccb6ad893f2301fdbbe819bc51801816fe0991817",
+    "experiments/day_train.py": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c",
+    "experiments/season_train.py": "802b025abd1a30385851cc741c90c3282eb0570a06e5ff19d3418e9d8947740e",
+    "experiments/season.py": "ebf9cf00e07065f977380dc390088f8022c47692f22b13a7c06288da3af25b78",
+    "docs/season/training-weather.csv": "72c52e2cf18b35fad7e7549844ea19a8641eae925367c0ba4ebaa494c419f8fa",
+    "docs/season/calibration.json": "23cffd9f3d50e1933d5251a5be6697cced1ccfa146c098f24a10146ba100779b",
+    "models/autonomous_pilot/model.zip": "be1e00eb61582deb07b21864bf5d2dbf3c10b37a5a8ccc3b6c68d2ef9143f416",
+    "experiments/venture_score.py": "079ed0b6987239ab7ef0ed511b4f87cea7288bcb3c27f2ab45a4e5f788e5a87d",
+    "experiments/venture_plan.py": "43f8b4b11275fb3c30f9f93d7e2e2fc8e8099f076824d2030b916c4a1adcd12a",
+    "experiments/horizon.py": "42ecea17b3ec3e73d420d036816c36e3b8d02d41f07d5f43bfdd0516892f99bd",
+    "experiments/cockpit.py": "3f7fe09d09a57763f73e4916bb3cd1d3c58b94eb3c19ccea4d5532815615990c",
+    "docs/venture/training.json": "a5f35f3f5f62faa1b4105554b0f3df414b8814c9505a178c3df2850cc51b3535",
+    "docs/venture/forecast.npz": "6c93bb879fd15a5fb89467c44d9023e1f5830b87505672f0d773dc823d3922eb",
+    "docs/venture/verification.npz": "7641c64f2fc7562317b7a17e96db5bb756eee77f4b00714e0af83be0a74e798e",
+    "docs/venture/inventory.json": "325b78708f5b81ad9f80cefeac2ea1c509577f2160b063eb90d47d5667744401"
+  },
+  "runs": [
+    {
+      "name": "combined",
+      "train_seed": 381000000,
+      "seconds": 522287,
+      "episodes": 114,
+      "starts": {
+        "legacy": 35,
+        "season": 46,
+        "regional": 34
+      },
+      "updates": 256,
+      "sha256": "be0fc1c9a957ecfc59c7fb14cce8a27d80707f27ada9af2d834eaffcdf2ecd87"
+    },
+    {
+      "name": "combined",
+      "train_seed": 382000000,
+      "seconds": 522393,
+      "episodes": 108,
+      "starts": {
+        "legacy": 33,
+        "regional": 33,
+        "season": 43
+      },
+      "updates": 256,
+      "sha256": "835e6d63003a839e4e3b9ad64d07a03adb4de06b68aea29e20defa7532db5f10"
+    },
+    {
+      "name": "combined",
+      "train_seed": 383000000,
+      "seconds": 522657,
+      "episodes": 114,
+      "starts": {
+        "season": 46,
+        "regional": 34,
+        "legacy": 35
+      },
+      "updates": 256,
+      "sha256": "619d94ec14bed8995ca8e0498a50e48c3c772db77a17eb62332abe8913f1d3f7"
+    },
+    {
+      "name": "mixed",
+      "train_seed": 381000000,
+      "seconds": 522778,
+      "episodes": 107,
+      "starts": {
+        "legacy": 33,
+        "season": 44,
+        "regional": 31
+      },
+      "updates": 256,
+      "sha256": "7b949efece793f441b2bc27f2488c7eb4db6b1dc3ed0913fd30eaa6c9b41612f"
+    },
+    {
+      "name": "mixed",
+      "train_seed": 382000000,
+      "seconds": 522557,
+      "episodes": 111,
+      "starts": {
+        "legacy": 34,
+        "regional": 33,
+        "season": 45
+      },
+      "updates": 256,
+      "sha256": "102ffc8705ddbdd7a3c58ddd59072f1c322a7de36ee9531e332a6b3b6634ee25"
+    },
+    {
+      "name": "mixed",
+      "train_seed": 383000000,
+      "seconds": 522906,
+      "episodes": 102,
+      "starts": {
+        "season": 42,
+        "regional": 31,
+        "legacy": 30
+      },
+      "updates": 256,
+      "sha256": "e4e9a907bdec3ba52e0a165e1a193372b20ef8555b033fed99ea1205c6160f89"
+    },
+    {
+      "name": "predictive",
+      "train_seed": 381000000,
+      "seconds": 522412,
+      "episodes": 117,
+      "starts": {
+        "season": 118
+      },
+      "updates": 256,
+      "sha256": "21d2087b15fcac5c87656534d7f29288a3663597e60714acd9a26698b8497291"
+    },
+    {
+      "name": "predictive",
+      "train_seed": 382000000,
+      "seconds": 522641,
+      "episodes": 110,
+      "starts": {
+        "season": 111
+      },
+      "updates": 256,
+      "sha256": "1da7c1b08169844c5b200d4802bb0301d92eb5ec1aefa17c1ff68d009d0c0be3"
+    },
+    {
+      "name": "predictive",
+      "train_seed": 383000000,
+      "seconds": 522508,
+      "episodes": 112,
+      "starts": {
+        "season": 113
+      },
+      "updates": 256,
+      "sha256": "899a23039e043f43c1a54352ca488e70d27a88941097b60bdedb4e7508bb1d8e"
+    },
+    {
+      "name": "strategic",
+      "train_seed": 381000000,
+      "budget": 524288,
+      "seconds": 522403,
+      "updates": 256,
+      "episodes": 128,
+      "finishes": 45,
+      "starts": {
+        "normal": 78,
+        "wind": 7,
+        "sparse": 5,
+        "weaker": 10,
+        "low": 4,
+        "still": 5,
+        "decay": 7,
+        "blue": 3,
+        "outage": 7,
+        "gale": 2,
+        "narrow": 1
+      },
+      "sha256": "d555c38d17f08af155a086ad5e4cce5e2eea1d31398fa5a0e21a82fc4c9d79af",
+      "reused": true
+    },
+    {
+      "name": "strategic",
+      "train_seed": 382000000,
+      "budget": 524288,
+      "seconds": 522634,
+      "updates": 256,
+      "episodes": 108,
+      "finishes": 48,
+      "starts": {
+        "sparse": 3,
+        "low": 5,
+        "normal": 66,
+        "blue": 4,
+        "weaker": 2,
+        "wind": 12,
+        "gale": 5,
+        "decay": 6,
+        "outage": 4,
+        "still": 2
+      },
+      "sha256": "8c40669887529d7ae5e1458c4b6684cde746d5e22771600f21d9d6c774df7b93",
+      "reused": true
+    },
+    {
+      "name": "strategic",
+      "train_seed": 383000000,
+      "budget": 524288,
+      "seconds": 522614,
+      "updates": 256,
+      "episodes": 110,
+      "finishes": 43,
+      "starts": {
+        "outage": 7,
+        "normal": 66,
+        "still": 1,
+        "wind": 8,
+        "sparse": 5,
+        "low": 6,
+        "weaker": 2,
+        "decay": 5,
+        "narrow": 3,
+        "blue": 6,
+        "gale": 2
+      },
+      "sha256": "e1c50423ca5d9adfa3301ffecd328abe8995d1ce7f0faa38243c5e550513117a",
+      "reused": true
+    }
+  ]
+}

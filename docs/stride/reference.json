@@ -1,0 +1,26 @@
+{
+  "inputs": {
+    "experiments/stride_score.py": "1eb7553f1670d0001a0b8e03ea1cf98dae3138e88388149519efc57a8f70204e",
+    "docs/stride/protocol.md": "c6bce0cfb518395818c3054b90ede4d701a9a92d322001ff5a4f44f1df37d798",
+    "experiments/stride_train.py": "a72935a57515153538c1763a7d9120e917c6399ee077d8cffa54ed6b7ddb0c78",
+    "docs/venture/training.json": "a5f35f3f5f62faa1b4105554b0f3df414b8814c9505a178c3df2850cc51b3535",
+    "docs/venture/schedule.json": "ce558f52ab16a39e609be4b17933977672b9d946eababd9fddbb7c3a9177841a",
+    "docs/venture/inventory.json": "325b78708f5b81ad9f80cefeac2ea1c509577f2160b063eb90d47d5667744401",
+    "docs/venture/forecast.npz": "6c93bb879fd15a5fb89467c44d9023e1f5830b87505672f0d773dc823d3922eb",
+    "docs/venture/verification.npz": "7641c64f2fc7562317b7a17e96db5bb756eee77f4b00714e0af83be0a74e798e",
+    "experiments/venture_score.py": "079ed0b6987239ab7ef0ed511b4f87cea7288bcb3c27f2ab45a4e5f788e5a87d",
+    "experiments/venture_train.py": "d4358183194a95dfe1c676de0e28f073917886fc2c4129508d721354da3f48d4",
+    "experiments/horizon.py": "42ecea17b3ec3e73d420d036816c36e3b8d02d41f07d5f43bfdd0516892f99bd",
+    "experiments/season.py": "ebf9cf00e07065f977380dc390088f8022c47692f22b13a7c06288da3af25b78",
+    "experiments/season_score.py": "4c8b60f525586c3a5fec8e4e27f3f267931238da735131cef32255848b3ecfdb",
+    "models/autonomous_pilot/model.zip": "be1e00eb61582deb07b21864bf5d2dbf3c10b37a5a8ccc3b6c68d2ef9143f416"
+  },
+  "models": {
+    "autonomous-0": "be1e00eb61582deb07b21864bf5d2dbf3c10b37a5a8ccc3b6c68d2ef9143f416",
+    "cockpit-0": "c171effea071e381546fb240b77e366e96bf83edf34cfa2e2ea8131a66621e0e",
+    "strategic-381000000": "d555c38d17f08af155a086ad5e4cce5e2eea1d31398fa5a0e21a82fc4c9d79af",
+    "strategic-382000000": "8c40669887529d7ae5e1458c4b6684cde746d5e22771600f21d9d6c774df7b93",
+    "strategic-383000000": "e1c50423ca5d9adfa3301ffecd328abe8995d1ce7f0faa38243c5e550513117a"
+  },
+  "jobs": 670
+}

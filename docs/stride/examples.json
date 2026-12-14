@@ -1,0 +1,360 @@
+[
+  {
+    "title": "Predictive cues",
+    "focus": "predictive",
+    "day": "20250206",
+    "seed": 435000206,
+    "km": 60.0,
+    "route": [
+      [
+        0.0,
+        0.0,
+        3000.0
+      ],
+      [
+        6648.156823365573,
+        14731.828420018503,
+        500.0
+      ],
+      [
+        16671.590282116525,
+        -5466.843922628213,
+        500.0
+      ],
+      [
+        6848.521419136841,
+        -8585.452235023575,
+        500.0
+      ],
+      [
+        0.0,
+        0.0,
+        3000.0
+      ]
+    ],
+    "arms": [
+      {
+        "name": "autonomous",
+        "label": "Autonomous",
+        "c": "#253748",
+        "end": 4078,
+        "minimum": 189,
+        "source": "8eadfd54be223bdbeb4dba86037440c9fd5dd6fa02240cc2d096e17f9a81f794",
+        "file": "primary-20250206-435000206-normal-60-autonomous-0.npz",
+        "out": "Finish"
+      },
+      {
+        "name": "cockpit",
+        "label": "Cockpit",
+        "c": "#3b6eb5",
+        "end": 4248,
+        "minimum": 311,
+        "source": "1217a2e463f23638c35f589a52fd0e042124b94a6d9ed1fcb0c2bccfdfdf25ac",
+        "file": "primary-20250206-435000206-normal-60-cockpit-0.npz",
+        "out": "Finish"
+      },
+      {
+        "name": "strategic",
+        "label": "Strategic PPO",
+        "c": "#c1531a",
+        "end": 1996,
+        "minimum": 148,
+        "source": "8a9dfa04bade801fd31d3e287f49de894cf29c1b2c3ddeb176f35fcb8aeeb202",
+        "file": "primary-20250206-435000206-normal-60-strategic-381000000.npz",
+        "out": "Floor exit"
+      },
+      {
+        "name": "mixed",
+        "label": "Mixed",
+        "c": "#7055ab",
+        "end": 3631,
+        "minimum": 149,
+        "source": "73e84ec052dd2854debd22abca486c46709183b5589e0aaa2ee0a3cf0a3651ef",
+        "file": "primary-20250206-435000206-normal-60-mixed-381000000.npz",
+        "out": "Floor exit"
+      },
+      {
+        "name": "predictive",
+        "label": "Predictive",
+        "c": "#008477",
+        "end": 4316,
+        "minimum": 375,
+        "source": "1b679ca5e9f7dbf46b8ccc5c9dc404ec062086fd9b95386bdc83640df1a756e8",
+        "file": "primary-20250206-435000206-normal-60-predictive-381000000.npz",
+        "out": "Finish"
+      },
+      {
+        "name": "combined",
+        "label": "Combined",
+        "c": "#b33262",
+        "end": 3316,
+        "minimum": 149,
+        "source": "83ea04b7e11b6433a81a50e007a454c94659bd0e8c6e43955b0eeeccd8c87b00",
+        "file": "primary-20250206-435000206-normal-60-combined-381000000.npz",
+        "out": "Floor exit"
+      }
+    ],
+    "end": 4316
+  },
+  {
+    "title": "Strategic control",
+    "focus": "predictive",
+    "day": "20250423",
+    "seed": 435000423,
+    "km": 60.0,
+    "route": [
+      [
+        0.0,
+        0.0,
+        3000.0
+      ],
+      [
+        -17303.60100041481,
+        24506.84378736772,
+        500.0
+      ],
+      [
+        0.0,
+        0.0,
+        3000.0
+      ]
+    ],
+    "arms": [
+      {
+        "name": "autonomous",
+        "label": "Autonomous",
+        "c": "#253748",
+        "end": 1957,
+        "minimum": 150,
+        "source": "ce512f6428bc6bf077da483db7268a6542332394bcce98562b68f9148d18ea61",
+        "file": "primary-20250423-435000423-normal-60-autonomous-0.npz",
+        "out": "Floor exit"
+      },
+      {
+        "name": "cockpit",
+        "label": "Cockpit",
+        "c": "#3b6eb5",
+        "end": 5309,
+        "minimum": 240,
+        "source": "51d352eda4117f6de08003c633905ba0730aee5c1c4722f281bd07adbd2198dd",
+        "file": "primary-20250423-435000423-normal-60-cockpit-0.npz",
+        "out": "Finish"
+      },
+      {
+        "name": "strategic",
+        "label": "Strategic PPO",
+        "c": "#c1531a",
+        "end": 4715,
+        "minimum": 294,
+        "source": "f9f0296a0d04807d08146f87b6d29c118cc2353b08dcaff0be69919ee75b9d61",
+        "file": "primary-20250423-435000423-normal-60-strategic-381000000.npz",
+        "out": "Finish"
+      },
+      {
+        "name": "mixed",
+        "label": "Mixed",
+        "c": "#7055ab",
+        "end": 4762,
+        "minimum": 148,
+        "source": "d8477f74960e8b40e1869b195003167689f81051441c781429b2995794c8f981",
+        "file": "primary-20250423-435000423-normal-60-mixed-381000000.npz",
+        "out": "Floor exit"
+      },
+      {
+        "name": "predictive",
+        "label": "Predictive",
+        "c": "#008477",
+        "end": 3026,
+        "minimum": 148,
+        "source": "4c12e998a3d4c6cd3da65f15612fce847a6c79084f5a0ebadcd61d14d0c78aef",
+        "file": "primary-20250423-435000423-normal-60-predictive-381000000.npz",
+        "out": "Floor exit"
+      },
+      {
+        "name": "combined",
+        "label": "Combined",
+        "c": "#b33262",
+        "end": 5027,
+        "minimum": 186,
+        "source": "40935caae70a78a7d83fe2aa627af6e68c5943f5e2409abe6497217a12ef711b",
+        "file": "primary-20250423-435000423-normal-60-combined-381000000.npz",
+        "out": "Finish"
+      }
+    ],
+    "end": 5309
+  },
+  {
+    "title": "Mixed training",
+    "focus": "mixed",
+    "day": "changing-wind",
+    "seed": 437000200,
+    "km": 60.7,
+    "route": [
+      [
+        0.0,
+        0.0,
+        3000.0
+      ],
+      [
+        20603.97504177135,
+        -22317.095425688593,
+        500.0
+      ],
+      [
+        0.0,
+        0.0,
+        3000.0
+      ]
+    ],
+    "arms": [
+      {
+        "name": "autonomous",
+        "label": "Autonomous",
+        "c": "#253748",
+        "end": 4987,
+        "minimum": 405,
+        "source": "47095c1b135e296cc31bb7a6005dbb47c7e87c1a8fcbc49a69e4d1366dd839cf",
+        "file": "legacy-changing-wind-437000200-legacy-0-autonomous-0.npz",
+        "out": "Finish"
+      },
+      {
+        "name": "cockpit",
+        "label": "Cockpit",
+        "c": "#3b6eb5",
+        "end": 2833,
+        "minimum": 149,
+        "source": "40cc370961d6738b8c611d8a8934b6dc539d4f1a7f4b779722b6e5baf07a13c3",
+        "file": "legacy-changing-wind-437000200-legacy-0-cockpit-0.npz",
+        "out": "Floor exit"
+      },
+      {
+        "name": "strategic",
+        "label": "Strategic PPO",
+        "c": "#c1531a",
+        "end": 2144,
+        "minimum": 150,
+        "source": "c6a551883966d3ceff67dbeee1e6aa5ed383ef3ad56df8729dae803554bacdc8",
+        "file": "legacy-changing-wind-437000200-legacy-0-strategic-381000000.npz",
+        "out": "Floor exit"
+      },
+      {
+        "name": "mixed",
+        "label": "Mixed",
+        "c": "#7055ab",
+        "end": 4411,
+        "minimum": 351,
+        "source": "17eff0daeb601c05f68c03d5a3d32194dc88476b818a0b49ce4ec00091e0439d",
+        "file": "legacy-changing-wind-437000200-legacy-0-mixed-381000000.npz",
+        "out": "Finish"
+      },
+      {
+        "name": "predictive",
+        "label": "Predictive",
+        "c": "#008477",
+        "end": 3130,
+        "minimum": 148,
+        "source": "77bf87312962b51a239759f71e180b038d6c23d074d96b50bfad4f7f8146971d",
+        "file": "legacy-changing-wind-437000200-legacy-0-predictive-381000000.npz",
+        "out": "Floor exit"
+      },
+      {
+        "name": "combined",
+        "label": "Combined",
+        "c": "#b33262",
+        "end": 1438,
+        "minimum": 149,
+        "source": "185deccdfe37fa4d1f795321a8b53f9ec5ab4409e4845b45af6308e711d0377a",
+        "file": "legacy-changing-wind-437000200-legacy-0-combined-381000000.npz",
+        "out": "Floor exit"
+      }
+    ],
+    "end": 4987
+  },
+  {
+    "title": "Fading lift",
+    "focus": "combined",
+    "day": "20250606",
+    "seed": 436000606,
+    "km": 60.0,
+    "route": [
+      [
+        0.0,
+        0.0,
+        3000.0
+      ],
+      [
+        29991.898775981896,
+        -697.1426046769102,
+        500.0
+      ],
+      [
+        0.0,
+        0.0,
+        3000.0
+      ]
+    ],
+    "arms": [
+      {
+        "name": "autonomous",
+        "label": "Autonomous",
+        "c": "#253748",
+        "end": 2605,
+        "minimum": 149,
+        "source": "12df1357a901bfa750535736cea5cccf51fc8cf231bc3a5773760cba546320f7",
+        "file": "fading-20250606-436000606-decay-60-autonomous-0.npz",
+        "out": "Floor exit"
+      },
+      {
+        "name": "cockpit",
+        "label": "Cockpit",
+        "c": "#3b6eb5",
+        "end": 2303,
+        "minimum": 149,
+        "source": "cfb219d1a639748d855da2e7e60ef94105c66cff2952cf94258a5e45381174cc",
+        "file": "fading-20250606-436000606-decay-60-cockpit-0.npz",
+        "out": "Floor exit"
+      },
+      {
+        "name": "strategic",
+        "label": "Strategic PPO",
+        "c": "#c1531a",
+        "end": 3662,
+        "minimum": 150,
+        "source": "072ce3e844eb8830800f49a739c0cc4c49206de65cc1e9bc5b6a64a46dc8a470",
+        "file": "fading-20250606-436000606-decay-60-strategic-381000000.npz",
+        "out": "Floor exit"
+      },
+      {
+        "name": "mixed",
+        "label": "Mixed",
+        "c": "#7055ab",
+        "end": 4087,
+        "minimum": 260,
+        "source": "69213dded06e99d93bf43b7f560005fed8f4be40c684ce1876170df236307881",
+        "file": "fading-20250606-436000606-decay-60-mixed-381000000.npz",
+        "out": "Finish"
+      },
+      {
+        "name": "predictive",
+        "label": "Predictive",
+        "c": "#008477",
+        "end": 2791,
+        "minimum": 150,
+        "source": "5cc677a39d57cc3d074f3434cdffbd2c0687fa896d1e208ceb221f7628435421",
+        "file": "fading-20250606-436000606-decay-60-predictive-381000000.npz",
+        "out": "Floor exit"
+      },
+      {
+        "name": "combined",
+        "label": "Combined",
+        "c": "#b33262",
+        "end": 2454,
+        "minimum": 148,
+        "source": "fcf0846c44c24e2962c93715f65aad5bd06fa0518292820dde99d0c326fd358b",
+        "file": "fading-20250606-436000606-decay-60-combined-381000000.npz",
+        "out": "Floor exit"
+      }
+    ],
+    "end": 4087
+  }
+]

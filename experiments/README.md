@@ -1,5 +1,23 @@
 # Soaring experiments
 
+## Strategic transfer and preflight risk
+
+[Compare the four matched PPO recipes and both packaged pilots](../docs/stride/README.md).
+After `uv sync --dev`, use a fresh alphanumeric directory name for each repeat.
+
+```bash
+uv run python experiments/stride_repeat.py strideDemo --preview
+uv run python experiments/stride_repeat.py strideFull --workers 8
+```
+
+The preview refits the distance policies from archived development rows,
+regenerates all declarations and runs one physical flight. The full run
+trains the original strategic policy and all three variants from scratch
+for three seeds, fits six planners, audits the results and renders the
+figures. The original study reused the existing verified Strategic PPO
+weights. All required weather inputs are in the repository. Look in
+`experiments/results/season-repeats/<name>/docs/stride/` for the outputs.
+
 ## Horizon v2 and strategic control
 
 The [four-part comparison](../docs/venture/README.md) uses two weather
