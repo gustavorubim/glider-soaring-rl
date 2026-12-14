@@ -1201,3 +1201,80 @@ averaged 55.7 and 50.3, failing ten of twelve criteria. Eight-minute labels
 averaged 57 finishes and more circling. Learned preferences averaged 53.3.
 Extra PPO alone averaged 57. All 169 tests passed and Ruff passed.
 [Scorecards, decision and verified replays](../docs/fork-flights/README.md)
+
+## 2026-12-13 · Cockpit observations, uncertain wind and Florida transfer
+
+Branch `codex/realistic-cockpit-maccready`. Freeze the existing autonomous PPO,
+its actions, weather families, reward and training budget per continuation.
+The [protocol](../docs/cockpit-study/protocol.md) covers 21 continuation jobs.
+The [exploratory follow-up](../docs/cockpit-study/extra-protocol.md) adds six
+after primary selection. No action overrides. Training seeds 171110000,
+171120000 and 171130000, each 262,144 steps per method. One Torch thread per
+CPU worker. The nine methods used 7,077,888 transitions. Validation base
+172110000, test 174110000, MC stress 176110000, each with +1000000 for shifted
+weather. Paired bootstrap seed 156110000, 6,000 draws. See the [manifest](../docs/cockpit-study/manifest.json)
+for actual starts and byte hashes from the Windows working tree. Git line
+ending conversion can change those hashes. Keep each run's local caches
+with its original sources or rerun from a clean output directory.
+
+```sh
+python experiments/cockpit_replay.py --log experiments/results/cockpit-study/capture02/xcsoar.log
+python experiments/cockpit_replay.py
+python experiments/cockpit_polar.py --binary experiments/results/cockpit-study/cockpit_reference.exe
+python experiments/cockpit_train.py --workers 21
+python experiments/cockpit_eval.py both --workers 20
+python experiments/cockpit_stress.py --workers 4
+python experiments/cockpit_extra.py --workers 6
+python experiments/cockpit_filtercheck.py
+python experiments/flight_archive.py --download
+python experiments/flight_archive_weather.py
+python experiments/flight_archive.py --weather
+python experiments/flight_archive_report.py
+python experiments/realism_wind.py
+python experiments/realism_flights.py
+python experiments/realism_report.py
+python experiments/cockpit_transfer.py --workers 2
+python experiments/cockpit_report.py
+python experiments/cockpit_visuals.py --replay --plots scores shared shifted
+python experiments/cockpit_visuals.py --plots polar uncertainty
+python experiments/cockpit_dashboard.py
+python experiments/cockpit_report.py
+python -m pytest -q
+ruff check .
+```
+
+Archive and atmosphere work ran in parallel. See the [weather setup](../docs/flight-archive/README.md)
+for local decoder dependencies and the [instrument notes](../docs/cockpit-study/instruments.md)
+for the native reference build and isolated simulator capture. Replay without
+the log flag and polar verification without the binary use tracked fixtures.
+For throughput 15 additional workers scored the last 480 follow-up test jobs
+using the same frozen scoring function and cache. The six-worker command
+alone runs the full grid. Raw weights, local profile and downloads stay ignored.
+
+The disposable XCSoar profile initially stopped at first-run setup. After
+simulator-only approval the relative IGC path failed. An absolute path to the
+relocated fixture worked. Only 32/87 samples had airspeed and none had vario.
+The synthetic recorder now serializes NumPy pixels as native numbers. The
+native polar check agreed on 360 cases. Correcting the MC sensitivity diagnostic
+to include the 20 m/s floor and valid targets gave V a 0.064 m/s absolute
+response to a 10.57 m/s target shift. No policy or flight record changed.
+
+V averaged 64/120 finishes and 58.3 reserve versus 63 and 57 for the baseline.
+The locked seed scored 62 and 58, elapsed time across shared finishes rose
+2.44% and nine gates failed. Simple wind fusion RMSE 1.00 m/s fell to 0.50
+with an EKF, but the EKF and stochastic variants averaged only 56 and 55
+finishes. No promotion. All 4,368 validation and test flights shared matched
+launch fingerprints within each course. Additional diagnostics include 288
+MC flights, 12 estimator tracks and 120 transfer flights.
+
+Wind resampling seed 182220008. Atmosphere windows used 182230000 + 100 ×
+calendar index + replicate. The [weather fit](../docs/realism/README.md)
+improved two test days and worsened validation. Keep the new environment
+opt-in. The first transfer audit found missing vertical gust telemetry.
+Logging the applied gust fixed energy accounting. All 184 simulated windows
+reproduced byte for byte. On the full transfer tasks (183110000 + 100 × day
+index + replicate), V and baseline tied at 10/24 finishes with six versus
+seven reserve. Exclude ignored dependency trees from pytest collection.
+195 tests passed and Ruff passed.
+
+[Results, paired intervals and interactive replays](../docs/cockpit-study/README.md)

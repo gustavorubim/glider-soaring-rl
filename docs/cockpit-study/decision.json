@@ -1,0 +1,20 @@
+{
+  "nominee": "visual",
+  "seed": 171130000,
+  "promote": false,
+  "gates": {
+    "cost_vs_baseline": false,
+    "cost_vs_practice": true,
+    "changing_finish_pp_lo": false,
+    "changing_reserve_pp_lo": false,
+    "changing_time_ratio": false,
+    "changing_circle_min": true,
+    "shifted_finish_pp_lo": false,
+    "shifted_reserve_pp_lo": false,
+    "shifted_time_ratio": false,
+    "shifted_circle_min": false,
+    "representative_finish": false,
+    "representative_safe": true,
+    "cost_vs_m0": true
+  }
+}

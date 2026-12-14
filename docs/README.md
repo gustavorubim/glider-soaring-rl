@@ -4,6 +4,9 @@ Current pipeline first; the pages marked *original* describe the first BC then r
 
 | Page | What it covers |
 |---|---|
+| [Cockpit experiment](cockpit-study/README.md) | Paired flight results, interactive replays, XCSoar checks, wind estimation and stochastic speed planning |
+| [Florida weather archive](flight-archive/README.md) | Flight-day splits, forecast availability and satellite coverage |
+| [Atmosphere and flight validation](realism/README.md) | Optional simulator, held-out wind profiles and comparison with contest tracks |
 | [Pilot realism plan](pilot-realism/README.md) | Replaying cockpit inputs, training with MacCready and evaluating a pilot-followable XCSoar companion |
 | [Release scorecard](benchmark/latest/README.md) | Four packaged profiles on identical starts, including elapsed time, circling, reserve and failure breakdowns |
 | [theory.md](theory.md) | Equations and principles: glider dynamics, wind, thermal model and its realism, sensors and cloud map, reward, learning pipeline, thermal detection |
