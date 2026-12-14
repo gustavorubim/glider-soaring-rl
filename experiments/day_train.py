@@ -10,9 +10,9 @@ from pathlib import Path
 import gymnasium as gym
 import numpy as np
 import torch
-from cockpit import WIDTH
-from cockpit_train import CockpitPanel, digest
-from day_world import CHOICES, OUT, REPORT, Day, Motor, archive, forecast, study
+from cockpit import NAMES, WIDTH
+from cockpit_train import PACKAGE, CockpitPanel, digest
+from day_world import CHOICES, OUT, REPORT, Day, Motor, PilotPanel, archive, forecast, offers, study
 from sb3_contrib import RecurrentPPO
 from stable_baselines3 import PPO, SAC, TD3
 from stable_baselines3.common.buffers import ReplayBuffer
@@ -21,7 +21,9 @@ from stable_baselines3.common.noise import NormalActionNoise
 METHODS = ("ppo", "lstm", "sac", "td3", "balanced", "recovery", "both", "manager")
 SEEDS = (321000000, 322000000, 323000000)
 BUDGET = 131072
-ALGO = dict(ppo=PPO, lstm=RecurrentPPO, td3=TD3, manager=PPO)
+ALGO = dict(
+    ppo=PPO, lstm=RecurrentPPO, td3=TD3, manager=PPO, sac=SAC, balanced=SAC, recovery=SAC, both=SAC
+)
 
 
 def period(arm):
@@ -86,11 +88,90 @@ class Balanced(ReplayBuffer):
         return self._get_samples(ids, env=env)
 
 
+STRATEGIES = ("residual", "autonomous", "cockpit")
+COCKPIT = PACKAGE.parent / "cockpit_pilot"
+FORECAST = ("east", "north", "depth", "cloud_fraction", "heat", "distance", "deadline")
+
+
+def cockpit_contract():
+    return dict(
+        strategy="residual",
+        arm="balanced",
+        cadence=period("balanced"),
+        motor_sha256=digest(PACKAGE / "model.zip"),
+        channels=[*NAMES, "motor_bank", "motor_speed", *FORECAST],
+    )
+
+
+def load_cockpit():
+    record = json.loads((COCKPIT / "run.json").read_text())
+    path = COCKPIT / "model.zip"
+    if record["contract"] != cockpit_contract() or record["sha256"] != digest(path):
+        raise ValueError("Cockpit weights, autonomous motor or input schema changed")
+    return load_policy("balanced", path)
+
+
+@lru_cache(1)
+def fallback_weather():
+    """No forecast in the classic simulator. Match the historical transfer protocol."""
+    return np.mean([context(c)[:5] for c in offers("development")], axis=0)
+
+
+class FlightView(gym.ObservationWrapper):
+    """Shared pilot interface for training, packaged inference and paired scoring."""
+
+    def __init__(self, env, strategy="residual", arm="balanced", case=None):
+        if strategy not in STRATEGIES or arm not in METHODS:
+            raise ValueError("Unknown strategy or training method")
+        if strategy != "residual" and arm == "manager":
+            raise ValueError("The manager requires an autonomous motor")
+        panel = (
+            PilotPanel(env, groups=()) if strategy == "autonomous" else CockpitPanel(env, "visual")
+        )
+        super().__init__(panel)
+        self.arm, self.strategy, self.case = arm, strategy, case
+        self.cadence = period(arm) if strategy == "residual" else 1
+        self.observation_space = self.space(strategy)
+
+    @staticmethod
+    def space(strategy):
+        size = {"residual": WIDTH + 9, "autonomous": 8 * 88, "cockpit": 8 * (WIDTH + 7)}[strategy]
+        return gym.spaces.Box(-10.0, 10.0, (size,), np.float32)
+
+    def reset(self, **kwargs):
+        self.motor = Motor() if self.strategy == "residual" else None
+        self.stack = np.zeros(self.observation_space.shape, np.float32)
+        self.ctx = context(self.case) if self.case is not None else None
+        return super().reset(**kwargs)
+
+    def observation(self, obs):
+        if self.strategy != "autonomous":
+            if self.ctx is None:
+                n = self.env.frame.nav
+                self.ctx = np.float32([*fallback_weather(), n.total / 60000, n.deadline / 10800])
+            if self.motor is not None:
+                self.cmd = self.motor.read(self.env.frame)
+                return inputs(obs, self.cmd, self.ctx)
+            obs = np.concatenate((obs, self.ctx))
+        self.stack[: -len(obs)] = self.stack[len(obs) :].copy()
+        self.stack[-len(obs) :] = obs
+        return self.stack.copy()
+
+    def step(self, action):
+        if self.motor is not None:
+            if self.env.frame.panel.tick % self.cadence == 0:
+                self.choice = action.copy()
+            action = control(self.arm, self.cmd, self.choice)
+        return super().step(action)
+
+
 class Practice(gym.Env):
-    def __init__(self, arm, seed):
+    def __init__(self, arm, seed, strategy="residual", budget=BUDGET):
         self.arm, self.root = arm, seed
+        self.strategy, self.budget = strategy, budget
+        self.cadence = period(arm) if strategy == "residual" else 1
         self.action_space = gym.spaces.Box(-1.0, 1.0, (2,), np.float32)
-        self.observation_space = gym.spaces.Box(-10.0, 10.0, (WIDTH + 9,), np.float32)
+        self.observation_space = FlightView.space(strategy)
         self.count = self.seconds = self.decisions = self.drills = self.finishes = self.ends = 0
         self.events = np.zeros(4, int)
 
@@ -98,48 +179,48 @@ class Practice(gym.Env):
         super().reset(seed=seed)
         if seed is not None:
             self.count = 0
+        if self.count >= 1_000_000:
+            raise ValueError("Training seed block exhausted")
         j = self.root + self.count
         rng = np.random.default_rng([j, 917])
         days = list(archive()["development"])
         case = ("development", days[rng.integers(len(days))], j, *CHOICES[rng.integers(4)])
-        self.ctx = context(case)
-        self.motor = Motor()
         env = Day(case)
-        if self.arm in ("both", "recovery") and rng.random() < max(0, 0.8 - self.seconds / BUDGET):
+        if self.arm in ("both", "recovery") and rng.random() < max(
+            0, 0.8 - self.seconds / self.budget
+        ):
             sampler = env.task_sampler
             env.task_sampler = lambda r: dict(sampler(r), recovery_launch=True)
             self.drills += 1
-        self.plane = CockpitPanel(env, "visual")
+        self.plane = FlightView(env, self.strategy, self.arm, case)
         obs, _ = self.plane.reset(seed=j)
-        self.cmd = self.motor.read(self.plane.frame)
         self.count += 1
-        return inputs(obs, self.cmd, self.ctx), {}
+        return obs, {}
 
     def step(self, action):
-        start = self.plane.frame.panel
+        start = self.plane.env.frame.panel
         reward = 0.0
-        for _ in range(period(self.arm)):
-            obs, r, term, trunc, _ = self.plane.step(control(self.arm, self.cmd, action))
-            self.cmd = self.motor.read(self.plane.frame)
+        for _ in range(self.cadence):
+            obs, r, term, trunc, _ = self.plane.step(action)
             reward += r
             self.seconds += 1
             if term or trunc:
                 self.finishes += int(self.plane.unwrapped.task.finished)
                 self.ends += 1
                 break
-        label = event(start, self.plane.frame.panel)
+        label = event(start, self.plane.env.frame.panel)
         self.events[label] += 1
         self.decisions += 1
-        return inputs(obs, self.cmd, self.ctx), reward / 25, term, trunc, {"event": label}
+        return obs, reward / 25, term, trunc, {"event": label}
 
 
 def create(env):
     arm = env.arm
-    algo = ALGO.get(arm, SAC)
+    algo = ALGO[arm]
     kw = dict(
         seed=env.root,
         device="cpu",
-        gamma=0.998 ** period(arm),
+        gamma=0.998**env.cadence,
         learning_rate=0.0003,
         policy_kwargs=dict(net_arch=[64, 64]),
     )
@@ -172,17 +253,19 @@ def create(env):
     )
 
 
-def train(job):
+def train(job, *, strategy="residual", budget=BUDGET, folder=OUT):
     arm, s = job
-    path = OUT / f"{arm}-{s}.zip"
+    path = folder / f"{arm}-{s}.zip"
     t = time.monotonic()
     cpu = time.process_time()
-    env = Practice(arm, s)
+    env = Practice(arm, s, strategy, budget)
     model = create(env)
-    model.learn(BUDGET // period(arm))
-    assert env.decisions * period(arm) == BUDGET
+    model.learn(budget // env.cadence)
+    assert env.decisions * env.cadence == budget
     model.save(path)
     result = dict(
+        strategy=strategy,
+        budget=budget,
         arm=arm,
         train_seed=s,
         seconds=env.seconds,
@@ -204,9 +287,13 @@ def train(job):
 
 @lru_cache(maxsize=24)
 def load(arm, s):
+    return load_policy(arm, OUT / f"{arm}-{s}.zip")
+
+
+def load_policy(arm, path):
     # Spawned training workers may have serialized the class under __mp_main__.
     custom = {"replay_buffer_class": Balanced} if arm in ("both", "balanced") else {}
-    return ALGO.get(arm, SAC).load(OUT / f"{arm}-{s}.zip", device="cpu", custom_objects=custom)
+    return ALGO[arm].load(path, device="cpu", custom_objects=custom)
 
 
 def decision(arm, s, case):

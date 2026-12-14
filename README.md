@@ -1,13 +1,55 @@
 # Glider Soaring RL
 
-An autonomous PPO pilot flies a simulated ASK-21 across country. It has to find lift, decide
-when to leave a thermal and round every turnpoint before the deadline. The network commands
-bank and target airspeed every second, including on final glide. It sees simulated instruments,
-navigation data and imperfect cloud cues. The simulator keeps the true lift field hidden.
+Two neural pilots fly a simulated ASK-21 through ordered turnpoints. Both control bank
+and speed from simulated instruments and imperfect cloud cues. The true lift field
+stays hidden. This is simulator research. Neither pilot provides real-flight guidance.
 
-[Watch nine flights](#watch-the-pilots-fly) · [Autonomous flight study](docs/full-pilot/README.md) · [Trained pilot](models/autonomous_pilot/)
+| Pilot | What flies the aircraft | Status |
+|---|---|---|
+| [`autonomous`](models/autonomous_pilot/) | Eight-frame PPO at 1 Hz | Default and comparison baseline |
+| [`cockpit`](models/cockpit_pilot/) | The same PPO plus a balanced-replay SAC adjustment every four seconds | Opt-in research candidate |
 
-[Soaring-day study](docs/day-study/README.md) compares preflight choices, weather models and eight learned controllers. The autonomous release remains the default.
+[Watch nine baseline flights](#watch-the-pilots-fly) · [Matched flight paths](docs/day-study/flights.png) · [Results](docs/day-study/README.md) · [Training guide](experiments/README.md)
+
+## Run both pilots
+
+```bash
+uv sync --dev
+uv run python experiments/pilots.py compare --panel demo --out first-flights
+```
+
+The comparison writes per-flight outcomes, paired scores and a checkpoint lock under
+`experiments/results/pilots/first-flights/`. Each output needs a fresh name.
+To fly one pilot on the existing synthetic benchmark, use `eval_model.py` or
+`eval_suite.py` with `--agent autonomous` or `--agent cockpit`. Omitting the flag selects
+`autonomous`. The older `baseline` profile is a different, assisted checkpoint.
+
+## Keep benchmarking
+
+```bash
+uv run python experiments/pilots.py train --run trial --strategy residual --algorithms ppo sac sac-balanced recurrent-ppo td3 --seeds 1 2 3
+uv run python experiments/pilots.py compare --runs trial --panel validation --out trial-validation
+```
+
+Use `residual` to learn adjustments to frozen PPO. Choose `autonomous` or `cockpit`
+to train a new controller from scratch with the corresponding observation set.
+The packaged cockpit pilot was trained with `residual` and `sac-balanced`.
+The same command can score multiple training runs on identical starts.
+
+## What we retained
+
+Balanced replay improved completion on the [original-family transfer check](docs/day-study/paired.csv)
+from 25/48 to 31/48. All three seeds lost on the shallow validation day.
+Keep it available for comparison while autonomous PPO remains the reference.
+The cockpit pilot receives MacCready and glide calculations, thermal estimates, wind
+estimates, sensor health, cloud cues and route and forecast context. The synthetic
+benchmark supplies development-average weather where forecasts are unavailable.
+
+We retained [weather calibration](docs/realism/README.md), [flight-data replay](docs/flight-archive/README.md)
+and [instrument experiments](docs/cockpit-study/README.md) as research tools. The
+privileged pilot, preflight selector, separate wind EKF and stochastic solver stay
+outside the packaged policies. See the [study archive](docs/history/pilot-studies.md)
+for earlier policies, rewards, controllers, results and animations.
 
 ## Pipeline overview
 
@@ -26,6 +68,9 @@ flowchart TD
     PPO -->|"initial weights for three runs"| TRAIN
     TRAIN -->|"validation"| AUTO["Frozen autonomous pilot"]
     AUTO --> EVAL
+    AUTO --> COCKPIT["Cockpit candidate · balanced SAC adjustments"]
+    SENSE --> COCKPIT
+    COCKPIT --> EVAL
     MODELS --> EVAL["Paired benchmark, scorecard and flight GIFs"]
     DB -->|"human flight sequences"| LSTM["Original baseline<br/>LSTM behavioural cloning, then recurrent PPO"]
     DB -->|"detected thermal locations"| TP["Optional thermal prediction<br/>ERA5 weather and U-Net"]
@@ -61,107 +106,6 @@ uv run python experiments/eval_model.py --agent completion --level test:boss \
 ```
 
 The assisted `completion` profile loads the eight-frame PPO checkpoint and whole-route glide guidance. [Checkpoint and configuration](models/cloud_map_agent_fs8/)
-
-## Predictive training study
-
-The [training comparison](docs/predictive/README.md) tests MacCready speed
-pretraining and forecasting future climb, energy and reserve. The combined
-pilot cut time on shared finishes by 5.6% and lost 7.2 percentage points of
-reserve finishes. The autonomous baseline remains the default.
-
-[Compare five pilots locally](docs/predictive/replay.html) ·
-[198.6 km task](docs/predictive/shared.gif) ·
-[Sparse lift](docs/predictive/shifted.gif)
-
-## Flight computer study
-
-The [cockpit comparison](docs/cockpit-study/README.md) tests MacCready,
-thermal centering, a horizontal wind EKF and an eight-scenario speed solver.
-The autonomous pilot remains the default. Restoring the simulated cloud image
-helped much more than adding speed calculations. [Compare four pilots on the
-same two tasks](docs/cockpit-study/replay.html) by opening the HTML locally,
-or [watch the shifted-weather flight](docs/cockpit-study/shifted.gif).
-
-The [Florida archive](docs/flight-archive/README.md) and [weather-conditioned
-simulator](docs/realism/README.md) measure how far the simulated flights
-still differ from contest tracks.
-
-## Counterfactual thermal decisions
-
-In the [counterfactual flight study](docs/fork-flights/README.md), changing a single
-thermal decision changed whether the glider finished in 20 of 41 matched encounters.
-None of the 12 fine-tuned pilots matched the existing autonomous pilot's 64 finishes
-on 120 held-out courses. The packaged pilot remains the default.
-
-[Five futures](docs/fork-flights/fork.gif) · [Shared finish](docs/fork-flights/shared.gif) ·
-[Shifted weather](docs/fork-flights/split.gif) · [Scorecard](docs/fork-flights/scores.png)
-
-## Curriculum and rewards
-
-The [curriculum and reward study](docs/reserve-study/README.md) trained 18 continuations.
-Combining a weak-turn cost with a height buffer improved completion on the first test,
-but the gain did not repeat on 120 fresh courses. The autonomous baseline remains unchanged.
-
-[Scorecard](docs/reserve-study/scores.png) · [Weak lift](docs/reserve-study/weak.gif) ·
-[Height buffer](docs/reserve-study/reserve.gif) · [Both rewards](docs/reserve-study/joint.gif)
-
-## Thermal skills study
-
-The autonomous baseline finished **61 of 120** fresh tasks, including 57 with at least
-300 m of height throughout. Five continuations trained with three seeds each. None
-improved both outcomes on average. The departure pilot averaged 3.3 fewer minutes
-circling on shared finishes, but its mean finish count fell to 59.
-
-[Six pilots on the same circuit](docs/thermal-skills/shifted-routes.png) ·
-[Synchronized replay](docs/thermal-skills/shifted-comparison.gif) ·
-[Seed comparison, methods and decision](docs/thermal-skills/README.md)
-
-## Original autonomous qualification
-
-In the earlier test on a different set of launches, the pilot also finished **61 of 120** courses. It started from the unassisted
-eight-frame weights and trained for 1,507,328 additional simulator steps. The basic cockpit
-and cloud inputs won validation. Its optional thermal, filtering, energy and performance
-calculations are disabled.
-
-| Pilot | Changing weather | Shifted weather | Finished | Stayed ≥300 m throughout and finished |
-|---|---:|---:|---:|---:|
-| **Autonomous PPO** | **45/60** | **16/60** | **61/120** | **51/120** |
-| Parent with the same sensors | 44/60 | 13/60 | 57/120 | 54/120 |
-| Original unassisted | 40/60 | 15/60 | 55/120 | 48/120 |
-| Completion with route guidance | 40/60 | 15/60 | 55/120 | 48/120 |
-| Hybrid + Route | 49/60 | 24/60 | 73/120 | 67/120 |
-
-The new pilot averaged 9.7 minutes faster on the 50 tasks it and its sensor-matched parent
-both finished. Its four extra finishes came with three fewer reserve finishes. The 95% paired
-interval for the completion difference spans −3.3 to +10.0 percentage points. With one training
-seed per recipe, the results support further testing. The autonomous model is the new research baseline. The original benchmark keeps its historical profile names, including `baseline` for the older capped model.
-
-[Selection, matched flights and all 2,338 catalogue starts](docs/full-pilot/README.md)
-
-## Earlier completion benchmark
-
-**Comparison with the previous simulator.** PR 18 published **241/360** core finishes for these same
-weights and guidance. The release measured **14 fewer**. Replaying PR 18 on macOS produced
-248/360 physically valid finishes, versus 227/360 on the corrected aircraft. Across identical
-starts, the release gained 35 finishes and lost 56. The full scorecard also measures the effect of route guidance on this aircraft.
-[Same-machine comparison and changed flights](docs/benchmark/latest/README.md#why-the-previous-release-scored-higher)
-
-The assisted pilot finished **227/360 core tasks (63.1%)**. On **205** of those flights
-it stayed at or above 300 m AGL from launch to finish. The other 133 starts ended in
-133 landouts and 0 timeouts. In shifted skies it completed
-**95/210** tasks, including 88 above the reserve throughout. On its completed core flights,
-median cross-country speed was **39.6 km/h**, median elapsed time was 153 minutes and
-the median fraction of the flight spent circling was 27%.
-
-| Benchmark panel | Tasks finished by the completion pilot |
-|---|---:|
-| Core | 227/360 |
-| Stress | 15/150 |
-| Shifted skies | 95/210 |
-| Familiar families | 749/1,248 |
-| Measured wind | 12/57 |
-
-Strong wind and sparse lift still cause frequent landouts. [Full scorecard, failure breakdowns and per-flight data](docs/benchmark/latest/README.md)
 
 <a id="watch-the-pilots-fly"></a>
 <a id="watch-the-completion-pilot-fly"></a>
