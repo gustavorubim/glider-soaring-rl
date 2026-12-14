@@ -1,0 +1,12 @@
+{
+  "budget": {
+    "recurrent": 524288,
+    "strategic": 524288,
+    "one": 131072
+  },
+  "seed": {
+    "recurrent": 383000000,
+    "strategic": 383000000,
+    "one": 382000000
+  }
+}

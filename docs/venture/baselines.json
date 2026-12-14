@@ -1,0 +1,25 @@
+{
+  "inputs": {
+    "experiments/venture_score.py": "079ed0b6987239ab7ef0ed511b4f87cea7288bcb3c27f2ab45a4e5f788e5a87d",
+    "experiments/venture_plan.py": "43f8b4b11275fb3c30f9f93d7e2e2fc8e8099f076824d2030b916c4a1adcd12a",
+    "experiments/venture_train.py": "d4358183194a95dfe1c676de0e28f073917886fc2c4129508d721354da3f48d4",
+    "experiments/venture_weather.py": "724e5e02bc6a12fa6f306a7c0ed359f3a6344809a5239919b5344509c6880d08",
+    "experiments/horizon.py": "42ecea17b3ec3e73d420d036816c36e3b8d02d41f07d5f43bfdd0516892f99bd",
+    "docs/venture/protocol.md": "99ff885ebaf936f8162bad1de2822b5d319bf5b18ba616b6dba078e5dfda48c4",
+    "docs/venture/schedule.json": "ce558f52ab16a39e609be4b17933977672b9d946eababd9fddbb7c3a9177841a",
+    "docs/venture/forecast.npz": "6c93bb879fd15a5fb89467c44d9023e1f5830b87505672f0d773dc823d3922eb",
+    "docs/venture/verification.npz": "7641c64f2fc7562317b7a17e96db5bb756eee77f4b00714e0af83be0a74e798e",
+    "docs/venture/inventory.json": "325b78708f5b81ad9f80cefeac2ea1c509577f2160b063eb90d47d5667744401",
+    "docs/venture/model.json": "572ee25384d7f7d6895315592dc0ae0382f2dc2ca5812bc5897458927b22020b",
+    "docs/venture/cloud.npz": "6f6c3bf6c4d7812b922de015027b8f82b46d28d9184d208dea0392b16a626478",
+    "docs/venture/terrain.npz": "47f9d2c336847207f76acd027a603e2b5c78813c973151d48056d739bfa31c23",
+    "docs/venture/solar.npz": "3572921d3193b5cc0acb72678580165fc652deb69a4fd88a19df552d8f12bccd",
+    "models/autonomous_pilot/model.zip": "be1e00eb61582deb07b21864bf5d2dbf3c10b37a5a8ccc3b6c68d2ef9143f416"
+  },
+  "models": {
+    "autonomous-0-0": "be1e00eb61582deb07b21864bf5d2dbf3c10b37a5a8ccc3b6c68d2ef9143f416",
+    "cockpit-0-0": "c171effea071e381546fb240b77e366e96bf83edf34cfa2e2ea8131a66621e0e",
+    "oracle-0-0": "be1e00eb61582deb07b21864bf5d2dbf3c10b37a5a8ccc3b6c68d2ef9143f416"
+  },
+  "jobs": 246
+}

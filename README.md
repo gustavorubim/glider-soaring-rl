@@ -26,6 +26,14 @@ To fly one pilot on the existing synthetic benchmark, use `eval_model.py` or
 
 ## Keep benchmarking
 
+The [Horizon v2 study](docs/venture/README.md) compares strategic PPO,
+recurrent checkpoints, a privileged lift diagnostic and satellite-informed
+preflight planning. Strategic PPO finished 56.1% of the fixed 60 km tasks
+versus 48.8% for Autonomous. Its advantage was uncertain and it lost
+ground on legacy tasks. Both packaged pilots remain unchanged.
+Explore the [paired replay](docs/venture/replay.html), [scorecard](docs/venture/scorecard.png)
+and [offline preflight map](docs/venture/preflight.html).
+
 The [regional preflight study](docs/horizon/README.md) includes an
 [offline weather viewer](docs/horizon/preflight.html), [paired tracks](docs/horizon/flights.png)
 and a [three-seed recurrent PPO comparison](docs/horizon/scorecard.png).

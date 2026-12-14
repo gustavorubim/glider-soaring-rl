@@ -12,3 +12,10 @@ docs/horizon/*.csv text eol=crlf
 docs/horizon/*.npz binary
 docs/horizon/preflight.html text eol=crlf
 docs/horizon/protocol.md text eol=lf
+experiments/venture*.py text eol=lf
+docs/venture/*.json text eol=crlf
+docs/venture/*.csv text eol=crlf
+docs/venture/*.npz binary
+docs/venture/preflight.html text eol=crlf
+docs/venture/replay.html text eol=crlf
+docs/venture/protocol.md text eol=lf

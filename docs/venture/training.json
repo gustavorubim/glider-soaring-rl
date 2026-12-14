@@ -1,0 +1,510 @@
+{
+  "inputs": {
+    "experiments/venture_train.py": "d4358183194a95dfe1c676de0e28f073917886fc2c4129508d721354da3f48d4",
+    "experiments/horizon_train.py": "ba9b5d5ff6a075da164209fccb6ad893f2301fdbbe819bc51801816fe0991817",
+    "experiments/day_train.py": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c",
+    "experiments/season_train.py": "802b025abd1a30385851cc741c90c3282eb0570a06e5ff19d3418e9d8947740e",
+    "experiments/season.py": "ebf9cf00e07065f977380dc390088f8022c47692f22b13a7c06288da3af25b78",
+    "docs/season/training-weather.csv": "72c52e2cf18b35fad7e7549844ea19a8641eae925367c0ba4ebaa494c419f8fa",
+    "docs/season/calibration.json": "23cffd9f3d50e1933d5251a5be6697cced1ccfa146c098f24a10146ba100779b",
+    "models/autonomous_pilot/model.zip": "be1e00eb61582deb07b21864bf5d2dbf3c10b37a5a8ccc3b6c68d2ef9143f416"
+  },
+  "runs": [
+    {
+      "name": "recurrent",
+      "train_seed": 381000000,
+      "budget": 65536,
+      "seconds": 65511,
+      "updates": 128,
+      "episodes": 14,
+      "finishes": 5,
+      "starts": {
+        "normal": 9,
+        "wind": 1,
+        "sparse": 1,
+        "weaker": 2,
+        "low": 1,
+        "still": 1
+      },
+      "sha256": "8d07487d9c68c81c2337059984c8446cc93a8a077410a129ff9d87f4e5253d0a"
+    },
+    {
+      "name": "recurrent",
+      "train_seed": 381000000,
+      "budget": 131072,
+      "seconds": 131020,
+      "updates": 256,
+      "episodes": 28,
+      "finishes": 9,
+      "starts": {
+        "normal": 18,
+        "wind": 1,
+        "sparse": 1,
+        "weaker": 4,
+        "low": 1,
+        "still": 1,
+        "decay": 1,
+        "blue": 1,
+        "outage": 1
+      },
+      "sha256": "ca3b5bc61c6ce58695515c91a6a2120733b50d12c2c66f8a959c2e3d729ffa2c"
+    },
+    {
+      "name": "recurrent",
+      "train_seed": 381000000,
+      "budget": 262144,
+      "seconds": 262050,
+      "updates": 512,
+      "episodes": 58,
+      "finishes": 22,
+      "starts": {
+        "normal": 35,
+        "wind": 5,
+        "sparse": 1,
+        "weaker": 4,
+        "low": 1,
+        "still": 3,
+        "decay": 4,
+        "blue": 2,
+        "outage": 2,
+        "gale": 1,
+        "narrow": 1
+      },
+      "sha256": "d03532a6dad2ee6c48692e325a66163b8021f817e17f5be108ef097cb4b25688"
+    },
+    {
+      "name": "recurrent",
+      "train_seed": 381000000,
+      "budget": 524288,
+      "seconds": 524121,
+      "updates": 1024,
+      "episodes": 115,
+      "finishes": 50,
+      "starts": {
+        "normal": 71,
+        "wind": 7,
+        "sparse": 5,
+        "weaker": 9,
+        "low": 3,
+        "still": 4,
+        "decay": 5,
+        "blue": 3,
+        "outage": 7,
+        "gale": 1,
+        "narrow": 1
+      },
+      "sha256": "bdcf476fbc108978bcef6514af7c732325ade0657d5cbc03105ed7d00ab7bc70"
+    },
+    {
+      "name": "recurrent",
+      "train_seed": 382000000,
+      "budget": 65536,
+      "seconds": 65521,
+      "updates": 128,
+      "episodes": 11,
+      "finishes": 9,
+      "starts": {
+        "sparse": 1,
+        "low": 1,
+        "normal": 8,
+        "blue": 1,
+        "weaker": 1
+      },
+      "sha256": "6263f4ee3d701bbd2e5a8cadfbf81e02b1636c737ff1d768bed25db92dba5239"
+    },
+    {
+      "name": "recurrent",
+      "train_seed": 382000000,
+      "budget": 131072,
+      "seconds": 131039,
+      "updates": 256,
+      "episodes": 23,
+      "finishes": 16,
+      "starts": {
+        "sparse": 1,
+        "low": 2,
+        "normal": 15,
+        "blue": 1,
+        "weaker": 1,
+        "wind": 1,
+        "gale": 1,
+        "decay": 1,
+        "outage": 1
+      },
+      "sha256": "2094d9c319eef0e2a43c4e1cb2aaf0c924ee7b1943200ad59db383def0b41be8"
+    },
+    {
+      "name": "recurrent",
+      "train_seed": 382000000,
+      "budget": 262144,
+      "seconds": 262068,
+      "updates": 512,
+      "episodes": 48,
+      "finishes": 24,
+      "starts": {
+        "sparse": 2,
+        "low": 3,
+        "normal": 29,
+        "blue": 2,
+        "weaker": 1,
+        "wind": 4,
+        "gale": 1,
+        "decay": 3,
+        "outage": 2,
+        "still": 2
+      },
+      "sha256": "007d14e59ba669ef15c9dd09aef1deea12c9234d2891b8625d48d1bc1a0e01d7"
+    },
+    {
+      "name": "recurrent",
+      "train_seed": 382000000,
+      "budget": 524288,
+      "seconds": 524134,
+      "updates": 1024,
+      "episodes": 107,
+      "finishes": 48,
+      "starts": {
+        "sparse": 3,
+        "low": 5,
+        "normal": 65,
+        "blue": 4,
+        "weaker": 2,
+        "wind": 12,
+        "gale": 5,
+        "decay": 6,
+        "outage": 4,
+        "still": 2
+      },
+      "sha256": "a13a4505b3903f6e5e128660477ef4d0404ec534eac50fa6ca2c02b2b1e4b112"
+    },
+    {
+      "name": "recurrent",
+      "train_seed": 383000000,
+      "budget": 65536,
+      "seconds": 65523,
+      "updates": 128,
+      "episodes": 15,
+      "finishes": 8,
+      "starts": {
+        "outage": 4,
+        "normal": 10,
+        "still": 1,
+        "wind": 1
+      },
+      "sha256": "e045d23f7bed5d6d1871f064b14fc2da6db541b6b4690af7d4a968bce982803a"
+    },
+    {
+      "name": "recurrent",
+      "train_seed": 383000000,
+      "budget": 131072,
+      "seconds": 131037,
+      "updates": 256,
+      "episodes": 27,
+      "finishes": 14,
+      "starts": {
+        "outage": 5,
+        "normal": 17,
+        "still": 1,
+        "wind": 2,
+        "sparse": 2,
+        "low": 1
+      },
+      "sha256": "acdf324800b712b901303d6eabe5728672246750b7dc5819caee2581bd8025a6"
+    },
+    {
+      "name": "recurrent",
+      "train_seed": 383000000,
+      "budget": 262144,
+      "seconds": 262069,
+      "updates": 512,
+      "episodes": 59,
+      "finishes": 24,
+      "starts": {
+        "outage": 6,
+        "normal": 36,
+        "still": 1,
+        "wind": 4,
+        "sparse": 4,
+        "low": 2,
+        "weaker": 2,
+        "decay": 3,
+        "narrow": 1,
+        "blue": 1
+      },
+      "sha256": "4eb20c0fbab99d77394d092309d6fe8a64c123d564bff8340005443b2f3a2cb4"
+    },
+    {
+      "name": "recurrent",
+      "train_seed": 383000000,
+      "budget": 524288,
+      "seconds": 524140,
+      "updates": 1024,
+      "episodes": 105,
+      "finishes": 44,
+      "starts": {
+        "outage": 7,
+        "normal": 64,
+        "still": 1,
+        "wind": 8,
+        "sparse": 4,
+        "low": 6,
+        "weaker": 2,
+        "decay": 4,
+        "narrow": 3,
+        "blue": 5,
+        "gale": 2
+      },
+      "sha256": "1002ffa694267ecb38ad0a0b4016569c537787a671aaa130146933aa31299166"
+    },
+    {
+      "name": "strategic",
+      "train_seed": 381000000,
+      "budget": 65536,
+      "seconds": 65250,
+      "updates": 32,
+      "episodes": 16,
+      "finishes": 6,
+      "starts": {
+        "normal": 10,
+        "wind": 1,
+        "sparse": 1,
+        "weaker": 2,
+        "low": 1,
+        "still": 1,
+        "decay": 1
+      },
+      "sha256": "d616bf89df098416bbdf0d2b82bd03597ccb220a218d556c335950058835d901"
+    },
+    {
+      "name": "strategic",
+      "train_seed": 381000000,
+      "budget": 131072,
+      "seconds": 130508,
+      "updates": 64,
+      "episodes": 31,
+      "finishes": 10,
+      "starts": {
+        "normal": 19,
+        "wind": 1,
+        "sparse": 1,
+        "weaker": 4,
+        "low": 1,
+        "still": 1,
+        "decay": 1,
+        "blue": 1,
+        "outage": 1,
+        "gale": 1,
+        "narrow": 1
+      },
+      "sha256": "99a033661dd2b1df0bfc919bdb74df9bb41df3a27b88ac679ec669cd07878407"
+    },
+    {
+      "name": "strategic",
+      "train_seed": 381000000,
+      "budget": 262144,
+      "seconds": 261167,
+      "updates": 128,
+      "episodes": 61,
+      "finishes": 21,
+      "starts": {
+        "normal": 37,
+        "wind": 5,
+        "sparse": 1,
+        "weaker": 4,
+        "low": 1,
+        "still": 4,
+        "decay": 4,
+        "blue": 2,
+        "outage": 2,
+        "gale": 1,
+        "narrow": 1
+      },
+      "sha256": "07ef594a21795405beb752759a01c04ad2878f034a9c89377e8f683dce892c45"
+    },
+    {
+      "name": "strategic",
+      "train_seed": 381000000,
+      "budget": 524288,
+      "seconds": 522403,
+      "updates": 256,
+      "episodes": 128,
+      "finishes": 45,
+      "starts": {
+        "normal": 78,
+        "wind": 7,
+        "sparse": 5,
+        "weaker": 10,
+        "low": 4,
+        "still": 5,
+        "decay": 7,
+        "blue": 3,
+        "outage": 7,
+        "gale": 2,
+        "narrow": 1
+      },
+      "sha256": "d555c38d17f08af155a086ad5e4cce5e2eea1d31398fa5a0e21a82fc4c9d79af"
+    },
+    {
+      "name": "strategic",
+      "train_seed": 382000000,
+      "budget": 65536,
+      "seconds": 65338,
+      "updates": 32,
+      "episodes": 16,
+      "finishes": 8,
+      "starts": {
+        "sparse": 1,
+        "low": 2,
+        "normal": 11,
+        "blue": 1,
+        "weaker": 1,
+        "wind": 1
+      },
+      "sha256": "d6ff230f43a051fb0c3e7bc3ce39abcfda6a6af1d201240001d1f6c97de3aebf"
+    },
+    {
+      "name": "strategic",
+      "train_seed": 382000000,
+      "budget": 131072,
+      "seconds": 130663,
+      "updates": 64,
+      "episodes": 31,
+      "finishes": 13,
+      "starts": {
+        "sparse": 1,
+        "low": 2,
+        "normal": 19,
+        "blue": 1,
+        "weaker": 1,
+        "wind": 2,
+        "gale": 1,
+        "decay": 2,
+        "outage": 2,
+        "still": 1
+      },
+      "sha256": "1c632d086137885345e04741e20e45b33ec77fd71108db9f00b058f55d3441bf"
+    },
+    {
+      "name": "strategic",
+      "train_seed": 382000000,
+      "budget": 262144,
+      "seconds": 261416,
+      "updates": 128,
+      "episodes": 55,
+      "finishes": 23,
+      "starts": {
+        "sparse": 2,
+        "low": 3,
+        "normal": 34,
+        "blue": 2,
+        "weaker": 1,
+        "wind": 5,
+        "gale": 1,
+        "decay": 4,
+        "outage": 2,
+        "still": 2
+      },
+      "sha256": "b98f2916bb8a4c502068a7fdbe6312b2b01e678fed9ca7ae2719bbc9d4d7073e"
+    },
+    {
+      "name": "strategic",
+      "train_seed": 382000000,
+      "budget": 524288,
+      "seconds": 522634,
+      "updates": 256,
+      "episodes": 108,
+      "finishes": 48,
+      "starts": {
+        "sparse": 3,
+        "low": 5,
+        "normal": 66,
+        "blue": 4,
+        "weaker": 2,
+        "wind": 12,
+        "gale": 5,
+        "decay": 6,
+        "outage": 4,
+        "still": 2
+      },
+      "sha256": "8c40669887529d7ae5e1458c4b6684cde746d5e22771600f21d9d6c774df7b93"
+    },
+    {
+      "name": "strategic",
+      "train_seed": 383000000,
+      "budget": 65536,
+      "seconds": 65248,
+      "updates": 32,
+      "episodes": 15,
+      "finishes": 5,
+      "starts": {
+        "outage": 4,
+        "normal": 10,
+        "still": 1,
+        "wind": 1
+      },
+      "sha256": "503af4f482b28de6a6dd180ba6a9c93e2e3cc58c1cf1856b8914ff09958632a5"
+    },
+    {
+      "name": "strategic",
+      "train_seed": 383000000,
+      "budget": 131072,
+      "seconds": 130668,
+      "updates": 64,
+      "episodes": 25,
+      "finishes": 10,
+      "starts": {
+        "outage": 5,
+        "normal": 16,
+        "still": 1,
+        "wind": 1,
+        "sparse": 2,
+        "low": 1
+      },
+      "sha256": "32b0779491b59254a97307476c7a293a7c51c65c633a27c09c11e8a8dbf7bbc4"
+    },
+    {
+      "name": "strategic",
+      "train_seed": 383000000,
+      "budget": 262144,
+      "seconds": 261374,
+      "updates": 128,
+      "episodes": 49,
+      "finishes": 21,
+      "starts": {
+        "outage": 6,
+        "normal": 30,
+        "still": 1,
+        "wind": 4,
+        "sparse": 3,
+        "low": 1,
+        "weaker": 1,
+        "decay": 3,
+        "narrow": 1
+      },
+      "sha256": "ac599de2294db06a3bf5315d92a78d54360d3a9b3c27a1ea6f0d1991a7311415"
+    },
+    {
+      "name": "strategic",
+      "train_seed": 383000000,
+      "budget": 524288,
+      "seconds": 522614,
+      "updates": 256,
+      "episodes": 110,
+      "finishes": 43,
+      "starts": {
+        "outage": 7,
+        "normal": 66,
+        "still": 1,
+        "wind": 8,
+        "sparse": 5,
+        "low": 6,
+        "weaker": 2,
+        "decay": 5,
+        "narrow": 3,
+        "blue": 6,
+        "gale": 2
+      },
+      "sha256": "e1c50423ca5d9adfa3301ffecd328abe8995d1ce7f0faa38243c5e550513117a"
+    }
+  ]
+}
