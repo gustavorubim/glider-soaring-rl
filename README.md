@@ -7,7 +7,7 @@ stays hidden. This is simulator research. Neither pilot provides real-flight gui
 | Pilot | What flies the aircraft | Status |
 |---|---|---|
 | [`autonomous`](models/autonomous_pilot/) | Eight-frame PPO at 1 Hz | Default and comparison baseline |
-| [`cockpit`](models/cockpit_pilot/) | The same PPO plus a balanced-replay SAC adjustment every four seconds | Opt-in research candidate |
+| [`cockpit`](models/cockpit_pilot/) | The same PPO plus a balanced-replay SAC adjustment every four seconds | Recommended for cockpit experiments |
 
 [Watch nine baseline flights](#watch-the-pilots-fly) · [Matched flight paths](docs/day-study/flights.png) · [Results](docs/day-study/README.md) · [Training guide](experiments/README.md)
 
@@ -24,59 +24,39 @@ To fly one pilot on the existing synthetic benchmark, use `eval_model.py` or
 `eval_suite.py` with `--agent autonomous` or `--agent cockpit`. Omitting the flag selects
 `autonomous`. The older `baseline` profile is a different, assisted checkpoint.
 
+## Retained checkpoints
+
+Both packaged pilots are trained and ready to run. The [research archive](models/research/)
+also contains the six exact Strategic and Mixed PPO managers used for comparison.
+Verify all eight checkpoints and replay one matched scenario without retraining.
+
+```bash
+uv run python experiments/verify_checkpoints.py
+```
+
 ## Keep benchmarking
 
-The [forecast-selected benchmark](docs/altair/README.md#which-tasks-belong-in-the-benchmark)
-separates the effect of choosing a day from changing task distance.
-On 60 offered dates, the original weather screen accepted 41. A stricter
-rule accepted 24 and assigned the same 40–80 km task to every pilot.
-Cockpit SAC finished 33/48 starts, keeping 300 m on 21. Autonomous
-finished 27/48 and kept reserve on 18. Both earned fewer kilometres
-per offered date. Keep the [fixed comparison](docs/altair/scorecard.png)
-alongside the [forecast results](docs/altair/planning.png). Fading,
-legacy and simulator stress tests are scored separately.
+The [regional benchmark](docs/altair/README.md) compares the same pilots on
+two weather screens. The fixed course uses 41 of 60 offered dates. The stricter
+screen uses 24 dates and declares 40–80 km tasks before launch. Reserve counts
+require staying at or above 300 m throughout the flight.
 
-The [direct PPO study](docs/altair/README.md) compares reconstructed
-netto, cockpit inputs, three network widths and sensitivity to instrument
-and weather changes. The 128-unit student finished 49.2% of the fixed
-regional tasks but spent 17.8 extra minutes circling on shared finishes
-with Autonomous. None of the seven new policies qualified for promotion.
-Explore the [flight replay](docs/altair/replay.html),
-[ground tracks](docs/altair/flights.png), [robustness chart](docs/altair/robustness.png)
-and [offline reproduction guide](experiments/README.md#direct-ppo-and-instrument-robustness).
+| Pilot | Fixed 60 km | Forecast-sized | Forecast-sized with reserve |
+|---|---:|---:|---:|
+| Autonomous PPO | 36/82 | 27/48 | 18/48 |
+| Cockpit SAC | 40/82 | **33/48** | 21/48 |
+| Strategic PPO | 121/246 | 96/144 | 60/144 |
+| Mixed PPO | **124/246** | 97/144 | **64/144** |
 
-The [strategic transfer comparison](docs/stride/README.md) tests mixed
-training, predictive thermal cues and pilot-specific preflight planning.
-Mixed training finished 50.4% of fresh 60 km draws versus 49.2% for
-Strategic PPO. The advantage was uncertain. The more conservative planner
-increased finishes for all six pilots, with mixed effects on distance.
-See the [interactive flight replay](docs/stride/replay.html),
-[comparison chart](docs/stride/scorecard.png),
-[Autonomous input sensitivity](docs/stride/README.md#is-autonomous-exploiting-a-shortcut) and
-[reproduction steps](experiments/README.md#strategic-transfer-and-preflight-risk).
+Cockpit SAC finished the highest share of forecast-sized tasks. Mixed PPO
+led on the fixed course. The two manager rows pool three training seeds
+on the same weather draws. Neither manager met the promotion criteria.
+The stricter screen raised completion rates but reduced completed kilometres
+per offered date for every pilot. Legacy and stress tests are scored separately.
 
-The [Horizon v2 study](docs/venture/README.md) compares strategic PPO,
-recurrent checkpoints, a privileged lift diagnostic and satellite-informed
-preflight planning. Strategic PPO finished 56.1% of the fixed 60 km tasks
-versus 48.8% for Autonomous. Its advantage was uncertain and it lost
-ground on legacy tasks. Both packaged pilots remain unchanged.
-Explore the [paired replay](docs/venture/replay.html), [scorecard](docs/venture/scorecard.png)
-and [offline preflight map](docs/venture/preflight.html).
+[Forecast comparison](docs/altair/planning.png) · [Ground tracks](docs/altair/flights.png) · [Interactive replay](docs/altair/replay.html) · [Earlier studies](docs/history/pilot-studies.md)
 
-The [regional preflight study](docs/horizon/README.md) includes an
-[offline weather viewer](docs/horizon/preflight.html), [paired tracks](docs/horizon/flights.png)
-and a [three-seed recurrent PPO comparison](docs/horizon/scorecard.png).
-Quadrupling the training budget reduced completion on new 60 km tasks.
-The regional planner increased completed kilometres for autonomous at
-the cost of fewer reserve finishes. Both packaged pilots remain unchanged.
-
-The [seasonal Florida benchmark](docs/season/README.md) separates forecast-selected
-tasks from challenge, stress and legacy tests. On a fixed 60 km task, autonomous
-finished 21 of 35 accepted dates and 2 of 25 declined dates. Cockpit finished
-19 and 4, respectively. Asking for 83 km on average on those accepted dates
-reduced both completion and credited distance for both pilots. See the
-[scorecard](docs/season/scorecard.png), [flight paths](docs/season/flights.png)
-and [offline reproduction steps](experiments/README.md#seasonal-forecast-benchmark).
+### Compare training algorithms
 
 ```bash
 uv run python experiments/pilots.py train --run trial --strategy residual --algorithms ppo sac sac-balanced recurrent-ppo td3 --seeds 1 2 3
