@@ -96,3 +96,50 @@ def test_detached_head_never_trains_control_actor(tmp_path, aux):
         assert torch.equal(old_actor, actor[0].weight) != aux
         assert torch.equal(old_action, command.weight)
         assert not torch.equal(old_head, monitor.head.weight)
+
+
+def test_quiet_cruise_requires_a_continuous_usable_history():
+    from predict_acquisition import masks
+
+    frames = torch.zeros(5, 8, WIDTH)
+    for name in ("air_valid", "vario_valid", "started"):
+        frames[:, :, NAMES.index(name)] = 1
+    frames[1, 0, NAMES.index("netto")] = 0.4 / 3
+    frames[2, 3, NAMES.index("vario_valid")] = 0
+    frames[3, :, NAMES.index("bank")] = -0.5
+    frames[4, 1, NAMES.index("started")] = 0
+    m = masks(frames.flatten(1))
+    assert m["quiet"].tolist() == [True, False, False, False, False]
+    assert m["turning"].tolist() == [False, False, False, True, False]
+
+
+def test_future_information_stops_at_horizon():
+    h = np.full(140, 500.0)
+    v = np.full(140, 25.0)
+    legs = np.zeros(140)
+    before = labels(h, v, legs, True)
+    h[121:] += 70
+    after = labels(h, v, legs, True)
+    np.testing.assert_array_equal(before[0], after[0])
+    assert before[1, 0] == 0 and after[1, 0] == 1
+
+
+def test_stage_schedules_have_expected_sizes():
+    from predict_eval import plans
+    from predict_train import ARMS
+
+    pick = {"representatives": {k: 195110000 for k in ARMS}}
+    assert len(plans("validation", None)) == 468
+    assert len(plans("test", pick)) == 1560
+    assert len(plans("stress", pick)) == 192
+
+
+def test_closed_loop_override_differs_from_missing():
+    from cockpit import Fix, Packet
+    from cockpit_stress import override
+
+    fix = Fix(2, None, (Packet("setting", 2, 2, (1.0, 1, 1.0, 0.0)),))
+    assert not override(fix, "missing").packets
+    assert override(fix, "zero").packets[0].values == (0.0, 0, 1.0, 0.0)
+    assert override(fix, "high").packets[0].values == (3.0, 0, 1.0, 0.0)
+    assert fix.packets[0].values == (1.0, 1, 1.0, 0.0)

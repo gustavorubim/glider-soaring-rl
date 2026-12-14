@@ -1278,3 +1278,58 @@ seven reserve. Exclude ignored dependency trees from pytest collection.
 195 tests passed and Ruff passed.
 
 [Results, paired intervals and interactive replays](../docs/cockpit-study/README.md)
+
+## 2026-12-14 · Predictive training and solver imitation
+
+Local branch `codex/predictive-cockpit-training` retains the flight computer
+study and packaged pilot. [Protocol](../docs/predictive/protocol.md) and
+[comparison](../docs/predictive/README.md). All twelve continuations received
+107 features per frame, eight frames, the same reward and synthetic clouds.
+Four methods crossed solver pretraining with a shared actor prediction loss.
+Detached prediction heads provided controls. The solver was never in command.
+
+Teacher launches 191110000, independent probes 193110000, validation
+196110000, test 198110000 and MC stress 200110000, with +1000000 for
+shifted panels. Six task families, 6/2/3/10/1 launches per family per
+panel. Training seeds 195110000, 195120000, 195130000. 262144 PPO steps
+per run. Bootstrap seeds 156110000 for paired test outcomes and 204110000
+for the exploratory acquisition analysis. Transfer launches 202110000 +
+100 × day index + replicate. The two historical backgrounds were fixed.
+One CPU Torch thread per worker, GPU for batched held-out probes.
+
+```sh
+python experiments/predict_data.py --workers 18
+python experiments/predict_train.py --workers 12
+python experiments/predict_probe.py --histories --workers 7
+python experiments/predict_eval.py --workers 20
+python experiments/predict_probe.py
+python experiments/predict_context.py
+python experiments/predict_acquisition.py
+python experiments/predict_transfer.py --workers 4
+python experiments/predict_report.py
+python experiments/predict_charts.py
+python experiments/predict_replay.py --replay
+python experiments/predict_report.py
+python -m pytest -q
+ruff check .
+```
+
+96 parent flights produced 75624 teaching and 27334 diagnostic samples.
+Solver imitation affected 25366 teaching snapshots. Combined shifted
+its mean command by +1.507 m/s versus +0.023 for cockpit PPO when MC
+rose from zero to three on 9211 eligible fixed histories. It retained
++0.924 m/s below 600 m. Prediction improved lift scores in sustained
+turns. The quiet-cruise interval included no gain.
+
+Completed 468 validation, 1560 test, 192 stress and 120 transfer flights.
+Validation locked combined, seed 195110000. The representative finished
+64/120 with 59 reserve versus the baseline's 69 and 67. Combined lost
+7.22 percentage points of reserve finishes across seeds and failed eight
+of twelve checks despite taking 5.60% less time on shared finishes.
+Solver alone averaged 64.3 and 56.3. Prediction alone averaged 66.7 and
+60.7 with the lowest test cost. Extra cockpit PPO averaged 65.3 and 58.
+No promotion or substitution. Transfer gave combined one more finish but
+one fewer reserve finish on 24 simulated starts. Replay cases 198160005
+and 199120017 each matched five original scored flights. The first
+Chrome screenshot check ran before the image was written. The completed
+render was verified and the course labels clarified. 206 tests passed.

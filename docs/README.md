@@ -4,6 +4,7 @@ Current pipeline first; the pages marked *original* describe the first BC then r
 
 | Page | What it covers |
 |---|---|
+| [Predictive cockpit training](predictive/README.md) | Solver supervision, auxiliary learning, quiet-cruise prediction and five-pilot replays |
 | [Cockpit experiment](cockpit-study/README.md) | Paired flight results, interactive replays, XCSoar checks, wind estimation and stochastic speed planning |
 | [Florida weather archive](flight-archive/README.md) | Flight-day splits, forecast availability and satellite coverage |
 | [Atmosphere and flight validation](realism/README.md) | Optional simulator, held-out wind profiles and comparison with contest tracks |

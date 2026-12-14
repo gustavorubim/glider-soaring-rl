@@ -14,6 +14,14 @@ The [counterfactual flight study](../docs/fork-flights/README.md) compares five
 alternatives from identical thermal encounters, then evaluates three autonomous
 learning methods and a matched practice control across three seeds.
 
+## Train with prediction and MacCready supervision
+
+The [predictive training recipe](../docs/predictive/README.md#reproduce)
+covers data generation, three paired PPO seeds, frozen scoring, MC probes,
+historical weather transfer and scored replays. The experiment runs all four
+training methods with the same cockpit features. See the [predeclared
+selection criteria](../docs/predictive/protocol.md).
+
 ## Compare cockpit observations
 
 Follow the [cockpit study commands](../docs/cockpit-study/README.md#reproduce)
