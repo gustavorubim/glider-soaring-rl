@@ -1363,3 +1363,67 @@ original course and weather. No impossibility claim for the remaining
 a cockpit decision rule. Archived GPS endpoint counts describe returns
 only. Raw tracks and simulation caches remain ignored. 210 tests passed.
 [Methods, outcomes and limitations](../docs/feasibility/README.md)
+
+## Six-phase day and controller study
+
+On `codex/soaring-day-pipeline`, from `133a4c9`. Study code frozen at
+`0c60692`. [Report, paired scores and visual comparisons](../docs/day-study/README.md).
+No release policy, historical test or guidance was changed.
+
+PowerShell from the project root in the synced development environment.
+For a repeat, set a new alphanumeric run name as below. This writes the
+new checkpoints and report under ignored `experiments/results/daystudy/<run>/`.
+The original study used the default paths. Run the controls first to
+initialize the two weather extracts. The final report pass hashes the plots.
+
+```powershell
+$env:PYTHONPATH = "$PWD;$PWD\experiments"
+$env:OMP_NUM_THREADS = "1"
+$env:MKL_NUM_THREADS = "1"
+$env:OPENBLAS_NUM_THREADS = "1"
+$env:SOARING_DAY_RUN = "replicate01"
+python experiments/day_eval.py controls --workers 18
+python experiments/day_plan.py
+python experiments/day_train.py --smoke
+python experiments/day_train.py --workers 21
+python experiments/day_eval.py validation --workers 18
+python experiments/day_eval.py test --workers 18
+python experiments/day_extensions.py --workers 6
+python experiments/day_transfer.py --workers 10
+python experiments/day_recheck.py --workers 12
+python experiments/day_pipeline.py --workers 4
+python experiments/day_report.py
+python experiments/day_visual.py
+python experiments/day_report.py
+python -m pytest -q --tb=short
+ruff check .
+```
+
+Weather dates retain archive splits 7/1/2. Development, validation and
+test start at 311000000, 312000000 and 313000000, adding 100 per date
+and 0–5, 0–7 and 0–11 within date, respectively. Paired declarations
+are 33 and 60 km at 18 and 19 UTC. No test learning. Train 321000000,
+322000000 and 323000000 plus episode index. Calibration 331000000 +
+1000 × date index + 0–7. Original-family transfer 341000000 +
+10000 × sky + 100 × family + 0–3. The compact stress check reuses the
+early long scenarios. The fixed planner requested one late test scenario
+at 313000106, scored separately for all 24 checkpoints. Visuals show
+scored cases 313000000 and 313000100, chosen for opposite outcomes.
+
+24 runs of 131072 nominal seconds on the same frozen neural motor.
+PPO and SAC with both changes tied at 98/144 finishes on the primary
+panel. Balanced replay SAC scored 95/144 with 71 reserve finishes versus
+81/144 and 51 reserve for the repeated baseline. Its validation median
+finished 31/48 on original families versus 25/48, but all three seeds
+lost on the shallow validation date. Hold promotion. TD3, recurrence,
+recovery starts and the slower manager did not show a consistent advantage.
+The preflight model overpredicted finish probability. Wider lift at
+constant modeled flux did not improve completion. Joint compact weather
+reduced proxy error but retained long, tight climbs.
+
+A diversion test incorrectly assumed the random initial offset always lay
+within a 500 m cylinder. Corrected it to check actual position for four
+starts. A multiprocessing replay-class warning was fixed by explicit
+restoration. All 384 affected scored flights reproduced. Final suite
+223 passed, Ruff clean. Training and test seeds were never used to tune
+the fixed preflight model.

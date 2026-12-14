@@ -1,0 +1,7 @@
+{
+  "models/autonomous_pilot/model.zip": "be1e00eb61582deb07b21864bf5d2dbf3c10b37a5a8ccc3b6c68d2ef9143f416",
+  "docs/day-study/forecast.csv": "c1444dae3a57235678cd267c8e5287512cfe4f5dc337f0dc4c9cb8be96d8f17f",
+  "experiments/day_eval.py": "4f630813e5a5482883dd624f97afdeedba457ec5e09f04c513d335048d6c0fb3",
+  "experiments/day_world.py": "3dda0c9c77c3ef1b392526047642e7ef7cbf32bfb7739fe61fc50357dd255b70",
+  "soaring_rl/envs/realism.py": "fc6929b3d79236ad8274b1f6fdfbf68ae2142902f1224c677c034a8097e25deb"
+}

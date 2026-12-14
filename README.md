@@ -7,6 +7,8 @@ navigation data and imperfect cloud cues. The simulator keeps the true lift fiel
 
 [Watch nine flights](#watch-the-pilots-fly) · [Autonomous flight study](docs/full-pilot/README.md) · [Trained pilot](models/autonomous_pilot/)
 
+[Soaring-day study](docs/day-study/README.md) compares preflight choices, weather models and eight learned controllers. The autonomous release remains the default.
+
 ## Pipeline overview
 
 ```mermaid

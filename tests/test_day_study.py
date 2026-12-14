@@ -42,6 +42,17 @@ def test_planner_boundary():
     assert declare(choices, np.zeros(8), 0)[1] == choices[0]
 
 
+def test_isolated_run_copies_only_public_inputs(tmp_path, monkeypatch):
+    import day_eval
+
+    output = tmp_path / "trial"
+    monkeypatch.setattr(day_eval, "OUT", output)
+    monkeypatch.setattr(day_eval, "REPORT", output / "report")
+
+    day_eval.prepare("controls")
+    assert {p.name for p in (output / "report").iterdir()} == {"forecast.csv", "afternoon.csv"}
+
+
 @pytest.mark.parametrize("i", [0, 4, 8])
 def test_same_air_and_position(i):
     a, b = list(offers("test"))[i : i + 2]

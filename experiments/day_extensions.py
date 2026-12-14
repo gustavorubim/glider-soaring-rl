@@ -149,7 +149,7 @@ def simulate(job):
 
 
 def calibrate(pool):
-    observed = pd.read_csv(REPORT.parent / "realism/observed.csv").set_index("day")
+    observed = pd.read_csv(study.ROOT / "docs/realism/observed.csv").set_index("day")
     winner = None
     records = []
     for split in ("development", "validation", "test"):

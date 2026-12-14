@@ -204,7 +204,9 @@ def train(job):
 
 @lru_cache(maxsize=24)
 def load(arm, s):
-    return ALGO.get(arm, SAC).load(OUT / f"{arm}-{s}.zip", device="cpu")
+    # Spawned training workers may have serialized the class under __mp_main__.
+    custom = {"replay_buffer_class": Balanced} if arm in ("both", "balanced") else {}
+    return ALGO.get(arm, SAC).load(OUT / f"{arm}-{s}.zip", device="cpu", custom_objects=custom)
 
 
 def decision(arm, s, case):

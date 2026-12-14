@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import shutil
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
@@ -30,8 +31,17 @@ def jobs(stage):
                         yield c, a, s
 
 
-def run(stage, workers):
+def prepare(stage):
     OUT.mkdir(exist_ok=True, parents=True)
+    if stage == "controls" and REPORT.parent == OUT:
+        REPORT.mkdir(exist_ok=True)
+        for name in ("forecast.csv", "afternoon.csv"):
+            if not (REPORT / name).exists():
+                shutil.copyfile(study.ROOT / "docs/day-study" / name, REPORT / name)
+
+
+def run(stage, workers):
+    prepare(stage)
     cases = list(jobs(stage))
     files = [
         PACKAGE / "model.zip",

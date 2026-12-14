@@ -1,0 +1,15 @@
+split,method,offers,launch,finishes,reserve,floor,timeout,delays,short,km
+test,cautious,24,3,2,2,1,0,1,2,2.75
+test,distance,24,24,7,3,17,0,1,0,17.5
+test,late_long,24,24,13,8,11,0,24,0,32.5
+test,late_short,24,24,12,10,12,0,24,24,16.5
+test,long,24,24,8,3,16,0,0,0,20.0
+test,selective,24,19,11,6,8,0,1,5,23.0
+test,short,24,24,19,14,5,0,0,24,26.125
+validation,cautious,8,0,0,0,0,0,0,0,0.0
+validation,distance,8,8,0,0,8,0,0,0,0.0
+validation,late_long,8,8,1,1,7,0,8,0,7.5
+validation,late_short,8,8,1,0,7,0,8,8,4.125
+validation,long,8,8,0,0,8,0,0,0,0.0
+validation,selective,8,4,1,0,3,0,0,3,4.125
+validation,short,8,8,3,1,5,0,0,8,12.375
