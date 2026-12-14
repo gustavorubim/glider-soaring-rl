@@ -1,0 +1,21 @@
+{
+  "pilot": "be1e00eb61582deb07b21864bf5d2dbf3c10b37a5a8ccc3b6c68d2ef9143f416",
+  "code": "2525cd633eea0e727f9900db138c8373b7004249d41a3fd74531bac248316f46",
+  "simulator": "fc6929b3d79236ad8274b1f6fdfbf68ae2142902f1224c677c034a8097e25deb",
+  "weather": "ffd517638c2fe26db961ed107cf93932795364a9e3bfe6e221ad3f7df43a356c",
+  "tracks": "cbc607b7c2ebae50822ed41ea758e9e814a1175b2bd623a534b8035f99c0e8e1",
+  "seed": 182230000,
+  "scales": [
+    0.7,
+    1.0,
+    1.45,
+    2.0
+  ],
+  "scale": 2.0,
+  "train_scores": {
+    "x0.7": 3.0443136860382345,
+    "x1.0": 2.6746590121550997,
+    "x1.45": 3.0204221490335237,
+    "x2.0": 2.448490196523564
+  }
+}

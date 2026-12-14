@@ -1,0 +1,24 @@
+{
+  "files": {
+    "docs/realism/cloud-exposure.csv": "845a7c75b00e32a461e65549b98e0567fd743a8ab20d856517363750a10841b9",
+    "docs/realism/distributions.csv": "3207a9bee0c8a9b4104cfd9a35afed5833434039a1d0de66aa26aa0204c2480c",
+    "docs/realism/encounters.csv": "1d591d82acc27576225aabe8788a33397e408e7c6045d7d5656622562698474d",
+    "docs/realism/fit.csv": "6b8636761b656b2f92b12e90fb13826d635b653a08c0b7de2cf204c4b472728e",
+    "docs/realism/flight-comparison.png": "ab1817e1eefe4256d0802b2bb64fb17bed1b25770a1a93da8380b7b552c5d867",
+    "docs/realism/frozen.json": "c0c175ed67eb8f4a8a4aae279dbae4609aa7bfbb6c823361dee3e4382f1d2b24",
+    "docs/realism/held-out.csv": "31560b7cf718b195380f932dda6c6b9dc4e60aa3eca7f02c0d158ce5dc040932",
+    "docs/realism/observed.csv": "dcf0b0db85cf253dde4dd345dbe88249532239add93a46de12224c6f923edca0",
+    "docs/realism/sky.png": "3426f4c7154707070283283d37545a1edd19329fe4f6547457b937e123fc135f",
+    "docs/realism/sounding-splits.json": "aa3f2ed6a2554909b0b3711bc8035a625bb2b9e64f1523e83d1450cfe82a040c",
+    "docs/realism/wind-days.csv": "9e32647d9a71f76dacb52562f088610c9dbb7e5c830638be58ae83759d24492c",
+    "docs/realism/wind-summary.csv": "b4a0bdc2e10fe5f5013f219a9e4d88e964349e63df2bc8f1d8ee2ba72e56be41",
+    "docs/realism/wind.png": "750dd546b1ae8e5062702167a0828e41db2f2be20fc951ca30d96048698a7543",
+    "experiments/realism_flights.py": "2525cd633eea0e727f9900db138c8373b7004249d41a3fd74531bac248316f46",
+    "experiments/realism_report.py": "658e21d6fdd3048961f882b762746e0ce8f7c188f05295a2bb22e2bb05970b7d",
+    "experiments/realism_wind.py": "885f3b4e9cdb0f46db8ab394d414a58674ade050db0523219b0ca45dc2252814",
+    "soaring_rl/envs/data/tampa-winds-2026.json": "4d7b2241d7b02fe60fd60fed34c795fbc91917c28789146bf99356848be9054d",
+    "soaring_rl/envs/realism.py": "fc6929b3d79236ad8274b1f6fdfbf68ae2142902f1224c677c034a8097e25deb",
+    "tests/test_realism.py": "591b4c86cd568ea20f2d6782631601357b83d7ef1f7f79598aac6c32cd1b2d87"
+  },
+  "fixes_sha256": "675db1d5a8d9529b23b3ea5a042c1455cb55a7e5346b4e39611a5bf1b2dd7fce"
+}
