@@ -7,6 +7,9 @@ with PPO controlling bank and speed for the entire flight. The [autonomous pilot
 is the default for `eval_model.py` and `eval_suite.py`. Use `--agent completion` for the assisted pilot.
 The [thermal skills study](../docs/thermal-skills/README.md) compares new inputs over three training seeds.
 
+The [curriculum and reward study](../docs/reserve-study/README.md) covers staged recovery
+starts, weak-lift departures and a height buffer with paired held-out flights.
+
 ## Train and score the release agents
 
 Use the named profiles and the fixed panel runner in the [project README](../README.md).

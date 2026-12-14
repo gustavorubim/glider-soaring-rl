@@ -1,0 +1,19 @@
+{
+  "nominee": "mixed",
+  "seed": 151130000,
+  "promote": false,
+  "gates": {
+    "cost_vs_baseline": true,
+    "cost_vs_practice": true,
+    "changing_finish_pp_lo": false,
+    "changing_reserve_pp_lo": false,
+    "changing_time_ratio": false,
+    "changing_circle_min": false,
+    "shifted_finish_pp_lo": false,
+    "shifted_reserve_pp_lo": false,
+    "shifted_time_ratio": false,
+    "shifted_circle_min": true,
+    "representative_finish": true,
+    "representative_safe": false
+  }
+}
