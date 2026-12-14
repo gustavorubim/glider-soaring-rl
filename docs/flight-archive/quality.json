@@ -1,0 +1,13 @@
+{
+  "flights": 478,
+  "retained_fixes": 1084736,
+  "coverage": 1084736,
+  "scan_age_percentiles_seconds": [
+    229.3,
+    1041.3,
+    1849.3
+  ],
+  "fraction_cloud_mask_changed_by_1500m_assumption": 0.0543,
+  "median_fix_interval_s": 5.0,
+  "intervals_above_15s": 25
+}
