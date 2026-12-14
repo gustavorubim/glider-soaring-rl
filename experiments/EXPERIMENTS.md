@@ -1141,3 +1141,33 @@ Made the existing autonomous pilot the standard evaluation default. The initial 
 smoke test exposed an incompatible sensor override on NightTasks. Preserving its
 built-in sensors reproduced the reference 9,051-second finish. The suite and explicit
 completion smoke flights ran to landout. All 156 tests passed.
+
+## 2026-12-13 · Curriculum, weak lift and altitude buffer
+
+From db73ea4, fine-tuned the existing autonomous checkpoint for 262,144 steps per run
+on training seeds 151110000, 151120000 and 151130000. One Torch thread per worker.
+Practice, mixed, staged, weak-turn cost, altitude buffer and both reward terms
+shared the same actor, critic initialization and observations. Normal launches
+used validation bases 152110000 and 153110000, test bases 154110000 and 155110000.
+Paired bootstrap seed 156110000. Extra joint check on 157110000 and 158110000.
+The four replay pairs use scored test seeds 155130010, 155120004, 155160011 and
+155110007. We selected illustrations after scoring.
+
+```sh
+python experiments/reserve_train.py --workers 18
+python experiments/reserve_eval.py both --workers 20
+python experiments/reserve_report.py
+python experiments/reserve_visuals.py --replay --examples weak reserve shifted
+python experiments/reserve_followup.py --workers 20
+python experiments/reserve_visuals.py --replay --examples joint
+python experiments/reserve_report.py
+python -m pytest -q
+ruff check .
+```
+
+Mixed training won validation among interventions but failed the preregistered
+reserve and speed checks. Practice, staged, weak and reserve each averaged fewer
+finishes than the baseline. Joint averaged 68.3 versus 64 on the main test, then
+58.7 versus 61 on new launches. It spent more time turning weakly at altitude
+and more time below 300 m in both comparisons. No change to the packaged model.
+All 163 tests passed. [Results, caveats and synchronized comparisons](../docs/reserve-study/README.md)

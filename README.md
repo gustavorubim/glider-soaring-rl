@@ -60,6 +60,15 @@ uv run python experiments/eval_model.py --agent completion --level test:boss \
 
 The assisted `completion` profile loads the eight-frame PPO checkpoint and whole-route glide guidance. [Checkpoint and configuration](models/cloud_map_agent_fs8/)
 
+## Curriculum and rewards
+
+The [curriculum and reward study](docs/reserve-study/README.md) trained 18 continuations.
+Combining a weak-turn cost with a height buffer improved completion on the first test,
+but the gain did not repeat on 120 fresh courses. The autonomous baseline remains unchanged.
+
+[Scorecard](docs/reserve-study/scores.png) · [Weak lift](docs/reserve-study/weak.gif) ·
+[Height buffer](docs/reserve-study/reserve.gif) · [Both rewards](docs/reserve-study/joint.gif)
+
 ## Thermal skills study
 
 The autonomous baseline finished **61 of 120** fresh tasks, including 57 with at least
