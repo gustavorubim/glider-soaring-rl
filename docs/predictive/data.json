@@ -1,0 +1,886 @@
+{
+  "teach": {
+    "sha256": "86fa5677b2daa877dc370600f90d1e05142f53112bb805e5ea14c6ad2c2274cf",
+    "courses": [
+      {
+        "seed": 191110000,
+        "panel": "changing",
+        "family": "ordinary",
+        "seconds": 7246,
+        "samples": 1450,
+        "outcome": "finished",
+        "fingerprint": "093601710a26d149c807fc2f7383ec4a078f5eb82be8e4820046f2f3e8583b02"
+      },
+      {
+        "seed": 191120000,
+        "panel": "changing",
+        "family": "sparse",
+        "seconds": 2919,
+        "samples": 584,
+        "outcome": "landed_out",
+        "fingerprint": "5c1e43ca87c6a73b359de063391381ea0e40795ea17a66a336c9ad774be71e99"
+      },
+      {
+        "seed": 191130000,
+        "panel": "changing",
+        "family": "wind",
+        "seconds": 9749,
+        "samples": 1950,
+        "outcome": "finished",
+        "fingerprint": "5ffc1cfc4c6ff0ec19d72c8e4c44b5fc6e79f3ee8a44d5adac0ae491baa16cf8"
+      },
+      {
+        "seed": 191140000,
+        "panel": "changing",
+        "family": "easy",
+        "seconds": 5974,
+        "samples": 1195,
+        "outcome": "finished",
+        "fingerprint": "f7f87b0d76b1f904a5f97325e7bdf40106be49298cac0e72249ab40771cb2a55"
+      },
+      {
+        "seed": 191150003,
+        "panel": "changing",
+        "family": "many",
+        "seconds": 3961,
+        "samples": 793,
+        "outcome": "landed_out",
+        "fingerprint": "fad84e08e85d852e64447f6cd16547558361bf734802355ff1a75db17d2c446a"
+      },
+      {
+        "seed": 191160002,
+        "panel": "changing",
+        "family": "long",
+        "seconds": 13009,
+        "samples": 2602,
+        "outcome": "finished",
+        "fingerprint": "84244c4044b295f8fa405a13d638b8d633f7d7a806c4742bb97b8b11d47c172a"
+      },
+      {
+        "seed": 191110002,
+        "panel": "changing",
+        "family": "ordinary",
+        "seconds": 7176,
+        "samples": 1436,
+        "outcome": "landed_out",
+        "fingerprint": "a238462edc1487a9619768ac407f667f6cd7499c5482c6f1c8e5daff2153af99"
+      },
+      {
+        "seed": 191120002,
+        "panel": "changing",
+        "family": "sparse",
+        "seconds": 4417,
+        "samples": 884,
+        "outcome": "finished",
+        "fingerprint": "28fb526a5f22b904ee568597ef308154dc16f6795c8bac51f61e7885e0f09830"
+      },
+      {
+        "seed": 191130001,
+        "panel": "changing",
+        "family": "wind",
+        "seconds": 5568,
+        "samples": 1114,
+        "outcome": "landed_out",
+        "fingerprint": "e249b575594525de7300f4c604c4a47dc3f4dd35320d9f0fe91b33af039508ef"
+      },
+      {
+        "seed": 191140001,
+        "panel": "changing",
+        "family": "easy",
+        "seconds": 3088,
+        "samples": 618,
+        "outcome": "finished",
+        "fingerprint": "4a8d6b7f19da30fb7f4ce562772bb70628cb2a40660852a617158e8476546e10"
+      },
+      {
+        "seed": 191150005,
+        "panel": "changing",
+        "family": "many",
+        "seconds": 3997,
+        "samples": 800,
+        "outcome": "finished",
+        "fingerprint": "357b0e339b7e58cfe5f80d51dd1130f8d57b1fdb1ed488750e5d7806885f1c62"
+      },
+      {
+        "seed": 191160008,
+        "panel": "changing",
+        "family": "long",
+        "seconds": 14854,
+        "samples": 2971,
+        "outcome": "finished",
+        "fingerprint": "81726493af6bfad20c6a6bec3e3d2475f7c140c9cfc9588f0b1d0ec5575d3a17"
+      },
+      {
+        "seed": 191110003,
+        "panel": "changing",
+        "family": "ordinary",
+        "seconds": 9017,
+        "samples": 1804,
+        "outcome": "finished",
+        "fingerprint": "5012713739adda6bd847a7bfef2bb84bb2412a59080361e31a7b934743ff2f11"
+      },
+      {
+        "seed": 191120005,
+        "panel": "changing",
+        "family": "sparse",
+        "seconds": 7018,
+        "samples": 1404,
+        "outcome": "finished",
+        "fingerprint": "75f8ff7b559787019cbe19209aa75439d8bfb60d441fb41c2de61ce95c0e5400"
+      },
+      {
+        "seed": 191130002,
+        "panel": "changing",
+        "family": "wind",
+        "seconds": 9228,
+        "samples": 1846,
+        "outcome": "landed_out",
+        "fingerprint": "d80645c1d4cab71398a0e8571100153fadf8def616a4b1eb137430c2c084d1ae"
+      },
+      {
+        "seed": 191140003,
+        "panel": "changing",
+        "family": "easy",
+        "seconds": 6639,
+        "samples": 1328,
+        "outcome": "finished",
+        "fingerprint": "793012601d29bb64127e63c567af92177a34d647ba1ea8ad3672e35a4e23e9d8"
+      },
+      {
+        "seed": 191150008,
+        "panel": "changing",
+        "family": "many",
+        "seconds": 8315,
+        "samples": 1663,
+        "outcome": "finished",
+        "fingerprint": "d1518f68f66e8cb1fd49a090de7027ddb20278ab3fdebdc8f6f715808ef9ec72"
+      },
+      {
+        "seed": 191160010,
+        "panel": "changing",
+        "family": "long",
+        "seconds": 9349,
+        "samples": 1870,
+        "outcome": "landed_out",
+        "fingerprint": "ee8805bb8c04ed64829ea274dab8c591f69964e25660a3675f67b28214b285fc"
+      },
+      {
+        "seed": 191110005,
+        "panel": "changing",
+        "family": "ordinary",
+        "seconds": 9482,
+        "samples": 1897,
+        "outcome": "finished",
+        "fingerprint": "901ac278e83518b51ccd10348fe00f3164ed1119deb056353de6fc0ad99a9f8a"
+      },
+      {
+        "seed": 191120006,
+        "panel": "changing",
+        "family": "sparse",
+        "seconds": 2615,
+        "samples": 523,
+        "outcome": "landed_out",
+        "fingerprint": "5d62f10582104d357718ae7dacc0d38dd301fbb0d828533372ec68030fd064e3"
+      },
+      {
+        "seed": 191130003,
+        "panel": "changing",
+        "family": "wind",
+        "seconds": 2543,
+        "samples": 509,
+        "outcome": "landed_out",
+        "fingerprint": "0a5159b43f9c16c13d85f2b6ff3cd4c1ebd2b66c5fa789de1cca6e4ed05e0594"
+      },
+      {
+        "seed": 191140004,
+        "panel": "changing",
+        "family": "easy",
+        "seconds": 5075,
+        "samples": 1015,
+        "outcome": "finished",
+        "fingerprint": "38ecd362f85ab5c0d4e97bf4b1e2036a631b92ad69517614f53c27d7d02b42f8"
+      },
+      {
+        "seed": 191150011,
+        "panel": "changing",
+        "family": "many",
+        "seconds": 5575,
+        "samples": 1115,
+        "outcome": "landed_out",
+        "fingerprint": "72fcbf056fece1a32f90dc8b44e784e317dd29eebfb706b08aef1255538678f8"
+      },
+      {
+        "seed": 191160014,
+        "panel": "changing",
+        "family": "long",
+        "seconds": 12275,
+        "samples": 2455,
+        "outcome": "finished",
+        "fingerprint": "e49ca8eef44518519367b76cfe814a5d98b695d21a8513b196d171f91b63f62e"
+      },
+      {
+        "seed": 191110006,
+        "panel": "changing",
+        "family": "ordinary",
+        "seconds": 3474,
+        "samples": 695,
+        "outcome": "finished",
+        "fingerprint": "007f74a6163a1f327258d97cfeb15a95cc17a6de47bb314871a4944d80ea1090"
+      },
+      {
+        "seed": 191120008,
+        "panel": "changing",
+        "family": "sparse",
+        "seconds": 3384,
+        "samples": 677,
+        "outcome": "finished",
+        "fingerprint": "40bf1f3763c6b7f090b3b8cb5896333b9125f96a737b146eb43f0baa5dc4cfa3"
+      },
+      {
+        "seed": 191130007,
+        "panel": "changing",
+        "family": "wind",
+        "seconds": 8521,
+        "samples": 1705,
+        "outcome": "finished",
+        "fingerprint": "81114977865c6ac6894c66efbcd1f2a9eb6bf3e7011fad230416ed810e4c4337"
+      },
+      {
+        "seed": 191140009,
+        "panel": "changing",
+        "family": "easy",
+        "seconds": 4952,
+        "samples": 991,
+        "outcome": "finished",
+        "fingerprint": "88ef15115d73a744f58540ff22ac9a685b0ee604f0341bf2aaa1d156df0c4426"
+      },
+      {
+        "seed": 191150012,
+        "panel": "changing",
+        "family": "many",
+        "seconds": 1803,
+        "samples": 361,
+        "outcome": "landed_out",
+        "fingerprint": "bd3795a25ed6e2c1bbc0bc4c0f49fd1a8701ab608add41a2a1fd8ec146242493"
+      },
+      {
+        "seed": 191160017,
+        "panel": "changing",
+        "family": "long",
+        "seconds": 13959,
+        "samples": 2792,
+        "outcome": "finished",
+        "fingerprint": "5a995bae730b01fee860721256b0241b187a78a815a74e941ecc0902505f9ebe"
+      },
+      {
+        "seed": 191110014,
+        "panel": "changing",
+        "family": "ordinary",
+        "seconds": 8678,
+        "samples": 1736,
+        "outcome": "finished",
+        "fingerprint": "f4de8b1bccbdbf371265bff360ad93dbf263dfd05ac8a1c7d67bd9e57b19dd87"
+      },
+      {
+        "seed": 191120010,
+        "panel": "changing",
+        "family": "sparse",
+        "seconds": 3153,
+        "samples": 631,
+        "outcome": "finished",
+        "fingerprint": "2d882e0fc7cb2315ea2076da35a96de3d10afaea1870a0090e65a20da04a2b67"
+      },
+      {
+        "seed": 191130008,
+        "panel": "changing",
+        "family": "wind",
+        "seconds": 2879,
+        "samples": 576,
+        "outcome": "landed_out",
+        "fingerprint": "4522566aaecb92d25b8d5eac54bd7d1ae8c65422f798ed3502b13465b50fc090"
+      },
+      {
+        "seed": 191140012,
+        "panel": "changing",
+        "family": "easy",
+        "seconds": 2750,
+        "samples": 550,
+        "outcome": "finished",
+        "fingerprint": "0a01897d9868bfbad21436a7dbe368958682f45d0f0ac32605d992612222dbb0"
+      },
+      {
+        "seed": 191150015,
+        "panel": "changing",
+        "family": "many",
+        "seconds": 6542,
+        "samples": 1309,
+        "outcome": "finished",
+        "fingerprint": "51ec28d4b9534f020a57f2cf3a30e9f0b93041e2c7c290a3f56e5e9b76139358"
+      },
+      {
+        "seed": 191160022,
+        "panel": "changing",
+        "family": "long",
+        "seconds": 11952,
+        "samples": 2391,
+        "outcome": "finished",
+        "fingerprint": "f2cd5da2231a0b33c075d35d10431a7e9558d8a004783779723da18d45d57ee6"
+      },
+      {
+        "seed": 192110002,
+        "panel": "shifted",
+        "family": "ordinary",
+        "seconds": 9211,
+        "samples": 1843,
+        "outcome": "finished",
+        "fingerprint": "7bf56ad79255a57cb6f9926f5f340737ced819b87d872d6618709fc01033c6bd"
+      },
+      {
+        "seed": 192120007,
+        "panel": "shifted",
+        "family": "sparse",
+        "seconds": 999,
+        "samples": 200,
+        "outcome": "landed_out",
+        "fingerprint": "9083899739d221c79b8a890812cdd3d872c8b72fd23c1ee139e4f34f24a9c582"
+      },
+      {
+        "seed": 192130000,
+        "panel": "shifted",
+        "family": "wind",
+        "seconds": 1661,
+        "samples": 333,
+        "outcome": "landed_out",
+        "fingerprint": "2315e7ba30126e0fc8b91b601b0e1b991054d08edddad87cc65e269b9a08a943"
+      },
+      {
+        "seed": 192140000,
+        "panel": "shifted",
+        "family": "narrow",
+        "seconds": 1502,
+        "samples": 301,
+        "outcome": "landed_out",
+        "fingerprint": "35358d0364022374723b39cd3fdba14ebe6b7e4482c4912e1d271afe4d3a074f"
+      },
+      {
+        "seed": 192150001,
+        "panel": "shifted",
+        "family": "many",
+        "seconds": 5451,
+        "samples": 1091,
+        "outcome": "finished",
+        "fingerprint": "8c36b48b6bc4669fc6612cae2d40b591424a7b5883f803609d851982b732b9c6"
+      },
+      {
+        "seed": 192160000,
+        "panel": "shifted",
+        "family": "combined",
+        "seconds": 2144,
+        "samples": 429,
+        "outcome": "landed_out",
+        "fingerprint": "09ed3f993c744141aaf6b2f9e73144812fc447a7caa36c6d2d9bb96e15130248"
+      },
+      {
+        "seed": 192110004,
+        "panel": "shifted",
+        "family": "ordinary",
+        "seconds": 1389,
+        "samples": 278,
+        "outcome": "landed_out",
+        "fingerprint": "db93947919dc529e303bce9444ec6eb7c15917947a261ffc4709e7f4845b3e38"
+      },
+      {
+        "seed": 192120010,
+        "panel": "shifted",
+        "family": "sparse",
+        "seconds": 1683,
+        "samples": 337,
+        "outcome": "landed_out",
+        "fingerprint": "1380a246f922254f8a9f5cc06527a4b200e04d4c63edc53d0c84521029274ea4"
+      },
+      {
+        "seed": 192130001,
+        "panel": "shifted",
+        "family": "wind",
+        "seconds": 7378,
+        "samples": 1476,
+        "outcome": "finished",
+        "fingerprint": "bb8c959ec48b1c8e773f98ab66b4e1072560df65466155f391404d2e4960c601"
+      },
+      {
+        "seed": 192140005,
+        "panel": "shifted",
+        "family": "narrow",
+        "seconds": 2502,
+        "samples": 501,
+        "outcome": "landed_out",
+        "fingerprint": "f80e1d725577f05780c3366243407682a2980d21dd88ede38b0bed42a96839ab"
+      },
+      {
+        "seed": 192150004,
+        "panel": "shifted",
+        "family": "many",
+        "seconds": 1021,
+        "samples": 205,
+        "outcome": "landed_out",
+        "fingerprint": "408e6cde2cd3a5aba57ea9ed5ef0b7e93ed145d13172d91dd36691346023de8c"
+      },
+      {
+        "seed": 192160003,
+        "panel": "shifted",
+        "family": "combined",
+        "seconds": 5541,
+        "samples": 1109,
+        "outcome": "landed_out",
+        "fingerprint": "c1274f0ad2c2cac5e928cfe0c2cf49b9145b4f57939e3cdee854a9c291259b3b"
+      },
+      {
+        "seed": 192110007,
+        "panel": "shifted",
+        "family": "ordinary",
+        "seconds": 2429,
+        "samples": 486,
+        "outcome": "landed_out",
+        "fingerprint": "2f80c40af41c59fab526ab94eb303f47be753efde345b863344f1b6ece27eca3"
+      },
+      {
+        "seed": 192120011,
+        "panel": "shifted",
+        "family": "sparse",
+        "seconds": 4451,
+        "samples": 891,
+        "outcome": "finished",
+        "fingerprint": "69f24552c146a966f1cda70f2e868494df12fc54ec0ead7ce8cc0f3f7aaff9a4"
+      },
+      {
+        "seed": 192130004,
+        "panel": "shifted",
+        "family": "wind",
+        "seconds": 9559,
+        "samples": 1912,
+        "outcome": "finished",
+        "fingerprint": "9903e5b8d766748771cc6d4306237e610976107aba33766fae42c609ca01815c"
+      },
+      {
+        "seed": 192140006,
+        "panel": "shifted",
+        "family": "narrow",
+        "seconds": 1090,
+        "samples": 218,
+        "outcome": "landed_out",
+        "fingerprint": "ca25b6623c6fc56da2bbddc6f41bd44d3f267a7e858828863d1eaf5bc25785a4"
+      },
+      {
+        "seed": 192150007,
+        "panel": "shifted",
+        "family": "many",
+        "seconds": 10116,
+        "samples": 2024,
+        "outcome": "finished",
+        "fingerprint": "a32fbf792346f8968c9443960bfd82e9bd8b00ed58dc5d23ea9823a5db05918f"
+      },
+      {
+        "seed": 192160004,
+        "panel": "shifted",
+        "family": "combined",
+        "seconds": 1534,
+        "samples": 307,
+        "outcome": "landed_out",
+        "fingerprint": "3abf33329aa65b9b6fd1ace13c5ff5f373a34dcb217745d89c098af201f6fc94"
+      },
+      {
+        "seed": 192110008,
+        "panel": "shifted",
+        "family": "ordinary",
+        "seconds": 2479,
+        "samples": 496,
+        "outcome": "landed_out",
+        "fingerprint": "dfd2b3de2822857713f7c18bf2ffe478c33a3526f02144ef250f701284425c8c"
+      },
+      {
+        "seed": 192120021,
+        "panel": "shifted",
+        "family": "sparse",
+        "seconds": 2619,
+        "samples": 524,
+        "outcome": "landed_out",
+        "fingerprint": "272cbebf262ae956f9b4d46ff693790a5c2359a53be5b8545c5bb9c02eba9b01"
+      },
+      {
+        "seed": 192130009,
+        "panel": "shifted",
+        "family": "wind",
+        "seconds": 1033,
+        "samples": 207,
+        "outcome": "landed_out",
+        "fingerprint": "a2f529fd3868d7313576d9d25c1b48739dedc1edcbf43f6d00239ea640682701"
+      },
+      {
+        "seed": 192140007,
+        "panel": "shifted",
+        "family": "narrow",
+        "seconds": 4316,
+        "samples": 864,
+        "outcome": "landed_out",
+        "fingerprint": "063df8379361981ac48ad208dda3dc574a2489e68e59409543e89233204746be"
+      },
+      {
+        "seed": 192150008,
+        "panel": "shifted",
+        "family": "many",
+        "seconds": 7183,
+        "samples": 1437,
+        "outcome": "landed_out",
+        "fingerprint": "865c9bd0c980cd1efff70dc402ee94ec049f87ebabb17a9683648ab549f9962e"
+      },
+      {
+        "seed": 192160008,
+        "panel": "shifted",
+        "family": "combined",
+        "seconds": 1411,
+        "samples": 283,
+        "outcome": "landed_out",
+        "fingerprint": "51afdfaef35c3ad1524212683b7ddd73e40852ac9bab98521bd9f1030e553ad5"
+      },
+      {
+        "seed": 192110011,
+        "panel": "shifted",
+        "family": "ordinary",
+        "seconds": 3103,
+        "samples": 621,
+        "outcome": "finished",
+        "fingerprint": "f43a0baf31fd2461ffd28b9151e603471199450e0e948e2ba13b5aa560e04d37"
+      },
+      {
+        "seed": 192120023,
+        "panel": "shifted",
+        "family": "sparse",
+        "seconds": 1055,
+        "samples": 211,
+        "outcome": "landed_out",
+        "fingerprint": "7a4bf4ed394a6fcce0336a0dc2b410ee48332d2ff3a5daff3ec3646d428ea2ff"
+      },
+      {
+        "seed": 192130010,
+        "panel": "shifted",
+        "family": "wind",
+        "seconds": 5263,
+        "samples": 1053,
+        "outcome": "finished",
+        "fingerprint": "d82d1543bb58bbf437db99d15c1f21ff39b38b63282635a55b624be297c481a3"
+      },
+      {
+        "seed": 192140008,
+        "panel": "shifted",
+        "family": "narrow",
+        "seconds": 809,
+        "samples": 162,
+        "outcome": "landed_out",
+        "fingerprint": "d14cb8ad5e8d35c07562c36c37c6c68174d0bfc109cca16d4acdb798ef750e2f"
+      },
+      {
+        "seed": 192150010,
+        "panel": "shifted",
+        "family": "many",
+        "seconds": 4677,
+        "samples": 936,
+        "outcome": "finished",
+        "fingerprint": "985a3c9ff38d81e065793d04b69b7ba455dc94d204a1e716728ad176b4e75160"
+      },
+      {
+        "seed": 192160013,
+        "panel": "shifted",
+        "family": "combined",
+        "seconds": 1960,
+        "samples": 392,
+        "outcome": "landed_out",
+        "fingerprint": "d4ab97ccb4261f6a02cc57af7e84c9319432bef7561e8f6b6ac630f78bb73b32"
+      },
+      {
+        "seed": 192110017,
+        "panel": "shifted",
+        "family": "ordinary",
+        "seconds": 9997,
+        "samples": 2000,
+        "outcome": "finished",
+        "fingerprint": "48d84a5eeddc9e701bce534b09d1b2143e32a7a33c869e7e16d24d7ede52b90d"
+      },
+      {
+        "seed": 192120024,
+        "panel": "shifted",
+        "family": "sparse",
+        "seconds": 1560,
+        "samples": 312,
+        "outcome": "landed_out",
+        "fingerprint": "d74f722adbdb3e31ce409de4249cf592f4133fdea4e88cc290f39250c5b8a017"
+      },
+      {
+        "seed": 192130014,
+        "panel": "shifted",
+        "family": "wind",
+        "seconds": 6496,
+        "samples": 1300,
+        "outcome": "landed_out",
+        "fingerprint": "8546614c424000f8cf970cba188fafaa56d35fec6b613d62a5ab33c40454e36e"
+      },
+      {
+        "seed": 192140009,
+        "panel": "shifted",
+        "family": "narrow",
+        "seconds": 1813,
+        "samples": 363,
+        "outcome": "landed_out",
+        "fingerprint": "ab9787610e7f29ff8312fb2c2067de32095c5baf98188dfd053ce3a616e5a74b"
+      },
+      {
+        "seed": 192150013,
+        "panel": "shifted",
+        "family": "many",
+        "seconds": 6471,
+        "samples": 1295,
+        "outcome": "finished",
+        "fingerprint": "75230d78816836f2c0584ca9f98ee8ba9b3e735a6de671cfde0a026f9f357738"
+      },
+      {
+        "seed": 192160016,
+        "panel": "shifted",
+        "family": "combined",
+        "seconds": 4935,
+        "samples": 987,
+        "outcome": "finished",
+        "fingerprint": "f660141d213c2dbe8701dfaaa713ad413e1fc0d912efe98ec2d08d50fd551ea2"
+      }
+    ]
+  },
+  "probe": {
+    "sha256": "dcaafd86fded6535064fff5a9a0c7585043ee3b58a34317f4833e79ff481b418",
+    "courses": [
+      {
+        "seed": 193110001,
+        "panel": "changing",
+        "family": "ordinary",
+        "seconds": 8665,
+        "samples": 1733,
+        "outcome": "finished",
+        "fingerprint": "3f5a5c21ce9f06bcd58c6d4572ddf5866d6a12d48685336452d426e5ffdb05f0"
+      },
+      {
+        "seed": 193120004,
+        "panel": "changing",
+        "family": "sparse",
+        "seconds": 2850,
+        "samples": 570,
+        "outcome": "landed_out",
+        "fingerprint": "ca01fe2ccfc13e6f7a3c70f4321c42650f5bca7c1525be3275a39adbf6e06d51"
+      },
+      {
+        "seed": 193130000,
+        "panel": "changing",
+        "family": "wind",
+        "seconds": 1329,
+        "samples": 266,
+        "outcome": "landed_out",
+        "fingerprint": "b3c74739d60bd93730391c8c23f73d883048ce93c34529713fb7cfa80ce97424"
+      },
+      {
+        "seed": 193140002,
+        "panel": "changing",
+        "family": "easy",
+        "seconds": 4870,
+        "samples": 974,
+        "outcome": "finished",
+        "fingerprint": "c685502a98df8b16b80d50cd389223e700179413e1e454911a98e50a24aa4774"
+      },
+      {
+        "seed": 193150002,
+        "panel": "changing",
+        "family": "many",
+        "seconds": 7569,
+        "samples": 1514,
+        "outcome": "landed_out",
+        "fingerprint": "938dbd406b478a5b0b1f36226a54968f93204b089f9e275eae32b4321890a345"
+      },
+      {
+        "seed": 193160001,
+        "panel": "changing",
+        "family": "long",
+        "seconds": 15419,
+        "samples": 3084,
+        "outcome": "finished",
+        "fingerprint": "32ae0f51bbc4ab7df777ffda267442d965da3badc42796ced13da0ca9fd18725"
+      },
+      {
+        "seed": 193110003,
+        "panel": "changing",
+        "family": "ordinary",
+        "seconds": 1831,
+        "samples": 367,
+        "outcome": "landed_out",
+        "fingerprint": "c8e333d67b98a1907baccede46ce929d08952b3bdd1048b36ec3a93153fc3a5e"
+      },
+      {
+        "seed": 193120016,
+        "panel": "changing",
+        "family": "sparse",
+        "seconds": 1376,
+        "samples": 276,
+        "outcome": "landed_out",
+        "fingerprint": "f717a3542d071aa7871d37ee07300afd00a45f25d6cb5563373387a14635c5c0"
+      },
+      {
+        "seed": 193130004,
+        "panel": "changing",
+        "family": "wind",
+        "seconds": 7666,
+        "samples": 1534,
+        "outcome": "finished",
+        "fingerprint": "be1f48a36b59a377a5f61c4546ece5c2a1147300cba986ca66da3540e689bf8c"
+      },
+      {
+        "seed": 193140003,
+        "panel": "changing",
+        "family": "easy",
+        "seconds": 3334,
+        "samples": 667,
+        "outcome": "finished",
+        "fingerprint": "eed7dd5090c50b5280a338064db5d4004a9a7aceb06618cc80b2008978b6e950"
+      },
+      {
+        "seed": 193150011,
+        "panel": "changing",
+        "family": "many",
+        "seconds": 3616,
+        "samples": 724,
+        "outcome": "landed_out",
+        "fingerprint": "951ae470cd40b16523aabf5284efe6627ea08a82b132507f3d1050a9dca94056"
+      },
+      {
+        "seed": 193160004,
+        "panel": "changing",
+        "family": "long",
+        "seconds": 11063,
+        "samples": 2213,
+        "outcome": "landed_out",
+        "fingerprint": "9a5d4214666a63af826198137379532f4fcbed60bfec4151666c21d7756379fd"
+      },
+      {
+        "seed": 194110010,
+        "panel": "shifted",
+        "family": "ordinary",
+        "seconds": 10738,
+        "samples": 2148,
+        "outcome": "finished",
+        "fingerprint": "270bb566bc8b82be2b74ccb7a7fc1ee00d337f0592d09d1c17e5d33dba3f8eb5"
+      },
+      {
+        "seed": 194120000,
+        "panel": "shifted",
+        "family": "sparse",
+        "seconds": 3903,
+        "samples": 781,
+        "outcome": "finished",
+        "fingerprint": "4275f46a6168962762f7afebf51b48133c6bc9839ea45094c712f58fa9e6d761"
+      },
+      {
+        "seed": 194130003,
+        "panel": "shifted",
+        "family": "wind",
+        "seconds": 2569,
+        "samples": 514,
+        "outcome": "landed_out",
+        "fingerprint": "f8dd469c4d7ec49abca1b84025b586ba4292ae316a4de30312ce9debefe4fb45"
+      },
+      {
+        "seed": 194140004,
+        "panel": "shifted",
+        "family": "narrow",
+        "seconds": 1617,
+        "samples": 324,
+        "outcome": "landed_out",
+        "fingerprint": "de3bfccfca6ddb72d4d1349490b8cc644580c1bcba0fd05dccedf023cc5f4de3"
+      },
+      {
+        "seed": 194150000,
+        "panel": "shifted",
+        "family": "many",
+        "seconds": 5078,
+        "samples": 1016,
+        "outcome": "finished",
+        "fingerprint": "b8e832a1dea7cb8d63330575cf9237ef04ff026da02585228c5025ed20de45fe"
+      },
+      {
+        "seed": 194160000,
+        "panel": "shifted",
+        "family": "combined",
+        "seconds": 2830,
+        "samples": 566,
+        "outcome": "landed_out",
+        "fingerprint": "c91c9e757689c12a983e1418e077e4a1661e9df719ffa0b0c68725aaa6b421dd"
+      },
+      {
+        "seed": 194110013,
+        "panel": "shifted",
+        "family": "ordinary",
+        "seconds": 9868,
+        "samples": 1974,
+        "outcome": "finished",
+        "fingerprint": "dd84dacf668496978a6810e6820cfd773b0f28dc5c64754071c810bfc1d74823"
+      },
+      {
+        "seed": 194120002,
+        "panel": "shifted",
+        "family": "sparse",
+        "seconds": 913,
+        "samples": 183,
+        "outcome": "landed_out",
+        "fingerprint": "bcd6317fa124c0798e4f6314deee13730fb66f6c687af185f8f21216de532247"
+      },
+      {
+        "seed": 194130007,
+        "panel": "shifted",
+        "family": "wind",
+        "seconds": 9039,
+        "samples": 1808,
+        "outcome": "finished",
+        "fingerprint": "887e24537eaa21942c49d7489bed6b7d78b8c1e6b3acaed0052294cced293173"
+      },
+      {
+        "seed": 194140011,
+        "panel": "shifted",
+        "family": "narrow",
+        "seconds": 2237,
+        "samples": 448,
+        "outcome": "landed_out",
+        "fingerprint": "2e88d4efd9fca8f75af879435b6425ad9bab547ed5f9cb388da151ddeb8d30fa"
+      },
+      {
+        "seed": 194150001,
+        "panel": "shifted",
+        "family": "many",
+        "seconds": 11424,
+        "samples": 2285,
+        "outcome": "finished",
+        "fingerprint": "e9b1790ea029fe259446cf37aa59de8a1dcef116d1bcb0334cab951722981620"
+      },
+      {
+        "seed": 194160001,
+        "panel": "shifted",
+        "family": "combined",
+        "seconds": 6825,
+        "samples": 1365,
+        "outcome": "landed_out",
+        "fingerprint": "3f19bcebefee971c2e656d2391aaa7577de86971647010bfe76f72d984453abc"
+      }
+    ]
+  },
+  "data-lock": {
+    "parent": "be1e00eb61582deb07b21864bf5d2dbf3c10b37a5a8ccc3b6c68d2ef9143f416",
+    "sources": {
+      "predict_data": "269845e0d647247460e1447a54834d988f889b7a870726f67fc2028f8732b015",
+      "cockpit": "98001f38806524dbb1e2d9dd24bca9adaed9683ea5fe0419d16af9052dc0423a",
+      "cockpit_train": "c31fd97e9e52a2288f33eee9928a554b160e6ab50b0f442246f0b0cd626801a8",
+      "pilot_panel": "0471f9343c43ab99cec17ab30e48ab06ce43389d6963bc72122cbbfdc8e0b4a1",
+      "pilot_inputs": "066d1210f36608c0f42043c09b894bcc6f9f3423ce47764435743c1b3407bfdf"
+    }
+  }
+}

@@ -60,6 +60,17 @@ uv run python experiments/eval_model.py --agent completion --level test:boss \
 
 The assisted `completion` profile loads the eight-frame PPO checkpoint and whole-route glide guidance. [Checkpoint and configuration](models/cloud_map_agent_fs8/)
 
+## Predictive training study
+
+The [training comparison](docs/predictive/README.md) tests MacCready speed
+pretraining and forecasting future climb, energy and reserve. The combined
+pilot cut time on shared finishes by 5.6% and lost 7.2 percentage points of
+reserve finishes. The autonomous baseline remains the default.
+
+[Compare five pilots locally](docs/predictive/replay.html) ·
+[198.6 km task](docs/predictive/shared.gif) ·
+[Sparse lift](docs/predictive/shifted.gif)
+
 ## Flight computer study
 
 The [cockpit comparison](docs/cockpit-study/README.md) tests MacCready,
