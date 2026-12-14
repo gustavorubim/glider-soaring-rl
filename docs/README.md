@@ -4,6 +4,7 @@ Current pipeline first; the pages marked *original* describe the first BC then r
 
 | Page | What it covers |
 |---|---|
+| [Task feasibility audit](feasibility/README.md) | Weather selection, paired route experiments, altitude exits and contest GPS endpoints |
 | [Predictive cockpit training](predictive/README.md) | Solver supervision, auxiliary learning, quiet-cruise prediction and five-pilot replays |
 | [Cockpit experiment](cockpit-study/README.md) | Paired flight results, interactive replays, XCSoar checks, wind estimation and stochastic speed planning |
 | [Florida weather archive](flight-archive/README.md) | Flight-day splits, forecast availability and satellite coverage |

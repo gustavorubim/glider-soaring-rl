@@ -1333,3 +1333,33 @@ one fewer reserve finish on 24 simulated starts. Replay cases 198160005
 and 199120017 each matched five original scored flights. The first
 Chrome screenshot check ran before the image was written. The completed
 render was verified and the course labels clarified. 206 tests passed.
+
+## 2026-12-14 · Task feasibility and preflight selection audit
+
+Branch `codex/task-feasibility-audit`. Reused six test grids for the exact
+packaged checkpoint (bases 133110000, 144110000, 154110000, 168110000,
+174110000, 198110000, shifted +1000000). All 720 seeds and launch
+fingerprints are distinct. No training or promotion. Forecast noise seed
+205110000. The altitude cutoff ended 338 flights, timeouts zero. The
+480 primary and 120 cue-only reruns use the 120 predictive test seeds.
+Use the exact [case list](../docs/feasibility/cases.csv) and lock files.
+One CPU Torch thread per worker.
+
+```sh
+python experiments/feasibility_flights.py --workers 20
+python experiments/feasibility_report.py --partial
+python experiments/feasibility_cues.py --workers 20
+python experiments/feasibility_report.py
+python -m pytest -q
+ruff check .
+```
+
+The baseline finished 69/120 with 67 reserve. Shortening produced 79/74,
+wider lift 102/98, both 104/100, Hybrid + Route 76/70 and idealized cloud
+cues 66/60. Marking every source failed to improve the frozen pilot.
+At least 26 of its 51 misses were completed by another pilot on the
+original course and weather. No impossibility claim for the remaining
+25. The post-hoc forecast proxy ranks offers across studies. It is not
+a cockpit decision rule. Archived GPS endpoint counts describe returns
+only. Raw tracks and simulation caches remain ignored. 210 tests passed.
+[Methods, outcomes and limitations](../docs/feasibility/README.md)
