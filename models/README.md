@@ -1,6 +1,7 @@
 # Packaged pilots
 
-The opt-in [cockpit pilot](cockpit_pilot/) combines the frozen autonomous motor
+The [cockpit pilot](cockpit_pilot/) is recommended for cockpit experiments.
+It combines the frozen autonomous motor
 with balanced-replay SAC and simulated flight computer inputs. Use
 `--agent cockpit` or [compare both references](../experiments/README.md#active-training-and-comparison-workflow).
 
@@ -8,6 +9,11 @@ The [autonomous pilot](autonomous_pilot/) is the default for `eval_model.py` and
 `eval_suite.py`. It uses its own 88-channel sensor adapter. Run
 `uv run python experiments/full_pilot_bench.py fly` from the repository root. See the
 [training and flight study](../docs/full-pilot/README.md) for the selection rule and tests.
+
+The [research archive](research/) contains the three trained seeds each of
+Mixed and Strategic PPO. Run `uv run python experiments/verify_checkpoints.py`
+to check both packaged pilots and all six managers against the original
+hashes and replay one matched simulator flight per checkpoint.
 
 The release evaluator loads each model together with its saved configuration and flight controller.
 Use `--agent completion` for the eight-frame pilot with route guidance and `--agent cruise` for

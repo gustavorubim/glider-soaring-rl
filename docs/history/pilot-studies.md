@@ -4,6 +4,60 @@
 
 The sections below preserve the conclusions recorded at the time of each experiment. They used different simulator revisions and seed panels.
 
+## Regional benchmarks and training studies
+
+The [forecast-selected benchmark](../altair/README.md#which-tasks-belong-in-the-benchmark)
+separates the effect of choosing a day from changing task distance.
+On 60 offered dates, the original weather screen accepted 41. A stricter
+rule accepted 24 and assigned the same 40–80 km task to every pilot.
+Cockpit SAC finished 33/48 starts, keeping 300 m on 21. Autonomous
+finished 27/48 and kept reserve on 18. Both earned fewer kilometres
+per offered date. Keep the [fixed comparison](../altair/scorecard.png)
+alongside the [forecast results](../altair/planning.png). Fading,
+legacy and simulator stress tests are scored separately.
+
+The [direct PPO study](../altair/README.md) compares reconstructed
+netto, cockpit inputs, three network widths and sensitivity to instrument
+and weather changes. The 128-unit student finished 49.2% of the fixed
+regional tasks but spent 17.8 extra minutes circling on shared finishes
+with Autonomous. None of the seven new policies qualified for promotion.
+Explore the [flight replay](../altair/replay.html),
+[ground tracks](../altair/flights.png), [robustness chart](../altair/robustness.png)
+and [offline reproduction guide](../../experiments/README.md#direct-ppo-and-instrument-robustness).
+
+The [strategic transfer comparison](../stride/README.md) tests mixed
+training, predictive thermal cues and pilot-specific preflight planning.
+Mixed training finished 50.4% of fresh 60 km draws versus 49.2% for
+Strategic PPO. The advantage was uncertain. The more conservative planner
+increased finishes for all six pilots, with mixed effects on distance.
+See the [interactive flight replay](../stride/replay.html),
+[comparison chart](../stride/scorecard.png),
+[Autonomous input sensitivity](../stride/README.md#is-autonomous-exploiting-a-shortcut) and
+[reproduction steps](../../experiments/README.md#strategic-transfer-and-preflight-risk).
+
+The [Horizon v2 study](../venture/README.md) compares strategic PPO,
+recurrent checkpoints, a privileged lift diagnostic and satellite-informed
+preflight planning. Strategic PPO finished 56.1% of the fixed 60 km tasks
+versus 48.8% for Autonomous. Its advantage was uncertain and it lost
+ground on legacy tasks. Both packaged pilots remain unchanged.
+Explore the [paired replay](../venture/replay.html), [scorecard](../venture/scorecard.png)
+and [offline preflight map](../venture/preflight.html).
+
+The [regional preflight study](../horizon/README.md) includes an
+[offline weather viewer](../horizon/preflight.html), [paired tracks](../horizon/flights.png)
+and a [three-seed recurrent PPO comparison](../horizon/scorecard.png).
+Quadrupling the training budget reduced completion on new 60 km tasks.
+The regional planner increased completed kilometres for autonomous at
+the cost of fewer reserve finishes. Both packaged pilots remain unchanged.
+
+The [seasonal Florida benchmark](../season/README.md) separates forecast-selected
+tasks from challenge, stress and legacy tests. On a fixed 60 km task, autonomous
+finished 21 of 35 accepted dates and 2 of 25 declined dates. Cockpit finished
+19 and 4, respectively. Asking for 83 km on average on those accepted dates
+reduced both completion and credited distance for both pilots. See the
+[scorecard](../season/scorecard.png), [flight paths](../season/flights.png)
+and [offline reproduction steps](../../experiments/README.md#seasonal-forecast-benchmark).
+
 ## Predictive training study
 
 The [training comparison](../predictive/README.md) tests MacCready speed

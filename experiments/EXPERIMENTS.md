@@ -1805,3 +1805,22 @@ distance per offer against the 41-day panel. The original 281 tests and
 expanded 283 tests passed. Ruff passed. The interactive replay rendered
 locally. The preflight preview used for reproduction only tests a short
 training run and reload. No full second retraining was attempted.
+
+## 2026-12-14 · Checkpoint retention and integration
+
+Kept Autonomous as default and Cockpit SAC (323000000) for cockpit
+experiments. Archived the trained Strategic and Mixed PPO managers
+(381000000, 382000000, 383000000) from the original studies. All six
+hashes match both the training records and Altair's controls. No new
+training, selection on test outcomes or changes to flight behavior.
+
+```bash
+uv run python experiments/verify_checkpoints.py
+python -m pytest -q --tb=short --basetemp experiments/results/retainedTests
+ruff check .
+```
+
+Ran the verifier with the repository virtual environment in an isolated
+export of tracked files. All eight replays of 435000206 matched the
+published reference checks. These are duplicate verification runs.
+The suite passed 284 tests and Ruff passed.

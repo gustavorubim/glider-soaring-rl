@@ -13,7 +13,22 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
 import day_train as dt
 import eval_model
 import pilots
+import verify_checkpoints
 from day_world import Day, Motor
+
+
+def test_retained_pilots_match_study_lock(monkeypatch, tmp_path):
+    files = verify_checkpoints.checkpoints()
+    assert len(files) == 8
+    assert all(
+        path.is_relative_to(verify_checkpoints.ROOT / "models") for path, _ in files.values()
+    )
+    monkeypatch.setattr(verify_checkpoints, "ARCHIVE", tmp_path)
+    for (name, seed), (path, _) in files.items():
+        if seed:
+            (tmp_path / path.name).write_bytes(b"changed")
+    with pytest.raises(ValueError, match="Checkpoint hash mismatch"):
+        verify_checkpoints.checkpoints()
 
 
 def test_seed_partition_and_budget():
