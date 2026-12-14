@@ -1,0 +1,17 @@
+{
+  "seed": 163110004,
+  "sha256": "39ca74e6def0d7da418d5caa1dffadf7545259ee953bcf8ec4d51f635fb9a03d",
+  "tick": 439,
+  "fields": [
+    "x",
+    "y",
+    "alt",
+    "tas",
+    "bank",
+    "remaining",
+    "heading"
+  ],
+  "short": "height",
+  "long": "leave",
+  "task_cost": "two"
+}

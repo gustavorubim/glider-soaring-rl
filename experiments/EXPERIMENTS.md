@@ -1171,3 +1171,33 @@ finishes than the baseline. Joint averaged 68.3 versus 64 on the main test, then
 58.7 versus 61 on new launches. It spent more time turning weakly at altitude
 and more time below 300 m in both comparisons. No change to the packaged model.
 All 163 tests passed. [Results, caveats and synchronized comparisons](../docs/reserve-study/README.md)
+
+## Counterfactual thermal decisions
+
+On codex/counterfactual-thermal-flights from a5860e6, protocol d85852f.
+Training seeds 165110000, 165120000 and 165130000. Balanced sampler bases
+161110000 (teaching), 163110000 (diagnostic), 166110000 (validation) and
+168110000 (test), adding 1000000 for shifted. Bootstrap seed 156110000.
+Replays 163110004, 168160034 and 169160010. The two initial teaching smoke
+cases were regenerated with the final sample stride. Restart diagnostics were
+added after training and do not affect selection.
+
+```sh
+python experiments/fork_flights.py teach --workers 20
+python experiments/fork_flights.py probe --workers 8
+python experiments/fork_train.py --workers 12
+python experiments/fork_eval.py both --workers 20
+python experiments/fork_report.py --diagnostic-only
+python experiments/fork_transfer.py --workers 4
+python experiments/fork_report.py
+python experiments/fork_visuals.py --replay
+python experiments/fork_report.py
+python -m pytest -q
+ruff check .
+```
+
+No promotion. Baseline 64/120 finishes and 58 reserve. The 2-minute nominee
+averaged 55.7 and 50.3, failing ten of twelve criteria. Eight-minute labels
+averaged 57 finishes and more circling. Learned preferences averaged 53.3.
+Extra PPO alone averaged 57. All 169 tests passed and Ruff passed.
+[Scorecards, decision and verified replays](../docs/fork-flights/README.md)
