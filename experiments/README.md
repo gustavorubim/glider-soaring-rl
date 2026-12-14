@@ -1,5 +1,26 @@
 # Soaring experiments
 
+## Horizon v2 and strategic control
+
+The [four-part comparison](../docs/venture/README.md) uses two weather
+draws per launch date, a privileged feasibility reference, checkpoint
+selection and a slower strategic controller on the same motor. Start with
+`uv sync --dev` and use a fresh alphanumeric name for each run.
+
+```bash
+uv run python experiments/venture_repeat.py ventureDemo --preview
+uv run python experiments/venture_repeat.py ventureFull --workers 6
+```
+
+The preview rebuilds the preflight model and viewer from the archived
+grids and 140 earlier development flights, then flies a single baseline
+task. The full run trains six policies, saves four checkpoints each, scores
+the [frozen panels](../docs/venture/protocol.md) and generates the plots.
+Look under `experiments/results/season-repeats/<name>/docs/venture/`.
+Both commands work offline. The separate archive acquisition script needs
+network access, pyproj, numcodecs and netCDF4. It writes to the study
+directory and is unnecessary for a repeat.
+
 ## Regional preflight and recurrent training
 
 The [Horizon comparison](../docs/horizon/README.md) holds the weather field

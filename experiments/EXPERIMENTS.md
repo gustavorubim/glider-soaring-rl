@@ -1592,3 +1592,69 @@ finishes, with 15 and 14 reserve finishes. The regional planner produced
 distance from 1320 to 1480 km, left cockpit distance at 1140 km and failed
 the predeclared planner checks. No packaged policy or default changed.
 254 tests passed. Ruff was clean.
+
+## Horizon v2, feasibility, strategic control and checkpoint selection
+
+Branch `codex/horizon-v2-strategic-soaring` from `f9d17d2`.
+[Frozen rules](../docs/venture/protocol.md) · [Results](../docs/venture/README.md)
+· [Offline repeat](README.md#horizon-v2-and-strategic-control)
+
+```bash
+python experiments/venture_train.py --workers 6
+python experiments/venture_weather.py
+python experiments/venture_plan.py
+python experiments/venture_map.py
+python experiments/venture_score.py baselines alternatives fading_refs --workers 6
+python experiments/venture_repeat.py ventureDemo --preview
+python experiments/venture_score.py validation confirm primary fading legacy --workers 12
+python experiments/venture_report.py
+python experiments/venture_visual.py
+python -m pytest -q --tb=short --basetemp experiments/results/venture/tests01
+ruff check .
+```
+
+Run with the project interpreter and one BLAS and Torch thread per worker.
+Train both arms with 381000000, 382000000 and 383000000 plus episode
+index and the existing 2023 seasonal draw. Use YYYYMMDD with stream 405
+for task shape. Add MMDD to 421000000 for validation, 422000000 for
+confirmation and 423000000 and 424000000 for the two draws per test date.
+Use the same test seeds for fading and for changes of distance. Legacy
+uses 425000000 + 10000 × sky index + 100 × family index + 0…1.
+Use 426000000 for 10,000 paired date resamples and 427000001 for the
+privileged test fixture. The preview reruns a baseline case for a smoke
+test and earns no extra credit.
+
+An initial weather extraction needed the forecast issue time passed
+to the release check. The archive advertised downward shortwave flux
+but the historical tiles were incomplete. Use approximate solar geometry
+uniformly across all years. Reject the late 2025-03-13 cloud mask.
+The offline preview reproduced the exact fitted model, declarations
+and viewer. A test fixture initially omitted the panel sample tick.
+Correcting its constructor made the six pre-scoring tests pass.
+
+Across 60 test dates, v2 improved mean absolute index error from
+0.09079 to 0.09048 and changed three declarations. Fixed, v1 and v2
+gave autonomous 20.00, 17.67 and 18.00 completed km per offer. Cockpit
+earned 17.50, 21.67 and 21.67. V2 lost eight autonomous and four cockpit
+reserve finishes against fixed. Keep the fixed control.
+
+The neutral strategic control test used 427000002. The eight panels
+contained 1,698 distinct scored episodes. All 24 frozen checkpoints
+ran on seven validation dates each. Both recipes selected 4×, so the
+terminal recurrent alias in the score table reuses the same flights.
+Primary recurrent finishes fell from 128 to 121 of 246. Strategic PPO
+finished 138 of 246, with 97 above reserve. Its completion gain over
+Autonomous was 7.3 points (95% date interval −2.4 to +17.5). Strategic
+failed confirmation and legacy checks. Recurrent failed the primary and
+legacy checks. Neither qualifies for promotion.
+
+Unprivileged policies collectively completed 74 of 82 primary cases.
+The privileged pilot finished 44, including six missed by both packages.
+In fading lift one of 22 cases had a finish at 60 km, rising to 12
+at 40 km. The main test included every training seed. The confirmation,
+fading and legacy tests used 383000000 for both selected recipes and
+382000000 for the 1× control. The offline replay includes both recurrent
+controls and five-second samples from the scored flights.
+264 tests passed and Ruff was clean. Repeated the full checks using
+`experiments/results/venture/tests02` after adding the feasibility counts
+for unprivileged pilots. No packaged model or default changed.

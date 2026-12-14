@@ -1,0 +1,82 @@
+[
+  {
+    "file": "baselines-20250518-423000518-normal-60-autonomous-0-0.npz",
+    "sha256": "f8d7c471b6426b1837075696eafdaba235d47476e2d923a45a235327c08e16b3",
+    "outcome": "landed_out"
+  },
+  {
+    "file": "baselines-20250518-423000518-normal-60-cockpit-0-0.npz",
+    "sha256": "f0143cafef4f8e749e1c1e4580c85de6ff4eeed8a0bd280bdc6e9c670bd22679",
+    "outcome": "landed_out"
+  },
+  {
+    "file": "primary-20250518-423000518-normal-60-strategic-383000000-524288.npz",
+    "sha256": "dd7393fa00607a5a4aa4ff70a8f42c78d6fd98f3d28ed1620260642e06a9e7f8",
+    "outcome": "finished"
+  },
+  {
+    "file": "baselines-20250518-423000518-normal-60-oracle-0-0.npz",
+    "sha256": "d7cf7abe9eb4daf6896603d25ab92223cd03d2be4104fd9093d5894cd944b0e9",
+    "outcome": "finished"
+  },
+  {
+    "file": "baselines-20250206-423000206-normal-60-autonomous-0-0.npz",
+    "sha256": "4a295e29b60e8b10f67ca16e23e0ca818f74d53c75e21b215162c9cc8e0387fb",
+    "outcome": "landed_out"
+  },
+  {
+    "file": "baselines-20250206-423000206-normal-60-cockpit-0-0.npz",
+    "sha256": "ace5017bd8d3a7289f3e77178e708e175b0b3010d774fd725217b11b5e0b525d",
+    "outcome": "finished"
+  },
+  {
+    "file": "primary-20250206-423000206-normal-60-strategic-383000000-524288.npz",
+    "sha256": "414b34af4c3590328dfdd8ac579badec2faa1a3deab9569491ca02d7b96b9c1f",
+    "outcome": "finished"
+  },
+  {
+    "file": "baselines-20250206-423000206-normal-60-oracle-0-0.npz",
+    "sha256": "1b0c168574696b09f9907212b8ced08c521b4f542f52b28441183620b56b2eb0",
+    "outcome": "finished"
+  },
+  {
+    "file": "fading_refs-20250406-423000406-decay-60-autonomous-0-0.npz",
+    "sha256": "be8b8bf1df7e226138b49022662078c5c574bf21f3c2506401eac60bc2adf32a",
+    "outcome": "landed_out"
+  },
+  {
+    "file": "fading_refs-20250406-423000406-decay-60-cockpit-0-0.npz",
+    "sha256": "e7fab62a4236b396eb632ec82c52d9e236543af84f45489e862b86d878c4e515",
+    "outcome": "landed_out"
+  },
+  {
+    "file": "fading-20250406-423000406-decay-60-strategic-383000000-524288.npz",
+    "sha256": "ac2cd4b8ce0a4bf009229fdc51b3518a04f0baa37162a21e659720276c2026a1",
+    "outcome": "landed_out"
+  },
+  {
+    "file": "fading_refs-20250406-423000406-decay-60-oracle-0-0.npz",
+    "sha256": "eda9bcbdca4f4c23b6a81dc5f20e6e48796283c329c1cafd28db1ee76aad03aa",
+    "outcome": "landed_out"
+  },
+  {
+    "file": "fading_refs-20250406-423000406-decay-40-autonomous-0-0.npz",
+    "sha256": "af671a8f1b1a504bc45ff1fcc693e80624eba4a6bc963f82dbf0fa141f4c3200",
+    "outcome": "finished"
+  },
+  {
+    "file": "fading_refs-20250406-423000406-decay-40-cockpit-0-0.npz",
+    "sha256": "39cca21945571cd48d881ce527bfe571fb56dc3fe3a5cc0cfcf09527acbe8aca",
+    "outcome": "finished"
+  },
+  {
+    "file": "fading-20250406-423000406-decay-40-strategic-383000000-524288.npz",
+    "sha256": "5b5c51fd9bb5023e52ea3506c5a5a470f237263563f9571eb18b62fd29a34552",
+    "outcome": "finished"
+  },
+  {
+    "file": "fading_refs-20250406-423000406-decay-40-oracle-0-0.npz",
+    "sha256": "f9cbaffb0236c25168cca23bc40c3a504a08efc3937549c815a8ea565d221189",
+    "outcome": "finished"
+  }
+]

@@ -1,0 +1,3 @@
+name,promote,primary,confirm,fading,legacy,positive_interval
+recurrent,False,False,True,True,False,False
+strategic,False,True,False,True,False,False
