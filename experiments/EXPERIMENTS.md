@@ -1533,3 +1533,62 @@ primary flights, direct PPO six. Balanced replay with recovery finished
 Recurrent PPO passed the primary, confirmation and challenge checks,
 but its 12 reserve finishes on 24 legacy tasks fell short of cockpit's
 13. No promotion. All 244 tests passed and Ruff was clean.
+
+## 2026-12-14 · Regional preflight and recurrent PPO
+
+Branch `codex/forecast-recurrent-ppo`, parent `62133d1`.
+[Protocol](../docs/horizon/protocol.md) · [Forecast and policy results](../docs/horizon/README.md)
+· [Offline repeat](README.md#regional-preflight-and-recurrent-training).
+Stage commands below used the project virtual environment with the project and
+experiments directories on PYTHONPATH. OMP, MKL, OpenBLAS and Torch each used
+one thread per worker. The archive step reused numcodecs 0.16.3 in the ignored
+flight archive dependencies directory. Offline runs use the two packaged grids.
+
+```bash
+python experiments/horizon_train.py --workers 6
+python experiments/horizon_archive.py
+python experiments/horizon_score.py train --workers 7
+python experiments/horizon_plan.py
+python experiments/horizon_map.py
+python experiments/horizon_repeat.py horizonPreview --preview
+python experiments/horizon_score.py validation confirm test deterioration plans legacy --workers 12
+python experiments/horizon_report.py
+python experiments/horizon_visual.py
+python -m pytest -q --tb=short
+ruff check .
+```
+
+The 13 UTC planning and 16 UTC simulator forecast pairs covered all 108 dates.
+The previous launch screen selected 42 of 60 new 2025 dates. Development used
+35 accepted 2023 dates, validation seven 2024 dates and confirmation six.
+The initial six-worker development invocation failed at reset because the
+base environment aged its temporary field before the spatial pattern existed.
+No flight row had been scored. Archived that first lock, delegated temporary
+field initialization to the parent and restarted. Repeated-reset and common
+sky tests now cover this path. The isolated preview flew one development case
+and reproduced the schedule and standalone HTML byte for byte.
+
+Standard and weakening recipes each trained with 381000000, 382000000,
+383000000 plus episode index, retaining the prior training draw and adding
+curriculum permutation stream 401 for the latter. The original 1× controls
+are intermediate snapshots from the standard runs. Six final checkpoints
+each have 1024 updates at 4×. Policy training uses only seasonal 2023 weather.
+Regional geometry uses YYYYMMDD and stream 405. Physical seeds add MMDD to
+411000000 for development, 412000000 for validation, 413000000 for confirmation
+and 414000000 for all test variants. Legacy uses 415000000 + 10000 × sky
+index + 100 × family index + 0…1. Bootstrap seed 416000000, 10000 paired
+resamples. Test fixtures use 417000001–2.
+
+1641 distinct audited episodes across seven panels include 140 planner
+development flights and 350 additional route sizes. The three standard
+1× seeds each finished 21/42 on the new fixed tasks. The 4× seeds finished
+18, 15 and 18. Extra weakening exposure plus the reserve cost finished 18,
+20 and 14. In the deterioration test these groups respectively finished
+22, 17 and 18 of 126. Neither new policy qualifies for promotion.
+
+The 60 km reference flights produced 22 autonomous and 19 cockpit
+finishes, with 15 and 14 reserve finishes. The regional planner produced
+18 and 14 finishes with 9 and 10 above reserve. It raised autonomous
+distance from 1320 to 1480 km, left cockpit distance at 1140 km and failed
+the predeclared planner checks. No packaged policy or default changed.
+254 tests passed. Ruff was clean.

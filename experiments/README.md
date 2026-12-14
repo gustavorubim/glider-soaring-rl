@@ -1,5 +1,25 @@
 # Soaring experiments
 
+## Regional preflight and recurrent training
+
+The [Horizon comparison](../docs/horizon/README.md) holds the weather field
+fixed across changed task distances and uses a later forecast cycle for
+simulation. The following commands use the archived grids offline. Use a
+fresh alphanumeric name each time, after `uv sync --dev`.
+
+```bash
+uv run python experiments/horizon_repeat.py horizonDemo --preview
+uv run python experiments/horizon_repeat.py horizonFull --workers 6
+```
+
+The preview runs one physical flight, refits the planner from 140 archived
+development flights and builds the offline map. The complete run also
+recreates those flights, trains both recurrent recipes with three seeds
+and evaluates all checkpoints. Each command copies the inputs and source
+to `experiments/results/season-repeats/<name>/`. Open the generated
+`docs/horizon/preflight.html` in that copy. The internal stage scripts
+use the current checkout's paths. Run the wrapper for independent repeats.
+
 ## Seasonal forecast benchmark
 
 Use this [Florida study](../docs/season/README.md) to measure the two packaged

@@ -1,0 +1,11 @@
+change,name,starts,finishes,reserve
+decay,autonomous,21,1,1
+decay,cockpit,21,1,0
+decay,fade,63,3,1
+decay,long,63,3,1
+decay,short,63,2,1
+weaker,autonomous,21,4,2
+weaker,cockpit,21,7,5
+weaker,fade,63,15,8
+weaker,long,63,14,9
+weaker,short,63,20,13

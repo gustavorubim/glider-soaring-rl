@@ -26,6 +26,13 @@ To fly one pilot on the existing synthetic benchmark, use `eval_model.py` or
 
 ## Keep benchmarking
 
+The [regional preflight study](docs/horizon/README.md) includes an
+[offline weather viewer](docs/horizon/preflight.html), [paired tracks](docs/horizon/flights.png)
+and a [three-seed recurrent PPO comparison](docs/horizon/scorecard.png).
+Quadrupling the training budget reduced completion on new 60 km tasks.
+The regional planner increased completed kilometres for autonomous at
+the cost of fewer reserve finishes. Both packaged pilots remain unchanged.
+
 The [seasonal Florida benchmark](docs/season/README.md) separates forecast-selected
 tasks from challenge, stress and legacy tests. On a fixed 60 km task, autonomous
 finished 21 of 35 accepted dates and 2 of 25 declined dates. Cockpit finished
