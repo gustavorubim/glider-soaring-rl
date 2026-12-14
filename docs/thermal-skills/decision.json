@@ -1,0 +1,19 @@
+{
+  "nominee": "center",
+  "train_seed": 141110000,
+  "promote": false,
+  "checks": {
+    "cost_vs_baseline": false,
+    "cost_vs_practice": false,
+    "changing_finish_pp_lo": false,
+    "changing_reserve_pp_lo": false,
+    "changing_time_ratio": false,
+    "changing_circle_min": false,
+    "shifted_finish_pp_lo": false,
+    "shifted_reserve_pp_lo": false,
+    "shifted_time_ratio": true,
+    "shifted_circle_min": false,
+    "representative_finish": false,
+    "representative_safe": false
+  }
+}

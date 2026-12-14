@@ -1104,3 +1104,40 @@ panel name `null` as missing. Preserved the label on import, added a regression 
 verified all flight sets without changing any scores. All 148 tests passed.
 
 [Full study, limitations and flight data](../docs/full-pilot/README.md) · [Packaged weights](../models/autonomous_pilot/)
+
+## 2026-12-13 · Thermal acquisition, centering and departure
+
+Continued the frozen autonomous pilot at 6e44aa2 with three training seeds (141110000,
+141120000, 141130000) per recipe, 262,144 steps each. One Torch thread per worker.
+Practice, acquisition, centering, departure and combined ran on the same curriculum.
+Validation used 142110000 and 143110000 as bases, then the locked checkpoint set flew
+144110000 and 145110000 test panels. Bootstrap seed 146110000. Visualization launches
+144140021 and 145150024 are scored examples from the test, chosen after the decision.
+
+```sh
+python experiments/thermal_skills.py --workers 15
+python experiments/thermal_eval.py both --workers 19
+python experiments/thermal_departures.py --workers 4
+python experiments/thermal_departures.py --verify
+python experiments/thermal_report.py
+python experiments/thermal_visuals.py --workers 6 --replay
+python experiments/thermal_report.py
+python experiments/eval_model.py --level night:ordinary --eval-episodes 1 --eval-seed-base 139110000 --trajectories --out experiments/results/thermal-skills/cli
+python experiments/eval_suite.py --buckets boss --episodes 1 --jobs 1 --out experiments/results/thermal-skills/suite
+python experiments/eval_model.py --agent completion --eval-episodes 1 --level test:boss --out experiments/results/thermal-skills/assisted
+python -m pytest -q
+ruff check .
+```
+
+The nominated centering recipe averaged 57.7 finishes per 120 against 61 for the
+baseline. Practice and departure averaged 59, combined 56.7, acquisition 53. None
+earned promotion. The baseline stayed above 300 m on 57 finishes. Departure saved
+3.29 minutes circling on 152 shared finish pairs but did not improve reserve outcomes.
+The secondary analysis of 480 replays grouped turns interrupted by brief roll corrections.
+Results and all 384 validation and 1,920 test flights are in the
+[thermal skills report](../docs/thermal-skills/README.md).
+
+Made the existing autonomous pilot the standard evaluation default. The initial CLI
+smoke test exposed an incompatible sensor override on NightTasks. Preserving its
+built-in sensors reproduced the reference 9,051-second finish. The suite and explicit
+completion smoke flights ran to landout. All 156 tests passed.

@@ -1,6 +1,7 @@
 # Packaged pilots
 
-The [autonomous pilot](autonomous_pilot/) uses its own 88-channel sensor adapter. Run
+The [autonomous pilot](autonomous_pilot/) is the default for `eval_model.py` and
+`eval_suite.py`. It uses its own 88-channel sensor adapter. Run
 `uv run python experiments/full_pilot_bench.py fly` from the repository root. See the
 [training and flight study](../docs/full-pilot/README.md) for the selection rule and tests.
 

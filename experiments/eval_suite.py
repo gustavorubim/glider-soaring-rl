@@ -36,6 +36,9 @@ from thermal_use import thermals_used  # noqa: E402
 def run_bucket(a, k, name):
     out = Path(a.out) / name
     if (out / 'summary.json').exists() and not a.force:
+        previous = json.loads((out / 'summary.json').read_text())
+        if (previous.get('agent') == 'autonomous') != (a.agent == 'autonomous'):
+            raise ValueError('Cached results use a different pilot. Use a new output folder or --force.')
         return
     base = ['--level', f'test:{name}', '--eval-episodes', str(a.episodes), '--eval-seed-base', str(a.seed_base + 1000 * k),
             '--out', str(out), '--trajectories']
@@ -43,7 +46,8 @@ def run_bucket(a, k, name):
         cmd = [sys.executable, str(HERE / 'pilot_eval.py'), '--ceiling', str(a.ceiling), '--lift-on', str(a.lift_on),
                '--max-climb', str(a.max_climb)] + base
     else:
-        cmd = [sys.executable, str(HERE / 'eval_model.py'), '--model', a.model, '--config', a.config] + base
+        source = ['--agent', a.agent] if a.agent else ['--model', a.model, '--config', a.config]
+        cmd = [sys.executable, str(HERE / 'eval_model.py'), *source] + base
         if a.reserve_margin is not None:
             cmd.extend(['--reserve-margin', str(a.reserve_margin)])
         if a.speed_guidance is not None:
@@ -53,9 +57,9 @@ def run_bucket(a, k, name):
 
 def main():
     p = argparse.ArgumentParser()
-    from profiles import AGENTS, profile
+    from profiles import AGENTS
     policy = p.add_mutually_exclusive_group()
-    policy.add_argument('--agent', choices=AGENTS)
+    policy.add_argument('--agent', choices=['autonomous', *AGENTS], help='default: autonomous')
     policy.add_argument('--model'); p.add_argument('--config'); p.add_argument('--pilot', action='store_true')
     p.add_argument('--reserve-margin', type=float, help='override reserve in metres above the landout floor')
     p.add_argument('--speed-guidance', choices=['off', 'final', 'cruise', 'route'], help='override the stored model guidance')
@@ -72,10 +76,7 @@ def main():
     if not a.pilot and not a.model:
         if a.config:
             p.error('named agents supply their own config')
-        model, config, guidance = profile(a.agent or 'completion')
-        a.model, a.config = str(model), str(config)
-        if a.speed_guidance is None:
-            a.speed_guidance = guidance
+        a.agent = a.agent or 'autonomous'
     if a.pilot and (a.speed_guidance is not None or a.reserve_margin is not None):
         p.error('guidance and reserve overrides apply to learned policies')
     if not a.buckets:
