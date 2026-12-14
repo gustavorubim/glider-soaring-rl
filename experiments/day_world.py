@@ -3,6 +3,7 @@
 import csv
 import hashlib
 import math
+import os
 from datetime import datetime
 from functools import lru_cache
 from types import SimpleNamespace
@@ -20,6 +21,12 @@ from soaring_rl.envs.task_generator import TaskDistribution, build_task
 
 OUT = study.ROOT / "experiments/results/daystudy"
 REPORT = study.ROOT / "docs/day-study"
+RUN = os.environ.get("SOARING_DAY_RUN")
+if RUN:
+    if not RUN.isalnum():
+        raise ValueError("Use an alphanumeric run name")
+    OUT = OUT / RUN
+    REPORT = OUT / "report"
 OFFERS = {"development": (311000000, 6), "validation": (312000000, 8), "test": (313000000, 12)}
 CHOICES = ((18, 60), (18, 33), (19, 60), (19, 33))
 
