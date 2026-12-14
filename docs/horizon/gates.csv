@@ -1,0 +1,3 @@
+name,promote,test,deterioration,confirm,legacy,positive_interval
+long,False,False,False,False,False,False
+fade,False,False,False,True,False,False

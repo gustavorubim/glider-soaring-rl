@@ -1,0 +1,25 @@
+{
+  "inputs": {
+    "experiments/horizon_score.py": "266eda4b050699be82d0292a782b8308dd09669d9515a1a779b2295c58fc7173",
+    "experiments/horizon.py": "42ecea17b3ec3e73d420d036816c36e3b8d02d41f07d5f43bfdd0516892f99bd",
+    "experiments/horizon_archive.py": "0624943104d789c14b821c5bf75060c8e399fd3b84d443b4682106fecb885e4a",
+    "docs/horizon/inventory.json": "2783c3b21fc45bd488c5c534414b0955f55c6a3da61ba85bd418b4bf2a0baca5",
+    "docs/horizon/forecast.npz": "052bd50f244beedd1b78cd1a4f74713b5801a8efa0a51d1933ea36b843126023",
+    "docs/horizon/verification.npz": "5c0c63c69314141141d8b44226391d6ceecfbf5ed84606d1b56e31a5ca31f3c7",
+    "docs/horizon/protocol.md": "199a3bb659486a34dfe071e3c224aa69969305daa4fac81c1229887d6a8aff05",
+    "docs/season/calibration.json": "23cffd9f3d50e1933d5251a5be6697cced1ccfa146c098f24a10146ba100779b",
+    "models/autonomous_pilot/model.zip": "be1e00eb61582deb07b21864bf5d2dbf3c10b37a5a8ccc3b6c68d2ef9143f416",
+    "docs/horizon/training.json": "0c9bb018efdaf1eec031506f007b9fb80e60707112e455d67ba4fba60f3aef73",
+    "docs/horizon/schedule.json": "00c150555fbe0a3fdd9e80e3abbad4013ef52734d20e9d917032a8258cc1d4aa",
+    "docs/horizon/model.json": "a02dd5e565752f848ccba9561b88203b4c5398f2c3477bcde26bdf7eba57e98e",
+    "docs/horizon/representatives.json": "e94f3500cdf3097b047116eea76d7257d5ef1da1ecd41e801419fe0e25a5b24d"
+  },
+  "weights": {
+    "autonomous-0": "be1e00eb61582deb07b21864bf5d2dbf3c10b37a5a8ccc3b6c68d2ef9143f416",
+    "cockpit-0": "c171effea071e381546fb240b77e366e96bf83edf34cfa2e2ea8131a66621e0e",
+    "fade-382000000": "ea5f35b6968cc2d51b249f5a31f30c90cad3c437dca244f8c35218f9d39a962c",
+    "long-382000000": "7bb4a53dd70450eb26c2fa450379a0772f32b76f4e37fa04394ec92e629cffde",
+    "short-383000000": "74a190f328b99b6b9b853294c71d7a8803defda47a089081109e76f7fb821c38"
+  },
+  "jobs": 350
+}

@@ -1,0 +1,209 @@
+{
+  "inputs": {
+    "experiments/horizon_train.py": "ba9b5d5ff6a075da164209fccb6ad893f2301fdbbe819bc51801816fe0991817",
+    "experiments/season.py": "ebf9cf00e07065f977380dc390088f8022c47692f22b13a7c06288da3af25b78",
+    "experiments/season_train.py": "802b025abd1a30385851cc741c90c3282eb0570a06e5ff19d3418e9d8947740e",
+    "experiments/day_train.py": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c",
+    "models/autonomous_pilot/model.zip": "be1e00eb61582deb07b21864bf5d2dbf3c10b37a5a8ccc3b6c68d2ef9143f416",
+    "docs/season/training-weather.csv": "72c52e2cf18b35fad7e7549844ea19a8641eae925367c0ba4ebaa494c419f8fa",
+    "docs/season/calibration.json": "23cffd9f3d50e1933d5251a5be6697cced1ccfa146c098f24a10146ba100779b"
+  },
+  "runs": [
+    {
+      "arm": "short",
+      "seed": 381000000,
+      "decisions": 32768,
+      "seconds": 131020,
+      "episodes": 28,
+      "finished": 9,
+      "starts": {
+        "normal": 18,
+        "wind": 1,
+        "sparse": 1,
+        "weaker": 4,
+        "low": 1,
+        "still": 1,
+        "decay": 1,
+        "blue": 1,
+        "outage": 1
+      },
+      "updates": 256,
+      "sha256": "2b78ae38aba15f7f020dbf3157bfbe2c677c3fa5910fe66e41ef0269c1db797b"
+    },
+    {
+      "arm": "short",
+      "seed": 382000000,
+      "decisions": 32768,
+      "seconds": 131039,
+      "episodes": 23,
+      "finished": 16,
+      "starts": {
+        "sparse": 1,
+        "low": 2,
+        "normal": 15,
+        "blue": 1,
+        "weaker": 1,
+        "wind": 1,
+        "gale": 1,
+        "decay": 1,
+        "outage": 1
+      },
+      "updates": 256,
+      "sha256": "477c56005abbce2f662cb7d808a6c0acad982e19940b07435c05be3bbcb48479"
+    },
+    {
+      "arm": "short",
+      "seed": 383000000,
+      "decisions": 32768,
+      "seconds": 131037,
+      "episodes": 27,
+      "finished": 14,
+      "starts": {
+        "outage": 5,
+        "normal": 17,
+        "still": 1,
+        "wind": 2,
+        "sparse": 2,
+        "low": 1
+      },
+      "updates": 256,
+      "sha256": "74a190f328b99b6b9b853294c71d7a8803defda47a089081109e76f7fb821c38"
+    },
+    {
+      "arm": "long",
+      "seed": 381000000,
+      "decisions": 131072,
+      "seconds": 524121,
+      "episodes": 115,
+      "finished": 50,
+      "starts": {
+        "normal": 71,
+        "wind": 7,
+        "sparse": 5,
+        "weaker": 9,
+        "low": 3,
+        "still": 4,
+        "decay": 5,
+        "blue": 3,
+        "outage": 7,
+        "gale": 1,
+        "narrow": 1
+      },
+      "updates": 1024,
+      "sha256": "7f808a74477c6ae49c394a7cb16c125e512d7fc1b7bd195eb7711ca6c842c7b0"
+    },
+    {
+      "arm": "long",
+      "seed": 382000000,
+      "decisions": 131072,
+      "seconds": 524134,
+      "episodes": 107,
+      "finished": 48,
+      "starts": {
+        "sparse": 3,
+        "low": 5,
+        "normal": 65,
+        "blue": 4,
+        "weaker": 2,
+        "wind": 12,
+        "gale": 5,
+        "decay": 6,
+        "outage": 4,
+        "still": 2
+      },
+      "updates": 1024,
+      "sha256": "7bb4a53dd70450eb26c2fa450379a0772f32b76f4e37fa04394ec92e629cffde"
+    },
+    {
+      "arm": "long",
+      "seed": 383000000,
+      "decisions": 131072,
+      "seconds": 524140,
+      "episodes": 105,
+      "finished": 44,
+      "starts": {
+        "outage": 7,
+        "normal": 64,
+        "still": 1,
+        "wind": 8,
+        "sparse": 4,
+        "low": 6,
+        "weaker": 2,
+        "decay": 4,
+        "narrow": 3,
+        "blue": 5,
+        "gale": 2
+      },
+      "updates": 1024,
+      "sha256": "49ad0974cfabce903d4561b469695ea6f553b620421854fd6e1c4e7e39e40bae"
+    },
+    {
+      "arm": "fade",
+      "seed": 381000000,
+      "decisions": 131072,
+      "seconds": 524075,
+      "episodes": 135,
+      "finished": 29,
+      "starts": {
+        "normal": 49,
+        "wind": 3,
+        "sparse": 3,
+        "decay": 34,
+        "weaker": 33,
+        "low": 4,
+        "blue": 3,
+        "gale": 1,
+        "narrow": 1,
+        "still": 4,
+        "outage": 1
+      },
+      "updates": 1024,
+      "sha256": "3e7a1dc15b463f5c8a935f92c624b9972ad1ef0063b4d9bb90d7bb554d093efa"
+    },
+    {
+      "arm": "fade",
+      "seed": 382000000,
+      "decisions": 131072,
+      "seconds": 524085,
+      "episodes": 121,
+      "finished": 47,
+      "starts": {
+        "decay": 30,
+        "low": 6,
+        "normal": 41,
+        "weaker": 27,
+        "blue": 1,
+        "wind": 8,
+        "gale": 3,
+        "still": 1,
+        "sparse": 1,
+        "outage": 3,
+        "narrow": 1
+      },
+      "updates": 1024,
+      "sha256": "ea5f35b6968cc2d51b249f5a31f30c90cad3c437dca244f8c35218f9d39a962c"
+    },
+    {
+      "arm": "fade",
+      "seed": 383000000,
+      "decisions": 131072,
+      "seconds": 524102,
+      "episodes": 124,
+      "finished": 26,
+      "starts": {
+        "weaker": 27,
+        "normal": 41,
+        "decay": 29,
+        "outage": 3,
+        "wind": 7,
+        "sparse": 4,
+        "low": 7,
+        "narrow": 2,
+        "blue": 3,
+        "gale": 2
+      },
+      "updates": 1024,
+      "sha256": "fef95aeb62c3fb2fe5236734619f3ac27a90ba957aa87c324ac26fdb8d217ba6"
+    }
+  ]
+}

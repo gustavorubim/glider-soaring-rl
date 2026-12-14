@@ -1,0 +1,83 @@
+[
+  {
+    "day": "20250304",
+    "name": "autonomous",
+    "change": "normal",
+    "seed": 414000304,
+    "train_seed": 0,
+    "outcome": "landed_out",
+    "sha256": "3c0bca43ad5035aa621d88d9fec3cd603ee198fba49facb5429c38c8c5c21a4e"
+  },
+  {
+    "day": "20250304",
+    "name": "long",
+    "change": "normal",
+    "seed": 414000304,
+    "train_seed": 382000000,
+    "outcome": "landed_out",
+    "sha256": "3d134f6b2d7a2346cd4fe53e64a1365d72845c9b13b964de855d5003b97d42d5"
+  },
+  {
+    "day": "20250304",
+    "name": "fade",
+    "change": "normal",
+    "seed": 414000304,
+    "train_seed": 382000000,
+    "outcome": "finished",
+    "sha256": "2ba32928b5b842060bfc28c997fa4914d42b82d22e0de5ddfa416c6ee4f178dd"
+  },
+  {
+    "day": "20251121",
+    "name": "autonomous",
+    "change": "weaker",
+    "seed": 414001121,
+    "train_seed": 0,
+    "outcome": "finished",
+    "sha256": "d3f165ca4bd744913ae3f2b5264f666e05317f284d0c15602737d53f03353230"
+  },
+  {
+    "day": "20251121",
+    "name": "long",
+    "change": "weaker",
+    "seed": 414001121,
+    "train_seed": 382000000,
+    "outcome": "landed_out",
+    "sha256": "cc464a5db64b0df2cb5c50a86e5a134e2fb664c5ac23ff08b24887351f09cda2"
+  },
+  {
+    "day": "20251121",
+    "name": "fade",
+    "change": "weaker",
+    "seed": 414001121,
+    "train_seed": 382000000,
+    "outcome": "landed_out",
+    "sha256": "6da49a235f29a27153df4e691adbbafe35eb0eaceab40811912dfb4985b84cd9"
+  },
+  {
+    "day": "20250921",
+    "name": "autonomous",
+    "change": "decay",
+    "seed": 414000921,
+    "train_seed": 0,
+    "outcome": "landed_out",
+    "sha256": "3ca489e7198bfcd14f0fd47c4a4bbdf27fa063e3a35ec92e1ba4baa96050e778"
+  },
+  {
+    "day": "20250921",
+    "name": "long",
+    "change": "decay",
+    "seed": 414000921,
+    "train_seed": 382000000,
+    "outcome": "landed_out",
+    "sha256": "e17819aec5aec7f9325602c2d31164cb1ad109c77a8e1b48a2f12cc5c7b9f3cf"
+  },
+  {
+    "day": "20250921",
+    "name": "fade",
+    "change": "decay",
+    "seed": 414000921,
+    "train_seed": 382000000,
+    "outcome": "landed_out",
+    "sha256": "0c18078966c0f9e963895b311adc30dced93283f0bfb630ac48ac63e1144a2f3"
+  }
+]
