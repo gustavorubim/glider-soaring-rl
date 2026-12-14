@@ -60,6 +60,16 @@ uv run python experiments/eval_model.py --agent completion --level test:boss \
 
 The assisted `completion` profile loads the eight-frame PPO checkpoint and whole-route glide guidance. [Checkpoint and configuration](models/cloud_map_agent_fs8/)
 
+## Counterfactual thermal decisions
+
+In the [counterfactual flight study](docs/fork-flights/README.md), changing a single
+thermal decision changed whether the glider finished in 20 of 41 matched encounters.
+None of the 12 fine-tuned pilots matched the existing autonomous pilot's 64 finishes
+on 120 held-out courses. The packaged pilot remains the default.
+
+[Five futures](docs/fork-flights/fork.gif) · [Shared finish](docs/fork-flights/shared.gif) ·
+[Shifted weather](docs/fork-flights/split.gif) · [Scorecard](docs/fork-flights/scores.png)
+
 ## Curriculum and rewards
 
 The [curriculum and reward study](docs/reserve-study/README.md) trained 18 continuations.

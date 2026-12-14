@@ -10,6 +10,10 @@ The [thermal skills study](../docs/thermal-skills/README.md) compares new inputs
 The [curriculum and reward study](../docs/reserve-study/README.md) covers staged recovery
 starts, weak-lift departures and a height buffer with paired held-out flights.
 
+The [counterfactual flight study](../docs/fork-flights/README.md) compares five
+alternatives from identical thermal encounters, then evaluates three autonomous
+learning methods and a matched practice control across three seeds.
+
 ## Train and score the release agents
 
 Use the named profiles and the fixed panel runner in the [project README](../README.md).
