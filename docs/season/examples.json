@@ -1,0 +1,200 @@
+{
+  "cockpit": [
+    {
+      "day": "20250707",
+      "name": "autonomous",
+      "seed": 375000133,
+      "train_seed": 0,
+      "outcome": "finished",
+      "sha256": "9115cafa1255bcf0d42003408cc15d1ef43e2f42c176a76183ecb13d6e7febc6"
+    },
+    {
+      "day": "20250707",
+      "name": "cockpit",
+      "seed": 375000133,
+      "train_seed": 0,
+      "outcome": "finished",
+      "sha256": "faaf0ab3d4cdad76dfe73fa426e5e3350dfb237d424e541fed89fbcf501adc44"
+    },
+    {
+      "day": "20250819",
+      "name": "autonomous",
+      "seed": 375000140,
+      "train_seed": 0,
+      "outcome": "landed_out",
+      "sha256": "f9eeb8b59ba294ff994658b98f47017bcfa92f751d2031baefa86349748327e1"
+    },
+    {
+      "day": "20250819",
+      "name": "cockpit",
+      "seed": 375000140,
+      "train_seed": 0,
+      "outcome": "finished",
+      "sha256": "e36ae9a9763636ca89a015e25735a294eae74f604c5683a5f571bf54b1cc95c1"
+    },
+    {
+      "day": "20250211",
+      "name": "autonomous",
+      "seed": 375000109,
+      "train_seed": 0,
+      "outcome": "finished",
+      "sha256": "3f98d72ade456dade57394ff19d0987bae1e5adb40167f59f8d4b53e8d3c0621"
+    },
+    {
+      "day": "20250211",
+      "name": "cockpit",
+      "seed": 375000109,
+      "train_seed": 0,
+      "outcome": "landed_out",
+      "sha256": "cc4f63a54bb01e78274e65b7a8b3e240be43c278030ac80c5b3861e1e7c8fb31"
+    },
+    {
+      "day": "20250302",
+      "name": "autonomous",
+      "seed": 375000112,
+      "train_seed": 0,
+      "outcome": "landed_out",
+      "sha256": "0efe9ae477120691c184f1cc1f0c3477b5f20a2c4cf59b7c668ab07b38de49ad"
+    },
+    {
+      "day": "20250302",
+      "name": "cockpit",
+      "seed": 375000112,
+      "train_seed": 0,
+      "outcome": "landed_out",
+      "sha256": "cc0c5ce9bde25c272322ac6a644cc23805eb8dd2e7149958297563ae4d2ada14"
+    }
+  ],
+  "both": [
+    {
+      "day": "20250707",
+      "name": "autonomous",
+      "seed": 375000133,
+      "train_seed": 0,
+      "outcome": "finished",
+      "sha256": "9115cafa1255bcf0d42003408cc15d1ef43e2f42c176a76183ecb13d6e7febc6"
+    },
+    {
+      "day": "20250707",
+      "name": "both",
+      "seed": 375000133,
+      "train_seed": 381000000,
+      "outcome": "finished",
+      "sha256": "70ebb0e77a7ef1dbc2780ff76da1c16bbc99faf906ee4bc42f6e32d552a9c45a"
+    },
+    {
+      "day": "20250519",
+      "name": "autonomous",
+      "seed": 375000125,
+      "train_seed": 0,
+      "outcome": "landed_out",
+      "sha256": "b4899c33b09c888c0de8b1e82125f89473640533f5a3904611ee59cdf11a1429"
+    },
+    {
+      "day": "20250519",
+      "name": "both",
+      "seed": 375000125,
+      "train_seed": 381000000,
+      "outcome": "finished",
+      "sha256": "065ea86853de074a4552f38674567869243ec984a3c6e00fa897291b50b792f1"
+    },
+    {
+      "day": "20250411",
+      "name": "autonomous",
+      "seed": 375000119,
+      "train_seed": 0,
+      "outcome": "finished",
+      "sha256": "cdc66d0c681109a4180d2326a7787ec4790b9c4e024d3b860821fae4da58fb08"
+    },
+    {
+      "day": "20250411",
+      "name": "both",
+      "seed": 375000119,
+      "train_seed": 381000000,
+      "outcome": "landed_out",
+      "sha256": "0b2eee26d98a625753a4088d59dbf5eb5928f5e66be890df0e90b4ac661c96ef"
+    },
+    {
+      "day": "20250302",
+      "name": "autonomous",
+      "seed": 375000112,
+      "train_seed": 0,
+      "outcome": "landed_out",
+      "sha256": "0efe9ae477120691c184f1cc1f0c3477b5f20a2c4cf59b7c668ab07b38de49ad"
+    },
+    {
+      "day": "20250302",
+      "name": "both",
+      "seed": 375000112,
+      "train_seed": 381000000,
+      "outcome": "landed_out",
+      "sha256": "1173c3514f5d9f3b174af06598a3e7499ff1fcc4954e0d6b434eda8f4c6c5d2b"
+    }
+  ],
+  "lstm": [
+    {
+      "day": "20250211",
+      "name": "autonomous",
+      "seed": 375000109,
+      "train_seed": 0,
+      "outcome": "finished",
+      "sha256": "3f98d72ade456dade57394ff19d0987bae1e5adb40167f59f8d4b53e8d3c0621"
+    },
+    {
+      "day": "20250211",
+      "name": "lstm",
+      "seed": 375000109,
+      "train_seed": 382000000,
+      "outcome": "finished",
+      "sha256": "623d2d5aac30b35c6befe0edbe5c6875ff7100faf0d879930b8e449a575e1dab"
+    },
+    {
+      "day": "20251019",
+      "name": "autonomous",
+      "seed": 375000150,
+      "train_seed": 0,
+      "outcome": "landed_out",
+      "sha256": "82699b72fec420f35e0d6afbedc5dd99d050dfdf7d47360ed31d19fad3d6ef2d"
+    },
+    {
+      "day": "20251019",
+      "name": "lstm",
+      "seed": 375000150,
+      "train_seed": 382000000,
+      "outcome": "finished",
+      "sha256": "24fd60d0589175bd2ba612281d33768f8f82eaf5c62ee2ac9bae39176722e568"
+    },
+    {
+      "day": "20250602",
+      "name": "autonomous",
+      "seed": 375000127,
+      "train_seed": 0,
+      "outcome": "finished",
+      "sha256": "1213012f9df03355e4e74d4a0b5c1e9fc54771a6c274611e38617b48df1e7c61"
+    },
+    {
+      "day": "20250602",
+      "name": "lstm",
+      "seed": 375000127,
+      "train_seed": 382000000,
+      "outcome": "landed_out",
+      "sha256": "c042a1005eeecbb53255ab55adc58b95d04d618f83a119cbcfce88210b4316a0"
+    },
+    {
+      "day": "20250302",
+      "name": "autonomous",
+      "seed": 375000112,
+      "train_seed": 0,
+      "outcome": "landed_out",
+      "sha256": "0efe9ae477120691c184f1cc1f0c3477b5f20a2c4cf59b7c668ab07b38de49ad"
+    },
+    {
+      "day": "20250302",
+      "name": "lstm",
+      "seed": 375000112,
+      "train_seed": 382000000,
+      "outcome": "landed_out",
+      "sha256": "dfd246baf6c45de5bd69a85cd7cae8991f0b71c017bd271421b075824dec56d1"
+    }
+  ]
+}

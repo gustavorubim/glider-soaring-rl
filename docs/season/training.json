@@ -1,0 +1,1025 @@
+{
+  "wall": 11.95,
+  "runs": [
+    {
+      "recipe": "balanced",
+      "tiers": {
+        "stress": 2,
+        "primary": 18,
+        "challenge": 8
+      },
+      "strategy": "residual",
+      "budget": 131072,
+      "arm": "balanced",
+      "train_seed": 381000000,
+      "seconds": 131029,
+      "decisions": 32768,
+      "episodes": 27,
+      "finishes": 12,
+      "drills": 0,
+      "observed": [
+        27045,
+        2292,
+        2670,
+        761
+      ],
+      "sampled": [
+        431956,
+        205200,
+        210758,
+        184278
+      ],
+      "updates": 8064,
+      "wall": 533.34,
+      "cpu": 245.02,
+      "sha256": "2010b9011e6b8cee7aa8e2048f399aa60a96f370fe4915096ca8d01697881f4b",
+      "source": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c"
+    },
+    {
+      "recipe": "balanced",
+      "tiers": {
+        "stress": 3,
+        "primary": 20,
+        "challenge": 10
+      },
+      "strategy": "residual",
+      "budget": 131072,
+      "arm": "balanced",
+      "train_seed": 382000000,
+      "seconds": 131026,
+      "decisions": 32768,
+      "episodes": 32,
+      "finishes": 11,
+      "drills": 0,
+      "observed": [
+        27388,
+        2035,
+        2526,
+        819
+      ],
+      "sampled": [
+        430966,
+        211563,
+        206768,
+        182895
+      ],
+      "updates": 8064,
+      "wall": 786.14,
+      "cpu": 259.92,
+      "sha256": "ee537f0c8d1dd9196bec4c7c69a2d5c6728ee42b74e0c859da25f564a0cbec7c",
+      "source": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c"
+    },
+    {
+      "recipe": "balanced",
+      "tiers": {
+        "challenge": 8,
+        "stress": 3,
+        "primary": 17
+      },
+      "strategy": "residual",
+      "budget": 131072,
+      "arm": "balanced",
+      "train_seed": 383000000,
+      "seconds": 131027,
+      "decisions": 32768,
+      "episodes": 27,
+      "finishes": 11,
+      "drills": 0,
+      "observed": [
+        27276,
+        2075,
+        2658,
+        759
+      ],
+      "sampled": [
+        415573,
+        222115,
+        213577,
+        180927
+      ],
+      "updates": 8064,
+      "wall": 967.72,
+      "cpu": 251.97,
+      "sha256": "5c5841d60e6ec55e227d92b2b1d478541b980bdc087a29bde1c756cd3bfdbd99",
+      "source": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c"
+    },
+    {
+      "recipe": "both",
+      "tiers": {
+        "stress": 4,
+        "primary": 22,
+        "challenge": 9
+      },
+      "strategy": "residual",
+      "budget": 131072,
+      "arm": "both",
+      "train_seed": 381000000,
+      "seconds": 131004,
+      "decisions": 32768,
+      "episodes": 34,
+      "finishes": 12,
+      "drills": 10,
+      "observed": [
+        26869,
+        2590,
+        2633,
+        676
+      ],
+      "sampled": [
+        423995,
+        219609,
+        208260,
+        180328
+      ],
+      "updates": 8064,
+      "wall": 742.41,
+      "cpu": 255.22,
+      "sha256": "a45d34d8d73125889d0ebd55b1ae783d0c691fcab6e756b1a55fc331f574a2d5",
+      "source": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c"
+    },
+    {
+      "recipe": "both",
+      "tiers": {
+        "stress": 3,
+        "primary": 16,
+        "challenge": 9
+      },
+      "strategy": "residual",
+      "budget": 131072,
+      "arm": "both",
+      "train_seed": 382000000,
+      "seconds": 131041,
+      "decisions": 32768,
+      "episodes": 27,
+      "finishes": 11,
+      "drills": 11,
+      "observed": [
+        27283,
+        1989,
+        2701,
+        795
+      ],
+      "sampled": [
+        423339,
+        213576,
+        212759,
+        182518
+      ],
+      "updates": 8064,
+      "wall": 802.3,
+      "cpu": 260.84,
+      "sha256": "5682b82bc577979ccba92614c1f97cd8cd4f68b888153bd0dfea5389f5c76ea3",
+      "source": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c"
+    },
+    {
+      "recipe": "both",
+      "tiers": {
+        "challenge": 8,
+        "stress": 3,
+        "primary": 18
+      },
+      "strategy": "residual",
+      "budget": 131072,
+      "arm": "both",
+      "train_seed": 383000000,
+      "seconds": 131024,
+      "decisions": 32768,
+      "episodes": 28,
+      "finishes": 11,
+      "drills": 13,
+      "observed": [
+        27064,
+        2241,
+        2730,
+        733
+      ],
+      "sampled": [
+        418500,
+        212450,
+        219097,
+        182145
+      ],
+      "updates": 8064,
+      "wall": 931.3,
+      "cpu": 249.48,
+      "sha256": "ad1af77324639cb8f24164a4229b48623a72769f608273c3ecb7d0ea3cbac498",
+      "source": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c"
+    },
+    {
+      "recipe": "direct_ppo",
+      "tiers": {
+        "challenge": 25,
+        "stress": 8,
+        "primary": 48
+      },
+      "strategy": "cockpit",
+      "budget": 131072,
+      "arm": "ppo",
+      "train_seed": 381000000,
+      "seconds": 131072,
+      "decisions": 131072,
+      "episodes": 80,
+      "finishes": 1,
+      "drills": 0,
+      "observed": [
+        69547,
+        31013,
+        22288,
+        8224
+      ],
+      "sampled": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "updates": 1024,
+      "wall": 791.55,
+      "cpu": 255.73,
+      "sha256": "82d5b2a532284c4a022dcbdadd860484b41047fc5f50d635709b25751b73d6bd",
+      "source": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c"
+    },
+    {
+      "recipe": "direct_ppo",
+      "tiers": {
+        "stress": 11,
+        "primary": 69,
+        "challenge": 34
+      },
+      "strategy": "cockpit",
+      "budget": 131072,
+      "arm": "ppo",
+      "train_seed": 382000000,
+      "seconds": 131072,
+      "decisions": 131072,
+      "episodes": 113,
+      "finishes": 1,
+      "drills": 0,
+      "observed": [
+        64011,
+        38083,
+        21437,
+        7541
+      ],
+      "sampled": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "updates": 1024,
+      "wall": 794.48,
+      "cpu": 267.41,
+      "sha256": "b65a9b8adce3a41ca24b894098be22cb9d45fdb8e3963eae6d3bf65fe85a4efc",
+      "source": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c"
+    },
+    {
+      "recipe": "direct_ppo",
+      "tiers": {
+        "stress": 13,
+        "primary": 77,
+        "challenge": 38
+      },
+      "strategy": "cockpit",
+      "budget": 131072,
+      "arm": "ppo",
+      "train_seed": 383000000,
+      "seconds": 131072,
+      "decisions": 131072,
+      "episodes": 127,
+      "finishes": 0,
+      "drills": 0,
+      "observed": [
+        64794,
+        37138,
+        21456,
+        7684
+      ],
+      "sampled": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "updates": 1024,
+      "wall": 702.75,
+      "cpu": 258.94,
+      "sha256": "286c4819d38345a265ce3f3d3e15bd479e47065663d896e05ce5406b7a90e981",
+      "source": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c"
+    },
+    {
+      "recipe": "direct_sac",
+      "tiers": {
+        "stress": 13,
+        "primary": 76,
+        "challenge": 38
+      },
+      "strategy": "cockpit",
+      "budget": 131072,
+      "arm": "sac",
+      "train_seed": 381000000,
+      "seconds": 131072,
+      "decisions": 131072,
+      "episodes": 126,
+      "finishes": 0,
+      "drills": 0,
+      "observed": [
+        53846,
+        30544,
+        41085,
+        5597
+      ],
+      "sampled": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "updates": 32640,
+      "wall": 3048.92,
+      "cpu": 1077.55,
+      "sha256": "f9d583612f2e2a47806d811b338d1cb45edb0f04441a029544e1b69b476c0f56",
+      "source": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c"
+    },
+    {
+      "recipe": "direct_sac",
+      "tiers": {
+        "stress": 16,
+        "primary": 95,
+        "challenge": 48
+      },
+      "strategy": "cockpit",
+      "budget": 131072,
+      "arm": "sac",
+      "train_seed": 382000000,
+      "seconds": 131072,
+      "decisions": 131072,
+      "episodes": 158,
+      "finishes": 0,
+      "drills": 0,
+      "observed": [
+        44737,
+        44142,
+        37469,
+        4724
+      ],
+      "sampled": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "updates": 32640,
+      "wall": 1312.94,
+      "cpu": 1293.86,
+      "sha256": "d66ae3ab08d400f2b8507c345be3604c138008a1b1f29d5503b873f4a8f69fdd",
+      "source": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c"
+    },
+    {
+      "recipe": "direct_sac",
+      "tiers": {
+        "stress": 14,
+        "primary": 87,
+        "challenge": 43
+      },
+      "strategy": "cockpit",
+      "budget": 131072,
+      "arm": "sac",
+      "train_seed": 383000000,
+      "seconds": 131072,
+      "decisions": 131072,
+      "episodes": 143,
+      "finishes": 0,
+      "drills": 0,
+      "observed": [
+        50271,
+        40592,
+        34275,
+        5934
+      ],
+      "sampled": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "updates": 32640,
+      "wall": 1167.31,
+      "cpu": 1162.89,
+      "sha256": "f017030197f3a27d20c8b7255055a16c7c244545e855d02d121de84a049c36d2",
+      "source": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c"
+    },
+    {
+      "recipe": "lstm",
+      "tiers": {
+        "stress": 2,
+        "primary": 18,
+        "challenge": 9
+      },
+      "strategy": "residual",
+      "budget": 131072,
+      "arm": "lstm",
+      "train_seed": 381000000,
+      "seconds": 131020,
+      "decisions": 32768,
+      "episodes": 28,
+      "finishes": 9,
+      "drills": 0,
+      "observed": [
+        26996,
+        2277,
+        2721,
+        774
+      ],
+      "sampled": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "updates": 256,
+      "wall": 721.47,
+      "cpu": 240.53,
+      "sha256": "4df4235a7f74d75204508b9cc2ac51d961660804bafbd9d5b33a2c3fa14035ad",
+      "source": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c"
+    },
+    {
+      "recipe": "lstm",
+      "tiers": {
+        "stress": 2,
+        "primary": 15,
+        "challenge": 7
+      },
+      "strategy": "residual",
+      "budget": 131072,
+      "arm": "lstm",
+      "train_seed": 382000000,
+      "seconds": 131039,
+      "decisions": 32768,
+      "episodes": 23,
+      "finishes": 16,
+      "drills": 0,
+      "observed": [
+        27560,
+        1792,
+        2675,
+        741
+      ],
+      "sampled": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "updates": 256,
+      "wall": 778.64,
+      "cpu": 235.34,
+      "sha256": "578dc150cfd2461d9af447fe9c484e690ebc2664f615b6a460bf9acf1a180d39",
+      "source": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c"
+    },
+    {
+      "recipe": "lstm",
+      "tiers": {
+        "challenge": 8,
+        "stress": 3,
+        "primary": 18
+      },
+      "strategy": "residual",
+      "budget": 131072,
+      "arm": "lstm",
+      "train_seed": 383000000,
+      "seconds": 131031,
+      "decisions": 32768,
+      "episodes": 28,
+      "finishes": 13,
+      "drills": 0,
+      "observed": [
+        27376,
+        1785,
+        2855,
+        752
+      ],
+      "sampled": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "updates": 256,
+      "wall": 840.86,
+      "cpu": 232.66,
+      "sha256": "8e07e19388437a61a71d9d50dbb8f293357ecd518cfb0c1406edd2d918dd06dd",
+      "source": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c"
+    },
+    {
+      "recipe": "manager",
+      "tiers": {
+        "stress": 4,
+        "primary": 22,
+        "challenge": 10
+      },
+      "strategy": "residual",
+      "budget": 131072,
+      "arm": "manager",
+      "train_seed": 381000000,
+      "seconds": 130572,
+      "decisions": 4096,
+      "episodes": 35,
+      "finishes": 12,
+      "drills": 0,
+      "observed": [
+        3411,
+        310,
+        250,
+        125
+      ],
+      "sampled": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "updates": 64,
+      "wall": 417.75,
+      "cpu": 140.53,
+      "sha256": "14950693c8cc894a245b0b4a36646c072d39dfcc38a2dc3c671fa2c4aa081314",
+      "source": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c"
+    },
+    {
+      "recipe": "manager",
+      "tiers": {
+        "stress": 3,
+        "primary": 19,
+        "challenge": 10
+      },
+      "strategy": "residual",
+      "budget": 131072,
+      "arm": "manager",
+      "train_seed": 382000000,
+      "seconds": 130591,
+      "decisions": 4096,
+      "episodes": 31,
+      "finishes": 9,
+      "drills": 0,
+      "observed": [
+        3406,
+        305,
+        257,
+        128
+      ],
+      "sampled": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "updates": 64,
+      "wall": 483.41,
+      "cpu": 149.77,
+      "sha256": "748a15cb0d4925b5ed7ef0d153ff6c35de95b713a168c483a0d67fea14dc8729",
+      "source": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c"
+    },
+    {
+      "recipe": "manager",
+      "tiers": {
+        "challenge": 10,
+        "stress": 4,
+        "primary": 20
+      },
+      "strategy": "residual",
+      "budget": 131072,
+      "arm": "manager",
+      "train_seed": 383000000,
+      "seconds": 130572,
+      "decisions": 4096,
+      "episodes": 33,
+      "finishes": 9,
+      "drills": 0,
+      "observed": [
+        3332,
+        354,
+        283,
+        127
+      ],
+      "sampled": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "updates": 64,
+      "wall": 491.8,
+      "cpu": 142.95,
+      "sha256": "92bd3d839426864c77e2c83470f4fe8f04833239efc9c057e946ff8e44b670d7",
+      "source": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c"
+    },
+    {
+      "recipe": "ppo",
+      "tiers": {
+        "stress": 4,
+        "primary": 22,
+        "challenge": 9
+      },
+      "strategy": "residual",
+      "budget": 131072,
+      "arm": "ppo",
+      "train_seed": 381000000,
+      "seconds": 131015,
+      "decisions": 32768,
+      "episodes": 34,
+      "finishes": 11,
+      "drills": 0,
+      "observed": [
+        26329,
+        2952,
+        2789,
+        698
+      ],
+      "sampled": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "updates": 256,
+      "wall": 439.56,
+      "cpu": 171.62,
+      "sha256": "c1bfd421e85350d7b726f7a7360e690d6b990d7306d1d3a2bd70b2f952d3674d",
+      "source": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c"
+    },
+    {
+      "recipe": "ppo",
+      "tiers": {
+        "stress": 3,
+        "primary": 21,
+        "challenge": 10
+      },
+      "strategy": "residual",
+      "budget": 131072,
+      "arm": "ppo",
+      "train_seed": 382000000,
+      "seconds": 131027,
+      "decisions": 32768,
+      "episodes": 33,
+      "finishes": 12,
+      "drills": 0,
+      "observed": [
+        27191,
+        2405,
+        2397,
+        775
+      ],
+      "sampled": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "updates": 256,
+      "wall": 487.45,
+      "cpu": 178.98,
+      "sha256": "af90d25dcfc9e25a5038952acbabfb1e0dd6039f7e59b67595f350691173c8f6",
+      "source": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c"
+    },
+    {
+      "recipe": "ppo",
+      "tiers": {
+        "stress": 4,
+        "primary": 22,
+        "challenge": 10
+      },
+      "strategy": "residual",
+      "budget": 131072,
+      "arm": "ppo",
+      "train_seed": 383000000,
+      "seconds": 131029,
+      "decisions": 32768,
+      "episodes": 35,
+      "finishes": 7,
+      "drills": 0,
+      "observed": [
+        26669,
+        2670,
+        2711,
+        718
+      ],
+      "sampled": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "updates": 256,
+      "wall": 689.83,
+      "cpu": 174.03,
+      "sha256": "4d842a66f451a7ba94b6a2e484466c3d3fa40fdb6e598674675e7aa2caf5fb47",
+      "source": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c"
+    },
+    {
+      "recipe": "recovery",
+      "tiers": {
+        "stress": 4,
+        "primary": 21,
+        "challenge": 9
+      },
+      "strategy": "residual",
+      "budget": 131072,
+      "arm": "recovery",
+      "train_seed": 381000000,
+      "seconds": 131018,
+      "decisions": 32768,
+      "episodes": 33,
+      "finishes": 9,
+      "drills": 11,
+      "observed": [
+        26281,
+        3061,
+        2684,
+        742
+      ],
+      "sampled": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "updates": 8064,
+      "wall": 833.69,
+      "cpu": 265.94,
+      "sha256": "8191b5a8c470e7bec1bb72ddeabd301409934b9ce2633306bb0057fd75bc6992",
+      "source": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c"
+    },
+    {
+      "recipe": "recovery",
+      "tiers": {
+        "stress": 3,
+        "primary": 15,
+        "challenge": 8
+      },
+      "strategy": "residual",
+      "budget": 131072,
+      "arm": "recovery",
+      "train_seed": 382000000,
+      "seconds": 131042,
+      "decisions": 32768,
+      "episodes": 25,
+      "finishes": 14,
+      "drills": 11,
+      "observed": [
+        27503,
+        1934,
+        2587,
+        744
+      ],
+      "sampled": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "updates": 8064,
+      "wall": 825.81,
+      "cpu": 267.2,
+      "sha256": "b5cacb341c9d4467d5754e2c12077a2011c38456134920e8f9c3274a7671d9ba",
+      "source": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c"
+    },
+    {
+      "recipe": "recovery",
+      "tiers": {
+        "stress": 3,
+        "primary": 18,
+        "challenge": 8
+      },
+      "strategy": "residual",
+      "budget": 131072,
+      "arm": "recovery",
+      "train_seed": 383000000,
+      "seconds": 131031,
+      "decisions": 32768,
+      "episodes": 28,
+      "finishes": 8,
+      "drills": 11,
+      "observed": [
+        26675,
+        2559,
+        2829,
+        705
+      ],
+      "sampled": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "updates": 8064,
+      "wall": 876.48,
+      "cpu": 248.62,
+      "sha256": "a895669c63b2502534c5e637324665671f858d15be31f37b7cb887291a01fb96",
+      "source": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c"
+    },
+    {
+      "recipe": "sac",
+      "tiers": {
+        "stress": 4,
+        "primary": 21,
+        "challenge": 9
+      },
+      "strategy": "residual",
+      "budget": 131072,
+      "arm": "sac",
+      "train_seed": 381000000,
+      "seconds": 131032,
+      "decisions": 32768,
+      "episodes": 33,
+      "finishes": 13,
+      "drills": 0,
+      "observed": [
+        27125,
+        2161,
+        2695,
+        787
+      ],
+      "sampled": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "updates": 8064,
+      "wall": 695.14,
+      "cpu": 253.25,
+      "sha256": "02086fddd5c4fc07eb614aefb57e3c0eba6595ab930cd6aa1a9dbca0bc4fa5bb",
+      "source": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c"
+    },
+    {
+      "recipe": "sac",
+      "tiers": {
+        "stress": 2,
+        "primary": 14,
+        "challenge": 7
+      },
+      "strategy": "residual",
+      "budget": 131072,
+      "arm": "sac",
+      "train_seed": 382000000,
+      "seconds": 131034,
+      "decisions": 32768,
+      "episodes": 22,
+      "finishes": 14,
+      "drills": 0,
+      "observed": [
+        27820,
+        1444,
+        2676,
+        828
+      ],
+      "sampled": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "updates": 8064,
+      "wall": 579.45,
+      "cpu": 244.02,
+      "sha256": "0ef3b7ad7cd68e156a1148cf94c775313890f7fc948b63de0d24bbdfea4aa574",
+      "source": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c"
+    },
+    {
+      "recipe": "sac",
+      "tiers": {
+        "challenge": 9,
+        "stress": 4,
+        "primary": 18
+      },
+      "strategy": "residual",
+      "budget": 131072,
+      "arm": "sac",
+      "train_seed": 383000000,
+      "seconds": 131038,
+      "decisions": 32768,
+      "episodes": 30,
+      "finishes": 11,
+      "drills": 0,
+      "observed": [
+        27229,
+        2030,
+        2746,
+        763
+      ],
+      "sampled": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "updates": 8064,
+      "wall": 978.62,
+      "cpu": 250.56,
+      "sha256": "3fcf2fe437da8f1fa050429262d1f6cb2a7830b61f1aed5f23d10b9f62460722",
+      "source": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c"
+    },
+    {
+      "recipe": "td3",
+      "tiers": {
+        "stress": 4,
+        "primary": 22,
+        "challenge": 9
+      },
+      "strategy": "residual",
+      "budget": 131072,
+      "arm": "td3",
+      "train_seed": 381000000,
+      "seconds": 131002,
+      "decisions": 32768,
+      "episodes": 34,
+      "finishes": 11,
+      "drills": 0,
+      "observed": [
+        26872,
+        2332,
+        2893,
+        671
+      ],
+      "sampled": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "updates": 8064,
+      "wall": 229.11,
+      "cpu": 213.59,
+      "sha256": "a35351f2de82940325f75711e869ba6cfeb28244faf2fbb3b9e4505396c86d16",
+      "source": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c"
+    },
+    {
+      "recipe": "td3",
+      "tiers": {
+        "stress": 3,
+        "primary": 15,
+        "challenge": 9
+      },
+      "strategy": "residual",
+      "budget": 131072,
+      "arm": "td3",
+      "train_seed": 382000000,
+      "seconds": 131036,
+      "decisions": 32768,
+      "episodes": 26,
+      "finishes": 15,
+      "drills": 0,
+      "observed": [
+        27055,
+        2088,
+        2800,
+        825
+      ],
+      "sampled": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "updates": 8064,
+      "wall": 516.08,
+      "cpu": 210.86,
+      "sha256": "495dd2285e3ce935b5ae874734a73ca8acfbcb9860549ee3d375065ff7ed8635",
+      "source": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c"
+    },
+    {
+      "recipe": "td3",
+      "tiers": {
+        "challenge": 8,
+        "stress": 3,
+        "primary": 17
+      },
+      "strategy": "residual",
+      "budget": 131072,
+      "arm": "td3",
+      "train_seed": 383000000,
+      "seconds": 131030,
+      "decisions": 32768,
+      "episodes": 27,
+      "finishes": 12,
+      "drills": 0,
+      "observed": [
+        27988,
+        1714,
+        2279,
+        787
+      ],
+      "sampled": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "updates": 8064,
+      "wall": 864.72,
+      "cpu": 208.86,
+      "sha256": "7b323f817448d24ad5093bf4db7c3bab165148d4a52a2a8075de537ff45bab23",
+      "source": "03209a48a37c9aa7e565ca6f41de0e1ce0535436f243a12ef3511cb59432f46c"
+    }
+  ]
+}

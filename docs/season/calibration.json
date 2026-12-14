@@ -1,0 +1,12 @@
+{
+  "selected": "compact",
+  "loss": {
+    "broad": 2.238504383240509,
+    "broken": 2.063262015123636,
+    "compact": 1.924345479485223,
+    "diurnal": 2.421941435860539,
+    "sparse": 1.9257511518358592,
+    "stationary": 2.270614192991747
+  },
+  "source": "dcf0b0db85cf253dde4dd345dbe88249532239add93a46de12224c6f923edca0"
+}
