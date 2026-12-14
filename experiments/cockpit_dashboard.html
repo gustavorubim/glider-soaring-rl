@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soaring • cockpit replay</title><style>
+:root{font:16px/1.4 system-ui,sans-serif;color:#172f41;background:#ecf2f5;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{margin:0}main{max-width:1230px;margin:auto;padding:18px}
+header{background:#102f44;color:white}header main,.toolbar,.row,.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+h1{font-size:26px;margin:0}header main{justify-content:space-between}small,label{color:#466176;font-size:13px}
+header small{color:#bad7df}button,select{font:inherit;border:1px solid #c6d4dc;background:white;padding:8px 11px;color:#173246;border-radius:7px;cursor:pointer}
+button{background:#06695d;color:white;font-weight:600;min-width:88px}input{accent-color:#007566;flex:1;min-width:110px}
+#time{font-weight:700;min-width:65px}.toolbar{margin-bottom:16px}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+article{background:white;padding:16px;border-radius:13px;border:1px solid #dae3ea}
+.row{justify-content:space-between}article select{font-weight:700;color:var(--accent);max-width:100%}article output{font-weight:600;font-size:14px}
+canvas{display:block;width:100%;margin:7px 0}dl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px}
+dt{font-size:13px;color:#496475}dd{margin:0;font-size:20px;white-space:nowrap;font-weight:600}
+.legend{font-size:13px;font-weight:600;margin-top:9px}i{display:inline-block;height:3px;width:16px;background:var(--accent);vertical-align:middle}
+b{color:#a04316}.legend b i{background:#b5521f}footer{color:#506876;margin:14px 0;font-size:14px}
+@media(max-width:800px){.pair{grid-template-columns:1fr}main{padding:10px}.toolbar{position:sticky;top:0;background:#ecf2f5;padding:9px 0;z-index:3;gap:6px}article{padding:11px}h1{font-size:21px}}
+</style></head><body>
+<header><main><div><h1>Cross-country flight replay</h1><small>Simulator study · No live guidance</small></div><select id="course" aria-label="Course"><option value="shifted">Shifted weather · 90.8 km</option><option value="shared">Changing weather · 52.1 km</option></select></main></header>
+<main>
+<div class="toolbar"><button id="play">Play</button><output id="time"></output><input type="range" min="0" step="1" id="seek" aria-label="Simulated time">
+<span id="end"></span><select id="rate" aria-label="Playback speed"><option>1</option><option>15</option><option selected>60</option><option>180</option></select>×
+<label id="seed"></label></div>
+<div class="pair"></div>
+<footer>North is up. The dashed route connects task centers. Both panels use the same clock and scales. The shaded altitude band marks the 300 m reserve. Speed traces show true airspeed and the computer target when available. A dash indicates missing information. At the end of a flight, the panel holds the final aircraft state and the last instrument decision. M0 and M2 have no cloud picture. The baseline and full cockpit see simulated clouds.</footer>
+</main>
+<script>
+const flights=/*FLIGHTS*/{};
+const get=id=>document.getElementById(id);
+const nameMap={baseline:'Autonomous baseline',m0:'M0 · Instruments',m2:'M2 · Speed and glide',visual:'V · Full cockpit + clouds'};
+const seek=get('seek'), play=get('play'), course=get('course');
+const colors=['#2855a4','#007564'];
+const panels=colors.map((color,j)=>{
+ const el=document.createElement('article');el.style.setProperty('--accent',color);
+ el.innerHTML='<div class="row"><select aria-label="Pilot '+(j+1)+'">'+Object.entries(nameMap).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select><output></output></div>'+
+ '<canvas width="1080" height="500" aria-label="Flight path"></canvas><dl>'+
+ ['Altitude','True airspeed','Distance left','MC setting','Speed to fly','Finish margin'].map(k=>'<div><dt>'+k+'</dt><dd></dd></div>').join('')+'</dl>'+
+ '<div class="legend">Height above ground · m</div><canvas width="1080" height="164" aria-label="Altitude"></canvas>'+
+ '<div class="legend"><span><i></i> Actual · km/h</span> <b><i></i> Calculated · km/h</b></div><canvas width="1080" height="164" aria-label="Speed comparison"></canvas>';
+ document.querySelector('.pair').append(el);
+ const select=el.querySelector('select');select.value=j?'visual':'baseline';select.onchange=draw;
+ return {select,values:el.querySelectorAll('dd'),status:el.querySelector('output'),color,plots:Array.from(el.querySelectorAll('canvas'),c=>{let ctx=c.getContext('2d');ctx.scale(2,2);return ctx})};
+});
+let flight,limit,at,start=null,origin;
+function clock(sec){return [Math.floor(sec/3600),Math.floor(sec/60)%60,sec%60].map(n=>String(n).padStart(2,'0')).join(':')}
+function point(c,x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+function draw(){
+ at=+seek.value;get('time').textContent=clock(at);
+ const [lo,hi]=flight.bounds, scale=Math.min(495/(hi[0]-lo[0]),213/(hi[1]-lo[1]));
+ const xy=p=>[270+(p[0]-(lo[0]+hi[0])/2)*scale,125-(p[1]-(lo[1]+hi[1])/2)*scale];
+ for (let p of panels){
+  const pilot=flight.planes[p.select.value],z=pilot.samples,n=z.length-1,i=Math.min(n,at),s=z[i];
+  p.status.textContent=i===n?pilot.result+' · '+clock(n):'Bank '+s[4]+'°';
+  [s[2]+' m',s[3]+' km/h',(s[5]/1000).toFixed(1)+' km',s[7]===null?'—':(s[7]/10).toFixed(1)+' m/s',s[8]===null?'—':s[8]+' km/h',s[9]===null?'—':s[9]+' m'].forEach((v,k)=>p.values[k].textContent=v);
+  const [c,h,v]=p.plots;
+  c.fillStyle='#f3f7fa';c.fillRect(0,0,540,250);
+  c.strokeStyle='#83a2b7';c.lineWidth=1.3;c.setLineDash([6,5]);c.beginPath();
+  for(let w of flight.wp)c.lineTo(...xy(w));c.stroke();c.setLineDash([]);
+  for(let w of flight.wp)point(c,...xy(w),3.3,'#173246');
+  c.lineWidth=2.3;c.strokeStyle=p.color;c.beginPath();
+  for(let k=0;k<=i;k++)c.lineTo(...xy(z[k]));c.stroke();
+  const [x,y]=xy(s);
+  if(i===n)point(c,x,y,5.6,p.color);
+  else{c.save();c.translate(x,y);c.rotate(s[6]*Math.PI/180);c.beginPath();for(let a of [[0,-13],[2,-4],[15,0],[15,2],[2,0],[1,9],[5,11],[5,13],[0,12],[-5,13],[-5,11],[-1,9],[-2,0],[-15,2],[-15,0],[-2,-4]])c.lineTo(...a);c.closePath();c.strokeStyle='white';c.lineWidth=2;c.stroke();c.fillStyle=p.color;c.fill();c.restore()}
+  function trace(g,low,high,fields){
+   const xx=t=>45+488*t/limit,yy=b=>75-66*(b-low)/(high-low);
+   g.fillStyle='#f4f8fa';g.fillRect(0,0,540,82);
+   if(g===h){g.fillStyle='#feeadd';g.fillRect(45,yy(300),488,75-yy(300))}
+   g.fillStyle='#526b80';g.font='12px system-ui';g.textAlign='right';
+   for(let b of [low,high])g.fillText(b.toFixed(0),40,yy(b)+4);
+   for(let field of fields){
+    const color=field===8?'#b5521f':p.color;
+    g.beginPath();let active=false;
+    for(let k=0;k<=n;k++){
+      let value=z[k][field];
+      if(value===null){active=false;continue}
+      if(!active)g.moveTo(xx(k),yy(value));else g.lineTo(xx(k),yy(value));active=true
+    }
+    g.lineWidth=1.35;g.strokeStyle=color;g.stroke();
+    if(s[field]!==null)point(g,xx(i),yy(s[field]),3.5,color)
+   }
+   g.strokeStyle='#243d52';g.lineWidth=1;g.beginPath();g.moveTo(xx(at),2);g.lineTo(xx(at),80);g.stroke()
+  }
+  trace(h,0,Math.ceil(flight.maxHeight/100)*100,[2]);trace(v,45,140,[3,8])
+ }
+}
+function stop(){start=null;play.textContent='Play'}
+function change(){stop();flight=flights[course.value];limit=Math.max(...Object.values(flight.planes).map(v=>v.samples.length-1));seek.max=limit;seek.value=Math.floor(limit*.37);get('end').textContent=clock(limit);get('seed').textContent='Seed '+flight.seed;draw()}
+function run(now){if(start===null)return;let sec=origin+(now-start)*Number(get('rate').value)/1000;seek.value=Math.min(limit,Math.floor(sec));draw();if(sec>=limit)stop();else requestAnimationFrame(run)}
+play.onclick=()=>{if(start!==null){stop();return}origin=at===limit?0:at;start=performance.now();play.textContent='Pause';requestAnimationFrame(run)};
+get('rate').onchange=()=>{if(start!==null){origin=at;start=performance.now()}};
+seek.oninput=()=>{stop();draw()};course.onchange=change;change();
+</script></body></html>

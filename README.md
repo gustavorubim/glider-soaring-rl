@@ -60,6 +60,19 @@ uv run python experiments/eval_model.py --agent completion --level test:boss \
 
 The assisted `completion` profile loads the eight-frame PPO checkpoint and whole-route glide guidance. [Checkpoint and configuration](models/cloud_map_agent_fs8/)
 
+## Flight computer study
+
+The [cockpit comparison](docs/cockpit-study/README.md) tests MacCready,
+thermal centering, a horizontal wind EKF and an eight-scenario speed solver.
+The autonomous pilot remains the default. Restoring the simulated cloud image
+helped much more than adding speed calculations. [Compare four pilots on the
+same two tasks](docs/cockpit-study/replay.html) by opening the HTML locally,
+or [watch the shifted-weather flight](docs/cockpit-study/shifted.gif).
+
+The [Florida archive](docs/flight-archive/README.md) and [weather-conditioned
+simulator](docs/realism/README.md) measure how far the simulated flights
+still differ from contest tracks.
+
 ## Counterfactual thermal decisions
 
 In the [counterfactual flight study](docs/fork-flights/README.md), changing a single

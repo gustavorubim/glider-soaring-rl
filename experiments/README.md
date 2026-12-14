@@ -14,6 +14,14 @@ The [counterfactual flight study](../docs/fork-flights/README.md) compares five
 alternatives from identical thermal encounters, then evaluates three autonomous
 learning methods and a matched practice control across three seeds.
 
+## Compare cockpit observations
+
+Follow the [cockpit study commands](../docs/cockpit-study/README.md#reproduce)
+for a matched comparison of instrument packets, MacCready, thermal centering,
+clouds, wind estimation and stochastic speed planning. The calculators are
+observation features. PPO retains both actions. The [packet contract](../docs/cockpit-study/instruments.md)
+documents the separate XCSoar simulation fixture and native polar check.
+
 ## Train and score the release agents
 
 Use the named profiles and the fixed panel runner in the [project README](../README.md).

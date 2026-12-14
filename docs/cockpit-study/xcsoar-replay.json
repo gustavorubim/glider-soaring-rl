@@ -1,0 +1,29 @@
+{
+  "frames": 87,
+  "hashes": {
+    "m0": "d6814f3560698f8c38b27eb08d5e80bc482882583aa029c8313f69d18075152c",
+    "m1": "90a3bab4c4e33d670cf9a6a21fb8d4bea4e8a45c52467294cabf42872660e9f1",
+    "m2": "90a3bab4c4e33d670cf9a6a21fb8d4bea4e8a45c52467294cabf42872660e9f1",
+    "m3": "2614c287d83ed40386881da979d9dda4abb0b4fdf89d00b9ad28e1e150d5bebc",
+    "thermal": "2614c287d83ed40386881da979d9dda4abb0b4fdf89d00b9ad28e1e150d5bebc",
+    "visual": "2614c287d83ed40386881da979d9dda4abb0b4fdf89d00b9ad28e1e150d5bebc"
+  },
+  "present": {
+    "seq": 87,
+    "clock": 87,
+    "utc": 87,
+    "lat": 87,
+    "lon": 87,
+    "msl": 87,
+    "ground": 87,
+    "track": 87,
+    "tas": 32,
+    "magnetic": 87,
+    "bank": 32,
+    "te": 0,
+    "netto": 0,
+    "mc": 87,
+    "clean": 87,
+    "ballast": 87
+  }
+}
