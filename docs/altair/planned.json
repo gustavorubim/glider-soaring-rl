@@ -1,0 +1,404 @@
+{
+  "inputs": {
+    "experiments/altair_preflight.py": "0d214556831a9e8bd3e648bb2b2c3534365d26cd217b2e5d10fd21425eb0e1f3",
+    "experiments/altair_score.py": "752ec1efcc1c5e896315d8214b0e95e023ce99d54aa315cef4ee347465c28cc6",
+    "docs/stride/options.csv": "989a98543668785e10e1143797621da553b8ed3c994eadb47c0241fbf7eca1bd",
+    "docs/venture/schedule.json": "ce558f52ab16a39e609be4b17933977672b9d946eababd9fddbb7c3a9177841a",
+    "docs/altair/controls.json": "abf670887ff186f8927594c469cd61b0c13451dbae6153bb2cddde86e4590080",
+    "docs/altair/direct.json": "0967057a7e5ed0ff7898226b613e481f3af62c5927788616bfd12ae0880d5e0b"
+  },
+  "models": {
+    "autonomous-0": "be1e00eb61582deb07b21864bf5d2dbf3c10b37a5a8ccc3b6c68d2ef9143f416",
+    "cockpit-0": "c171effea071e381546fb240b77e366e96bf83edf34cfa2e2ea8131a66621e0e",
+    "mixed-381000000": "7b949efece793f441b2bc27f2488c7eb4db6b1dc3ed0913fd30eaa6c9b41612f",
+    "mixed-382000000": "102ffc8705ddbdd7a3c58ddd59072f1c322a7de36ee9531e332a6b3b6634ee25",
+    "mixed-383000000": "e4e9a907bdec3ba52e0a165e1a193372b20ef8555b033fed99ea1205c6160f89",
+    "strategic-381000000": "d555c38d17f08af155a086ad5e4cce5e2eea1d31398fa5a0e21a82fc4c9d79af",
+    "strategic-382000000": "8c40669887529d7ae5e1458c4b6684cde746d5e22771600f21d9d6c774df7b93",
+    "strategic-383000000": "e1c50423ca5d9adfa3301ffecd328abe8995d1ce7f0faa38243c5e550513117a",
+    "basic-451000000": "2ec5a8fc05395283ca97bcd2e12a38d1c61f644679595e4805215e26cad33ee8",
+    "basic-452000000": "9df4b64974bcc145e9f8d2d2ed21e3ed8c59cdd27768abe9e676c64834b19454",
+    "basic-453000000": "78a8fb69a59ff4f2da0e173605634986aebc11caf66a6feaff78189c9350d247",
+    "instruments-451000000": "e57b50a20d0251cb6133b5b341af508be0b0733a86b211884300457bba1ea36d",
+    "instruments-452000000": "c05be8c089167167e46b1e3c4a5b357759ab298a3e556993ede6f29968c68133",
+    "instruments-453000000": "68289bbf17f77a8916deba4fd11d7540584c11b5ce74a18c776569483067c92d",
+    "integrated-451000000": "92d3dd2f1021c4769cc155b2ac3ae5c9a0168a01b82c7fa6ebfdb5f45bc3b7b1",
+    "integrated-452000000": "5d18dce679612d1e319d6ce4176d966c4c58e7f160bbf053723704367a745e26",
+    "integrated-453000000": "4a921c7ec359bf4cc65caef64cfc29a5ac41d09cc17e50a2c9d065de53cbe51c",
+    "large-451000000": "7f8a97da6749da622b5a149023cb0f518056dbadd6f8f31609112ec00783c157",
+    "large-452000000": "17be6ddfb43180752056ee6ffb9e918d99b4c7748096935328f699dcebce8271",
+    "large-453000000": "911428f30dc5745f99507d8fab0dcbe29160e4b87450eece006bd0638f53c8b5",
+    "medium-451000000": "a37c692f9990431b0990ae4553aabb167a38e21836bee4eab88448594ff98b41",
+    "medium-452000000": "595a3f1bf60a48ac7b9149b1a3fbe946dd27c3c5d21f7f50bbe93ce939a79e17",
+    "medium-453000000": "34926d980e629bc1c0c0367a48ac900f99892163189aa3689ab32e5064ac6282",
+    "polar-451000000": "d61dcf55058323994b33f97271cf407bf03d6d70f7dd0900c22eba7398118aac",
+    "polar-452000000": "0b6f42f69f46ffee9b91c3ffb4d002ca371759a86bf54163ed1c38864c81a5a2",
+    "polar-453000000": "85528b3d2746f343b27148722cf82c37c5c82fab0394e4558d232e1d2ed3824f",
+    "small-451000000": "12dbaaf0487dfa1fe1e510d3381a05773368bc7e9fdc06f433279ba7669a8eee",
+    "small-452000000": "229c233ae035ec1103211140d1079ef1e5f154a167a0b3129ef9c186b87c72ec",
+    "small-453000000": "fdd64e37476460d3cafc117fccf0a477bc2f6e7cd849d004ce5aa609af75d4a7"
+  },
+  "jobs": 754,
+  "dates": [
+    {
+      "day": "20250106",
+      "weather": 0,
+      "km": 0,
+      "decision": "weather"
+    },
+    {
+      "day": "20250113",
+      "weather": 0,
+      "km": 0,
+      "decision": "weather"
+    },
+    {
+      "day": "20250118",
+      "weather": 0,
+      "km": 0,
+      "decision": "weather"
+    },
+    {
+      "day": "20250123",
+      "weather": 0,
+      "km": 0,
+      "decision": "weather"
+    },
+    {
+      "day": "20250128",
+      "weather": 0,
+      "km": 0,
+      "decision": "weather"
+    },
+    {
+      "day": "20250206",
+      "weather": 1,
+      "km": 0,
+      "decision": "no qualifying distance"
+    },
+    {
+      "day": "20250213",
+      "weather": 1,
+      "km": 0,
+      "decision": "no qualifying distance"
+    },
+    {
+      "day": "20250218",
+      "weather": 0,
+      "km": 0,
+      "decision": "weather"
+    },
+    {
+      "day": "20250223",
+      "weather": 1,
+      "km": 40,
+      "decision": "launch"
+    },
+    {
+      "day": "20250228",
+      "weather": 1,
+      "km": 0,
+      "decision": "no qualifying distance"
+    },
+    {
+      "day": "20250306",
+      "weather": 0,
+      "km": 0,
+      "decision": "weather"
+    },
+    {
+      "day": "20250313",
+      "weather": 1,
+      "km": 0,
+      "decision": "no qualifying distance"
+    },
+    {
+      "day": "20250318",
+      "weather": 1,
+      "km": 0,
+      "decision": "no qualifying distance"
+    },
+    {
+      "day": "20250323",
+      "weather": 1,
+      "km": 0,
+      "decision": "no qualifying distance"
+    },
+    {
+      "day": "20250328",
+      "weather": 0,
+      "km": 0,
+      "decision": "weather"
+    },
+    {
+      "day": "20250406",
+      "weather": 1,
+      "km": 60,
+      "decision": "launch"
+    },
+    {
+      "day": "20250413",
+      "weather": 1,
+      "km": 80,
+      "decision": "launch"
+    },
+    {
+      "day": "20250418",
+      "weather": 1,
+      "km": 60,
+      "decision": "launch"
+    },
+    {
+      "day": "20250423",
+      "weather": 1,
+      "km": 80,
+      "decision": "launch"
+    },
+    {
+      "day": "20250428",
+      "weather": 1,
+      "km": 60,
+      "decision": "launch"
+    },
+    {
+      "day": "20250506",
+      "weather": 1,
+      "km": 40,
+      "decision": "launch"
+    },
+    {
+      "day": "20250513",
+      "weather": 0,
+      "km": 0,
+      "decision": "weather"
+    },
+    {
+      "day": "20250518",
+      "weather": 1,
+      "km": 40,
+      "decision": "launch"
+    },
+    {
+      "day": "20250523",
+      "weather": 1,
+      "km": 60,
+      "decision": "launch"
+    },
+    {
+      "day": "20250528",
+      "weather": 1,
+      "km": 0,
+      "decision": "no qualifying distance"
+    },
+    {
+      "day": "20250606",
+      "weather": 1,
+      "km": 60,
+      "decision": "launch"
+    },
+    {
+      "day": "20250613",
+      "weather": 1,
+      "km": 40,
+      "decision": "launch"
+    },
+    {
+      "day": "20250618",
+      "weather": 0,
+      "km": 0,
+      "decision": "weather"
+    },
+    {
+      "day": "20250623",
+      "weather": 1,
+      "km": 0,
+      "decision": "no qualifying distance"
+    },
+    {
+      "day": "20250628",
+      "weather": 0,
+      "km": 0,
+      "decision": "weather"
+    },
+    {
+      "day": "20250706",
+      "weather": 1,
+      "km": 0,
+      "decision": "no qualifying distance"
+    },
+    {
+      "day": "20250713",
+      "weather": 1,
+      "km": 60,
+      "decision": "launch"
+    },
+    {
+      "day": "20250718",
+      "weather": 1,
+      "km": 60,
+      "decision": "launch"
+    },
+    {
+      "day": "20250723",
+      "weather": 0,
+      "km": 0,
+      "decision": "weather"
+    },
+    {
+      "day": "20250728",
+      "weather": 1,
+      "km": 60,
+      "decision": "launch"
+    },
+    {
+      "day": "20250806",
+      "weather": 1,
+      "km": 80,
+      "decision": "launch"
+    },
+    {
+      "day": "20250813",
+      "weather": 1,
+      "km": 40,
+      "decision": "launch"
+    },
+    {
+      "day": "20250818",
+      "weather": 1,
+      "km": 40,
+      "decision": "launch"
+    },
+    {
+      "day": "20250823",
+      "weather": 0,
+      "km": 0,
+      "decision": "weather"
+    },
+    {
+      "day": "20250828",
+      "weather": 1,
+      "km": 60,
+      "decision": "launch"
+    },
+    {
+      "day": "20250906",
+      "weather": 0,
+      "km": 0,
+      "decision": "weather"
+    },
+    {
+      "day": "20250913",
+      "weather": 1,
+      "km": 0,
+      "decision": "no qualifying distance"
+    },
+    {
+      "day": "20250918",
+      "weather": 0,
+      "km": 0,
+      "decision": "weather"
+    },
+    {
+      "day": "20250923",
+      "weather": 1,
+      "km": 60,
+      "decision": "launch"
+    },
+    {
+      "day": "20250928",
+      "weather": 1,
+      "km": 40,
+      "decision": "launch"
+    },
+    {
+      "day": "20251006",
+      "weather": 0,
+      "km": 0,
+      "decision": "weather"
+    },
+    {
+      "day": "20251013",
+      "weather": 1,
+      "km": 40,
+      "decision": "launch"
+    },
+    {
+      "day": "20251018",
+      "weather": 1,
+      "km": 60,
+      "decision": "launch"
+    },
+    {
+      "day": "20251023",
+      "weather": 1,
+      "km": 40,
+      "decision": "launch"
+    },
+    {
+      "day": "20251028",
+      "weather": 1,
+      "km": 0,
+      "decision": "no qualifying distance"
+    },
+    {
+      "day": "20251106",
+      "weather": 1,
+      "km": 40,
+      "decision": "launch"
+    },
+    {
+      "day": "20251113",
+      "weather": 1,
+      "km": 0,
+      "decision": "no qualifying distance"
+    },
+    {
+      "day": "20251118",
+      "weather": 1,
+      "km": 0,
+      "decision": "no qualifying distance"
+    },
+    {
+      "day": "20251123",
+      "weather": 1,
+      "km": 0,
+      "decision": "no qualifying distance"
+    },
+    {
+      "day": "20251128",
+      "weather": 1,
+      "km": 0,
+      "decision": "no qualifying distance"
+    },
+    {
+      "day": "20251206",
+      "weather": 1,
+      "km": 0,
+      "decision": "no qualifying distance"
+    },
+    {
+      "day": "20251213",
+      "weather": 0,
+      "km": 0,
+      "decision": "weather"
+    },
+    {
+      "day": "20251218",
+      "weather": 0,
+      "km": 0,
+      "decision": "weather"
+    },
+    {
+      "day": "20251223",
+      "weather": 1,
+      "km": 0,
+      "decision": "no qualifying distance"
+    },
+    {
+      "day": "20251228",
+      "weather": 0,
+      "km": 0,
+      "decision": "weather"
+    }
+  ]
+}

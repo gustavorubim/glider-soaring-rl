@@ -1,5 +1,31 @@
 # Soaring experiments
 
+## Direct PPO and instrument robustness
+
+The [direct pilot study](../docs/altair/README.md) compares instrument
+inputs, three network widths and six simulator changes. Run these offline
+after `uv sync --dev`, using a fresh alphanumeric name each time.
+
+```bash
+uv run python experiments/altair_repeat.py altairDemo --preview
+uv run python experiments/altair_repeat.py altairFull --workers 6 --device cuda
+```
+
+The preview tests one 8,192-transition rollout, six optimization epochs
+and a CPU reload in an isolated directory. The full run collects teacher
+samples, distills actor and critic networks, trains all 21 policies,
+rebuilds earlier managers and control rows, scores and renders the study.
+The additional [forecast comparison](../docs/altair/README.md#which-tasks-belong-in-the-benchmark)
+uses archived Stride preflight estimates for both packaged pilots. It
+reports the weather screen, stricter selection at 60 km and the same
+stricter dates with forecast-sized tasks as separate comparisons.
+Use `--device cpu` on either command when CUDA is unavailable. Worker count
+also controls concurrent GPU contexts. Reduce it if memory is limited.
+The published study reused the verified Stride references. Full repeats
+regenerate those local checkpoints. Platform and GPU differences can
+affect numerical results. Files stay under
+`experiments/results/season-repeats/<name>/`.
+
 ## Strategic transfer and preflight risk
 
 [Compare the four matched PPO recipes and both packaged pilots](../docs/stride/README.md).

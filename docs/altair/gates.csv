@@ -1,0 +1,8 @@
+name,promote,primary,confirm,fading,legacy,joint,bound_autonomous,bound_mixed
+basic,False,False,True,True,False,False,False,False
+polar,False,False,False,True,False,False,False,False
+instruments,False,False,False,True,False,False,False,False
+integrated,False,False,True,True,False,False,False,False
+small,False,False,True,True,False,False,False,False
+medium,False,False,False,True,False,False,False,False
+large,False,False,True,True,False,False,False,False

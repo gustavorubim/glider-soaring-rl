@@ -1,0 +1,84 @@
+{
+  "inputs": {
+    "experiments/altair_distill.py": "b3aefc54cf755d788cba17a44059b438c1c905fd038fe8efd2754e9811b0c462",
+    "docs/altair/samples.json": "beac36eb3efea08f3e2e13f397a08143a0c97c67e4cdf674c3dd8c8404ba1658",
+    "docs/altair/protocol.md": "6fec22fbc15183f989742c54a407ad5b31360809d98c6eb36a043ccdcac1897b",
+    "experiments/altair_samples.py": "618ca88a87186a52536c27193334fcafb4b3ceabdb871cee02a36adb0d4d9ea3"
+  },
+  "runs": [
+    {
+      "name": "small",
+      "seed": 451000000,
+      "sha256": "501920429d7e9afa3b02f874a5b94719254d59201a4fdcfd6a89975eb6a81df6",
+      "action_rmse": 0.1426260769367218,
+      "normalized_value_rmse": 0.1044660434126854,
+      "elapsed": 5.941717999987304
+    },
+    {
+      "name": "medium",
+      "seed": 451000000,
+      "sha256": "5a127c26c7c4d27690ba6078a144ed4ebb6308e67beb0aa0fad03a77a0116ae7",
+      "action_rmse": 0.12595753371715546,
+      "normalized_value_rmse": 0.10890588164329529,
+      "elapsed": 5.756150800007163
+    },
+    {
+      "name": "large",
+      "seed": 451000000,
+      "sha256": "4812aebed7da2055b38492d0e22332bdc79cde7d22640a2491693988ca0d6993",
+      "action_rmse": 0.10035281628370285,
+      "normalized_value_rmse": 0.1095309779047966,
+      "elapsed": 6.095058799983235
+    },
+    {
+      "name": "small",
+      "seed": 452000000,
+      "sha256": "af248cd546759b690599a28ec7980e19707ffd27c6d2c20fa5847ede8d3e30dc",
+      "action_rmse": 0.14287777245044708,
+      "normalized_value_rmse": 0.10052143782377243,
+      "elapsed": 6.224502500001108
+    },
+    {
+      "name": "medium",
+      "seed": 452000000,
+      "sha256": "cbba5965dd449856995de118ce542df4ab04cde43d15c2603f51c065141ffd9e",
+      "action_rmse": 0.1253151297569275,
+      "normalized_value_rmse": 0.10490436106920242,
+      "elapsed": 6.0242315999930725
+    },
+    {
+      "name": "large",
+      "seed": 452000000,
+      "sha256": "010efdc82f87b2cb1502798c3d63c1a3a7ee8864c1eedf8b7051ef1340a38838",
+      "action_rmse": 0.09663023799657822,
+      "normalized_value_rmse": 0.08938799053430557,
+      "elapsed": 6.212532200006535
+    },
+    {
+      "name": "small",
+      "seed": 453000000,
+      "sha256": "34c1638abfbace5b224d66405947184a49a26d64eeae5b6b77d09cdb09e30e73",
+      "action_rmse": 0.14373424649238586,
+      "normalized_value_rmse": 0.10031549632549286,
+      "elapsed": 6.103208500018809
+    },
+    {
+      "name": "medium",
+      "seed": 453000000,
+      "sha256": "70ad0ffbc33c7c3c8eb45b042777bc09e40438230ae018b91b88dc2e47fa91e9",
+      "action_rmse": 0.12426004558801651,
+      "normalized_value_rmse": 0.10083314776420593,
+      "elapsed": 6.573430599994026
+    },
+    {
+      "name": "large",
+      "seed": 453000000,
+      "sha256": "d5c2f2900a337a4b0aeb9a46d40e0654e94b1929bde8c54a19095fee995d933c",
+      "action_rmse": 0.0971900075674057,
+      "normalized_value_rmse": 0.09639868885278702,
+      "elapsed": 6.46423360001063
+    }
+  ],
+  "device": "cuda",
+  "epochs": 60
+}

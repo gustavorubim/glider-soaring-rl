@@ -1,0 +1,25 @@
+{
+  "inputs": {
+    "experiments/altair_score.py": "752ec1efcc1c5e896315d8214b0e95e023ce99d54aa315cef4ee347465c28cc6",
+    "docs/altair/protocol.md": "6fec22fbc15183f989742c54a407ad5b31360809d98c6eb36a043ccdcac1897b",
+    "experiments/altair_train.py": "e254a818926063667e7900dc6590d9b60f5fd1d8962f7dae50aae64e4b7f0bad",
+    "experiments/altair_samples.py": "618ca88a87186a52536c27193334fcafb4b3ceabdb871cee02a36adb0d4d9ea3",
+    "docs/stride/reference.csv": "2ebaae6139c122ab84d3bc8cea047bb2354acfe35e1bbd0a125b44ec5f429b82",
+    "docs/stride/candidates.csv": "c2da3ad9bb4890de7aa68c915e6466a758188fb6a4ec138b36079d46ad0bbc80",
+    "docs/stride/manifest.json": "9da1403d179d0911a4eb03d2eb6fd493fcb01bbc457405757a7a3d8ea72da250",
+    "experiments/overnight/audit.py": "d89d2ce9d4f05827e6b024470246c501f70ea1b21cd4bd786469ec215c83c84c",
+    "soaring_rl/envs/soaring_env.py": "c49dea34afc2d80a5f51529bb37a7ef690fd40ca7b8bc72bc010e7a4ccf8f9af",
+    "soaring_rl/envs/realism.py": "00cd94e1d835ea319242ce15a3f0df82bd65b25a9a0fbb1e1a2b44f7b3d0d53f"
+  },
+  "jobs": 536,
+  "models": {
+    "autonomous-0": "be1e00eb61582deb07b21864bf5d2dbf3c10b37a5a8ccc3b6c68d2ef9143f416",
+    "cockpit-0": "c171effea071e381546fb240b77e366e96bf83edf34cfa2e2ea8131a66621e0e",
+    "mixed-381000000": "7b949efece793f441b2bc27f2488c7eb4db6b1dc3ed0913fd30eaa6c9b41612f",
+    "mixed-382000000": "102ffc8705ddbdd7a3c58ddd59072f1c322a7de36ee9531e332a6b3b6634ee25",
+    "mixed-383000000": "e4e9a907bdec3ba52e0a165e1a193372b20ef8555b033fed99ea1205c6160f89",
+    "strategic-381000000": "d555c38d17f08af155a086ad5e4cce5e2eea1d31398fa5a0e21a82fc4c9d79af",
+    "strategic-382000000": "8c40669887529d7ae5e1458c4b6684cde746d5e22771600f21d9d6c774df7b93",
+    "strategic-383000000": "e1c50423ca5d9adfa3301ffecd328abe8995d1ce7f0faa38243c5e550513117a"
+  }
+}
