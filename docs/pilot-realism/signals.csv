@@ -1,0 +1,21 @@
+group,signal,units_or_frame,preferred_source,when_missing,first_use
+time,decision_clock,UTC and monotonic,receiver clock,reset on discontinuity,M0
+navigation,position_and_track,WGS84 and true degrees,GNSS,expire navigation,M0
+navigation,ground_velocity,east north m/s,GNSS,mask wind estimate,M0
+height,pressure_and_geometric_height,m and datum,barometer and GNSS,mask uncertain datum,M0
+height,terrain_clearance,m AGL,versioned terrain plus position,suppress terrain-dependent outputs,M0
+airdata,IAS_and_TAS,m/s and type,air data,mask unsupported values,M0
+attitude,bank_heading_yaw,rad and rad/s with heading reference,attitude instrument,flag estimated or unavailable,M0
+vario,gross_TE_and_netto,m/s with compensation type,variometer,expire lift estimate,M0
+wind,wind_vector,east north up m/s and covariance,available estimate,mask unknown components,M0
+task,declared_route,waypoints zones time and revision,declared task,disable routing,M0
+aircraft,polar_and_loading,polar ID mass wing loading ballast bugs,aircraft configuration,mask performance,M0
+setting,MacCready,m/s plus manual auto unknown,XCSoar setting and mode if available,mask separately from zero,M1
+performance,speed_to_fly,m/s with airspeed reference,validated polar calculation,mask speed cue,M2
+performance,glide_margins,m with datum and reserve,validated task computation,mask arrival cue,M2
+opportunity,next_climb,m/s distribution and horizon,causal history model,fall back to broad prior,M3
+thermal,centroid_and_drift,m in course frame and covariance,wind and vario history,abstain from centering,T
+forecast,wind_layer_cloud_flux,valid time level and SI units,issued forecast cache,expire per variable,W
+cloud,observed_cloud_motion,geolocated source and age,delivered satellite or measured vision,mask unavailable image,W
+peers,reported_lift,m/s location altitude age and uncertainty,permitted live feed,unknown coverage,W
+constraints,terrain_airspace_landing_options,datum version validity interval,independent simulator checker,suppress affected advice,display
