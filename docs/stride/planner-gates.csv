@@ -1,0 +1,7 @@
+name,reference,passes,distance,reserve,floor
+autonomous,True,False,False,True,True
+cockpit,True,False,False,True,True
+combined,False,True,True,True,True
+mixed,False,True,True,True,True
+predictive,False,False,False,True,True
+strategic,True,False,False,True,True

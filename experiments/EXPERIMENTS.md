@@ -1658,3 +1658,72 @@ controls and five-second samples from the scored flights.
 264 tests passed and Ruff was clean. Repeated the full checks using
 `experiments/results/venture/tests02` after adding the feasibility counts
 for unprivileged pilots. No packaged model or default changed.
+
+## Strategic transfer, predictive thermal selection and risk-aware planning
+
+Branch `codex/strategic-transfer-thermal-risk` from `e79933d`.
+[Protocol](../docs/stride/protocol.md) · [Results](../docs/stride/README.md)
+· [Offline repeat](README.md#strategic-transfer-and-preflight-risk)
+
+```bash
+python experiments/stride_train.py --workers 9
+python experiments/stride_score.py ref_fit reference --workers 8
+python experiments/stride_score.py new_fit candidates --workers 13
+python experiments/stride_plan.py
+python experiments/stride_score.py routes --workers 10
+python experiments/stride_report.py
+python experiments/stride_visual.py
+python experiments/stride_repeat.py strideDemo --preview
+python -m pytest -q --tb=short --basetemp experiments/results/stride/tests01
+ruff check .
+```
+
+Use one BLAS and Torch thread per worker. The three original Strategic
+PPO weights are verified against Venture. New PPO runs use the matched
+381000000, 382000000 and 383000000 roots plus episode number. The
+curriculum permutation uses stream 431 and new weather choices use 432.
+Each recipe uses 524288 nominal seconds and 256 updates. All final
+weights count, without test selection. Archive verification labels
+remain outside policy inputs. Geometry uses date and stream 405.
+
+Add MMDD to 433000000 for regional development, 434000000 for
+confirmation and 435000000 and 436000000 for the two newer primary
+draws. Fading uses the same seeds. Legacy uses 437000000 plus 10000
+times sky index, 100 times task index and 0 or 1. Resample development
+dates and forecast shocks with 438000000. Bootstrap 10000 date samples
+with 439000000. Test fixtures use 440000001. Reuse the exact draw for
+each change of route length. The isolated preview earns no score.
+
+The primary baseline finishes were 36/82 Autonomous, 40/82 Cockpit
+and 121/246 Strategic. Mixed training finished 124/246, gained three
+legacy finishes over Strategic and lost one fading finish. Its interval
+for the primary gain includes zero. Predictive cues finished 111/246
+alone and 103/246 with mixing. None passed promotion. Retain the
+previous controls and keep the new weights under ignored results.
+
+4,066 distinct audited flights include 630 for development, 1,876
+fixed-panel flights and 1,560 route alternatives. The six risk-aware
+policies all improved completion over fixed. None of the three reference
+pilots beat both controls on distance. Mixed with risk-aware planning
+earned 22.56 km per offered date, versus 20.67 fixed and 19.67 v2.
+Retain it for research only. The isolated replay reproduced the fitted
+planner, options and declarations byte for byte.
+
+After scoring, investigate Autonomous's dependence on its observations
+on both primary draws, reusing all 82 task and weather pairs per condition.
+
+```bash
+python experiments/stride_probe.py --workers 12
+python experiments/stride_vario.py --workers 12
+python experiments/stride_report.py
+python experiments/stride_visual.py
+python -m pytest -q --tb=short --basetemp experiments/results/stride/tests02
+ruff check .
+```
+
+The 492 follow-up flights yielded 40 finishes without clouds, 32 with
+the current frame repeated, zero without both vario signals, 29 without
+gross, 19 without netto and 34 with netto reconstructed from gross and
+the nominal polar. The unchanged result was 36. The original 272 tests
+and the expanded 273-test suite passed. Ruff was clean. The additional
+probes did not change the experiment rules, packaged agents or defaults.

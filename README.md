@@ -26,6 +26,16 @@ To fly one pilot on the existing synthetic benchmark, use `eval_model.py` or
 
 ## Keep benchmarking
 
+The [strategic transfer comparison](docs/stride/README.md) tests mixed
+training, predictive thermal cues and pilot-specific preflight planning.
+Mixed training finished 50.4% of fresh 60 km draws versus 49.2% for
+Strategic PPO. The advantage was uncertain. The more conservative planner
+increased finishes for all six pilots, with mixed effects on distance.
+See the [interactive flight replay](docs/stride/replay.html),
+[comparison chart](docs/stride/scorecard.png),
+[Autonomous input sensitivity](docs/stride/README.md#is-autonomous-exploiting-a-shortcut) and
+[reproduction steps](experiments/README.md#strategic-transfer-and-preflight-risk).
+
 The [Horizon v2 study](docs/venture/README.md) compares strategic PPO,
 recurrent checkpoints, a privileged lift diagnostic and satellite-informed
 preflight planning. Strategic PPO finished 56.1% of the fixed 60 km tasks

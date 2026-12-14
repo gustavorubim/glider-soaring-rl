@@ -1,0 +1,31 @@
+{
+  "inputs": {
+    "experiments/stride_score.py": "1eb7553f1670d0001a0b8e03ea1cf98dae3138e88388149519efc57a8f70204e",
+    "docs/stride/protocol.md": "c6bce0cfb518395818c3054b90ede4d701a9a92d322001ff5a4f44f1df37d798",
+    "experiments/stride_train.py": "a72935a57515153538c1763a7d9120e917c6399ee077d8cffa54ed6b7ddb0c78",
+    "docs/venture/training.json": "a5f35f3f5f62faa1b4105554b0f3df414b8814c9505a178c3df2850cc51b3535",
+    "docs/venture/schedule.json": "ce558f52ab16a39e609be4b17933977672b9d946eababd9fddbb7c3a9177841a",
+    "docs/venture/inventory.json": "325b78708f5b81ad9f80cefeac2ea1c509577f2160b063eb90d47d5667744401",
+    "docs/venture/forecast.npz": "6c93bb879fd15a5fb89467c44d9023e1f5830b87505672f0d773dc823d3922eb",
+    "docs/venture/verification.npz": "7641c64f2fc7562317b7a17e96db5bb756eee77f4b00714e0af83be0a74e798e",
+    "experiments/venture_score.py": "079ed0b6987239ab7ef0ed511b4f87cea7288bcb3c27f2ab45a4e5f788e5a87d",
+    "experiments/venture_train.py": "d4358183194a95dfe1c676de0e28f073917886fc2c4129508d721354da3f48d4",
+    "experiments/horizon.py": "42ecea17b3ec3e73d420d036816c36e3b8d02d41f07d5f43bfdd0516892f99bd",
+    "experiments/season.py": "ebf9cf00e07065f977380dc390088f8022c47692f22b13a7c06288da3af25b78",
+    "experiments/season_score.py": "4c8b60f525586c3a5fec8e4e27f3f267931238da735131cef32255848b3ecfdb",
+    "models/autonomous_pilot/model.zip": "be1e00eb61582deb07b21864bf5d2dbf3c10b37a5a8ccc3b6c68d2ef9143f416",
+    "docs/stride/training.json": "74501f44184b798dac9799cf2b7b0f921cffdb11a7ad72738074876a84cbeff4"
+  },
+  "models": {
+    "combined-381000000": "be0fc1c9a957ecfc59c7fb14cce8a27d80707f27ada9af2d834eaffcdf2ecd87",
+    "combined-382000000": "835e6d63003a839e4e3b9ad64d07a03adb4de06b68aea29e20defa7532db5f10",
+    "combined-383000000": "619d94ec14bed8995ca8e0498a50e48c3c772db77a17eb62332abe8913f1d3f7",
+    "mixed-381000000": "7b949efece793f441b2bc27f2488c7eb4db6b1dc3ed0913fd30eaa6c9b41612f",
+    "mixed-382000000": "102ffc8705ddbdd7a3c58ddd59072f1c322a7de36ee9531e332a6b3b6634ee25",
+    "mixed-383000000": "e4e9a907bdec3ba52e0a165e1a193372b20ef8555b033fed99ea1205c6160f89",
+    "predictive-381000000": "21d2087b15fcac5c87656534d7f29288a3663597e60714acd9a26698b8497291",
+    "predictive-382000000": "1da7c1b08169844c5b200d4802bb0301d92eb5ec1aefa17c1ff68d009d0c0be3",
+    "predictive-383000000": "899a23039e043f43c1a54352ca488e70d27a88941097b60bdedb4e7508bb1d8e"
+  },
+  "jobs": 315
+}

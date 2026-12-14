@@ -1,0 +1,9 @@
+{
+  "experiments/stride_probe.py": "d4b811860f9e1e8bc79ce18621abe568f0a68097f6c10ce422680d60f2799b5a",
+  "docs/stride/reference.csv": "2ebaae6139c122ab84d3bc8cea047bb2354acfe35e1bbd0a125b44ec5f429b82",
+  "docs/stride/reference.json": "dcd4a275eaa6a5876a2af939e1f709724e8a12430b00e10301596c2fdb0cacee",
+  "experiments/stride_score.py": "1eb7553f1670d0001a0b8e03ea1cf98dae3138e88388149519efc57a8f70204e",
+  "experiments/pilot_panel.py": "0471f9343c43ab99cec17ab30e48ab06ce43389d6963bc72122cbbfdc8e0b4a1",
+  "experiments/pilot_inputs.py": "066d1210f36608c0f42043c09b894bcc6f9f3423ce47764435743c1b3407bfdf",
+  "models/autonomous_pilot/model.zip": "be1e00eb61582deb07b21864bf5d2dbf3c10b37a5a8ccc3b6c68d2ef9143f416"
+}
