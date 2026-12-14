@@ -44,23 +44,36 @@ weights and simulator configuration. [Data collection and schema](docs/data-pipe
 
 ```bash
 uv sync --dev
+uv run python experiments/eval_model.py --level night:ordinary --eval-episodes 1 --out experiments/results/demo
 uv run python experiments/full_pilot_bench.py fly --level night:ordinary --sky changing --seed 139110000
 ```
 
-This command prints the audited outcome of a single simulated flight. The [training and replay
-instructions](docs/full-pilot/README.md) cover the complete study. For the release pilot with
-route guidance, use the original evaluator.
+The default for `eval_model.py` and `eval_suite.py` is now `autonomous`. The first flight
+command writes a CSV and summary. The second prints an independently audited example.
+See the [training study](docs/full-pilot/README.md) and [thermal skills comparison](docs/thermal-skills/README.md).
+For the assisted pilot, select `completion` explicitly.
 
 ```bash
 uv run python experiments/eval_model.py --agent completion --level test:boss \
     --eval-episodes 30 --eval-seed-base 39000 --trajectories --out experiments/results/boss
 ```
 
-The default `completion` profile loads the eight-frame PPO checkpoint and whole-route glide guidance. [Checkpoint and configuration](models/cloud_map_agent_fs8/)
+The assisted `completion` profile loads the eight-frame PPO checkpoint and whole-route glide guidance. [Checkpoint and configuration](models/cloud_map_agent_fs8/)
 
-## Autonomous flight results
+## Thermal skills study
 
-The latest pilot finished **61 of 120** new courses. It started from the unassisted
+The autonomous baseline finished **61 of 120** fresh tasks, including 57 with at least
+300 m of height throughout. Five continuations trained with three seeds each. None
+improved both outcomes on average. The departure pilot averaged 3.3 fewer minutes
+circling on shared finishes, but its mean finish count fell to 59.
+
+[Six pilots on the same circuit](docs/thermal-skills/shifted-routes.png) ·
+[Synchronized replay](docs/thermal-skills/shifted-comparison.gif) ·
+[Seed comparison, methods and decision](docs/thermal-skills/README.md)
+
+## Original autonomous qualification
+
+In the earlier test on a different set of launches, the pilot also finished **61 of 120** courses. It started from the unassisted
 eight-frame weights and trained for 1,507,328 additional simulator steps. The basic cockpit
 and cloud inputs won validation. Its optional thermal, filtering, energy and performance
 calculations are disabled.
@@ -76,7 +89,7 @@ calculations are disabled.
 The new pilot averaged 9.7 minutes faster on the 50 tasks it and its sensor-matched parent
 both finished. Its four extra finishes came with three fewer reserve finishes. The 95% paired
 interval for the completion difference spans −3.3 to +10.0 percentage points. With one training
-seed per recipe, the results support further testing. The release default remains `completion`.
+seed per recipe, the results support further testing. The autonomous model is the new research baseline. The original benchmark keeps its historical profile names, including `baseline` for the older capped model.
 
 [Selection, matched flights and all 2,338 catalogue starts](docs/full-pilot/README.md)
 
@@ -88,7 +101,7 @@ weights and guidance. The release measured **14 fewer**. Replaying PR 18 on macO
 starts, the release gained 35 finishes and lost 56. The full scorecard also measures the effect of route guidance on this aircraft.
 [Same-machine comparison and changed flights](docs/benchmark/latest/README.md#why-the-previous-release-scored-higher)
 
-The default pilot finished **227/360 core tasks (63.1%)**. On **205** of those flights
+The assisted pilot finished **227/360 core tasks (63.1%)**. On **205** of those flights
 it stayed at or above 300 m AGL from launch to finish. The other 133 starts ended in
 133 landouts and 0 timeouts. In shifted skies it completed
 **95/210** tasks, including 88 above the reserve throughout. On its completed core flights,
@@ -208,7 +221,7 @@ The score also tracks whether the aircraft stayed at or above 300 m for the whol
 
 **What the pilot sees.** PPO sees the course, cockpit instruments, a lagged noisy variometer, an
 estimated wind along and across the course, and a coarse 7 × 7 grid of cloud cues. Clouds can be
-displaced, absent above real lift, or present in sinking air. The default pilot stacks eight frames.
+displaced, absent above real lift, or present in sinking air. The autonomous pilot stacks eight frames.
 In the assisted release profiles, route guidance uses the polar, estimated wind and remaining legs to pick an affordable speed between
 24 and 34 m/s. It keeps a height allowance for turns, sink and wind error. PPO retains control when
 the estimated height budget cannot cover the route.

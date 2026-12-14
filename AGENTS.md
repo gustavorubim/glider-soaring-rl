@@ -1,17 +1,19 @@
 # Working on Glider Soaring RL
 
 Start with the [README](README.md) for the current aircraft, agents and benchmark. The default
-`completion` profile uses eight stacked frames and whole-route glide guidance. The `cruise`
+for `eval_model.py` and `eval_suite.py` is `autonomous`, the eight-frame pilot in
+`models/autonomous_pilot` with no external guidance. The historical benchmark retains its
+four profile names. The assisted `completion` profile uses whole-route glide guidance. The `cruise`
 profile uses the clearance-trained checkpoint. Both fly the same corrected lift-limited aircraft.
 
 ```bash
 uv sync --dev
 uv run pytest
 uv run ruff check .
-uv run python experiments/eval_model.py --agent completion --level test:boss --eval-episodes 3 --out experiments/results/demo
+uv run python experiments/eval_model.py --agent autonomous --level test:boss --eval-episodes 3 --out experiments/results/demo
 ```
 
-- Agent profiles live in `experiments/profiles.py`. Each pairs exact weights with its observation and guidance settings.
+- Historical profiles live in `experiments/profiles.py`. Each pairs exact weights with its observation and guidance settings.
 - Training runs through `experiments/run.py`. The [experiment guide](experiments/README.md) includes the checkpoint-producing recipes.
 - Physics, sensors, weather, routes and cockpit-only guidance live in `soaring_rl/envs/`. Audit and scenario panels live in `experiments/overnight/`.
 - Use `experiments/benchmark.py` for same-seed comparisons. Freeze a checkpoint before scoring. Count physical completions and report the 300 m reserve, landouts and timeouts alongside paired cruise performance.

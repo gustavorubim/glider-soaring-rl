@@ -3,8 +3,9 @@
 ## Train an autonomous pilot
 
 Use the [pilot observation pipeline](../docs/autonomous/README.md) to compare instrument groups
-with PPO controlling bank and speed for the entire flight. This opt-in simulator experiment
-keeps the packaged profiles unchanged.
+with PPO controlling bank and speed for the entire flight. The [autonomous pilot](../models/autonomous_pilot/)
+is the default for `eval_model.py` and `eval_suite.py`. Use `--agent completion` for the assisted pilot.
+The [thermal skills study](../docs/thermal-skills/README.md) compares new inputs over three training seeds.
 
 ## Train and score the release agents
 
