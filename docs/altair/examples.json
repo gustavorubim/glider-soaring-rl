@@ -1,0 +1,615 @@
+[
+  {
+    "title": "Polar netto",
+    "day": "20250228",
+    "seed": 435000228,
+    "km": 60,
+    "route": [
+      [
+        0.0,
+        0.0,
+        3000.0
+      ],
+      [
+        -17946.69750059259,
+        24039.884542614254,
+        500.0
+      ],
+      [
+        0.0,
+        0.0,
+        3000.0
+      ]
+    ],
+    "arms": [
+      {
+        "name": "autonomous",
+        "label": "Autonomous",
+        "source": "f31e5cf554f6492a7fa0270f7ae501c9c6b910327c8fb3e9535515def4710af5",
+        "file": "primary-20250228-435000228-normal-60-autonomous-0.npz",
+        "c": "#142f46",
+        "visible": true,
+        "minimum": 383,
+        "end": 4357,
+        "out": "Finish"
+      },
+      {
+        "name": "cockpit",
+        "label": "Cockpit SAC",
+        "source": "74aee558873833a2ccd82f809da01b6c7b8df057112f8e9a8836c3d51c00351d",
+        "file": "primary-20250228-435000228-normal-60-cockpit-0.npz",
+        "c": "#2f63aa",
+        "visible": false,
+        "minimum": 148,
+        "end": 704,
+        "out": "Floor exit"
+      },
+      {
+        "name": "strategic",
+        "label": "Strategic PPO",
+        "source": "f07d13c27cb5c16d5aac0e6892d74ba59ebc1ea70250977b143886789f6bd54a",
+        "file": "primary-20250228-435000228-normal-60-strategic-381000000.npz",
+        "c": "#bf5116",
+        "visible": false,
+        "minimum": 169,
+        "end": 4935,
+        "out": "Finish"
+      },
+      {
+        "name": "mixed",
+        "label": "Mixed PPO",
+        "source": "9c58048cba56033104d992416f02c6c24af28548836bdc9ffc5bb106ac716656",
+        "file": "primary-20250228-435000228-normal-60-mixed-381000000.npz",
+        "c": "#79509c",
+        "visible": false,
+        "minimum": 521,
+        "end": 5093,
+        "out": "Finish"
+      },
+      {
+        "name": "basic",
+        "label": "Basic",
+        "source": "8d68ddae954536751c14f33a1d058fa5706530902c307ed5bdde62e412098e1e",
+        "file": "primary-20250228-435000228-normal-60-basic-451000000.npz",
+        "c": "#427abe",
+        "visible": true,
+        "minimum": 505,
+        "end": 5053,
+        "out": "Finish"
+      },
+      {
+        "name": "polar",
+        "label": "Polar netto",
+        "source": "fbd018c54b92dc4d526be97623930b904387225c62ee959b3a0abf59310a85b3",
+        "file": "primary-20250228-435000228-normal-60-polar-451000000.npz",
+        "c": "#00745a",
+        "visible": true,
+        "minimum": 148,
+        "end": 4058,
+        "out": "Floor exit"
+      },
+      {
+        "name": "instruments",
+        "label": "Instruments",
+        "source": "e24b5d10791302ea23fc40b3aec988e298522fb6f86b7100677a2668c6b26fd3",
+        "file": "primary-20250228-435000228-normal-60-instruments-451000000.npz",
+        "c": "#b53861",
+        "visible": false,
+        "minimum": 281,
+        "end": 5963,
+        "out": "Finish"
+      },
+      {
+        "name": "integrated",
+        "label": "Integrated",
+        "source": "c2a26d281e26eaf4830179c4c155a2b1cc89847ef893fc1ba189afbebcbee896",
+        "file": "primary-20250228-435000228-normal-60-integrated-451000000.npz",
+        "c": "#007d92",
+        "visible": false,
+        "minimum": 174,
+        "end": 4264,
+        "out": "Finish"
+      },
+      {
+        "name": "small",
+        "label": "Width 128",
+        "source": "6887574c05afea6762cdf8ce271f459a2798b3b1231f4772e103ff5a5b493544",
+        "file": "primary-20250228-435000228-normal-60-small-451000000.npz",
+        "c": "#a86b00",
+        "visible": false,
+        "minimum": 317,
+        "end": 5265,
+        "out": "Finish"
+      },
+      {
+        "name": "medium",
+        "label": "Width 256",
+        "source": "b5036cfba81209e3cc35252d2e2a5a175c39fceaa4717dede1ec729b9126eb8e",
+        "file": "primary-20250228-435000228-normal-60-medium-451000000.npz",
+        "c": "#506494",
+        "visible": false,
+        "minimum": 243,
+        "end": 5128,
+        "out": "Finish"
+      },
+      {
+        "name": "large",
+        "label": "Width 512",
+        "source": "844943c791cac084e25b1227f0ad7c8dbdb9a507eae6c29d788477e336f5ae39",
+        "file": "primary-20250228-435000228-normal-60-large-451000000.npz",
+        "c": "#90344f",
+        "visible": false,
+        "minimum": 212,
+        "end": 6542,
+        "out": "Finish"
+      }
+    ],
+    "end": 6542
+  },
+  {
+    "title": "Cockpit inputs",
+    "day": "20250223",
+    "seed": 435000223,
+    "km": 60,
+    "route": [
+      [
+        0.0,
+        0.0,
+        3000.0
+      ],
+      [
+        15392.831377519642,
+        10218.493146596804,
+        500.0
+      ],
+      [
+        7533.919199368271,
+        -14089.510881291559,
+        500.0
+      ],
+      [
+        0.0,
+        0.0,
+        3000.0
+      ]
+    ],
+    "arms": [
+      {
+        "name": "autonomous",
+        "label": "Autonomous",
+        "source": "1de86512a3fad5203a7e5482f3ede486d8ed42e7ab10e99cf1804b7abb7da722",
+        "file": "primary-20250223-435000223-normal-60-autonomous-0.npz",
+        "c": "#142f46",
+        "visible": true,
+        "minimum": 148,
+        "end": 1527,
+        "out": "Floor exit"
+      },
+      {
+        "name": "cockpit",
+        "label": "Cockpit SAC",
+        "source": "30541b6bf1e187cfc001409bed6ae18aac7460e04f22f890c28c0e6579b569c9",
+        "file": "primary-20250223-435000223-normal-60-cockpit-0.npz",
+        "c": "#2f63aa",
+        "visible": false,
+        "minimum": 150,
+        "end": 3259,
+        "out": "Floor exit"
+      },
+      {
+        "name": "strategic",
+        "label": "Strategic PPO",
+        "source": "4f7e63a8f97ed1af26e4663a3540d2581817a73ae9eb8b069e5277919d320087",
+        "file": "primary-20250223-435000223-normal-60-strategic-381000000.npz",
+        "c": "#bf5116",
+        "visible": false,
+        "minimum": 267,
+        "end": 4488,
+        "out": "Finish"
+      },
+      {
+        "name": "mixed",
+        "label": "Mixed PPO",
+        "source": "e142757e28c97bb5a05827ebafbade36d0485e48ff2e152585133360dca86b06",
+        "file": "primary-20250223-435000223-normal-60-mixed-381000000.npz",
+        "c": "#79509c",
+        "visible": false,
+        "minimum": 459,
+        "end": 4309,
+        "out": "Finish"
+      },
+      {
+        "name": "basic",
+        "label": "Basic",
+        "source": "6643b61ba5f6784e70eedcd5500d28f5e0a730a77fe31d352c2594cdc2f75bad",
+        "file": "primary-20250223-435000223-normal-60-basic-451000000.npz",
+        "c": "#427abe",
+        "visible": true,
+        "minimum": 149,
+        "end": 2435,
+        "out": "Floor exit"
+      },
+      {
+        "name": "polar",
+        "label": "Polar netto",
+        "source": "45aaba90ddad3ce4259ad2be1c3df0ca6adc3a54252e3c1bdb7c68372c0ffbd1",
+        "file": "primary-20250223-435000223-normal-60-polar-451000000.npz",
+        "c": "#00745a",
+        "visible": false,
+        "minimum": 148,
+        "end": 1003,
+        "out": "Floor exit"
+      },
+      {
+        "name": "instruments",
+        "label": "Instruments",
+        "source": "c232c75a95dbf1ab3bd01251a24a0dc8322feef34b583013bd0371774c0a60c0",
+        "file": "primary-20250223-435000223-normal-60-instruments-451000000.npz",
+        "c": "#b53861",
+        "visible": true,
+        "minimum": 393,
+        "end": 5419,
+        "out": "Finish"
+      },
+      {
+        "name": "integrated",
+        "label": "Integrated",
+        "source": "f57b658dc3c4f7374cf94fe3209cc005c180680ef47c6e94d722ffb4fba55bbd",
+        "file": "primary-20250223-435000223-normal-60-integrated-451000000.npz",
+        "c": "#007d92",
+        "visible": false,
+        "minimum": 148,
+        "end": 1578,
+        "out": "Floor exit"
+      },
+      {
+        "name": "small",
+        "label": "Width 128",
+        "source": "f8407ffe989ca2f05d2dcd0c488adaa586e272aa9703599ef40b0864dbea615b",
+        "file": "primary-20250223-435000223-normal-60-small-451000000.npz",
+        "c": "#a86b00",
+        "visible": false,
+        "minimum": 149,
+        "end": 1150,
+        "out": "Floor exit"
+      },
+      {
+        "name": "medium",
+        "label": "Width 256",
+        "source": "36dc16ea4d60bbad936ce5c399f0d98a66659c5209d71f964d88f58393e69d80",
+        "file": "primary-20250223-435000223-normal-60-medium-451000000.npz",
+        "c": "#506494",
+        "visible": false,
+        "minimum": 149,
+        "end": 2019,
+        "out": "Floor exit"
+      },
+      {
+        "name": "large",
+        "label": "Width 512",
+        "source": "d3f50f3e6d19a968760ab85c3347c8c17967cba854c3b8595c5e1634407db566",
+        "file": "primary-20250223-435000223-normal-60-large-451000000.npz",
+        "c": "#90344f",
+        "visible": false,
+        "minimum": 148,
+        "end": 1231,
+        "out": "Floor exit"
+      }
+    ],
+    "end": 5419
+  },
+  {
+    "title": "Network width",
+    "day": "20250206",
+    "seed": 435000206,
+    "km": 60,
+    "route": [
+      [
+        0.0,
+        0.0,
+        3000.0
+      ],
+      [
+        6648.156823365573,
+        14731.828420018503,
+        500.0
+      ],
+      [
+        16671.590282116525,
+        -5466.843922628213,
+        500.0
+      ],
+      [
+        6848.521419136841,
+        -8585.452235023575,
+        500.0
+      ],
+      [
+        0.0,
+        0.0,
+        3000.0
+      ]
+    ],
+    "arms": [
+      {
+        "name": "autonomous",
+        "label": "Autonomous",
+        "source": "8eadfd54be223bdbeb4dba86037440c9fd5dd6fa02240cc2d096e17f9a81f794",
+        "file": "primary-20250206-435000206-normal-60-autonomous-0.npz",
+        "c": "#142f46",
+        "visible": false,
+        "minimum": 189,
+        "end": 4078,
+        "out": "Finish"
+      },
+      {
+        "name": "cockpit",
+        "label": "Cockpit SAC",
+        "source": "1217a2e463f23638c35f589a52fd0e042124b94a6d9ed1fcb0c2bccfdfdf25ac",
+        "file": "primary-20250206-435000206-normal-60-cockpit-0.npz",
+        "c": "#2f63aa",
+        "visible": false,
+        "minimum": 311,
+        "end": 4248,
+        "out": "Finish"
+      },
+      {
+        "name": "strategic",
+        "label": "Strategic PPO",
+        "source": "8a9dfa04bade801fd31d3e287f49de894cf29c1b2c3ddeb176f35fcb8aeeb202",
+        "file": "primary-20250206-435000206-normal-60-strategic-381000000.npz",
+        "c": "#bf5116",
+        "visible": false,
+        "minimum": 148,
+        "end": 1996,
+        "out": "Floor exit"
+      },
+      {
+        "name": "mixed",
+        "label": "Mixed PPO",
+        "source": "73e84ec052dd2854debd22abca486c46709183b5589e0aaa2ee0a3cf0a3651ef",
+        "file": "primary-20250206-435000206-normal-60-mixed-381000000.npz",
+        "c": "#79509c",
+        "visible": false,
+        "minimum": 149,
+        "end": 3631,
+        "out": "Floor exit"
+      },
+      {
+        "name": "basic",
+        "label": "Basic",
+        "source": "4e7b797f74fd5b0cf4ebdc227147319467b4d172bac35cb9e313572e9519dc4c",
+        "file": "primary-20250206-435000206-normal-60-basic-451000000.npz",
+        "c": "#427abe",
+        "visible": false,
+        "minimum": 292,
+        "end": 4910,
+        "out": "Finish"
+      },
+      {
+        "name": "polar",
+        "label": "Polar netto",
+        "source": "654f6c82f3c7bf99d2169df8489d47a3688ef989a9450f96435df8de2a0e303c",
+        "file": "primary-20250206-435000206-normal-60-polar-451000000.npz",
+        "c": "#00745a",
+        "visible": false,
+        "minimum": 307,
+        "end": 3753,
+        "out": "Finish"
+      },
+      {
+        "name": "instruments",
+        "label": "Instruments",
+        "source": "2e9d80e8940ed9ec67bfaf9cc31969c7c33a97b767e8900a6cf74c5c0c309ea0",
+        "file": "primary-20250206-435000206-normal-60-instruments-451000000.npz",
+        "c": "#b53861",
+        "visible": false,
+        "minimum": 301,
+        "end": 4412,
+        "out": "Finish"
+      },
+      {
+        "name": "integrated",
+        "label": "Integrated",
+        "source": "d658c9fdc8a0f96d188543c8971806cd894d59328002b25127146564b2fb8763",
+        "file": "primary-20250206-435000206-normal-60-integrated-451000000.npz",
+        "c": "#007d92",
+        "visible": false,
+        "minimum": 360,
+        "end": 3646,
+        "out": "Finish"
+      },
+      {
+        "name": "small",
+        "label": "Width 128",
+        "source": "71c1565ca6986c33d599ae2333d52f0cc32fa4bcc1b739f86fa5b502dc6aa3a2",
+        "file": "primary-20250206-435000206-normal-60-small-451000000.npz",
+        "c": "#a86b00",
+        "visible": true,
+        "minimum": 162,
+        "end": 5107,
+        "out": "Finish"
+      },
+      {
+        "name": "medium",
+        "label": "Width 256",
+        "source": "d9ab89faf837aecba6c8d5ca9d260154b008b1a6157db116655558cd6c9609b5",
+        "file": "primary-20250206-435000206-normal-60-medium-451000000.npz",
+        "c": "#506494",
+        "visible": true,
+        "minimum": 149,
+        "end": 2325,
+        "out": "Floor exit"
+      },
+      {
+        "name": "large",
+        "label": "Width 512",
+        "source": "b2b5a07369bb8ae45577c95a1441b6d5ca43d2847d80c34cb20f46ac56f4190a",
+        "file": "primary-20250206-435000206-normal-60-large-451000000.npz",
+        "c": "#90344f",
+        "visible": true,
+        "minimum": 366,
+        "end": 4736,
+        "out": "Finish"
+      }
+    ],
+    "end": 5107
+  },
+  {
+    "title": "All shifts",
+    "day": "20250806",
+    "seed": 435000806,
+    "km": 60,
+    "route": [
+      [
+        0.0,
+        0.0,
+        3000.0
+      ],
+      [
+        -2465.775554583442,
+        9229.597020284165,
+        500.0
+      ],
+      [
+        8153.0224146987575,
+        -7018.739232451743,
+        500.0
+      ],
+      [
+        -6021.845227506351,
+        -13996.512026471208,
+        500.0
+      ],
+      [
+        0.0,
+        0.0,
+        3000.0
+      ]
+    ],
+    "arms": [
+      {
+        "name": "autonomous",
+        "label": "Autonomous",
+        "source": "0f1e9fc405d0d522d8af0a420751fcd813daeef3d11f8e76062ced92ffbe1332",
+        "file": "joint-20250806-435000806-normal-60-autonomous-0.npz",
+        "c": "#142f46",
+        "visible": true,
+        "minimum": 177,
+        "end": 5725,
+        "out": "Finish"
+      },
+      {
+        "name": "cockpit",
+        "label": "Cockpit SAC",
+        "source": "5bfc4b0193138ace3481f589eea65c3423da03c55f5153d2d05b70506bd99bc7",
+        "file": "joint-20250806-435000806-normal-60-cockpit-0.npz",
+        "c": "#2f63aa",
+        "visible": false,
+        "minimum": 337,
+        "end": 5311,
+        "out": "Finish"
+      },
+      {
+        "name": "strategic",
+        "label": "Strategic PPO",
+        "source": "582d4a0f7a7acac18a08b7053bcbd94493a2b409316769ee55d52203cb6e12fa",
+        "file": "joint-20250806-435000806-normal-60-strategic-381000000.npz",
+        "c": "#bf5116",
+        "visible": false,
+        "minimum": 149,
+        "end": 544,
+        "out": "Floor exit"
+      },
+      {
+        "name": "mixed",
+        "label": "Mixed PPO",
+        "source": "47677392df9e5a690df68e244fc0d64c821b4ee2db1cae45ca7290b25329a378",
+        "file": "joint-20250806-435000806-normal-60-mixed-381000000.npz",
+        "c": "#79509c",
+        "visible": true,
+        "minimum": 149,
+        "end": 549,
+        "out": "Floor exit"
+      },
+      {
+        "name": "basic",
+        "label": "Basic",
+        "source": "d567b5394d9c7dcedc477d4718141aa1fcc8dc5db55c9090b73d762307e5d7af",
+        "file": "joint-20250806-435000806-normal-60-basic-451000000.npz",
+        "c": "#427abe",
+        "visible": false,
+        "minimum": 195,
+        "end": 3769,
+        "out": "Finish"
+      },
+      {
+        "name": "polar",
+        "label": "Polar netto",
+        "source": "7a8fa98ae4ce3141dc0218aea4523c550df16135f8c40b0e65ed041ccf34da24",
+        "file": "joint-20250806-435000806-normal-60-polar-451000000.npz",
+        "c": "#00745a",
+        "visible": false,
+        "minimum": 149,
+        "end": 5308,
+        "out": "Floor exit"
+      },
+      {
+        "name": "instruments",
+        "label": "Instruments",
+        "source": "1186906fb0b10ab5ab07fd4969db5e075a6bb047a6f7808fc95ac2297244f5f8",
+        "file": "joint-20250806-435000806-normal-60-instruments-451000000.npz",
+        "c": "#b53861",
+        "visible": false,
+        "minimum": 148,
+        "end": 3539,
+        "out": "Floor exit"
+      },
+      {
+        "name": "integrated",
+        "label": "Integrated",
+        "source": "a877ff88ceebdc3392e8175a53da58ea57c709047693824af82e79a138c89344",
+        "file": "joint-20250806-435000806-normal-60-integrated-451000000.npz",
+        "c": "#007d92",
+        "visible": true,
+        "minimum": 148,
+        "end": 2479,
+        "out": "Floor exit"
+      },
+      {
+        "name": "small",
+        "label": "Width 128",
+        "source": "dc3536a77199f1617be0230aefb3f157e7d482557a5c127aa1672a46192f3941",
+        "file": "joint-20250806-435000806-normal-60-small-451000000.npz",
+        "c": "#a86b00",
+        "visible": false,
+        "minimum": 282,
+        "end": 4483,
+        "out": "Finish"
+      },
+      {
+        "name": "medium",
+        "label": "Width 256",
+        "source": "af7bdf78eb35fb14c03fecc6a506a7e9262615637209a05115177dd809ac2926",
+        "file": "joint-20250806-435000806-normal-60-medium-451000000.npz",
+        "c": "#506494",
+        "visible": false,
+        "minimum": 148,
+        "end": 3476,
+        "out": "Floor exit"
+      },
+      {
+        "name": "large",
+        "label": "Width 512",
+        "source": "17bc8792f93996d84cf4809e2f31726e243605b0ae638976a31c10afae2c51da",
+        "file": "joint-20250806-435000806-normal-60-large-451000000.npz",
+        "c": "#90344f",
+        "visible": false,
+        "minimum": 149,
+        "end": 2422,
+        "out": "Floor exit"
+      }
+    ],
+    "end": 5725
+  }
+]

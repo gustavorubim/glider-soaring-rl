@@ -1,0 +1,61 @@
+day,weather,km,decision
+20250106,0,0,weather
+20250113,0,0,weather
+20250118,0,0,weather
+20250123,0,0,weather
+20250128,0,0,weather
+20250206,1,0,no qualifying distance
+20250213,1,0,no qualifying distance
+20250218,0,0,weather
+20250223,1,40,launch
+20250228,1,0,no qualifying distance
+20250306,0,0,weather
+20250313,1,0,no qualifying distance
+20250318,1,0,no qualifying distance
+20250323,1,0,no qualifying distance
+20250328,0,0,weather
+20250406,1,60,launch
+20250413,1,80,launch
+20250418,1,60,launch
+20250423,1,80,launch
+20250428,1,60,launch
+20250506,1,40,launch
+20250513,0,0,weather
+20250518,1,40,launch
+20250523,1,60,launch
+20250528,1,0,no qualifying distance
+20250606,1,60,launch
+20250613,1,40,launch
+20250618,0,0,weather
+20250623,1,0,no qualifying distance
+20250628,0,0,weather
+20250706,1,0,no qualifying distance
+20250713,1,60,launch
+20250718,1,60,launch
+20250723,0,0,weather
+20250728,1,60,launch
+20250806,1,80,launch
+20250813,1,40,launch
+20250818,1,40,launch
+20250823,0,0,weather
+20250828,1,60,launch
+20250906,0,0,weather
+20250913,1,0,no qualifying distance
+20250918,0,0,weather
+20250923,1,60,launch
+20250928,1,40,launch
+20251006,0,0,weather
+20251013,1,40,launch
+20251018,1,60,launch
+20251023,1,40,launch
+20251028,1,0,no qualifying distance
+20251106,1,40,launch
+20251113,1,0,no qualifying distance
+20251118,1,0,no qualifying distance
+20251123,1,0,no qualifying distance
+20251128,1,0,no qualifying distance
+20251206,1,0,no qualifying distance
+20251213,0,0,weather
+20251218,0,0,weather
+20251223,1,0,no qualifying distance
+20251228,0,0,weather

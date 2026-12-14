@@ -1727,3 +1727,81 @@ gross, 19 without netto and 34 with netto reconstructed from gross and
 the nominal polar. The unchanged result was 36. The original 272 tests
 and the expanded 273-test suite passed. Ruff was clean. The additional
 probes did not change the experiment rules, packaged agents or defaults.
+
+## 2026-12-14 · Direct PPO, instrument realism, network size and simulator sensitivity
+
+Branch `codex/flight-instruments-ppo-scale` from 6596429. The
+[pretraining protocol](../docs/altair/protocol.md) fixes the comparisons
+and promotion criteria. Use the repository virtual environment, the
+repository root and experiments on PYTHONPATH, and one Torch, OpenMP,
+MKL and OpenBLAS thread per worker. Raw samples, weights, traces and
+per-flight records stay in ignored `experiments/results/altair/`.
+
+```bash
+python experiments/altair_samples.py --workers 4
+python experiments/altair_distill.py --device cuda
+python experiments/altair_train.py --workers 7 --device cuda
+python experiments/altair_score.py controls --workers 7
+python experiments/altair_repeat.py altairDemo --preview
+python experiments/altair_score.py direct stress --workers 14
+python experiments/altair_report.py
+python experiments/altair_visual.py
+python -m pytest -q --tb=short --basetemp experiments/results/altair/tests01
+ruff check .
+```
+
+Timing seed 450000001, action-equivalence seed 450000002 and CUDA
+smoke/isolated preview seed 450000003. Training seeds 451000000,
+452000000 and 453000000 for every treatment. The four lanes use
+the training seed plus 4 × local episode index + lane. Use Stride
+streams 431/432, seasonal streams 951/952 and instrument stream 4417.
+Four demonstration blocks of 16,384 observations use 454000000 +
+10000 × block index + episode. Both imitation and PPO use CUDA.
+The final checkpoints alone enter evaluation. No validation selection.
+
+Use the Stride schedule and task generator. Add MMDD to 434000000 for
+confirmation and to 435000000 and 436000000 for primary and fading. Legacy
+uses 437000000 + 10000 × sky index + 100 × family index + draw (0, 1).
+Stress uses the first draw on the first accepted date per month and
+adds streams 455 (parameters), 456 (instrument errors) and 457 with
+the minute index (cloud masks). Use 458000000 for 10,000 paired date
+bootstrap draws and 459000001–459000003 for unit tests.
+
+Reuse 1,072 verified reference rows for the two packaged pilots and
+two three-seed managers (381000000, 382000000, 383000000). Replay
+435000206 for all eight as an independent check. The 528 additional
+reference flights test sensitivity. Score the 21 new checkpoints on
+134 standard and 66 perturbed scenarios apiece. Exclude duplicate
+rechecks from the 5,800 scored rows.
+
+Mixed PPO retained the highest primary completion at 124/246. Basic
+finished 107, Polar 95, Instruments 99 and Integrated 112. The three
+distilled widths finished 121, 115 and 110 in ascending size order.
+Width 128 gained 5.3 percentage points over Autonomous with an interval
+spanning zero. It took an extra 17.8 minutes circling on shared finishes.
+All new candidates failed the primary, legacy and combined stress checks.
+Keep the original pilots. [Results, examples and limits](../docs/altair/README.md).
+
+After primary scoring, add a separate preflight comparison at the user's
+request. Use Stride's archived estimates for both packaged pilots. Require
+the existing lower thresholds for both and decline when no route qualifies.
+Maximize the smaller expected completed distance. Keep the same dates,
+seeds and early weather across policies. Use the 60 km control both on
+the original 41 dates and the stricter 24 dates. Keep promotion unchanged.
+
+```bash
+python experiments/altair_preflight.py --workers 10
+python experiments/altair_planning_report.py
+python -m pytest -q --tb=short --basetemp experiments/results/altair/tests02
+ruff check .
+```
+
+The [additional 754 flights](../docs/altair/planned.csv) cover the
+13 changed distances × two weather draws × 29 checkpoints. This brings
+the study to 6,554 distinct scored rows including archived references.
+With forecast-sized declarations Cockpit achieved 33/48 with 21 above
+reserve versus 27/48 with 18 for Autonomous. All eleven families lost
+distance per offer against the 41-day panel. The original 281 tests and
+expanded 283 tests passed. Ruff passed. The interactive replay rendered
+locally. The preflight preview used for reproduction only tests a short
+training run and reload. No full second retraining was attempted.

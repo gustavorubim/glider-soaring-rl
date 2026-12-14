@@ -1,0 +1,57 @@
+{
+  "inputs": {
+    "experiments/altair_samples.py": "618ca88a87186a52536c27193334fcafb4b3ceabdb871cee02a36adb0d4d9ea3",
+    "docs/altair/protocol.md": "6fec22fbc15183f989742c54a407ad5b31360809d98c6eb36a043ccdcac1897b",
+    "models/autonomous_pilot/model.zip": "be1e00eb61582deb07b21864bf5d2dbf3c10b37a5a8ccc3b6c68d2ef9143f416",
+    "docs/season/training-weather.csv": "72c52e2cf18b35fad7e7549844ea19a8641eae925367c0ba4ebaa494c419f8fa"
+  },
+  "blocks": [
+    {
+      "seed": 454000000,
+      "days": [
+        "20230607",
+        "20231111",
+        "20230319",
+        "20230325",
+        "20230402",
+        "20230307",
+        "20230419"
+      ],
+      "count": 16384,
+      "sha256": "2b2445dc760b8bef91d41fbe6c8a213ee183f1151418ea9d644fea2911468957"
+    },
+    {
+      "seed": 454010000,
+      "days": [
+        "20230407",
+        "20231011",
+        "20230425",
+        "20230719"
+      ],
+      "count": 16384,
+      "sha256": "4718ed2bcb71ec16bbc93fbef5831ed9d6831ad07c5fd2c783caee987be873c2"
+    },
+    {
+      "seed": 454020000,
+      "days": [
+        "20230425",
+        "20230325",
+        "20231019",
+        "20231111"
+      ],
+      "count": 16384,
+      "sha256": "aa492c0c8bb810e3fd4548fceec3ff81d1633e4ae0de5d1061f6ad177de483d8"
+    },
+    {
+      "seed": 454030000,
+      "days": [
+        "20230419",
+        "20231207",
+        "20231119",
+        "20231019"
+      ],
+      "count": 16384,
+      "sha256": "a085b393b669f14162939c8fe4ae65451da9a9c0e6d384d4decf2f44a26e4d6c"
+    }
+  ]
+}

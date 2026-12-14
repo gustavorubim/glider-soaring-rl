@@ -26,6 +26,25 @@ To fly one pilot on the existing synthetic benchmark, use `eval_model.py` or
 
 ## Keep benchmarking
 
+The [forecast-selected benchmark](docs/altair/README.md#which-tasks-belong-in-the-benchmark)
+separates the effect of choosing a day from changing task distance.
+On 60 offered dates, the original weather screen accepted 41. A stricter
+rule accepted 24 and assigned the same 40–80 km task to every pilot.
+Cockpit SAC finished 33/48 starts, keeping 300 m on 21. Autonomous
+finished 27/48 and kept reserve on 18. Both earned fewer kilometres
+per offered date. Keep the [fixed comparison](docs/altair/scorecard.png)
+alongside the [forecast results](docs/altair/planning.png). Fading,
+legacy and simulator stress tests are scored separately.
+
+The [direct PPO study](docs/altair/README.md) compares reconstructed
+netto, cockpit inputs, three network widths and sensitivity to instrument
+and weather changes. The 128-unit student finished 49.2% of the fixed
+regional tasks but spent 17.8 extra minutes circling on shared finishes
+with Autonomous. None of the seven new policies qualified for promotion.
+Explore the [flight replay](docs/altair/replay.html),
+[ground tracks](docs/altair/flights.png), [robustness chart](docs/altair/robustness.png)
+and [offline reproduction guide](experiments/README.md#direct-ppo-and-instrument-robustness).
+
 The [strategic transfer comparison](docs/stride/README.md) tests mixed
 training, predictive thermal cues and pilot-specific preflight planning.
 Mixed training finished 50.4% of fresh 60 km draws versus 49.2% for
