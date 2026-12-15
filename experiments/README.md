@@ -255,7 +255,7 @@ and result is logged in [EXPERIMENTS.md](EXPERIMENTS.md).
 
 | Script | What it does |
 |--------|--------------|
-| `run.py` | Train one configuration for one seed, evaluating on fixed seeds every `--eval-every` steps. Writes `config.json`, `eval.csv`, `train.csv`, `summary.json`, `model.zip` and `ckpt/` |
+| `run.py` | Train one configuration for one seed, evaluating on fixed seeds every `--eval-every` steps. Writes `config.json`, `eval.csv`, `train.csv`, `summary.json`, `model.zip` and `ckpt/`. MLP runs fly on the CPU and update on the GPU when there is one; `--update-device cpu` keeps everything on the CPU |
 | `eval_model.py` | Evaluate a saved model on fixed seeds of one level (`--config` sets the observation layout) |
 | `eval_suite.py` | Evaluate one agent, or the scripted pilot (`--pilot`), on every held-out test bucket; writes `suite.csv` |
 | `pilot_eval.py` | Score the scripted thermalling pilot with the same metrics as `eval_model.py` |
