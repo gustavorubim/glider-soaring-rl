@@ -33,7 +33,7 @@ class SoaringEnv(gym.Env):
     Action space (2D continuous):
         [bank_cmd, pitch_cmd] in [-1, 1] range
         - bank_cmd: Commanded bank angle (scaled to ±60°)
-        - pitch_cmd: Speed control (negative = faster, positive = slower)
+        - pitch_cmd: Target airspeed, best glide + 10 m/s x pitch_cmd (positive = faster)
 
     Note on IL/RL semantics:
         - pitch_cmd in RL uses the same speed-control scale as IL action_pitch

@@ -10,8 +10,10 @@ good-looking cloud about over there" whether the sky is nearly empty or full of 
 """
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
+import numba
 import numpy as np
 
 P_DETECT = 0.7          # chance that a thermal has a visible cloud
@@ -61,24 +63,39 @@ _LAT_REACH = abs(_L).max() + 3 * KERNEL_M
 _REACH = np.hypot(_LAT_REACH, max(abs(_F[0]), abs(_F[-1])) + 3 * KERNEL_M)
 
 
+@numba.njit(cache=False)
+def _raster(cx, cy, cs, x, y, sh, ch, wrap, w, h, lat, fwd, reach, lat_reach):
+    """Best cue value per cell, and whether any cue is in range. Same arithmetic as the array form."""
+    v = np.full((GRID, GRID), -np.inf)
+    wf, wl = np.empty(GRID), np.empty(GRID)
+    near = False
+    for i in range(len(cx)):
+        dx, dy = cx[i] - x, cy[i] - y
+        if wrap:
+            dx, dy = (dx + w / 2) % w - w / 2, (dy + h / 2) % h - h / 2
+        if not (abs(dx) < reach and abs(dy) < reach):
+            continue
+        f, r = dx * sh + dy * ch, dx * ch - dy * sh
+        if not (abs(r) < lat_reach and f > fwd[0] - 3 * KERNEL_M and f < fwd[-1] + 3 * KERNEL_M):
+            continue
+        near = True
+        for j in range(GRID):
+            wf[j] = math.exp(-(f - fwd[j]) ** 2 / (2 * KERNEL_M ** 2)) * cs[i]
+            wl[j] = math.exp(-(r - lat[j]) ** 2 / (2 * KERNEL_M ** 2))
+        for j in range(GRID):
+            for k in range(GRID):
+                v[j, k] = max(v[j, k], wf[j] * wl[k])
+    return v, near
+
+
 def cloud_map(cues: Cues, x: float, y: float, heading: float, wrap=None) -> np.ndarray:
     """GRID x GRID map in the glider's frame (rows: forward from behind to ahead; cols: left to right),
     flattened row-major, values in [0, 1). wrap=(x0, y0, x1, y1) for a field that wraps round."""
-    dx, dy = cues.x - x, cues.y - y
-    if wrap is not None:
-        w, h = wrap[2] - wrap[0], wrap[3] - wrap[1]
-        dx, dy = (dx + w / 2) % w - w / 2, (dy + h / 2) % h - h / 2
-    m = (np.abs(dx) < _REACH) & (np.abs(dy) < _REACH)
-    if not m.any():
+    w, h = (wrap[2] - wrap[0], wrap[3] - wrap[1]) if wrap is not None else (1.0, 1.0)
+    # Fixed argument types keep a single compiled version, whoever calls first.
+    cx, cy, cs = (np.ascontiguousarray(a, dtype=np.float64) for a in (cues.x, cues.y, cues.s))
+    v, near = _raster(cx, cy, cs, float(x), float(y), float(np.sin(heading)), float(np.cos(heading)),
+                      wrap is not None, float(w), float(h), _L, _F, float(_REACH), float(_LAT_REACH))
+    if not near:
         return np.zeros(N_MAP, np.float32)
-    dx, dy, s = dx[m], dy[m], cues.s[m]
-    sh, ch = np.sin(heading), np.cos(heading)
-    fwd, right = dx * sh + dy * ch, dx * ch - dy * sh
-    m = (np.abs(right) < _LAT_REACH) & (fwd > _F[0] - 3 * KERNEL_M) & (fwd < _F[-1] + 3 * KERNEL_M)
-    if not m.any():
-        return np.zeros(N_MAP, np.float32)
-    fwd, right, s = fwd[m], right[m], s[m]
-    wf = np.exp(-(fwd[None, :] - _F[:, None]) ** 2 / (2 * KERNEL_M ** 2)) * s[None, :]   # (GRID, k)
-    wl = np.exp(-(right[None, :] - _L[:, None]) ** 2 / (2 * KERNEL_M ** 2))                # (GRID, k)
-    v = (wf[:, None, :] * wl[None, :, :]).max(axis=2)                                     # (fwd, lat)
     return np.tanh(v / SCALE).astype(np.float32).ravel()

@@ -48,9 +48,24 @@ require staying at or above 300 m throughout the flight.
 | Strategic PPO | 121/246 | 96/144 | 60/144 |
 | Mixed PPO | **124/246** | 97/144 | **64/144** |
 
-Cockpit SAC finished the highest share of forecast-sized tasks. Mixed PPO
-led on the fixed course. The two manager rows pool three training seeds
-on the same weather draws. Neither manager met the promotion criteria.
+Cockpit SAC had the highest forecast-sized completion here and Mixed PPO led on
+the fixed course. The two manager rows pool three training seeds on the same
+weather draws. Neither manager met the promotion criteria.
+
+**No pilot is clearly best.** The [pilot selection study](docs/relay/README.md) flew
+the same 24 dates and distances with fresh simulator draws. Cockpit SAC's lead
+did not repeat.
+
+| Pilot | Repeat finishes | Repeat with reserve | Both draws, finishes | Both draws, reserve |
+|---|---:|---:|---:|---:|
+| Autonomous PPO | 32/48 | 25/48 | 59/96 (61%) | 43/96 (45%) |
+| Cockpit SAC | 31/48 | 24/48 | 64/96 (67%) | 45/96 (47%) |
+| Strategic PPO | 87/144 | 62/144 | 183/288 (64%) | 122/288 (42%) |
+| Mixed PPO | 95/144 | 68/144 | 192/288 (67%) | 132/288 (46%) |
+
+Choosing a pilot before launch or switching in flight finished 61–62% of the repeat
+tasks, below the study's 80% target, so the packaged pilots are unchanged.
+
 The stricter screen raised completion rates but reduced completed kilometres
 per offered date for every pilot. Legacy and stress tests are scored separately.
 

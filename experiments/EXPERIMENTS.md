@@ -1824,3 +1824,54 @@ Ran the verifier with the repository virtual environment in an isolated
 export of tracked files. All eight replays of 435000206 matched the
 published reference checks. These are duplicate verification runs.
 The suite passed 284 tests and Ruff passed.
+
+## 2026-12-14 · Preflight and in-flight pilot selection
+
+Branch `codex/forecast-and-inflight-selection` from 43c28de.
+[Report and fixed rules](../docs/relay/README.md). Use the local virtual
+environment, repository and experiments on PYTHONPATH, one thread per
+worker. The training output folder must be fresh.
+
+```bash
+python experiments/relay_train.py
+python experiments/relay_plan.py
+python experiments/relay_score.py controls 10
+python experiments/relay_score.py switches 12
+python experiments/relay_report.py
+python -m pytest -q --tb=short --basetemp experiments/results/relay/tests01
+ruff check .
+```
+
+Preflight uses archived 433000000 + MMDD training draws. PPO uses
+461000000, 462000000, 463000000 + episode with manager seeds 381000000,
+382000000, 383000000 respectively. Use 464000000 + MMDD for confirmation,
+465000000 and 466000000 + MMDD for normal, first draw for joint changes
+with streams 455–457. Bootstrap 467000000. Unit test 468000001.
+
+Six CPU runs used 783,248 simulated seconds. No preflight or in-flight
+selector qualified. The randomized variant finished 89/144 with 65
+reserve finishes, versus ordinary switching at 88/144 with 67. Neither
+improved combined stress completion over Autonomous. No further tuning.
+286 tests and Ruff passed.
+
+## Training speed (15 December 2026)
+
+We stayed on Stable-Baselines3. In single profiling runs, SBX and TorchRL gave no
+clear gain at eight parallel PPO runs, because the simulator takes 41-79% of the time.
+Three changes went into `run.py` and `full_pilot_train.py` instead: a compiled cloud
+map, no per-step info deep copy, and PPO updates on the GPU (`--update-device`).
+
+Simulated seconds per wall second on an i7-13700F and RTX 4070, using the
+`full_pilot_train.py` network and settings. Each figure covers 32,768 steps per run
+after a warm-up of at least 8,192. Old and new code alternated three times.
+
+| Parallel runs | Before, median (range) | After, median (range) | Gain in each pair |
+|---:|---:|---:|---|
+| 1 | 1,032 (909-1,125) | 1,714 (1,512-2,619) | 1.7x, 1.5x, 2.5x |
+| 8 | 5,032 (4,844-8,853) | 9,575 (7,460-10,454) | 1.9x, 1.5x, 1.2x |
+
+The new code won every pair. The spread is large, so treat the size of the gain as
+approximate. The cloud map is bit-identical on 12,250,000 compared values, and
+`verify_checkpoints.py` reproduces all eight published replays. GPU updates round
+differently, so a new run will not match an older CPU run weight for weight.
+`altair_train.py` and `day_train.py` keep their own frozen training loops.

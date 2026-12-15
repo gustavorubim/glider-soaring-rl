@@ -9,6 +9,8 @@ import torch
 from autonomous import PARENT, PPO, STACK, digest, make_vec, spec, study
 from stable_baselines3.common.callbacks import BaseCallback
 
+from soaring_rl.rl.fast import FastPPO, update_device
+
 ROOT = study.ROOT / "experiments/results/full-pilot"
 SEED = 130110000
 # All budgets end on complete 8192-step rollouts. Final checkpoint follows the final update.
@@ -49,6 +51,7 @@ def train(arm):
     settings = spec(label, SEED, STEPS, True, False)
     settings["sources"]["full_pilot_train.py"] = digest(Path(__file__))
     settings["arm"] = arm
+    settings["update_device"] = update_device()
     if not warm:
         settings["parent"] = None
     folder = ROOT / arm
@@ -63,7 +66,7 @@ def train(arm):
         return
     vec = make_vec(settings, training=True)
     try:
-        model = PPO(
+        model = FastPPO(
             "MlpPolicy",
             vec,
             n_steps=2048,
@@ -75,6 +78,7 @@ def train(arm):
             seed=SEED,
             policy_kwargs=dict(net_arch=dict(pi=[256, 256], vf=[256, 256])),
         )
+        model.update_on = settings["update_device"]
         if warm:
             old = PPO.load(PARENT, device="cpu")
             model.policy.load_state_dict(
