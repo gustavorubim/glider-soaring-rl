@@ -1824,3 +1824,32 @@ Ran the verifier with the repository virtual environment in an isolated
 export of tracked files. All eight replays of 435000206 matched the
 published reference checks. These are duplicate verification runs.
 The suite passed 284 tests and Ruff passed.
+
+## 2026-12-14 · Preflight and in-flight pilot selection
+
+Branch `codex/forecast-and-inflight-selection` from 43c28de.
+[Report and fixed rules](../docs/relay/README.md). Use the local virtual
+environment, repository and experiments on PYTHONPATH, one thread per
+worker. The training output folder must be fresh.
+
+```bash
+python experiments/relay_train.py
+python experiments/relay_plan.py
+python experiments/relay_score.py controls 10
+python experiments/relay_score.py switches 12
+python experiments/relay_report.py
+python -m pytest -q --tb=short --basetemp experiments/results/relay/tests01
+ruff check .
+```
+
+Preflight uses archived 433000000 + MMDD training draws. PPO uses
+461000000, 462000000, 463000000 + episode with manager seeds 381000000,
+382000000, 383000000 respectively. Use 464000000 + MMDD for confirmation,
+465000000 and 466000000 + MMDD for normal, first draw for joint changes
+with streams 455–457. Bootstrap 467000000. Unit test 468000001.
+
+Six CPU runs used 783,248 simulated seconds. No preflight or in-flight
+selector qualified. The randomized variant finished 89/144 with 65
+reserve finishes, versus ordinary switching at 88/144 with 67. Neither
+improved combined stress completion over Autonomous. No further tuning.
+286 tests and Ruff passed.
