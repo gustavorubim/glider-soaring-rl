@@ -29,3 +29,5 @@ docs/altair/*.json text eol=crlf
 docs/altair/*.csv text eol=crlf
 docs/altair/replay.html text eol=crlf
 docs/altair/protocol.md text eol=lf
+experiments/relay*.py text eol=lf
+docs/relay/protocol.md text eol=lf

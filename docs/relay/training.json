@@ -1,0 +1,78 @@
+{
+  "protocol": "69e35e4989aebf00fd3912b9b30aa40df166995b6c2ae8954bba06111af884b6",
+  "source": "6150a538083d6e8a7bb3a105f603a0b5e078a57a294512b4fcb718e8cfd4952b",
+  "runs": [
+    {
+      "name": "switch",
+      "seed": 461000000,
+      "seconds": 130491,
+      "starts": {
+        "normal": 35
+      },
+      "sha256": "5dda518b1e240bb7c2bedfdb52613022e75fc629e05bb0d8cba3709f8dea412f"
+    },
+    {
+      "name": "switch",
+      "seed": 462000000,
+      "seconds": 130675,
+      "starts": {
+        "normal": 37
+      },
+      "sha256": "11dc299589ea38163ef0e159f7e15e85216077677bd8c48b2f7313ad172488c4"
+    },
+    {
+      "name": "switch",
+      "seed": 463000000,
+      "seconds": 130570,
+      "starts": {
+        "normal": 32
+      },
+      "sha256": "4c13d21da5166b82db266ae8a390059a58b4b84de9db2a8a08028d172d331fd6"
+    },
+    {
+      "name": "randomized",
+      "seed": 461000000,
+      "seconds": 130484,
+      "starts": {
+        "normal": 18,
+        "clouds": 3,
+        "delay": 6,
+        "joint": 6,
+        "thermal": 3,
+        "noise": 3,
+        "drag": 3
+      },
+      "sha256": "243278658d3ba0f05a78e22a2cc3640f5b89368584dd0518d6f1d62e2c9906c4"
+    },
+    {
+      "name": "randomized",
+      "seed": 462000000,
+      "seconds": 130450,
+      "starts": {
+        "normal": 17,
+        "thermal": 1,
+        "noise": 5,
+        "joint": 9,
+        "clouds": 5,
+        "delay": 3,
+        "drag": 3
+      },
+      "sha256": "80171c0577b75e022bb9ad0dcbc73514961fdfdaa71c2c57f735cec97d6f6ff4"
+    },
+    {
+      "name": "randomized",
+      "seed": 463000000,
+      "seconds": 130578,
+      "starts": {
+        "normal": 15,
+        "drag": 6,
+        "joint": 4,
+        "delay": 6,
+        "thermal": 2,
+        "noise": 1,
+        "clouds": 1
+      },
+      "sha256": "a90cc7a1e2625995502b1545a4fe2ed25e6708dde22b290a06a42c9ff14f329f"
+    }
+  ]
+}
