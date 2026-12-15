@@ -143,7 +143,7 @@ graph LR
 | Action | Range | Physical Mapping | Effect |
 |--------|-------|------------------|--------|
 | bank_cmd | [-1, 1] | ±60° bank angle | Controls turn rate |
-| pitch_cmd | [-1, 1] | Speed adjustment | -1 = faster, +1 = slower |
+| pitch_cmd | [-1, 1] | Speed adjustment | -1 = slower, +1 = faster |
 
 ## Neural Network Architecture
 
