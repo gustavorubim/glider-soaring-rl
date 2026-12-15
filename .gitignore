@@ -9,9 +9,8 @@ venv/
 ENV/
 env/
 
-# uv
+# uv (uv.lock is tracked so installs are reproducible)
 .uv/
-uv.lock
 
 # SQLite databases
 *.sqlite
