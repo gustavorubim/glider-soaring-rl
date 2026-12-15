@@ -24,7 +24,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from stable_baselines3 import PPO  # noqa: E402
 from stable_baselines3.common.callbacks import BaseCallback  # noqa: E402
-from stable_baselines3.common.vec_env import DummyVecEnv, VecFrameStack, VecMonitor  # noqa: E402
+from stable_baselines3.common.vec_env import VecFrameStack, VecMonitor  # noqa: E402
 
 from soaring_rl.envs import (  # noqa: E402
     EgocentricObservationWrapper,
@@ -33,6 +33,7 @@ from soaring_rl.envs import (  # noqa: E402
     load_normalizer,
 )
 from soaring_rl.rl.curriculum import CurriculumManager  # noqa: E402
+from soaring_rl.rl.fast import FastPPO, FastVecEnv, update_device  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -94,6 +95,8 @@ def parse():
     p.add_argument('--eval-episodes', type=int, default=10)
     p.add_argument('--eval-seed-base', type=int, default=10_000)
     p.add_argument('--threads', type=int, default=1)
+    p.add_argument('--update-device', choices=('auto', 'cpu', 'cuda'), default='auto',
+                   help='MLP only: where PPO updates run; auto uses the GPU if there is one, flying stays on the CPU')
     p.add_argument('--save-trajectories', action='store_true')
     p.add_argument('--sky-profile', default='reference',
                    choices=('reference', 'mixed', 'changing', 'shifted', 'streets', 'polar', 'sonde_mix', 'sonde_train', 'sonde_log_mix'))
@@ -193,7 +196,7 @@ def make_vec(a, n, normalizer, training=False, *, energy_exchange=False, command
         if getattr(a, 'instrument_wrapper', None) is not None:
             e = a.instrument_wrapper(e)
         return e
-    v = VecMonitor(DummyVecEnv([f for _ in range(n)]))
+    v = VecMonitor(FastVecEnv([f for _ in range(n)]))
     if a.frame_stack > 1:
         v = VecFrameStack(v, a.frame_stack)
     return v
@@ -407,6 +410,7 @@ def main():
     commit = subprocess.run(['git', '-C', str(REPO), 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True).stdout.strip()
     dirty = bool(subprocess.run(['git', '-C', str(REPO), 'status', '--porcelain', '--', 'soaring_rl', 'experiments/run.py'],
                                 capture_output=True, text=True).stdout.strip())
+    a.update_device = update_device(a.update_device) if a.algo == 'mlp' else 'cpu'
     cfg = dict(vars(a), commit=commit, dirty_tree=dirty, level_config={k: (repr(v) if k == 'task_sampler' else v) for k, v in level_cfg(a.level).items()},
                torch=torch.__version__, cpu_count=os.cpu_count())
     (run_dir / 'config.json').write_text(json.dumps(cfg, indent=2))
@@ -426,10 +430,11 @@ def main():
     else:
         net = [int(x) for x in a.net.split(',')]
         lr = a.lr if a.lr_schedule == 'const' else (lambda f, lr0=a.lr: lr0 * f)
-        model = PPO('MlpPolicy', vec, learning_rate=lr, n_steps=a.n_steps, batch_size=a.batch_size, target_kl=a.target_kl,
+        model = FastPPO('MlpPolicy', vec, learning_rate=lr, n_steps=a.n_steps, batch_size=a.batch_size, target_kl=a.target_kl,
                     n_epochs=a.n_epochs, gamma=a.gamma, gae_lambda=a.gae_lambda, clip_range=a.clip_range,
                     ent_coef=a.ent_coef, seed=a.seed, device='cpu', verbose=0,
                     policy_kwargs=dict(net_arch=dict(pi=net, vf=net)))
+        model.update_on = a.update_device
         if a.init_model:
             parent = PPO.load(a.init_model, device='cpu')
             src = parent.policy.state_dict()
