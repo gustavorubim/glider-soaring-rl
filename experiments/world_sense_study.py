@@ -96,7 +96,7 @@ def world(arm):
             raise ValueError("Choose the filter from experiment 1 first")
         kw["centring"] = FILTER
     elif a.get("centring") == "learned":
-        kw |= dict(centring=C.FROZEN, centre=C.Learned())
+        kw |= dict(centring=dict(miss=1.0), centre=C.Mapped(hold=0.5))  # chosen in the sweep, like FILTER
     return kw
 
 
@@ -233,6 +233,8 @@ def train(arm, seed, volumes):
             print(arm, seed, {k: round(v, 3) for k, v in log[-1].items()}, flush=True)
     path = target(arm, seed)
     run = dict(arm=arm, seed=seed, settings={k: v for k, v in a.items()}, at=done, start=digest(start(arm, seed)), reward=reward, filter=FILTER)
+    if a.get("centring") == "learned":
+        run["centre"] = digest(OUT / "map.pt")
     W.save(pilot, path, run)
     path.with_suffix(".json").write_text(json.dumps(dict(run=run, log=log), indent=1))
 
@@ -252,6 +254,8 @@ def score(arm, seed, panel, first, volumes):
         pilot, run = W.load(target(arm, seed))
         if ARMS[arm].get("centring") == "filter" and run["filter"] != FILTER:
             raise ValueError("The filter changed after training")
+        if "centre" in run and run["centre"] != digest(OUT / "map.pt"):
+            raise ValueError("The learned centre changed after training")
         kw = world(arm)
     kw |= PANELS[panel]
     if panel == "alone":
