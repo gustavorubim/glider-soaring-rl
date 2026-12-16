@@ -35,7 +35,8 @@ not fully met. The sections after this one are the original plan.
 
 1. **Find better information about lift.** Being shown the true lift adds 5 points, and this is the only change that clearly did. Candidates are
    other gliders' climbs (FLARM or Open Glider Network) and a camera looking at the clouds.
-2. **Train across a wider range of skies,** to fix the altered simulator. This was the weakest result.
+2. **Train across a wider range of skies,** to fix the altered simulator. This was the weakest result. *A short version is done:
+   it [gained about a point](world/robustness/README.md) on the altered simulator, and the 2022 days that confirmed it are now used up.*
 3. **Replay real flights** through the pilot's inputs, and fix the climbs that last too long.
 4. **Lock a new test** before choosing another pilot.
 

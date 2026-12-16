@@ -7,6 +7,8 @@ told where the lift is. [Run it or retrain it](../../models/world/README.md).
 The [follow-up study](robustness/README.md) separates the effects of further PPO training,
 the shared diversion controller and instrument error. Scores and animations below describe
 the original simulator at `9c41168`, before the scan timing and launch altimeter corrections.
+Those corrections moved three original pilots by −0.9, +0.4 and −0.3 points on 4,096 repeated validation flights
+each. Every interval includes zero, so the comparisons below should still hold.
 
 ![Tasks finished on the locked 2026 test](benchmark.png)
 

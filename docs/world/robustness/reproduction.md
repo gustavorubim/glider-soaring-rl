@@ -48,6 +48,14 @@ python experiments/world_transfer_report.py confirm
 python experiments/world_transfer_plot.py
 ```
 
+The extra PPO control on the 2022 tasks and the three further panels came after the
+confirmation was opened. They use the same lock and need the control checkpoints.
+
+```bash
+python experiments/world_transfer_control.py fly
+python experiments/world_transfer_control.py report
+```
+
 ## Reading the outputs
 
 * The [validation](val.json) and [confirmation](confirm.json) files contain

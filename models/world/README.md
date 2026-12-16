@@ -4,6 +4,7 @@ Use **`wide.pt`** for new simulator research. It continues the seed 4 pilot for 
 under a mixture of ordinary and perturbed flight conditions. In the
 [locked 2022 comparison](../../docs/world/robustness/README.md), that checkpoint finished
 82.13% of normal tasks and 26.95% of stress tasks. All five continuations improved stress completion.
+The stress test uses the same altered settings as the training, so it says little about other kinds of bad weather.
 Ground calibration remains an optional simulation setting. Both pilots use the shared diversion controller.
 
 The original `pilot.pt` picks a plan every 10 seconds from 215 values a real cockpit could supply.
