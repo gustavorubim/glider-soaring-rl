@@ -136,7 +136,8 @@ def starts(split, regions=None, condition=None):
 TUNE = dict(cell=0.411, active=0.70, kw=2.2, radius=0.21, period=2.8, rough=1.0, sun=0.05, street=0.5, core2=0.527, stay=0.80)
 
 
-def scenario(seed, split="train", regions=None, condition=None, gliders=TRAINING, size=None, shift=0.0, volumes=0, les=0.0, tune=None, guard=800.0):
+def scenario(seed, split="train", regions=None, condition=None, gliders=TRAINING, size=None,
+             shift=0.0, volumes=0, les=0.0, tune=None, guard=800.0, alt_bias=None, calibrate_sd=None):
     """One reproducible flight: weather, hidden sky, glider, instruments and task."""
     b = Book.load()
     q = np.random.default_rng([int(seed), 8151])
@@ -145,6 +146,8 @@ def scenario(seed, split="train", regions=None, condition=None, gliders=TRAINING
     tune = {**TUNE, **(tune or {})}
     t0 = 3600.0 * (h + q.random())
     g = int(gliders[q.integers(len(gliders))])
+    if isinstance(shift, tuple):
+        shift = shift[int(seed) % len(shift)]
     spread = 1.0 + 1.5 * shift
     p, k = np.zeros(f.NP), np.zeros(len(air.SKY))
     W = b.W
@@ -228,6 +231,14 @@ def scenario(seed, split="train", regions=None, condition=None, gliders=TRAINING
     elev = float(core[f.ELEV])
     home = float(W[i, 1, 0, f.ELEV, 11:13, 11:13].mean())
     v.update(goal=home, km=km, margin=guard, cadence=10)
+    if alt_bias is not None:
+        v["alt_bias"] = float(alt_bias)
+    if calibrate_sd is not None:
+        # Optional simulated ground check at a surveyed departure field. The
+        # independent reference error includes drift since the ground check.
+        noise = np.random.default_rng([int(seed), 7612]).normal(0.0, calibrate_sd)
+        indicated_on_ground = home + v["alt_bias"] + noise
+        v["alt_bias"] -= indicated_on_ground - home
     for key, val in v.items():
         p[f.Q[key]] = val
     # Release from tow in the lower half of the working band.
@@ -242,6 +253,7 @@ def scenario(seed, split="train", regions=None, condition=None, gliders=TRAINING
     for key, val in st.items():
         s0[f.S[key]] = val
     s0[f.S["gx"]], s0[f.S["gy"]], s0[f.S["gh"]] = st["x"], st["y"], st["h"]
+    s0[f.S["gh"]] += v["alt_bias"]
     s0[f.S["hdg"]], s0[f.S["tas"]], s0[f.S["ias"]] = st["psi"], st["v"], st["v"]
     s0[f.S["gvx"]] = st["v"] * math.sin(st["psi"]) + st["we"]
     s0[f.S["gvy"]] = st["v"] * math.cos(st["psi"]) + st["wn"]
@@ -252,7 +264,8 @@ def scenario(seed, split="train", regions=None, condition=None, gliders=TRAINING
 class Fleet:
     """A batch of flights stepped together. With `queue`, flies a fixed list of seeds once each."""
 
-    def __init__(self, n, seed=0, queue=None, reward=None, every=12, estimator=None, volumes=None, seconds=10, **draw):
+    def __init__(self, n, seed=0, queue=None, reward=None, every=12, estimator=None, volumes=None,
+                 seconds=10, keep_truth=False, **draw):
         if reward is None or set(reward) != set(REWARD):
             raise ValueError("Pass every reward setting explicitly, for example dict(REWARD)")
         self.book = Book.load()
@@ -279,7 +292,7 @@ class Fleet:
         self.lift = np.zeros((n, 2, feeds.N, feeds.N), np.float32)
         self.lift_at = np.zeros((n, 3))
         self.tick = 0
-        self.keep_truth = False
+        self.keep_truth = keep_truth
         self.ended = np.zeros(n, bool)
         self.st[:, f.S["done"]] = 1.0
         self.renew(np.arange(n))
@@ -308,13 +321,14 @@ class Fleet:
             self.maps[i], self.truth[i] = 0.0, 0.0
             self.names[i] = name
             f.refresh(self.st[i], self.pr[i], self.sky[i], self.book.W)
+            f.init_scans(self.st[i], self.sky[i])
             # A new flight gets a neutral map until the next update.
             self.lift[i] = 0.0
             self.lift_at[i] = s[f.S["x"]], s[f.S["y"]], s[f.S["t"]]
 
     def look(self, due=None, truth=False):
         """Refresh the lift maps of the flights in `due` (all by default) from the feeds."""
-        if self.estimator is None and not truth:
+        if self.estimator is None and not truth and not self.keep_truth:
             return
         due = np.arange(self.n) if due is None else np.asarray(due, np.int64)
         if not len(due):
@@ -357,7 +371,7 @@ class Fleet:
                 dict(
                     self.names[i], outcome=int(s[f.S["outcome"]]), seconds=s[f.S["t"]] - p[f.Q["t0"]], limit=p[f.Q["limit"]],
                     low=s[f.S["low"]], circles=int(s[f.S["circles"]]), circle_s=s[f.S["circle_s"]], cruise_s=s[f.S["cruise_s"]],
-                    low_s=s[f.S["low_s"]], done_km=self.progress(i),
+                    low_s=s[f.S["low_s"]], done_km=self.progress(i), overrides=int(s[f.S["overrides"]]),
                 )
             )  # fmt: skip
         self.renew(idx)

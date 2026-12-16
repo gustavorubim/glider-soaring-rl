@@ -1,6 +1,12 @@
 # World pilot
 
-The recommended pilot for new work. It picks a plan every 10 seconds from 215 values a real cockpit could supply.
+Use **`wide.pt`** for new simulator research. It continues the seed 4 pilot for eight PPO updates
+under a mixture of ordinary and perturbed flight conditions. In the
+[locked 2022 comparison](../../docs/world/robustness/README.md), that checkpoint finished
+82.13% of normal tasks and 26.95% of stress tasks. All five continuations improved stress completion.
+Ground calibration remains an optional simulation setting. Both pilots use the shared diversion controller.
+
+The original `pilot.pt` picks a plan every 10 seconds from 215 values a real cockpit could supply.
 On the locked 2026 test it finished 74.0% of tasks, against 61.5% for a tuned conventional pilot.
 [Results and limits](../../docs/world/README.md).
 
@@ -8,6 +14,7 @@ This is simulator research. It does not provide real-flight guidance.
 
 | File | What it is |
 |---|---|
+| `wide.pt` | Recommended checkpoint. Same architecture, observation vector, lift map and plan cadence as the original. [Weight digest](../../docs/world/robustness/freeze.json) under `wide-4` |
 | `pilot.pt` | The pilot: 232,590 weights (909 kB) plus the larger critic used only in training |
 | `lift.pt` | The lift map: 101,930 weights. It is an input to the pilot, but a pilot trained without it finished just as often |
 
@@ -35,14 +42,17 @@ uv run python -m soaring_rl.world.hrrr
 Run these from the repository root with `PYTHONPATH` set to `.;experiments` on Windows or `.:experiments` elsewhere.
 
 ```bash
-uv run python experiments/world_tools.py models/world/pilot.pt 1024
-uv run python experiments/world_media.py flight --pilot models/world/pilot.pt --seed 927000001 --split val --every 24 --out my-flight
+uv run python experiments/world_tools.py models/world/wide.pt 1024
+uv run python experiments/world_media.py flight --pilot models/world/wide.pt --seed 927000001 --split val --every 24 --out my-flight
 ```
 
 The first scores 1,024 validation flights by condition. The second draws one as a GIF in `docs/media/world`. The lift map
 needs an NVIDIA card by default.
 
 ## Train it again
+
+The commands below reproduce the original training recipe. See the
+[continuation protocol](../../docs/world/robustness/reproduction.md) for the follow-up study.
 
 ```bash
 uv run python experiments/world_les.py train 10

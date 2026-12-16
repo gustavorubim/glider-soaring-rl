@@ -1993,3 +1993,58 @@ this length. The interval resamples days, not training seeds.
 - Numba kept compiled code after `air.py` changed, so several hours of early flights used the old sky. They were discarded. The cache is now keyed on all source files.
 - A 1,024-flight input check suggested that hiding landing fields *helped* by 3.5 points (+1.7 to +5.4). On 6,144 new flights it cost
   0.4 (-0.4 to +1.3) for seed 4 and 1.0 (0.0 to +1.9) for seed 1. The published table uses 4,096 flights.
+
+## 2026-12-15 · World training under wider conditions
+
+Branch `codex/world-robustness`, starting at `9c41168`.
+[Report and flight replays](../docs/world/robustness/README.md) ·
+[Decision rules](../docs/world/robustness/design.md) ·
+[Locked inputs](../docs/world/robustness/freeze.json).
+Fixed the first altitude reading and the time and drift used for delayed cloud images.
+All entrants in the follow-up used those changes. We left the published 2026 results alone.
+
+Run from the repository root using the existing CUDA environment, one Torch thread,
+15 Numba training threads, 8 and 14 for concurrent validation workers, 4 for the
+field audit and 20 for confirmation. The backfill workers below use the same
+manifest checks as the main worker and skip completed scores.
+
+```bash
+python experiments/world_holdout.py
+python experiments/world_transfer.py
+python experiments/world_robustness.py sensors
+python experiments/world_robustness.py validate --wait
+python experiments/world_field_audit.py
+python experiments/world_robustness.py validate --seeds 5
+python experiments/world_robustness.py validate --seeds 3 --arms both guided wide
+python experiments/world_transfer_report.py val
+python experiments/world_robustness.py freeze --winner wide --sensor ground
+python experiments/world_robustness.py confirm
+python experiments/world_transfer_report.py confirm
+python experiments/world_transfer_plot.py
+```
+
+- Continued frozen parents 1–5 using seeds 21–25. Each arm used the last update
+  after 2,097,152 decisions, 15% LES, learning rate 0.0001 and entropy 0.002.
+  Twenty runs total. Training used the original 2023–24 days. Guidance came
+  from frozen `upper-1` with weight 0.08 decaying to zero by 60% of training.
+- Paired 2025 validation seeds 950000000–950004095, normal and stress.
+  Extra PPO alone changed stress finishes by −0.05 points, wider conditions
+  by +0.73, teacher guidance by −2.37 and both by −0.11. The teacher-only
+  students were faster on common finishes but lost reserves. No teacher arm
+  advanced. A 1,550 m field margin lost 1.59 points of normal completion and
+  missed the tolerance. Removing the guard increased stress field misses
+  by 26.95 points. Also scored fixed −40/0/+40 m offsets, +40 m with the
+  larger margin and an independent 8 m SD simulated ground reference.
+- Paired confirmation seeds 960000000–960004095 on 63 eligible region-days
+  from 64 new NOAA dates in 2022. Across five seeds the wider continuation
+  gained 0.86 points of stress finishes (95% interval +0.11 to +1.60) and
+  1.02 points of stress reserve finishes. Normal change +0.27 (−0.68 to +1.25).
+  Promoted the preselected seed 4 continuation `transfer-wide-24-last.pt`
+  as `models/world/wide.pt`. Keep original `pilot.pt` and lift weights.
+  Ground calibration reduced misses but remains optional. Confirmation now spent.
+- Scored 64 validation and 28 confirmation panels of 4,096 starts, plus 16,384
+  field audit replays. Demonstrations used only seed 970000000 in validation
+  weather at shift 1. Scored with `world_tools.fly` at 10 s and every 24 plans,
+  then rendered with `world_media.py flight --seed 970000000 --split val --shift 1`,
+  passing the appropriate `--pilot`, `--out`, `--scored` and optionally
+  `--sensor ground`. [Demo manifest](../docs/world/robustness/demo/cases.json).

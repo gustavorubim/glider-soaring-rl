@@ -108,28 +108,33 @@ def rasters(due, st, pr, sky, W, vol, meta, trail, rng, out, truth, want_truth):
             continue
         t, x0, y0 = s[S_T], s[S_GX], s[S_GY]
         day = int(p[P_DAY])
-        mu, mv = f.drift(s)
-        wst, top = s[S_WST], s[S_TOP]
         # The delivered picture: scans every 5 minutes, then processing and download.
         for q in range(2):
             scan = math.floor((t - p[P_DELAY]) / 300.0) * 300.0 - 600.0 * q
             age = t - scan
             if f.rnd(rng, i) < p[P_SAT_DROP] and q == 0:
                 break
-            dx, dy = s[S_DX] - mu * age, s[S_DY] - mv * age
+            slot = S_SCAN_0_X + 2 * (int(scan / 300.0) % f.SCANS)
+            dx, dy = s[slot], s[slot + 1]
             # Satellite pixels are placed a few hundred metres off, differently in each scan.
             h = air.key(sky[i, air.SEED], int(scan / 300.0), 77, 3)
             ex, ey = 500.0 * (air.unit(h, 0) + air.unit(h, 1) - 1.0), 500.0 * (air.unit(h, 2) + air.unit(h, 3) - 1.0)
             # Move old pixels downwind with the wind measured on board before showing them.
             fu, fv = s[S_WE], s[S_WN]
             cx, cy = x0 - fu * age + ex, y0 - fv * age + ey
-            if s[S_CBASE] > 0.0:
+            # Render the scene at acquisition, independent of subsequent weather.
+            when = scan + p[P_T_SHIFT]
+            zi = f.weather(W, day, 1, f.ZI, cx, cy, when) * p[P_ZMUL]
+            lcl = f.weather(W, day, 1, f.LCL, cx, cy, when)
+            top = f.ceiling(zi, lcl)
+            if zi > lcl:
+                wst = f.weather(W, day, 1, f.WST, cx, cy, when) * p[P_WMUL]
                 if sky[i, air.KIND] > 0.5:
                     recorded_map(sky[i], vol, meta, 0, scan, cx, cy, dx, dy, wst, top, o[q], True)
                 else:
-                    splat(sky[i], scan, cx, cy, dx, dy, wst, top, s[S_CBASE], 0.0, o[q], True)
+                    splat(sky[i], scan, cx, cy, dx, dy, wst, top, lcl, 0.0, o[q], True)
             # High or layered cloud hides the cumulus.
-            veil = max(0.0, f.weather(W, day, 1, f.CLOUD, x0, y0, scan) / 100.0 - 0.6) * 2.0
+            veil = max(0.0, f.weather(W, day, 1, f.CLOUD, cx, cy, when) / 100.0 - 0.6) * 2.0
             for b in range(N):
                 for a in range(N):
                     c = o[q, b, a]
@@ -174,6 +179,8 @@ def rasters(due, st, pr, sky, W, vol, meta, trail, rng, out, truth, want_truth):
                             for aa in range(a, a + 4):
                                 o[6 + c, bb, aa] = v[c]
         if want_truth:
+            mu, mv = f.drift(s)
+            top = s[S_TOP]
             truth[i] = 0.0
             for q in range(2):
                 tt = t + 600.0 * q

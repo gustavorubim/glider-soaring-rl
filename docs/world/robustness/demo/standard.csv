@@ -1,0 +1,2 @@
+seed,region,day,hour,condition,glider,km,les,elev,outcome,seconds,limit,low,circles,circle_s,cruise_s,low_s,done_km,overrides,ret
+970000000,georgia,20250730,4,weak,LS4,91.46913804926437,False,106.98066711425781,1,4672.0,9360.94945334046,436.99156805563933,13,1810.0,2862.0,0.0,91.46913804926437,0,39.749390896923785

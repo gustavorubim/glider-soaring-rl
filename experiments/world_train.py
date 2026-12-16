@@ -109,22 +109,22 @@ def copy_loss(logits, mu, kind, target):
     return torch.nn.functional.cross_entropy(logits.flatten(0, -2), kind.flatten()) + (((mu - target) ** 2) * used).sum(-1).mean()
 
 
-def train(a):
+def train(a, *, volumes=None):
     torch.manual_seed(a.seed)
     np.random.seed(a.seed)
-    torch.set_num_threads(2)
+    torch.set_num_threads(1)
     device = "cuda"
     OUT.mkdir(parents=True, exist_ok=True)
     reward = {**fleet.REWARD, **json.loads(a.reward)}
     reward["gamma"] = a.gamma ** (a.seconds / 10)
-    volumes = None
-    if a.les > 0:
+    if a.les > 0 and volumes is None:
         from world_les import library
 
         volumes = library("train")
     est = {"learned": lambda: lift.load(), "true": lift.Perfect, "none": lambda: None}[a.map]()
     make = dict(reward=reward, estimator=est, volumes=volumes, les=a.les, seconds=a.seconds, every=max(1, round(a.every * 10 / a.seconds)))
-    flt = fleet.Fleet(a.envs, seed=1_000_000_000 + 50_000_000 * a.seed, shift=a.shift, **make)
+    flt = fleet.Fleet(a.envs, seed=1_000_000_000 + 50_000_000 * a.seed, shift=a.mix or a.shift,
+                      keep_truth=bool(a.teacher), **make)
     if a.start:
         pilot, _ = load(a.start, device)
         pilot.train()
@@ -136,8 +136,8 @@ def train(a):
             pilot.log_std.fill_(a.log_std)
     guide = load(a.teacher, device)[0] if a.teacher else None
     if guide:
-        flt.keep_truth = True
-        flt.look()
+        if guide.memory:
+            raise ValueError("Guidance currently requires a feed-forward teacher")
         shown = np.zeros_like(flt.obs)
     run = {k: v for k, v in vars(a).items()} | dict(reward_used=reward, inputs="cockpit/2", tune=fleet.TUNE)
     T, N = a.horizon, a.envs
@@ -256,7 +256,7 @@ def train(a):
                        std=pilot.log_std.exp().mean().item(), flights=len(d), finish=float(100 * (d.outcome == 1).mean()) if len(d) else 0,
                        crash=float(100 * (d.outcome == 3).mean()) if len(d) else 0)  # fmt: skip
             recent = []
-            if it % (a.report * a.check) == 0 or done >= total:
+            if not a.fixed_budget and (it % (a.report * a.check) == 0 or done >= total):
                 pilot.eval()
                 s = fly(Network(pilot), range(920_000_000, 920_000_000 + a.val), split="val", **{**make, "les": 0.0})
                 pilot.train()
@@ -270,6 +270,8 @@ def train(a):
             (OUT / f"{a.name}-{a.seed}.json").write_text(json.dumps(dict(run=run, log=log), indent=1))
             print({k: round(v, 3) if v < 100 else round(v) for k, v in row.items()}, flush=True)
     save(pilot, OUT / f"{a.name}-{a.seed}-last.pt", run | dict(at=done))
+    if a.fixed_budget:
+        return
     pilot, _ = load(OUT / f"{a.name}-{a.seed}.pt", device)
     s = fly(Network(pilot), range(921_000_000, 921_004_096), split="val", **{**make, "les": 0.0})
     print(by_condition(s).round(1).to_string(), flush=True)
@@ -289,6 +291,10 @@ def options():
     p.add_argument("--drop", default="", help="input groups to blank")
     p.add_argument("--les", type=float, default=0.0)
     p.add_argument("--shift", type=float, default=0.0)
+    p.add_argument("--mix", type=lambda s: tuple(map(float, s.split(","))),
+                   help="Cycle through these simulator shifts on successive training seeds")
+    p.add_argument("--fixed-budget", action="store_true",
+                   help="Save the last update without selecting or scoring on validation")
     p.add_argument("--hidden", default="384,256,192")
     p.add_argument("--memory", type=int, default=0)
     p.add_argument("--aux", action="store_true")

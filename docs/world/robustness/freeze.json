@@ -1,0 +1,52 @@
+{
+  "first": {
+    "val": 950000000,
+    "confirm": 960000000
+  },
+  "count": 4096,
+  "panels": {
+    "normal": 0.0,
+    "stress": 1.0
+  },
+  "seconds": 10,
+  "every": 24,
+  "files": {
+    "soaring_rl/world/__init__.py": "27f892036f1b5f30e7650c4084c1e13bb83d86a4bee93059ddb4a904bb299bc3",
+    "soaring_rl/world/air.py": "721bd01770297cc89d6fdfe51c0bf2205119196f3d8665208c08d816efebdc29",
+    "soaring_rl/world/classic.py": "83d5ec4a8ac36fc4b8a8db4730feedc8a7e2bf721ca036f2ff9efc9653670cc5",
+    "soaring_rl/world/cockpit.py": "04867ee24dbfa04863f7779b6b147cc6243c1955c629f10f65ca65ae529ac6b7",
+    "soaring_rl/world/feeds.py": "b11b5005f31070e8775304d161986e3035c9cabc16742da10f54f260cb707e89",
+    "soaring_rl/world/fleet.py": "bea2fa15d680c1017914cca92532af7e32855f0e92cebe700584bd983d8a2cee",
+    "soaring_rl/world/flight.py": "50baf66417b941d078dae0a3c65ff1e5b91380881fbc6ed9aeee39ad67b34690",
+    "soaring_rl/world/gliders.py": "78b3e3a38df4595ca4a50c86520c85676ef3cf848375ffead7593eab3af0c8cc",
+    "soaring_rl/world/hrrr.py": "a05a98f63ffaffd7e361b0d763e33471db124515e0566cc7edeb2dde5588230c",
+    "soaring_rl/world/les.py": "483b722d35fd0fd7f0c8905edaffcdb411d27d3a904f2ab89ed3957c84e45e2e",
+    "soaring_rl/world/lift.py": "d9834764af517de6d87c72be1c5724b471de7e99ce588bec43300a122a2d35e7",
+    "soaring_rl/world/policy.py": "9e4222417b0eee3cd61d3ea16a8e5bbc14b0e0f14383dfd365fcd4068a42be7a",
+    "experiments/world_train.py": "f871a72eb03cb6cb48e9bc655e954283892f9fc893a51402f9ba41db472eadd7",
+    "experiments/world_transfer.py": "f3910b22a76256f6b83e8a2a1b589e55db2f5e4f26be58bda36ddf7eae135511",
+    "experiments/world_tools.py": "e333c70e50dd56def4e512c069592d8b5eb8e3f723c64a4bd42799be27b96964",
+    "experiments/world_holdout.py": "cf9c2c15d90badc7939cd82e02f04b1f3aa7d86429404e76a1b21c384c818cce",
+    "experiments/world_robustness.py": "42cae3146f8624fca043196feea76bedb565c950ffd0664e5691397cec36e924",
+    "docs/world/frozen.json": "6d7e868fc2348c6d8aa995c155cf08e7b4d8bd2c990a9908364b718631ba7c85",
+    "models/world/lift.pt": "6217a7eecae5cb82b4620dcc8fe699ba8ac1500958627aa371bf4fccc2cb32cd",
+    "docs/world/classic.json": "d684704d86bec8496ef9dfbe35832acc79febf71e8709b4d62137a234757056d",
+    "models/world/pilot.pt": "a7d06d893a347de4d67a5f0fbf5872c99c271b7332a17a0d26f95232d7a3a293"
+  },
+  "finalists": {
+    "base-4": "a7d06d893a347de4d67a5f0fbf5872c99c271b7332a17a0d26f95232d7a3a293",
+    "base-1": "9921e5b13d3607218205098e7eedea5f84adb0a237e355761bac8ff3dceae1b6",
+    "base-2": "d5e33b99f2a42c3fed9ee6bd59561cd7b78a36849ad03c33eddf7519867d6cd9",
+    "base-3": "27306a636cefe50191ad738629ba34ff20a462b8d5422a9c327f99f91438fee6",
+    "base-5": "b8c774c4e3caa6135b2fc609c5fe6f344cb11a99ab30217ad300620585190037",
+    "upper-1": "edecabcb2e8e0f85f65c595064efeeba23ae0666bc02e2e177f14efbff030228",
+    "wide-4": "3867f88b1135a8b64e2dcc106b68f81457825ac5f929bb8ec9d82d62b6b218c3",
+    "wide-1": "e390dc01e67a390a284d9a380fafaa645a895138a2c7d1c332a5e8ab59c92b18",
+    "wide-2": "4a42803ec81dbfa87289623761f4c13eabfd258e7620c459fe50b8391995c6db",
+    "wide-3": "54087262f041f7a0b4b8bcf494c61411ce256ce6d07cdf1245176c62d73f8557",
+    "wide-5": "729245be3101c492b3552552e16f70805b770bf376ea049e25a577e4405cb953"
+  },
+  "winner": "wide",
+  "sensor": "ground",
+  "weather": "c8fe9a402850cda890132011a18e67d5815e84cfa87daea6c31c74ddc56e54fe"
+}

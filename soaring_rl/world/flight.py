@@ -17,10 +17,13 @@ from .gliders import G, best_glide, coefficients, density, sink, speed_to_fly, s
 J = dict(cache=True, fastmath=True, error_model="numpy")
 P = dict(parallel=True, cache=True, fastmath=True, error_model="numpy")
 
+# Up to 12 min delivery lag + 5 min scan interval + 10 min between images.
+SCANS = 6
 _TRUE = (
     "t x y h v psi phi dx dy wst top gnd cbase u0 v0 u1 v1 u2 v2 u3 v3 gw gu gv gu0 w_air "
     "te_lag netto_lag low floor circle_s cruise_s climb_gain circles done outcome phi_prev low_s "
-    "dist0 height0"
+    "dist0 height0 overrides "
+    + " ".join(f"scan_{k}_{a}" for k in range(SCANS) for a in ("x", "y"))
 )
 _INSTR = (
     "gx gy gh ias tas gvx gvy hdg bank te netto we wn p00 p01 p11 net10 net30 te30 "
@@ -140,6 +143,17 @@ def drift(s):
     if s[S_TOP] > 1200.0:
         return 0.5 * (s[S_U1] + s[S_U2]), 0.5 * (s[S_V1] + s[S_V2])
     return s[S_U1], s[S_V1]
+
+
+@njit(**J)
+def init_scans(s, sky):
+    """Backfill the prelaunch scans with constant initial advection."""
+    for k in range(SCANS):
+        n = math.floor(s[S_T] / 300.0) - k
+        i = S_SCAN_0_X + 2 * (n % SCANS)
+        age = s[S_T] - 300.0 * n
+        s[i] = s[S_DX] - age * sky[air.DU]
+        s[i + 1] = s[S_DY] - age * sky[air.DV]
 
 
 @njit(**J)
@@ -264,6 +278,12 @@ def second(s, p, sky, vol, meta, climbs, r, i, cmd):
     du, dv = drift(s)
     s[S_DX] += du
     s[S_DY] += dv
+    # Retain the actual displacement at each scan, even when wind later changes.
+    scan = math.floor(s[S_T] / 300.0)
+    elapsed = s[S_T] - 300.0 * scan
+    if elapsed < 1.0:
+        slot = S_SCAN_0_X + 2 * (scan % SCANS)
+        s[slot], s[slot + 1] = s[S_DX] - du * elapsed, s[S_DY] - dv * elapsed
     # Instruments.
     s[S_GX] = s[S_X] + 2.0 * gauss(r, i)
     s[S_GY] = s[S_Y] + 2.0 * gauss(r, i)
@@ -440,6 +460,7 @@ def advance(st, pr, sky, W, vol, meta, climbs, wx, wy, act, kind, reward, rew, r
                     if best[0, 2] > 1400.0 + 18.0 * (up - FLOOR) - p[P_MARGIN]:
                         if want in (LEFT, RIGHT):
                             end_circle(s, climbs[i])
+                        s[S_OVERRIDES] += 1.0
                         want = LAND
                         s[S_MODE], s[S_MODE_T], s[S_MODE_H] = LAND, 0.0, s[S_GH]
             if want == LAND:
