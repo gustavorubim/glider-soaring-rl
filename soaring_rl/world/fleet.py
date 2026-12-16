@@ -138,7 +138,7 @@ TUNE = dict(cell=0.411, active=0.70, kw=2.2, radius=0.21, period=2.8, rough=1.0,
 
 def scenario(seed, split="train", regions=None, condition=None, gliders=TRAINING, size=None,
              shift=0.0, volumes=0, les=0.0, tune=None, guard=800.0, alt_bias=None, calibrate_sd=None,
-             factor=None, drift_sd=0.0):
+             factor=None, drift_sd=0.0, centring=None):
     """One reproducible flight: weather, hidden sky, glider, instruments and task."""
     b = Book.load()
     q = np.random.default_rng([int(seed), 8151])
@@ -262,6 +262,8 @@ def scenario(seed, split="train", regions=None, condition=None, gliders=TRAINING
         noise = np.random.default_rng([int(seed), 7612]).normal(0.0, calibrate_sd)
         indicated_on_ground = home + v["alt_bias"] + noise
         v["alt_bias"] -= indicated_on_ground - home
+    for key, val in (centring or {}).items():
+        v["kf_" + key] = val
     for key, val in v.items():
         p[f.Q[key]] = val
     # Release from tow in the lower half of the working band.
@@ -288,7 +290,7 @@ class Fleet:
     """A batch of flights stepped together. With `queue`, flies a fixed list of seeds once each."""
 
     def __init__(self, n, seed=0, queue=None, reward=None, every=12, estimator=None, volumes=None,
-                 seconds=10, keep_truth=False, **draw):
+                 seconds=10, keep_truth=False, leads=(0.0, 600.0), record=False, **draw):
         if reward is None or set(reward) != set(REWARD):
             raise ValueError("Pass every reward setting explicitly, for example dict(REWARD)")
         self.book = Book.load()
@@ -314,6 +316,8 @@ class Fleet:
         self.truth = np.zeros((n, 2, feeds.N, feeds.N), np.float32)
         self.lift = np.zeros((n, 2, feeds.N, feeds.N), np.float32)
         self.lift_at = np.zeros((n, 3))
+        self.leads = np.array(leads, float)
+        self.log = np.zeros((n, seconds if record else 0, 4))
         self.tick = 0
         self.keep_truth = keep_truth
         self.ended = np.zeros(n, bool)
@@ -358,7 +362,7 @@ class Fleet:
             return
         truth = truth or getattr(self.estimator, "needs_truth", False) or self.keep_truth
         feeds.rasters(
-            due, self.st, self.pr, self.sky, self.book.W, self.vol, self.meta, self.trail, self.feed_rng, self.maps, self.truth, truth,
+            due, self.st, self.pr, self.sky, self.book.W, self.vol, self.meta, self.trail, self.feed_rng, self.maps, self.truth, truth, self.leads,
         )  # fmt: skip
         if self.estimator is not None:
             self.lift[due] = self.estimator(self, due)
@@ -372,7 +376,7 @@ class Fleet:
         """kind: cruise, circle left, circle right, go to a field. Returns reward, ended flags."""
         f.advance(
             self.st, self.pr, self.sky, self.book.W, self.vol, self.meta, self.climbs, self.wx, self.wy,
-            np.asarray(act, float), np.asarray(kind, np.int64), self.reward, self.rew, self.rng, self.seconds,
+            np.asarray(act, float), np.asarray(kind, np.int64), self.reward, self.rew, self.rng, self.seconds, self.log,
         )  # fmt: skip
         self.tick += 1
         s = self.st
