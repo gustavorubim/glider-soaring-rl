@@ -1,5 +1,8 @@
 # Packaged pilots
 
+The [world pilot](world/) is recommended for new work. It sees only what a real cockpit could supply, and it has its own
+simulator and tools. Everything below describes older pilots.
+
 The [cockpit pilot](cockpit_pilot/) is recommended for cockpit experiments.
 It combines the frozen autonomous motor
 with balanced-replay SAC and simulated flight computer inputs. Use

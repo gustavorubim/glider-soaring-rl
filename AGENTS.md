@@ -1,5 +1,44 @@
 # Working on Glider Soaring RL
 
+## The goal
+
+Train an agent with reinforcement learning that flies cross-country well in most conditions an
+ordinary glider pilot would fly in, using only what that pilot has: cockpit instruments, plus
+weather data pulled over a satellite link. It is never told where the thermals are.
+
+**The [roadmap](docs/roadmap.md) sets the order of work.** The priority is honest inputs and strong
+flying performance. XCSoar and Raspberry Pi 5 deployment come later. Until then, keep networks
+small and assume one decision every 1 to 10 seconds.
+
+Rules for new pilots:
+
+- **Inputs.** Every input must come from an instrument or a weather feed, with its age, errors and
+  dropouts. The 7 × 7 cloud map and the simulated variometer use the simulator's true lift. Keep them
+  for comparisons with old pilots only. The true sky may be used for rewards, teachers and critics
+  during training, never as a pilot input.
+- **Reward.** Set every reward option explicitly. `SoaringEnv` defaults to `energy_ld=20`, no cap and no
+  wind, a known bad setup that the day, season, horizon, stride, altair and relay studies used by accident.
+- **Evidence.** The 2025 and 2026 test dates are used up. Confirm gains on new dates, with at least 5 training
+  seeds, and report each flying condition. A single 82-flight test carries about ±11 points of noise.
+- **Data.** Split real flights by date, region and pilot. Check training rights before using logs, and
+  never commit raw tracks or pilot names.
+
+## Current state
+
+**New work uses the `world` pilot and simulator.** It finished 74.0% of the locked 2026 test, against 61.5% for a
+tuned conventional pilot. Read the [results](docs/world/README.md) and [model card](models/world/README.md) first.
+
+- Simulator: `soaring_rl/world/`. 4,096 gliders at once in numba, on real HRRR days. `cockpit.py` defines what the pilot sees.
+- Scripts: `experiments/world_*.py`. Train with `world_train.py`, score with `world_tools.py`, draw with `world_media.py`.
+- It needs `data/world/hrrr.npz`, which is not in git. The model card says how to rebuild it.
+- Editing any file in `soaring_rl/world/` recompiles everything and can change the physics. Never edit while runs are queued.
+- The 2026 test days and Kansas are used up. Choose on `split="val"` and lock new days before the next claim.
+- Compare pilots on the same seeds with `world_tools.paired`. Training seeds differ by about a point, and 1,024-flight checks can
+  mislead by 3 points, so use at least 4,096.
+- More training, bigger networks and voting did not help. Better information about lift and wider training skies are next.
+
+**The rest of this section describes the older pilots.**
+
 Start with the [README](README.md) for the current aircraft, agents and benchmark. The default
 for `eval_model.py` and `eval_suite.py` is `autonomous`, the eight-frame pilot in
 `models/autonomous_pilot` with no external guidance. The historical benchmark retains its
@@ -14,7 +53,7 @@ uv run python experiments/eval_model.py --agent autonomous --level test:boss --e
 ```
 
 - Historical profiles live in `experiments/profiles.py`. Each pairs exact weights with its observation and guidance settings.
-- Training runs through `experiments/run.py`. The [experiment guide](experiments/README.md) includes the checkpoint-producing recipes.
+- Training runs through `experiments/run.py`, which flies on the CPU and updates on the GPU (`--update-device`). The [experiment guide](experiments/README.md) includes the checkpoint-producing recipes.
 - Physics, sensors, weather, routes and cockpit-only guidance live in `soaring_rl/envs/`. Audit and scenario panels live in `experiments/overnight/`.
 - Use `experiments/benchmark.py` for same-seed comparisons. Freeze a checkpoint before scoring. Count physical completions and report the 300 m reserve, landouts and timeouts alongside paired cruise performance.
 - Keep demonstration, checkpoint selection, confirmation and test seeds separate. The 17 historical sweep buckets use 30 starts each; the expanded release panels are defined in `experiments/overnight/panels.py` and `experiments/benchmark.py`.
@@ -26,6 +65,7 @@ uv run python experiments/eval_model.py --agent autonomous --level test:boss --e
 
 Behavioural cloning on 348 WeGlide flights (LSTM, 12D state), then recurrent PPO with a
 13D observation via `scripts/train_e2e.py`, `train_il.py`, `train_rl.py`. Its checkpoints are
-in `checkpoints/bc/` and `checkpoints/ppo/best_model.zip`. Known issue: the BC pitch label is a
-climb-angle proxy while the env's pitch is a speed command, so pitch does not transfer. Docs:
+in `checkpoints/bc/` and `checkpoints/ppo/best_model.zip`. Known issues: the bank and speed labels are
+computed from turn rate and groundspeed, which are also inputs, and the speed label is groundspeed
+rather than airspeed. Docs:
 `docs/architecture.md`, `docs/training.md`, `docs/training-guide.md`, `docs/data-pipeline.md`.

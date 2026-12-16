@@ -1,0 +1,31 @@
+{
+ "at": "2026-12-15T19:36",
+ "chosen": "world-4",
+ "pilots": {
+  "world-1": {
+   "path": "experiments/results/world/pilots/world-1.pt",
+   "sha256": "9921e5b13d3607218205098e7eedea5f84adb0a237e355761bac8ff3dceae1b6"
+  },
+  "world-2": {
+   "path": "experiments/results/world/pilots/world-2.pt",
+   "sha256": "d5e33b99f2a42c3fed9ee6bd59561cd7b78a36849ad03c33eddf7519867d6cd9"
+  },
+  "world-3": {
+   "path": "experiments/results/world/pilots/world-3.pt",
+   "sha256": "27306a636cefe50191ad738629ba34ff20a462b8d5422a9c327f99f91438fee6"
+  },
+  "world-4": {
+   "path": "experiments/results/world/pilots/world-4.pt",
+   "sha256": "a7d06d893a347de4d67a5f0fbf5872c99c271b7332a17a0d26f95232d7a3a293"
+  },
+  "world-5": {
+   "path": "experiments/results/world/pilots/world-5.pt",
+   "sha256": "b8c774c4e3caa6135b2fc609c5fe6f344cb11a99ab30217ad300620585190037"
+  }
+ },
+ "lift": "6217a7eecae5cb82b4620dcc8fe699ba8ac1500958627aa371bf4fccc2cb32cd",
+ "upper": {
+  "path": "experiments/results/world/pilots/upper-1.pt",
+  "sha256": "edecabcb2e8e0f85f65c595064efeeba23ae0666bc02e2e177f14efbff030228"
+ }
+}

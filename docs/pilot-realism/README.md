@@ -1,5 +1,7 @@
 # A flight partner trained on what the pilot can know
 
+> The [roadmap](../roadmap.md) now sets the order of work. Use this page for its input and replay designs.
+
 **First milestone: reproduce one complete flight from time-stamped cockpit data, then
 test whether seeing MacCready improves decisions.** Make the simulator, historical
 replayer and future XCSoar reader supply the same observations. Keep the current
