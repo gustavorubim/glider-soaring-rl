@@ -42,6 +42,9 @@ SETTINGS = {
     "jump2": dict(centring=dict(jump=2.0)),
     "jump6": dict(centring=dict(jump=6.0)),
     "jump6-lag3": dict(centring=dict(jump=6.0, lag=3.0)),
+    "miss1-lag1.5": dict(centring=dict(miss=1.0, lag=1.5)),
+    "jump2-lag1.5": dict(centring=dict(jump=2.0, lag=1.5)),
+    "miss1-jump2": dict(centring=dict(miss=1.0, jump=2.0)),
     "learned": dict(centring=FROZEN, centre="learned"),
     "learned-filter": dict(centre="learned"),
 }
