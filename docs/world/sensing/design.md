@@ -77,3 +77,12 @@ Every arm reads the same record: position, variometer and bank each second, plus
 ## Combination
 
 Train one pilot with every passing change that a real cockpit could have, five seeds, and score it on fresh validation tasks.
+
+## Notes added while the runs were going
+
+* An independent code check found the trainer identical to `world_train.py` for `control` and the memory networks aligned between flying and
+  training. It also found that the true 2 km patch stays where it was drawn for up to a minute, so `info-2km` really means about 1 km.
+* Perfect centring is tested with a pilot that has not seen such readings before, so it is a guide and not a strict limit.
+* Other gliders share the pilot's glider type and altimeter error, which makes height comparisons slightly too good.
+* Published sailplane measurements suggest turbulence between our two settings. A panel at 1.6 times (`rough16`) is added for finalists. It
+  was not part of the original plan.
