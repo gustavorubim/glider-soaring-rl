@@ -2048,3 +2048,71 @@ python experiments/world_transfer_plot.py
   then rendered with `world_media.py flight --seed 970000000 --split val --shift 1`,
   passing the appropriate `--pilot`, `--out`, `--scored` and optionally
   `--sensor ground`. [Demo manifest](../docs/world/robustness/demo/cases.json).
+
+## 2026-12-16 · Lift, thermal decisions and transfer to new regions
+
+The previous work and the user's controls reached GitHub main at `5d89e89`.
+New branch `codex/world-lift-and-decisions`.
+[Results and synchronized flights](../docs/world/frontier/README.md) ·
+[Design](../docs/world/frontier/design.md) ·
+[Reproduction](../docs/world/frontier/reproduction.md).
+
+First ran `python experiments/world_transfer_control.py fly` and
+`python experiments/world_transfer_control.py report` using the unmodified
+previous simulator. Two panels were flown locally, and the remaining saved
+panels became available during the run. The [control report](../docs/world/robustness/control.json)
+reproduced the previous +1.19 point wider versus equal-budget stress comparison.
+
+```bash
+python experiments/world_frontier_weather.py
+python experiments/world_frontier_map.py fit
+python experiments/world_frontier_train.py
+python experiments/world_frontier_flights.py val --group policies --wait
+python experiments/world_frontier_flights.py val --group diag
+python experiments/world_frontier_divergence.py
+python experiments/world_frontier_replay.py
+python experiments/world_frontier_rough.py
+python experiments/world_frontier_report.py val
+python experiments/world_frontier_flights.py freeze
+python experiments/world_frontier_flights.py frontier --workers 2 --worker 0
+python experiments/world_frontier_flights.py frontier --workers 2 --worker 1
+python experiments/world_frontier_map.py confirm
+python experiments/world_frontier_media.py modes
+python experiments/world_frontier_media.py demo
+python experiments/world_frontier_batch.py
+python experiments/world_frontier_report.py frontier
+python experiments/world_frontier_plot.py
+python experiments/world_pilot.py --count 32
+```
+
+- RTX 4070, one Torch thread per process. Five map fits with seeds 81–85 on
+  49,152 frames from seed 610000000, then 4,096 frames per check from seeds
+  620000000 and 630000000. Maps improved probability calibration but the
+  top-ranked cells had slightly less lift on both splits.
+- PPO seeds 32–36 paired with five original wider pilots. Each of five arms
+  ran 2,621,440 decisions with 2,048 aircraft, 64-step horizon, 20 updates,
+  learning rate 0.00008, entropy 0.002, 15% LES and the wider training mixture.
+  Extra PPO, probability and combined arms missed the normal speed gate.
+  The thermal reward alone lost 0.62 stress finish points to extra PPO.
+  No map ranked first among eligible arms.
+- 105 validation panels on 980000000–980004095 and 40 confirmation panels
+  on 990000000–990004095. Each used 4,096 common starts. The separate
+  turbulence follow-up repeated ten validation panels after the first
+  factor results. Raising roughness cost about 23 finish points in both
+  settings. A ground reference reduced distance misses under drift but
+  the new field continuation check exposed large differences in scoring.
+- Locked 96 previously unused 2021 HRRR dates in six new states. The
+  launch filter admitted 83 region-days. No map gained 2.00 stress finish
+  points on average (+0.57 to +3.51), with gains in four of five seeds.
+  It lost 0.90 km/h and circled 2.17 min longer on common normal finishes. Its difference
+  from extra PPO on stress completion was uncertain. Promoted the designated
+  `frontier-blind-35-last.pt` as `models/world/no-map.pt`, preserving
+  `wide.pt` and `pilot.pt`. These dates are now used.
+- The historical 726-pair decision audit failed to reproduce most trajectories
+  under either current or archived sources and was excluded. The new mode
+  audit matched both finalists in all 4,096 stress outcomes and durations
+  at batch size 1,536. With 768, individual results changed. The seed 4
+  advantage moved from +2.91 to +3.05 points. Independent demonstration
+  seeds 975000000–975000127 included four potential gains that changed
+  direction when scored alone. The published GIFs match separate individual
+  scores for 975000048 and 975000001.

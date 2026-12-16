@@ -1,0 +1,2 @@
+seed,region,day,hour,condition,glider,km,les,elev,outcome,seconds,limit,low,circles,circle_s,cruise_s,low_s,done_km,overrides,ret
+975000048,florida,20250429,1,blue,LS4,223.0359033889654,False,39.04342269897461,1,9872.0,20848.076283581093,310.9939783454401,28,3150.0,6722.0,0.0,223.0359033889654,0,46.24033771233178

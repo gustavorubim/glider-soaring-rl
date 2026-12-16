@@ -137,7 +137,8 @@ TUNE = dict(cell=0.411, active=0.70, kw=2.2, radius=0.21, period=2.8, rough=1.0,
 
 
 def scenario(seed, split="train", regions=None, condition=None, gliders=TRAINING, size=None,
-             shift=0.0, volumes=0, les=0.0, tune=None, guard=800.0, alt_bias=None, calibrate_sd=None):
+             shift=0.0, volumes=0, les=0.0, tune=None, guard=800.0, alt_bias=None, calibrate_sd=None,
+             factor=None, drift_sd=0.0):
     """One reproducible flight: weather, hidden sky, glider, instruments and task."""
     b = Book.load()
     q = np.random.default_rng([int(seed), 8151])
@@ -231,6 +232,28 @@ def scenario(seed, split="train", regions=None, condition=None, gliders=TRAINING
     elev = float(core[f.ELEV])
     home = float(W[i, 1, 0, f.ELEV, 11:13, 11:13].mean())
     v.update(goal=home, km=km, margin=guard, cadence=10)
+    # Intervene after all random weather/task draws, so the comparison is paired.
+    if factor is not None:
+        if shift or recorded:
+            raise ValueError("Single-factor experiments require the normal procedural sky")
+        if factor == "width":
+            k[air.RADIUS] *= math.exp(-0.12)
+        elif factor == "strength":
+            v["wmul"] *= math.exp(-0.10)
+        elif factor == "drag":
+            v["drag"] += 0.10
+        elif factor == "instruments":
+            v["alt_bias"] *= 2.5
+            v["ias_bias"] = 1 + 2.5 * (v["ias_bias"] - 1)
+            v["te_noise"] = 0.08 + (v["te_noise"] - 0.08) * (0.625 - 0.08) / (0.25 - 0.08)
+            v["lag"] = 1.0 + 1.5 * (v["lag"] - 1.0)
+        elif factor == "latency":
+            v["delay"] = 720.0  # longest supported delivery delay, same dropouts
+        else:
+            raise ValueError(f"Unknown factor: {factor}")
+    if drift_sd:
+        # Independent instrument stream, shared across calibrated/uncalibrated pairs.
+        v["alt_drift"] = np.random.default_rng([int(seed), 7613]).normal(0, drift_sd)
     if alt_bias is not None:
         v["alt_bias"] = float(alt_bias)
     if calibrate_sd is not None:

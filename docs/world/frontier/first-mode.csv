@@ -1,0 +1,727 @@
+seed,result,first,elapsed_s,wide_agl,wide_te30
+960000000,gain,replay drift,,,
+960000003,gain,replay drift,,,
+960000013,loss,wider enters or stays,150.00,677.31,-1.20
+960000018,gain,replay drift,,,
+960000021,gain,wider cruises,90.00,696.93,-1.36
+960000033,gain,replay drift,,,
+960000043,loss,wider cruises,290.00,1005.84,0.92
+960000045,gain,wider cruises,70.00,846.18,-0.72
+960000046,loss,wider cruises,260.00,743.15,-0.94
+960000049,loss,wider enters or stays,220.00,946.12,0.62
+960000053,gain,wider enters or stays,340.00,1037.40,1.70
+960000055,gain,wider enters or stays,390.00,1057.04,0.27
+960000058,loss,replay drift,,,
+960000061,loss,wider enters or stays,100.00,755.90,0.38
+960000064,loss,replay drift,,,
+960000065,loss,wider enters or stays,200.00,1131.50,1.00
+960000068,gain,wider cruises,300.00,943.55,-0.56
+960000070,loss,wider enters or stays,120.00,564.51,-1.64
+960000073,loss,wider cruises,330.00,1391.70,2.74
+960000084,loss,replay drift,,,
+960000087,loss,replay drift,,,
+960000093,gain,replay drift,,,
+960000095,gain,replay drift,,,
+960000114,loss,wider cruises,190.00,597.35,-0.85
+960000116,gain,wider cruises,80.00,919.84,0.50
+960000125,loss,wider cruises,420.00,1013.54,0.13
+960000129,gain,replay drift,,,
+960000132,gain,wider enters or stays,240.00,453.41,-1.28
+960000133,gain,replay drift,,,
+960000138,loss,replay drift,,,
+960000145,gain,wider enters or stays,90.00,876.23,-0.29
+960000159,loss,replay drift,,,
+960000161,gain,wider enters or stays,240.00,523.48,0.16
+960000162,gain,wider cruises,110.00,956.68,0.51
+960000163,gain,replay drift,,,
+960000165,gain,wider enters or stays,130.00,788.87,-0.81
+960000166,loss,wider cruises,160.00,791.12,-0.07
+960000167,gain,replay drift,,,
+960000169,loss,replay drift,,,
+960000170,gain,replay drift,,,
+960000173,gain,wider enters or stays,170.00,880.30,0.66
+960000174,gain,wider cruises,290.00,888.92,0.18
+960000175,loss,replay drift,,,
+960000179,loss,wider enters or stays,480.00,779.90,-0.32
+960000188,gain,wider enters or stays,110.00,732.47,-0.88
+960000195,gain,replay drift,,,
+960000200,loss,wider cruises,420.00,607.00,-1.23
+960000201,gain,replay drift,,,
+960000202,gain,wider enters or stays,230.00,661.90,-0.72
+960000203,loss,wider enters or stays,10.00,897.16,-0.08
+960000208,gain,wider cruises,110.00,742.18,-1.04
+960000218,gain,replay drift,,,
+960000231,gain,wider cruises,40.00,853.40,-0.78
+960000237,gain,replay drift,,,
+960000241,gain,replay drift,,,
+960000242,gain,wider enters or stays,280.00,1238.05,1.28
+960000245,loss,wider enters or stays,240.00,456.04,-2.07
+960000255,loss,wider enters or stays,10.00,951.12,0.18
+960000261,gain,wider cruises,280.00,1216.91,0.67
+960000265,loss,wider cruises,850.00,605.15,-2.71
+960000270,loss,replay drift,,,
+960000271,loss,replay drift,,,
+960000278,loss,wider enters or stays,0.00,910.54,0.00
+960000284,loss,replay drift,,,
+960000297,gain,replay drift,,,
+960000298,loss,replay drift,,,
+960000299,loss,replay drift,,,
+960000303,loss,replay drift,,,
+960000309,gain,wider cruises,100.00,675.84,-1.88
+960000314,gain,replay drift,,,
+960000318,loss,wider cruises,130.00,1081.45,0.43
+960000327,loss,replay drift,,,
+960000331,loss,replay drift,,,
+960000335,gain,wider enters or stays,250.00,694.08,0.81
+960000338,gain,replay drift,,,
+960000340,gain,replay drift,,,
+960000341,loss,replay drift,,,
+960000348,loss,wider enters or stays,110.00,741.29,-0.89
+960000354,loss,wider cruises,1210.00,935.53,-1.31
+960000366,gain,replay drift,,,
+960000373,gain,wider cruises,150.00,848.10,0.95
+960000375,loss,replay drift,,,
+960000376,gain,replay drift,,,
+960000378,loss,replay drift,,,
+960000380,gain,replay drift,,,
+960000386,loss,replay drift,,,
+960000408,gain,replay drift,,,
+960000420,gain,wider enters or stays,110.00,885.40,0.03
+960000442,gain,wider enters or stays,100.00,536.23,-0.15
+960000446,gain,wider enters or stays,320.00,688.64,-0.02
+960000447,loss,replay drift,,,
+960000448,loss,replay drift,,,
+960000453,gain,wider enters or stays,370.00,775.81,0.11
+960000458,gain,wider enters or stays,600.00,1351.05,3.57
+960000461,gain,replay drift,,,
+960000468,gain,replay drift,,,
+960000470,gain,replay drift,,,
+960000472,gain,replay drift,,,
+960000477,gain,wider cruises,380.00,719.38,-1.26
+960000494,gain,wider enters or stays,210.00,1039.85,2.20
+960000500,loss,wider cruises,60.00,792.33,-0.72
+960000503,gain,wider enters or stays,50.00,455.46,-0.98
+960000505,gain,wider enters or stays,150.00,713.15,-0.31
+960000508,loss,replay drift,,,
+960000519,gain,wider enters or stays,570.00,1288.04,1.10
+960000525,loss,wider cruises,210.00,535.58,-0.99
+960000531,gain,wider enters or stays,40.00,875.97,0.49
+960000534,gain,replay drift,,,
+960000542,loss,wider enters or stays,70.00,863.92,-0.30
+960000543,loss,replay drift,,,
+960000556,gain,wider cruises,80.00,523.64,-2.44
+960000564,loss,wider enters or stays,110.00,970.74,0.52
+960000568,gain,replay drift,,,
+960000570,loss,replay drift,,,
+960000572,loss,wider cruises,210.00,982.91,2.59
+960000590,gain,replay drift,,,
+960000591,gain,wider enters or stays,0.00,736.92,0.00
+960000599,gain,replay drift,,,
+960000603,gain,replay drift,,,
+960000609,gain,wider enters or stays,90.00,404.18,-0.19
+960000615,gain,replay drift,,,
+960000626,loss,wider cruises,450.00,1082.33,-1.65
+960000648,loss,replay drift,,,
+960000655,gain,replay drift,,,
+960000670,gain,replay drift,,,
+960000681,loss,replay drift,,,
+960000683,gain,replay drift,,,
+960000684,gain,wider enters or stays,50.00,673.54,-0.53
+960000693,loss,replay drift,,,
+960000697,loss,wider cruises,290.00,778.12,-1.17
+960000700,gain,wider cruises,120.00,334.51,-2.89
+960000704,gain,replay drift,,,
+960000709,gain,replay drift,,,
+960000720,gain,replay drift,,,
+960000730,gain,replay drift,,,
+960000733,gain,replay drift,,,
+960000742,gain,wider enters or stays,280.00,1227.63,0.04
+960000743,gain,wider enters or stays,80.00,870.00,0.02
+960000746,gain,replay drift,,,
+960000753,gain,replay drift,,,
+960000762,loss,replay drift,,,
+960000768,gain,wider enters or stays,50.00,810.30,-0.74
+960000769,loss,replay drift,,,
+960000775,loss,wider cruises,130.00,848.61,-0.11
+960000776,gain,replay drift,,,
+960000778,loss,wider enters or stays,130.00,897.65,0.66
+960000788,gain,replay drift,,,
+960000796,gain,replay drift,,,
+960000797,gain,wider cruises,240.00,1283.54,1.01
+960000798,gain,replay drift,,,
+960000799,loss,replay drift,,,
+960000801,gain,replay drift,,,
+960000803,gain,wider cruises,690.00,1512.20,2.17
+960000805,gain,wider cruises,90.00,620.17,-0.80
+960000814,loss,replay drift,,,
+960000817,gain,wider cruises,100.00,782.57,-0.87
+960000818,gain,wider cruises,580.00,559.15,-1.17
+960000823,gain,replay drift,,,
+960000826,gain,wider enters or stays,180.00,1105.67,1.74
+960000827,gain,wider cruises,220.00,1382.58,3.08
+960000836,loss,replay drift,,,
+960000839,gain,replay drift,,,
+960000852,gain,wider enters or stays,180.00,636.44,-0.29
+960000854,loss,wider enters or stays,60.00,778.51,-1.57
+960000858,gain,replay drift,,,
+960000874,loss,wider enters or stays,100.00,940.60,0.44
+960000883,gain,wider cruises,140.00,556.42,-2.04
+960000892,loss,replay drift,,,
+960000893,loss,reversal,100.00,614.47,-1.53
+960000896,gain,wider enters or stays,170.00,801.37,-0.76
+960000898,gain,replay drift,,,
+960000899,loss,replay drift,,,
+960000904,gain,wider cruises,310.00,421.98,-1.16
+960000907,loss,wider enters or stays,160.00,800.88,-0.71
+960000914,gain,replay drift,,,
+960000921,loss,replay drift,,,
+960000925,loss,replay drift,,,
+960000926,gain,replay drift,,,
+960000938,loss,wider enters or stays,50.00,694.07,-0.74
+960000942,loss,replay drift,,,
+960000970,loss,replay drift,,,
+960000972,loss,replay drift,,,
+960000974,loss,replay drift,,,
+960000978,loss,wider enters or stays,90.00,809.59,-0.56
+960000985,gain,wider cruises,190.00,640.52,-0.78
+960000986,gain,replay drift,,,
+960000996,gain,wider cruises,950.00,1447.10,-0.58
+960000999,gain,replay drift,,,
+960001000,loss,wider cruises,540.00,696.56,-1.24
+960001005,loss,replay drift,,,
+960001006,gain,replay drift,,,
+960001011,loss,wider enters or stays,160.00,836.82,0.55
+960001015,gain,wider enters or stays,40.00,831.42,-1.07
+960001021,loss,wider enters or stays,180.00,829.39,0.36
+960001027,loss,wider cruises,120.00,749.56,-0.36
+960001033,loss,replay drift,,,
+960001034,loss,replay drift,,,
+960001036,gain,wider cruises,170.00,765.32,-0.67
+960001041,loss,wider enters or stays,200.00,736.95,-0.66
+960001046,gain,wider cruises,520.00,734.97,-1.22
+960001056,gain,replay drift,,,
+960001059,loss,replay drift,,,
+960001061,gain,replay drift,,,
+960001079,gain,replay drift,,,
+960001089,gain,wider cruises,260.00,1482.12,2.62
+960001092,loss,wider enters or stays,0.00,828.04,0.00
+960001094,gain,replay drift,,,
+960001101,gain,replay drift,,,
+960001105,gain,replay drift,,,
+960001123,loss,wider enters or stays,270.00,738.21,-0.59
+960001124,loss,replay drift,,,
+960001130,gain,wider enters or stays,170.00,880.28,0.30
+960001142,loss,wider cruises,150.00,1162.18,0.57
+960001143,loss,replay drift,,,
+960001147,gain,replay drift,,,
+960001159,gain,replay drift,,,
+960001163,loss,replay drift,,,
+960001177,gain,replay drift,,,
+960001180,loss,wider cruises,180.00,738.93,-0.98
+960001187,loss,replay drift,,,
+960001197,gain,wider cruises,110.00,670.78,-1.48
+960001198,loss,replay drift,,,
+960001199,gain,replay drift,,,
+960001201,loss,wider enters or stays,150.00,441.75,-0.62
+960001202,gain,wider enters or stays,130.00,1021.07,0.39
+960001206,gain,replay drift,,,
+960001223,loss,wider cruises,60.00,862.11,-0.91
+960001226,gain,replay drift,,,
+960001227,gain,wider enters or stays,150.00,690.39,-1.10
+960001230,gain,wider enters or stays,0.00,861.34,0.00
+960001238,gain,wider enters or stays,230.00,771.95,1.42
+960001241,loss,wider enters or stays,330.00,1047.43,2.68
+960001250,loss,reversal,80.00,660.92,-2.14
+960001253,loss,wider enters or stays,860.00,898.07,-1.46
+960001256,loss,replay drift,,,
+960001257,loss,replay drift,,,
+960001261,loss,wider enters or stays,270.00,438.71,-0.99
+960001262,gain,wider enters or stays,220.00,1880.21,3.51
+960001264,gain,replay drift,,,
+960001276,loss,replay drift,,,
+960001281,gain,wider cruises,370.00,1054.05,-2.40
+960001286,loss,replay drift,,,
+960001289,gain,replay drift,,,
+960001291,loss,replay drift,,,
+960001301,gain,wider cruises,590.00,1129.13,-0.81
+960001312,gain,replay drift,,,
+960001314,gain,wider cruises,80.00,679.09,-1.34
+960001315,gain,replay drift,,,
+960001318,loss,wider enters or stays,240.00,527.00,-0.20
+960001331,loss,replay drift,,,
+960001333,gain,replay drift,,,
+960001334,loss,wider cruises,540.00,677.19,-0.98
+960001338,gain,replay drift,,,
+960001339,loss,wider enters or stays,180.00,830.74,-0.25
+960001343,gain,replay drift,,,
+960001346,loss,replay drift,,,
+960001348,gain,wider cruises,240.00,1591.74,2.73
+960001353,gain,wider cruises,320.00,501.79,-0.75
+960001365,gain,replay drift,,,
+960001366,loss,replay drift,,,
+960001370,loss,replay drift,,,
+960001389,gain,replay drift,,,
+960001397,loss,replay drift,,,
+960001404,loss,replay drift,,,
+960001409,gain,replay drift,,,
+960001410,loss,wider cruises,290.00,1321.51,-0.33
+960001413,gain,replay drift,,,
+960001415,gain,replay drift,,,
+960001419,gain,reversal,220.00,602.45,-1.37
+960001423,loss,replay drift,,,
+960001446,loss,wider cruises,130.00,566.06,-2.07
+960001447,loss,replay drift,,,
+960001448,loss,wider cruises,150.00,781.28,-1.30
+960001452,loss,wider enters or stays,80.00,736.56,-0.32
+960001454,loss,wider cruises,700.00,1125.47,0.63
+960001461,loss,wider enters or stays,0.00,873.58,0.00
+960001462,gain,wider cruises,210.00,1211.28,1.27
+960001477,loss,replay drift,,,
+960001478,gain,wider cruises,200.00,608.92,-1.54
+960001485,gain,wider enters or stays,0.00,888.97,0.00
+960001487,loss,replay drift,,,
+960001490,loss,wider enters or stays,70.00,897.86,-0.15
+960001493,gain,replay drift,,,
+960001507,loss,replay drift,,,
+960001514,gain,replay drift,,,
+960001531,gain,wider cruises,50.00,843.71,-0.90
+960001538,gain,replay drift,,,
+960001558,loss,replay drift,,,
+960001563,gain,replay drift,,,
+960001570,gain,replay drift,,,
+960001572,loss,replay drift,,,
+960001580,gain,replay drift,,,
+960001584,gain,replay drift,,,
+960001589,loss,wider enters or stays,210.00,825.87,0.17
+960001590,gain,replay drift,,,
+960001594,loss,replay drift,,,
+960001596,loss,replay drift,,,
+960001600,loss,wider cruises,280.00,1324.70,1.45
+960001610,loss,wider cruises,30.00,433.67,-0.79
+960001618,gain,wider enters or stays,20.00,895.94,0.40
+960001621,gain,replay drift,,,
+960001625,loss,replay drift,,,
+960001628,gain,replay drift,,,
+960001636,loss,replay drift,,,
+960001639,loss,wider cruises,40.00,563.87,-0.53
+960001646,gain,wider enters or stays,280.00,683.37,-1.12
+960001663,loss,replay drift,,,
+960001667,gain,wider enters or stays,260.00,896.87,0.99
+960001668,loss,wider enters or stays,40.00,640.36,-0.79
+960001674,gain,replay drift,,,
+960001693,gain,replay drift,,,
+960001696,gain,replay drift,,,
+960001705,loss,replay drift,,,
+960001709,loss,wider cruises,120.00,876.47,-0.33
+960001710,gain,replay drift,,,
+960001713,gain,replay drift,,,
+960001722,loss,replay drift,,,
+960001723,loss,wider cruises,160.00,504.97,-2.09
+960001726,gain,wider cruises,180.00,820.05,0.05
+960001736,loss,replay drift,,,
+960001738,loss,wider cruises,420.00,593.34,-0.35
+960001752,gain,wider enters or stays,130.00,783.64,0.40
+960001756,loss,replay drift,,,
+960001759,loss,replay drift,,,
+960001763,gain,replay drift,,,
+960001765,loss,wider enters or stays,60.00,787.82,-0.80
+960001772,gain,wider enters or stays,30.00,889.70,-0.22
+960001778,gain,wider cruises,160.00,658.90,-1.16
+960001782,loss,wider enters or stays,70.00,860.46,-0.53
+960001790,gain,wider enters or stays,60.00,886.10,-0.18
+960001793,gain,wider enters or stays,350.00,596.71,-0.71
+960001796,loss,replay drift,,,
+960001797,loss,wider cruises,270.00,533.57,-0.38
+960001799,gain,wider enters or stays,140.00,557.57,-1.99
+960001830,loss,wider enters or stays,200.00,494.47,-3.86
+960001831,loss,wider cruises,120.00,697.95,-0.94
+960001837,loss,replay drift,,,
+960001840,loss,replay drift,,,
+960001841,gain,replay drift,,,
+960001850,gain,replay drift,,,
+960001851,gain,replay drift,,,
+960001861,gain,replay drift,,,
+960001871,loss,replay drift,,,
+960001877,gain,wider cruises,800.00,1104.92,0.77
+960001884,loss,replay drift,,,
+960001896,loss,replay drift,,,
+960001897,gain,wider cruises,20.00,852.78,-0.64
+960001899,gain,replay drift,,,
+960001909,gain,replay drift,,,
+960001912,gain,replay drift,,,
+960001924,loss,wider cruises,530.00,645.38,-1.02
+960001930,gain,replay drift,,,
+960001931,loss,replay drift,,,
+960001941,gain,replay drift,,,
+960001950,gain,replay drift,,,
+960001954,gain,wider enters or stays,130.00,778.50,-1.13
+960001962,loss,replay drift,,,
+960001963,gain,replay drift,,,
+960001966,gain,wider enters or stays,50.00,846.83,-0.30
+960001985,loss,wider enters or stays,100.00,855.58,0.08
+960001986,gain,wider enters or stays,270.00,787.85,-0.28
+960001987,loss,replay drift,,,
+960001990,gain,replay drift,,,
+960001994,loss,wider enters or stays,100.00,763.90,-0.35
+960001998,gain,wider enters or stays,490.00,1115.90,0.60
+960002000,gain,wider cruises,140.00,698.35,-1.18
+960002003,gain,replay drift,,,
+960002006,gain,wider enters or stays,140.00,674.53,-0.53
+960002014,loss,replay drift,,,
+960002018,loss,wider enters or stays,30.00,838.16,-0.68
+960002020,loss,replay drift,,,
+960002023,loss,replay drift,,,
+960002025,gain,replay drift,,,
+960002026,loss,wider enters or stays,170.00,705.43,-0.60
+960002050,loss,wider enters or stays,0.00,866.16,0.00
+960002053,gain,replay drift,,,
+960002058,loss,replay drift,,,
+960002059,loss,replay drift,,,
+960002066,loss,replay drift,,,
+960002071,gain,wider enters or stays,0.00,887.62,0.00
+960002079,gain,replay drift,,,
+960002091,loss,replay drift,,,
+960002092,gain,wider enters or stays,110.00,956.55,0.58
+960002093,loss,replay drift,,,
+960002097,loss,replay drift,,,
+960002106,loss,replay drift,,,
+960002117,loss,replay drift,,,
+960002131,gain,replay drift,,,
+960002136,loss,replay drift,,,
+960002142,gain,replay drift,,,
+960002146,gain,replay drift,,,
+960002147,gain,replay drift,,,
+960002149,gain,reversal,540.00,1008.00,-0.07
+960002154,loss,replay drift,,,
+960002164,loss,wider enters or stays,0.00,892.23,0.00
+960002165,loss,replay drift,,,
+960002166,gain,replay drift,,,
+960002174,gain,replay drift,,,
+960002182,gain,replay drift,,,
+960002187,gain,wider cruises,330.00,739.45,-0.80
+960002193,gain,replay drift,,,
+960002195,loss,replay drift,,,
+960002200,gain,replay drift,,,
+960002203,gain,reversal,210.00,601.75,-0.83
+960002208,gain,replay drift,,,
+960002226,loss,wider enters or stays,50.00,821.91,-0.66
+960002236,loss,wider enters or stays,170.00,945.63,0.20
+960002238,loss,wider enters or stays,60.00,911.94,-0.17
+960002240,loss,replay drift,,,
+960002246,loss,wider enters or stays,0.00,900.02,0.00
+960002253,gain,replay drift,,,
+960002262,gain,replay drift,,,
+960002269,loss,replay drift,,,
+960002271,loss,wider enters or stays,170.00,817.33,0.33
+960002274,gain,replay drift,,,
+960002278,loss,replay drift,,,
+960002279,loss,replay drift,,,
+960002280,loss,replay drift,,,
+960002287,loss,replay drift,,,
+960002289,loss,replay drift,,,
+960002292,loss,replay drift,,,
+960002302,loss,replay drift,,,
+960002303,loss,replay drift,,,
+960002314,gain,replay drift,,,
+960002315,loss,replay drift,,,
+960002317,loss,replay drift,,,
+960002325,loss,replay drift,,,
+960002330,gain,reversal,70.00,875.15,-0.12
+960002345,gain,replay drift,,,
+960002359,gain,replay drift,,,
+960002367,loss,replay drift,,,
+960002369,gain,wider cruises,100.00,325.43,-6.01
+960002373,gain,wider enters or stays,280.00,1320.89,1.02
+960002378,gain,replay drift,,,
+960002381,loss,wider cruises,230.00,523.61,-1.74
+960002383,loss,replay drift,,,
+960002388,gain,replay drift,,,
+960002405,gain,replay drift,,,
+960002406,gain,replay drift,,,
+960002407,loss,replay drift,,,
+960002409,loss,replay drift,,,
+960002413,loss,replay drift,,,
+960002418,gain,replay drift,,,
+960002422,gain,replay drift,,,
+960002424,loss,replay drift,,,
+960002428,loss,replay drift,,,
+960002435,loss,wider cruises,300.00,564.08,-1.21
+960002436,gain,replay drift,,,
+960002437,gain,wider enters or stays,120.00,603.56,-1.69
+960002438,gain,wider enters or stays,270.00,690.03,-0.06
+960002439,loss,replay drift,,,
+960002441,gain,replay drift,,,
+960002444,gain,replay drift,,,
+960002445,loss,reversal,400.00,484.49,-0.89
+960002463,gain,replay drift,,,
+960002464,gain,replay drift,,,
+960002469,gain,replay drift,,,
+960002470,gain,replay drift,,,
+960002474,loss,replay drift,,,
+960002479,loss,replay drift,,,
+960002489,gain,replay drift,,,
+960002491,loss,wider enters or stays,40.00,748.93,-1.27
+960002492,gain,wider enters or stays,90.00,941.39,-0.44
+960002495,loss,replay drift,,,
+960002503,loss,replay drift,,,
+960002506,gain,replay drift,,,
+960002513,gain,wider cruises,240.00,414.88,-2.82
+960002530,gain,replay drift,,,
+960002532,gain,replay drift,,,
+960002533,loss,replay drift,,,
+960002541,loss,replay drift,,,
+960002546,gain,replay drift,,,
+960002549,gain,wider enters or stays,460.00,421.47,-0.65
+960002551,gain,wider enters or stays,400.00,1169.76,2.42
+960002554,gain,replay drift,,,
+960002556,gain,replay drift,,,
+960002558,gain,replay drift,,,
+960002559,gain,replay drift,,,
+960002565,gain,replay drift,,,
+960002571,gain,replay drift,,,
+960002575,gain,replay drift,,,
+960002584,loss,wider enters or stays,40.00,827.45,-0.65
+960002594,loss,replay drift,,,
+960002597,loss,replay drift,,,
+960002600,gain,replay drift,,,
+960002605,loss,wider cruises,130.00,659.39,-1.84
+960002622,loss,replay drift,,,
+960002624,gain,replay drift,,,
+960002663,loss,replay drift,,,
+960002674,loss,replay drift,,,
+960002678,loss,replay drift,,,
+960002680,gain,replay drift,,,
+960002686,loss,replay drift,,,
+960002691,gain,wider enters or stays,100.00,862.22,0.01
+960002699,gain,replay drift,,,
+960002700,loss,wider cruises,140.00,1039.07,0.08
+960002705,gain,replay drift,,,
+960002706,gain,replay drift,,,
+960002722,loss,reversal,140.00,733.27,-1.02
+960002725,gain,replay drift,,,
+960002736,gain,replay drift,,,
+960002738,loss,replay drift,,,
+960002742,gain,wider enters or stays,0.00,855.02,0.00
+960002747,gain,replay drift,,,
+960002756,gain,replay drift,,,
+960002760,loss,replay drift,,,
+960002772,loss,replay drift,,,
+960002774,gain,replay drift,,,
+960002802,gain,replay drift,,,
+960002806,gain,replay drift,,,
+960002808,gain,replay drift,,,
+960002820,loss,replay drift,,,
+960002821,gain,replay drift,,,
+960002827,gain,replay drift,,,
+960002830,loss,replay drift,,,
+960002832,gain,replay drift,,,
+960002851,gain,replay drift,,,
+960002853,loss,replay drift,,,
+960002857,loss,replay drift,,,
+960002858,loss,replay drift,,,
+960002862,loss,replay drift,,,
+960002865,gain,replay drift,,,
+960002866,gain,wider enters or stays,0.00,904.69,0.00
+960002867,gain,replay drift,,,
+960002872,gain,replay drift,,,
+960002873,loss,wider enters or stays,280.00,916.55,-0.54
+960002874,loss,replay drift,,,
+960002875,gain,wider cruises,950.00,1148.92,-0.70
+960002886,gain,replay drift,,,
+960002899,gain,wider cruises,170.00,1070.52,2.21
+960002905,gain,wider cruises,350.00,1482.92,2.35
+960002909,gain,replay drift,,,
+960002910,gain,replay drift,,,
+960002924,gain,replay drift,,,
+960002927,gain,replay drift,,,
+960002931,loss,replay drift,,,
+960002932,loss,replay drift,,,
+960002933,gain,replay drift,,,
+960002935,gain,replay drift,,,
+960002936,gain,replay drift,,,
+960002937,loss,replay drift,,,
+960002943,gain,replay drift,,,
+960002953,loss,wider cruises,180.00,663.47,-0.89
+960002962,gain,replay drift,,,
+960002970,gain,replay drift,,,
+960002974,loss,replay drift,,,
+960002976,loss,replay drift,,,
+960002977,gain,replay drift,,,
+960002980,loss,wider cruises,80.00,807.13,-0.92
+960002983,gain,wider cruises,250.00,1086.58,1.69
+960002991,loss,replay drift,,,
+960002992,gain,wider enters or stays,180.00,480.46,-0.37
+960002996,loss,replay drift,,,
+960003009,gain,replay drift,,,
+960003011,gain,replay drift,,,
+960003016,loss,replay drift,,,
+960003022,gain,replay drift,,,
+960003023,gain,replay drift,,,
+960003030,loss,replay drift,,,
+960003036,gain,wider cruises,190.00,498.22,-1.99
+960003037,gain,replay drift,,,
+960003043,loss,replay drift,,,
+960003044,loss,replay drift,,,
+960003054,gain,wider cruises,490.00,1971.95,3.32
+960003059,gain,replay drift,,,
+960003060,gain,replay drift,,,
+960003064,loss,wider enters or stays,120.00,769.22,0.49
+960003066,gain,replay drift,,,
+960003083,loss,replay drift,,,
+960003089,loss,replay drift,,,
+960003091,gain,replay drift,,,
+960003102,gain,wider enters or stays,220.00,920.97,1.40
+960003110,loss,replay drift,,,
+960003119,gain,replay drift,,,
+960003120,gain,replay drift,,,
+960003124,loss,replay drift,,,
+960003125,gain,replay drift,,,
+960003135,loss,replay drift,,,
+960003136,loss,wider cruises,170.00,731.06,-0.70
+960003140,gain,replay drift,,,
+960003151,loss,replay drift,,,
+960003153,loss,replay drift,,,
+960003156,gain,replay drift,,,
+960003161,gain,wider cruises,160.00,738.57,-1.08
+960003167,gain,replay drift,,,
+960003169,loss,wider cruises,100.00,800.57,-0.04
+960003173,loss,wider cruises,40.00,825.14,-0.47
+960003184,gain,replay drift,,,
+960003187,loss,replay drift,,,
+960003188,loss,replay drift,,,
+960003195,loss,replay drift,,,
+960003196,loss,reversal,380.00,379.43,-1.07
+960003200,loss,replay drift,,,
+960003205,loss,replay drift,,,
+960003211,gain,wider enters or stays,1130.00,688.52,-0.94
+960003213,gain,replay drift,,,
+960003214,loss,replay drift,,,
+960003222,loss,replay drift,,,
+960003249,gain,replay drift,,,
+960003250,gain,replay drift,,,
+960003254,loss,wider enters or stays,420.00,489.16,0.42
+960003255,loss,wider enters or stays,100.00,780.65,-0.64
+960003261,loss,replay drift,,,
+960003283,loss,wider cruises,340.00,979.67,1.00
+960003287,loss,replay drift,,,
+960003294,gain,replay drift,,,
+960003296,gain,wider enters or stays,160.00,838.69,0.69
+960003300,gain,replay drift,,,
+960003314,loss,replay drift,,,
+960003332,loss,replay drift,,,
+960003334,gain,replay drift,,,
+960003346,gain,wider enters or stays,300.00,898.89,-0.10
+960003350,gain,replay drift,,,
+960003352,gain,replay drift,,,
+960003356,gain,replay drift,,,
+960003357,gain,replay drift,,,
+960003373,gain,replay drift,,,
+960003380,gain,replay drift,,,
+960003383,loss,replay drift,,,
+960003384,gain,replay drift,,,
+960003385,gain,replay drift,,,
+960003387,loss,wider cruises,70.00,300.93,-1.43
+960003392,loss,wider cruises,440.00,833.91,-1.29
+960003411,gain,replay drift,,,
+960003416,gain,replay drift,,,
+960003418,gain,replay drift,,,
+960003431,loss,replay drift,,,
+960003432,loss,wider enters or stays,240.00,894.58,-1.43
+960003439,loss,replay drift,,,
+960003446,gain,replay drift,,,
+960003454,gain,replay drift,,,
+960003456,loss,replay drift,,,
+960003459,loss,replay drift,,,
+960003463,gain,replay drift,,,
+960003485,gain,replay drift,,,
+960003486,loss,replay drift,,,
+960003497,loss,replay drift,,,
+960003504,gain,replay drift,,,
+960003508,loss,replay drift,,,
+960003509,loss,replay drift,,,
+960003510,gain,replay drift,,,
+960003523,gain,replay drift,,,
+960003526,gain,wider enters or stays,110.00,759.78,-1.17
+960003533,loss,replay drift,,,
+960003540,gain,replay drift,,,
+960003542,loss,replay drift,,,
+960003551,gain,replay drift,,,
+960003553,loss,replay drift,,,
+960003557,loss,replay drift,,,
+960003558,loss,replay drift,,,
+960003566,loss,replay drift,,,
+960003579,gain,replay drift,,,
+960003581,loss,replay drift,,,
+960003582,gain,wider enters or stays,110.00,688.88,-1.16
+960003586,gain,replay drift,,,
+960003597,loss,replay drift,,,
+960003601,gain,replay drift,,,
+960003604,gain,replay drift,,,
+960003622,gain,replay drift,,,
+960003625,gain,replay drift,,,
+960003626,loss,replay drift,,,
+960003628,loss,wider cruises,60.00,812.04,-0.54
+960003631,gain,replay drift,,,
+960003647,gain,wider cruises,170.00,581.95,-0.90
+960003659,loss,replay drift,,,
+960003688,loss,replay drift,,,
+960003699,loss,replay drift,,,
+960003700,loss,replay drift,,,
+960003701,gain,replay drift,,,
+960003703,gain,replay drift,,,
+960003710,loss,replay drift,,,
+960003714,loss,wider cruises,120.00,513.19,-2.86
+960003744,loss,replay drift,,,
+960003745,loss,wider enters or stays,200.00,885.80,1.14
+960003746,loss,replay drift,,,
+960003755,gain,replay drift,,,
+960003758,loss,replay drift,,,
+960003763,gain,wider enters or stays,110.00,682.63,-0.94
+960003765,loss,replay drift,,,
+960003767,loss,wider enters or stays,420.00,1437.07,2.05
+960003772,loss,reversal,400.00,917.98,-0.15
+960003773,loss,wider cruises,60.00,845.00,-0.54
+960003775,gain,wider enters or stays,70.00,920.31,-0.07
+960003779,loss,replay drift,,,
+960003780,gain,replay drift,,,
+960003807,loss,wider cruises,110.00,970.77,-0.57
+960003812,loss,replay drift,,,
+960003815,gain,replay drift,,,
+960003816,gain,replay drift,,,
+960003821,gain,replay drift,,,
+960003824,loss,replay drift,,,
+960003836,loss,replay drift,,,
+960003862,loss,wider cruises,230.00,668.01,-0.34
+960003868,loss,replay drift,,,
+960003871,loss,replay drift,,,
+960003884,gain,replay drift,,,
+960003906,loss,wider cruises,310.00,609.56,-0.86
+960003910,loss,replay drift,,,
+960003927,loss,wider enters or stays,550.00,625.87,-0.37
+960003932,loss,reversal,120.00,1112.25,3.44
+960003939,gain,replay drift,,,
+960003941,loss,replay drift,,,
+960003942,loss,wider cruises,530.00,511.97,-0.71
+960003957,gain,replay drift,,,
+960003960,gain,replay drift,,,
+960003975,gain,replay drift,,,
+960003978,gain,wider cruises,80.00,898.12,0.21
+960003979,gain,replay drift,,,
+960003981,gain,wider enters or stays,70.00,409.98,-0.91
+960003991,gain,replay drift,,,
+960003992,gain,replay drift,,,
+960004003,gain,replay drift,,,
+960004005,gain,replay drift,,,
+960004015,gain,replay drift,,,
+960004017,gain,replay drift,,,
+960004019,loss,wider cruises,290.00,510.25,-1.17
+960004027,loss,replay drift,,,
+960004028,gain,replay drift,,,
+960004036,gain,wider enters or stays,0.00,907.80,0.00
+960004038,gain,replay drift,,,
+960004054,loss,replay drift,,,
+960004062,gain,replay drift,,,
+960004068,gain,replay drift,,,
+960004077,loss,wider cruises,410.00,802.78,-0.96
+960004085,gain,wider enters or stays,220.00,894.56,0.37
+960004088,loss,replay drift,,,

@@ -4,6 +4,10 @@ A learned pilot that flies cross-country in a simulator built from real forecast
 glider pilot could have: instruments, a notebook of its own climbs, and delayed weather data. It is never
 told where the lift is. [Run it or retrain it](../../models/world/README.md).
 
+For the latest results, see the [six-region study](frontier/README.md).
+It promotes a pilot without the learned lift map for task completion and retains
+the wider-trained parent for comparisons of pace and circling.
+
 The [follow-up study](robustness/README.md) separates the effects of further PPO training,
 the shared diversion controller and instrument error. Scores and animations below describe
 the original simulator at `9c41168`, before the scan timing and launch altimeter corrections.
