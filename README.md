@@ -1,15 +1,27 @@
 # Glider Soaring RL
 
-Two neural pilots fly a simulated ASK-21 through ordered turnpoints. Both control bank
-and speed from simulated instruments and imperfect cloud cues. The true lift field
-stays hidden. This is simulator research. Neither pilot provides real-flight guidance.
+A learned pilot flies a simulated glider cross-country using only what a real pilot could have: cockpit
+instruments and delayed weather data. It is never told where the lift is. This is simulator research and
+does not provide real-flight guidance.
 
-| Pilot | What flies the aircraft | Status |
+![Learned pilot on a normal cumulus day](docs/media/world/cumulus.gif)
+
+On a locked test of 4,096 tasks over 75 days in 2026, it finished **74.0%**, against **61.5%** for a tuned conventional
+pilot with the same inputs. It was ahead in all seven flying conditions and 15% faster on tasks both finished. It
+missed our targets of 80% finished and 75% never below 300 m, and it does badly when the simulator's
+thermals are made narrower and weaker. [Results, more flights and limits](docs/world/README.md).
+
+![Tasks finished on the locked 2026 test](docs/world/benchmark.png)
+
+| Pilot | What it sees | Status |
 |---|---|---|
-| [`autonomous`](models/autonomous_pilot/) | Eight-frame PPO at 1 Hz | Default and comparison baseline |
-| [`cockpit`](models/cockpit_pilot/) | The same PPO plus a balanced-replay SAC adjustment every four seconds | Recommended for cockpit experiments |
+| [`world`](models/world/) | Instruments, its own climbs, forecast and delayed cloud pictures. One plan every 10 seconds | **Recommended for new work** |
+| [`autonomous`](models/autonomous_pilot/) | Simulated instruments plus a 7 × 7 cloud map drawn from the true lift, at 1 Hz | Default of the older evaluators |
+| [`cockpit`](models/cockpit_pilot/) | The same, plus a SAC adjustment every four seconds | Older cockpit experiments |
 
-[Watch nine baseline flights](#watch-the-pilots-fly) · [Matched flight paths](docs/day-study/flights.png) · [Results](docs/day-study/README.md) · [Training guide](experiments/README.md)
+[Fly or train the world pilot](models/world/README.md) · [Roadmap](docs/roadmap.md) · [Atmosphere model](docs/world/README.md#the-atmosphere-model) · [Older baseline flights](#watch-the-pilots-fly)
+
+**Everything below describes the two older pilots and their simulators.** Their scores can't be compared with the ones above.
 
 ## Run both pilots
 
