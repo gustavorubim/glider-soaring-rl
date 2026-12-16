@@ -31,3 +31,13 @@ docs/altair/replay.html text eol=crlf
 docs/altair/protocol.md text eol=lf
 experiments/relay*.py text eol=lf
 docs/relay/protocol.md text eol=lf
+# Preserve the byte digests in the World robustness study across platforms.
+soaring_rl/world/*.py text eol=crlf
+experiments/world_train.py text eol=crlf
+experiments/world_tools.py text eol=crlf
+experiments/world_holdout.py text eol=lf
+experiments/world_robustness.py text eol=lf
+experiments/world_transfer.py text eol=lf
+docs/world/classic.json text eol=crlf
+docs/world/frozen.json text eol=crlf
+docs/world/robustness/demo/*.csv text eol=crlf

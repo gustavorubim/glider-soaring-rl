@@ -9,6 +9,8 @@ Outputs go to docs/media/world, next to a manifest entry in cases.json.
 """
 
 import argparse
+import csv
+import hashlib
 import json
 import math
 import os
@@ -45,7 +47,7 @@ COURSE = (480, 360)
 SMALL = 224
 OUTCOME = {
     f.FINISHED: ("finished", "Finished"),
-    f.FIELD: ("field", "Landed in a field"),
+    f.FIELD: ("field", "Field in reach at cutoff"),
     f.CRASHED: ("crashed", "Low with no field in reach"),
     f.TIMEOUT: ("timeout", "Time expired"),
 }
@@ -474,11 +476,45 @@ def note(key, row):
     path.write_text(json.dumps(old, indent=2) + "\n")
 
 
+def verify_replay(path, result):
+    """Fail before publishing a replay whose outcome or trajectory summary drifted."""
+    with path.open(newline="") as src:
+        rows = [r for r in csv.DictReader(src) if int(r["seed"]) == result["seed"]]
+    if len(rows) != 1:
+        raise ValueError(f"Expected one scored row for seed {result['seed']}")
+    row = rows[0]
+    for key in ("region", "day", "glider", "condition", "les"):
+        if str(result[key]) != row[key]:
+            raise ValueError(f"Different scenario in {key}")
+    for key in ("hour", "km", "outcome", "limit", "seconds", "circle_s", "cruise_s", "low_s",
+                "circles", "low", "done_km", "overrides"):
+        if key == "overrides" and key not in row:
+            continue  # Recorded only since the robustness experiment.
+        if not math.isclose(float(result[key]), float(row[key]), abs_tol=0.01, rel_tol=0):
+            raise ValueError(f"Replay drift in {key}: {result[key]} vs {row[key]}")
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def flight(a):
+    from world_robustness import SENSOR
     from world_tools import Classic, Network
+    from world_transfer import digest
 
     from soaring_rl.world.policy import load
 
+    if a.sensor is not None and a.sensor not in SENSOR:
+        raise ValueError(f"Unknown sensor configuration. Choose one of {', '.join(SENSOR)}")
+    settings = SENSOR.get(a.sensor, {})
+    if a.weather:
+        fleet.Book._cache = fleet.Book(a.weather)
+        fleet._STARTS.clear()
+    run = {}
+    if a.pilot != "classic":
+        actor, run = load(a.pilot, a.device)
+    seconds = run.get("seconds", 10)
+    every = a.every or max(1, round(run.get("every", 24) * 10 / seconds))
+    if a.map is None:
+        a.map = run.get("map", "learned")
     est = None
     if a.map == "true":
         est = lift.Perfect()
@@ -487,8 +523,8 @@ def flight(a):
     if a.pilot == "classic":
         pilot = Classic(use_map=est is not None)
     else:
-        pilot = Network(load(a.pilot, a.device)[0], a.device)
-    kw = dict(split=a.split, estimator=est, every=a.every)
+        pilot = Network(actor, a.device)
+    kw = dict(split=a.split, estimator=est, every=every, seconds=seconds, shift=a.shift, **settings)
     if a.les:
         kw |= dict(volumes=volumes(a.les_split), les=1.0)
     if a.glider is not None:
@@ -498,13 +534,15 @@ def flight(a):
     if a.condition:
         kw["condition"] = a.condition
     r = record(pilot, a.seed, **kw)
+    verified = verify_replay(a.scored, r["result"]) if a.scored else None
     title = a.title or TITLES[r["name"]["condition"]]
     label = a.label or ("Conventional pilot" if a.pilot == "classic" else "Learned pilot")
     scene = Scene(r, label, title, a.frames, a.map == "true")
     scene.save(OUT / f"{a.out}.gif")
     row = r["result"] | dict(
         outcome=OUTCOME[r["result"]["outcome"]][0], pilot=Path(a.pilot).name, map=a.map, split=a.split,
-        frames=len(scene.ticks),
+        frames=len(scene.ticks), every=every, seconds_per_plan=seconds, shift=a.shift, scored_sha256=verified,
+          settings=settings, weights=digest(a.pilot) if a.pilot != "classic" else None,
     )  # fmt: skip
     note(a.out + ".gif", row)
     print(json.dumps(row))
@@ -532,6 +570,18 @@ def matching(info, first, **kw):
     raise SystemExit("No matching start found")
 
 
+def advance_camera(s, dt, velocity):
+    """Advect the camera and preserve scan positions when skipping flight steps."""
+    now = s[S["t"]]
+    first = math.floor((now - dt) / 300) + 1
+    last = math.floor(now / 300)
+    for axis, (at, move) in enumerate(zip((S["dx"], S["dy"]), velocity, strict=True)):
+        s[at] += move * dt
+        for n in range(max(first, last - f.SCANS + 1), last + 1):
+            slot = S["scan_0_x"] + 2 * (n % f.SCANS) + axis
+            s[slot] = s[at] - move * (now - 300 * n)
+
+
 def watch_sky(a):
     """Look at one recorded sky from a spot that drifts with the wind, with the weather feeds alone."""
     info = json.loads((LES / f"{a.sky}.json").read_text())
@@ -548,8 +598,7 @@ def watch_sky(a):
         dt = zero + m - s[S["t"]]
         s[S["t"]] += dt
         f.refresh(s, p, k, grid)
-        for at, move in zip((S["dx"], S["dy"]), f.drift(s), strict=True):
-            s[at] += move * dt
+        advance_camera(s, dt, f.drift(s))
         if begin is None:
             begin = s[S["dx"]], s[S["dy"]]
         s[S["x"]], s[S["y"]] = s[S["dx"]] - begin[0], s[S["dy"]] - begin[1]
@@ -736,11 +785,15 @@ def options():
     q.add_argument("--seed", type=int, required=True)
     q.add_argument("--split", default="val")
     q.add_argument(
-        "--map", default="learned", help="learned, true, none or a path to a lift network"
+        "--map", help="learned, true, none or a path to a lift network (default from checkpoint)"
     )
     q.add_argument(
-        "--every", type=int, default=18, help="decisions between lift maps, as in training"
+        "--every", type=int, help="decisions between lift maps (default from checkpoint)"
     )
+    q.add_argument("--scored", type=Path, help="require a matching scored CSV row before writing")
+    q.add_argument("--weather", type=Path, help="optional separate HRRR book for this replay")
+    q.add_argument("--shift", type=float, default=0.0)
+    q.add_argument("--sensor", help="robustness setting, e.g. ground, high40, margin or unguarded")
     q.add_argument("--les", action="store_true", help="fly through a recorded large-eddy sky")
     q.add_argument("--les-split", default="train")
     q.add_argument("--glider", type=int, help="index into gliders.NAMES")

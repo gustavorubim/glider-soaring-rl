@@ -110,6 +110,73 @@ def test_same_seed_same_flight():
     assert not np.array_equal(a.st, cruise(make(seed=1100), 80).st)
 
 
+def test_changing_weather_after_scan_cannot_rewrite_the_image():
+    flt = cruise(make(12, seed=244, estimator=lambda g, due: g.maps[due, :2]), 45)
+    flt.pr[:, Q["sat_drop"]] = 0
+    rng = flt.feed_rng.copy()
+    flt.look()
+    image, view = flt.maps.copy(), flt.observe().copy()
+    assert (image[:, 2] == 1).all()
+    flt.feed_rng[:] = rng
+    for key in ("dx", "dy", "wst", "top", "cbase", "u1", "u2", "v1", "v2"):
+        flt.st[:, S[key]] = 0
+    flt.look()
+    np.testing.assert_array_equal(flt.maps, image)
+    np.testing.assert_array_equal(flt.observe(), view)
+
+
+def test_displacement_history_wraps_at_scan_time():
+    flt = make(1, seed=71)
+    s, p, sky = flt.st[0], flt.pr[0], flt.sky[0]
+    s[S["t"]] = 2099.75
+    x, y = s[S["dx"]], s[S["dy"]]
+    u, v = f.drift(s)
+    tick(s, p, sky, [0, 28])
+    k = S["scan_0_x"] + 2 * (7 % f.SCANS)
+    np.testing.assert_allclose(s[k : k + 2], [x + u * 0.25, y + v * 0.25])
+
+
+def test_sensor_experiments_preserve_task_and_paired_draws():
+    a, b = make(8, alt_bias=40), make(8, alt_bias=-40)
+    for k in ("sky", "wx", "wy", "rng", "feed_rng"):
+        np.testing.assert_array_equal(getattr(a, k), getattr(b, k))
+    for step in range(2):
+        np.testing.assert_allclose(a.st[:, S["gh"]] - b.st[:, S["gh"]], 80)
+        # Use the same airspeed and bank commands to isolate the sensor.
+        if step == 0:
+            for flt in (a, b):
+                for s, p, sky in zip(flt.st, flt.pr, flt.sky, strict=True):
+                    tick(s, p, sky, [0.0, 28.0])
+    c, d = make(8, alt_bias=40, calibrate_sd=8), make(8, alt_bias=-40, calibrate_sd=8)
+    np.testing.assert_allclose(c.pr[:, Q["alt_bias"]], d.pr[:, Q["alt_bias"]], atol=1e-10)
+    assert c.pr[:, Q["alt_bias"]].std() > 1
+
+
+def test_shift_mix_replays_individual_draws():
+    mix = (0, 0.5, 1, 0.5)
+    for seed in range(5):
+        a = fleet.scenario(seed, shift=mix)
+        b = fleet.scenario(seed, shift=mix[seed % len(mix)])
+        for x, y in zip(a[:-1], b[:-1], strict=True):
+            np.testing.assert_array_equal(x, y)
+
+
+def test_guard_counts_only_forced_diversions():
+    for margin, kind, expected in ((800, f.CRUISE, 1), (0, f.CRUISE, 0), (800, f.LAND, 0)):
+        flt = make(1, guard=margin, seconds=1)
+        flt.pr[:, Q["field_prob"]] = 0.0
+        flt.st[:, S["gh"]] = flt.st[:, S["gnd"]] + 400
+        flt.step([kind], np.zeros((1, 5)))
+        assert flt.st[0, S["overrides"]] == expected
+
+
+def test_teacher_can_observe_truth_without_a_student_map():
+    flt = make(8, keep_truth=True)
+    assert flt.truth.any()
+    assert not flt.lift.any()
+    np.testing.assert_array_equal(flt.observe(), make(8).observe())
+
+
 @pytest.mark.parametrize("glider", range(5))
 def test_still_air_energy_follows_the_polar(glider):
     s, p, sky = lone(glider=glider)

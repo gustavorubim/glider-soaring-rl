@@ -1,0 +1,5 @@
+panel,pilot,flights,at_floor,selected_outside,nearest_outside,closer_pass,ranked_farther
+normal,base-4,4096,872,16,15,1,9
+stress,base-4,4096,3180,317,296,21,107
+stress,base-4-high40,4096,3223,935,882,53,210
+stress,base-4-ground,4096,3167,161,149,12,60
