@@ -2,21 +2,24 @@
 
 Usage: world_sense_centre.py tune    fly the centring settings with an unchanged pilot
        world_sense_centre.py fit     train the learned centre on training skies
+       world_sense_centre.py map     train the second version, which scores every nearby circle
        world_sense_centre.py table   summarise the settings flown so far
 """
 
 import argparse
 import json
+import math
 import time
 
 import numpy as np
 import pandas as pd
 import torch
 import world_sense as W
+from numba import njit, prange
 from torch import nn
 from world_frontier_train import parent
 
-from soaring_rl.world import fleet, lift
+from soaring_rl.world import air, fleet, lift
 from soaring_rl.world import flight as f
 from soaring_rl.world.policy import load as load_pilot
 from soaring_rl.world.policy import plans
@@ -47,6 +50,9 @@ SETTINGS = {
     "miss1-jump2": dict(centring=dict(miss=1.0, jump=2.0)),
     "learned": dict(centring=FROZEN, centre="learned"),
     "learned-filter": dict(centre="learned"),
+    "map": dict(centring=FROZEN, centre="map"),
+    "map-filter": dict(centre="map"),
+    "map-miss1": dict(centring=dict(miss=1.0), centre="map"),
 }
 
 
@@ -80,6 +86,61 @@ class Learned:
         return np.stack((s[:, f.S["gx"]] + 200 * y[:, 1], s[:, f.S["gy"]] + 200 * y[:, 0], 3 * y[:, 2]), 1)
 
 
+SIDE, STEP = 11, 60.0  # circle centres tried on each side, metres apart
+GRID = (np.arange(SIDE) - SIDE // 2) * STEP
+
+
+@njit(parallel=True, cache=True)
+def circles(due, st, sky, vol, meta, out):
+    """The hidden answer for the second version: mean lift on a 90 m circle around every nearby centre."""
+    for m in prange(len(due)):
+        s = st[due[m]]
+        z = s[f.S_H] - s[f.S_GND]
+        for a in range(SIDE):
+            for b in range(SIDE):
+                w = 0.0
+                for q in range(6):
+                    g = 1.0471976 * q
+                    w += air.vertical(
+                        sky[due[m]], vol, meta, s[f.S_X] + (a - SIDE // 2) * STEP + 90.0 * math.sin(g),
+                        s[f.S_Y] + (b - SIDE // 2) * STEP + 90.0 * math.cos(g), z, s[f.S_T], s[f.S_DX], s[f.S_DY], s[f.S_WST], s[f.S_TOP],
+                    )  # fmt: skip
+                out[m, a, b] = w / 6
+
+
+def map_network():
+    w = W.Window(True, d=96, heads=4, layers=3)
+    return nn.Sequential(w, nn.Linear(96, 256), nn.SiLU(), nn.Linear(256, SIDE * SIDE))
+
+
+class Mapped(Learned):
+    """Scores every nearby circle from the glider's own record and picks the best, to a fraction of a cell."""
+
+    def __init__(self, path=None, device="cuda"):
+        self.net = map_network().to(device).eval()
+        self.net.load_state_dict(torch.load(path or OUT / "map.pt", map_location=device, weights_only=True))
+        self.device, self.ctx = device, None
+
+    @torch.no_grad()
+    def __call__(self, flt, due):
+        if self.ctx is None:
+            return np.zeros((len(due), 3))
+        i = torch.as_tensor(due, device=self.device)
+        y = 3 * self.net[1:](self.net[0].embed(self.ctx[0][i], self.ctx[1][i])).cpu().numpy().reshape(-1, SIDE, SIDE)
+        n, k = np.arange(len(y)), y.reshape(len(y), -1).argmax(1)
+        a, b = k // SIDE, k % SIDE
+        top = y[n, a, b]
+
+        def between(lo, hi):
+            """Peak of a parabola through three neighbours."""
+            return np.clip(0.5 * (hi - lo) / np.maximum(2 * top - lo - hi, 1e-3), -0.5, 0.5)
+
+        da = between(y[n, np.maximum(a - 1, 0), b], y[n, np.minimum(a + 1, SIDE - 1), b])
+        db = between(y[n, a, np.maximum(b - 1, 0)], y[n, a, np.minimum(b + 1, SIDE - 1)])
+        s = flt.st[due]
+        return np.stack((s[:, f.S["gx"]] + GRID[a] + STEP * da, s[:, f.S["gy"]] + GRID[b] + STEP * db, top), 1)
+
+
 def record(flt):
     """Tokens in a north-up frame, with the cockpit values left out."""
     tok = np.zeros((flt.n, W.TOKEN), np.float32)
@@ -110,7 +171,7 @@ class Spy:
 
 
 def centre(name):
-    return Learned() if name == "learned" else W.true_centres
+    return {"learned": Learned, "map": Mapped}[name]() if name != "true" else W.true_centres
 
 
 def tune(names, panels, seed, worker, workers):
@@ -153,10 +214,10 @@ def table():
     return t
 
 
-def collect(device="cuda", envs=2048, steps=700, skip=60):
+def collect(device="cuda", envs=2048, steps=700, skip=60, seeds=(4, 1, 2), answer=None):
     """Fly training skies with the wide pilots and keep (record, where the best centre really was)."""
     xs, oks, ys = [], [], []
-    for seed in (4, 1, 2):
+    for seed in seeds:
         pilot = load_pilot(parent(seed), device)[0]
         flt = W.Air(envs, seed=1_000_000_000 + 50_000_000 * (60 + seed), reward=dict(fleet.REWARD), split="train", shift=(0.0, 0.5, 1.0, 0.5),
                     estimator=lift.load(), every=24, record=True)  # fmt: skip
@@ -173,11 +234,11 @@ def collect(device="cuda", envs=2048, steps=700, skip=60):
             due = np.flatnonzero((flt.st[:, f.S["done"]] < 0.5) & ((mode == f.LEFT) | (mode == f.RIGHT)))
             if t < skip or t % 3 or not len(due):
                 continue
-            c = W.true_centres(flt, due)
             s = flt.st[due]
+            c = answer(flt, due) if answer else W.true_centres(flt, due)
             xs.append(ctx[0][due].cpu())
             oks.append(ctx[1][due].cpu())
-            ys.append(np.stack(((c[:, 0] - s[:, f.S["gx"]]) / 200, (c[:, 1] - s[:, f.S["gy"]]) / 200, c[:, 2] / 3), 1))
+            ys.append(c if answer else np.stack(((c[:, 0] - s[:, f.S["gx"]]) / 200, (c[:, 1] - s[:, f.S["gy"]]) / 200, c[:, 2] / 3), 1))
         print("collected", seed, sum(map(len, xs)), flush=True)
     return torch.cat(xs), torch.cat(oks), torch.as_tensor(np.concatenate(ys), dtype=torch.float32)
 
@@ -229,10 +290,63 @@ def fit(epochs=12, batch=4096, device="cuda"):
     (OUT / "centre.json").write_text(json.dumps(dict(samples=n, held_out=hold, log=log), indent=1))
 
 
+def lifts(flt, due):
+    out = np.zeros((len(due), SIDE, SIDE), np.float32)
+    circles(due, flt.st, flt.sky, flt.vol, flt.meta, out)
+    return out
+
+
+def fit_map(epochs=10, batch=2048, device="cuda"):
+    """Regress lift on every nearby circle. Quarter turns and mirror images of each record are equally valid."""
+    torch.manual_seed(0)
+    np.random.seed(0)
+    x, ok, y = collect(seeds=(4, 1, 2, 3, 5), steps=800, answer=lifts)
+    n = len(x)
+    hold = n // 10
+    net = map_network().to(device)
+    opt = torch.optim.AdamW(net.parameters(), 6e-4, weight_decay=1e-2)
+    total, k, log = epochs * ((n - hold) // batch), 0, []
+    for e in range(epochs):
+        net.train()
+        for idx in torch.randperm(n - hold).split(batch)[:-1]:
+            for q in opt.param_groups:
+                q["lr"] = 6e-4 * min(1.0, (k + 1) / 500) * max(0.02, 1 - k / total)
+            a, o, t = x[idx].to(device).clone(), ok[idx].to(device), y[idx].to(device)
+            # y is indexed east, north. Transform positions and answers together.
+            p = a[..., : W.RAW].unflatten(-1, (W.SECONDS, 4)).clone()
+            if np.random.random() < 0.5:
+                # A mirror image also flips the bank.
+                p[..., 0], p[..., 3], t = -p[..., 0], -p[..., 3], t.flip(1)
+            for _ in range(np.random.randint(4)):
+                p[..., 0], p[..., 1] = p[..., 1].clone(), -p[..., 0].clone()
+                t = t.transpose(1, 2).flip(2)
+            a[..., : W.RAW] = p.flatten(-2)
+            loss = nn.functional.smooth_l1_loss(net[1:](net[0].embed(a, o)), t.flatten(1) / 3)
+            opt.zero_grad()
+            loss.backward()
+            nn.utils.clip_grad_norm_(net.parameters(), 1.0)
+            opt.step()
+            k += 1
+        net.eval()
+        got, best, here = [], [], []
+        with torch.no_grad():
+            for idx in torch.arange(n - hold, n).split(batch):
+                t = y[idx].to(device).flatten(1)
+                z = net[1:](net[0].embed(x[idx].to(device), ok[idx].to(device)))
+                got.append(t.gather(1, z.argmax(1, keepdim=True)))
+                best.append(t.max(1).values)
+                here.append(t.mean(1))
+        got, best, here = (torch.cat(q).mean().item() for q in (got, best, here))
+        log.append(dict(epoch=e, loss=loss.item(), lift_chosen=got, lift_best=best, lift_average=here))
+        print({k: round(v, 4) for k, v in log[-1].items()}, flush=True)
+    torch.save({k: v.cpu() for k, v in net.state_dict().items()}, OUT / "map.pt")
+    (OUT / "map.json").write_text(json.dumps(dict(samples=n, held_out=hold, log=log), indent=1))
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("stage", choices=("tune", "fit", "table"))
-    p.add_argument("--names", nargs="+", default=[k for k in SETTINGS if "learned" not in k])
+    p.add_argument("stage", choices=("tune", "fit", "map", "table"))
+    p.add_argument("--names", nargs="+", default=[k for k in SETTINGS if "learned" not in k and "map" not in k])
     p.add_argument("--panels", nargs="+", default=["normal", "rough-normal"])
     p.add_argument("--seed", type=int, default=4)
     p.add_argument("--worker", type=int, default=0)
@@ -242,4 +356,4 @@ if __name__ == "__main__":
     if a.stage == "tune":
         tune(a.names, a.panels, a.seed, a.worker, a.workers)
     else:
-        {"fit": fit, "table": table}[a.stage]()
+        {"fit": fit, "map": fit_map, "table": table}[a.stage]()
