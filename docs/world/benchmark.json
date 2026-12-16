@@ -1,0 +1,6164 @@
+{
+ "changed-simulator": {
+  "conventional-+-lift-map": {
+   "blue": {
+    "flights": 548.0,
+    "finish": 25.91,
+    "reserve": 21.72,
+    "field": 63.87,
+    "crash": 10.04,
+    "late": 0.18,
+    "covered": 45.91,
+    "kmh": 69.24,
+    "safe": 86.42,
+    "ret": 14.25
+   },
+   "cumulus": {
+    "flights": 305.0,
+    "finish": 20.66,
+    "reserve": 16.72,
+    "field": 67.87,
+    "crash": 11.48,
+    "late": 0.0,
+    "covered": 42.19,
+    "kmh": 67.58,
+    "safe": 85.54,
+    "ret": 11.63
+   },
+   "fading": {
+    "flights": 474.0,
+    "finish": 25.11,
+    "reserve": 24.05,
+    "field": 65.19,
+    "crash": 9.7,
+    "late": 0.0,
+    "covered": 51.51,
+    "kmh": 73.59,
+    "safe": 87.04,
+    "ret": 10.21
+   },
+   "highcloud": {
+    "flights": 176.0,
+    "finish": 20.45,
+    "reserve": 18.18,
+    "field": 68.75,
+    "crash": 9.66,
+    "late": 1.14,
+    "covered": 43.26,
+    "kmh": 63.93,
+    "safe": 87.68,
+    "ret": 10.84
+   },
+   "streets": {
+    "flights": 172.0,
+    "finish": 21.51,
+    "reserve": 20.93,
+    "field": 69.19,
+    "crash": 8.72,
+    "late": 0.58,
+    "covered": 43.45,
+    "kmh": 66.1,
+    "safe": 88.81,
+    "ret": 12.57
+   },
+   "weak": {
+    "flights": 247.0,
+    "finish": 9.72,
+    "reserve": 8.5,
+    "field": 80.97,
+    "crash": 9.31,
+    "late": 0.0,
+    "covered": 29.62,
+    "kmh": 69.21,
+    "safe": 89.69,
+    "ret": 5.4
+   },
+   "windy": {
+    "flights": 126.0,
+    "finish": 3.97,
+    "reserve": 2.38,
+    "field": 80.95,
+    "crash": 15.08,
+    "late": 0.0,
+    "covered": 22.38,
+    "kmh": 64.78,
+    "safe": 84.3,
+    "ret": 4.15
+   },
+   "all": {
+    "flights": 2048.0,
+    "finish": 20.8,
+    "reserve": 18.36,
+    "field": 68.75,
+    "crash": 10.25,
+    "late": 0.2,
+    "covered": 42.8,
+    "kmh": 69.43,
+    "safe": 87.02,
+    "ret": 10.8
+   },
+   "versus conventional": {
+    "finish": [
+     0.83,
+     -0.79,
+     2.6
+    ],
+    "reserve": [
+     1.9,
+     0.56,
+     3.37
+    ],
+    "blue": [
+     -0.55,
+     -3.73,
+     2.86
+    ],
+    "cumulus": [
+     3.61,
+     0.31,
+     7.14
+    ],
+    "fading": [
+     1.9,
+     -1.23,
+     4.9
+    ],
+    "highcloud": [
+     2.27,
+     -2.86,
+     7.27
+    ],
+    "streets": [
+     -2.91,
+     -8.33,
+     2.95
+    ],
+    "weak": [
+     2.02,
+     -0.52,
+     4.93
+    ],
+    "windy": [
+     -3.17,
+     -6.9,
+     1.32
+    ]
+   },
+   "both finished": {
+    "flights": 280,
+    "kmh": 69.1,
+    "conventional": 72.3
+   }
+  },
+  "conventional": {
+   "blue": {
+    "flights": 548.0,
+    "finish": 26.46,
+    "reserve": 22.63,
+    "field": 62.04,
+    "crash": 11.31,
+    "late": 0.18,
+    "covered": 46.51,
+    "kmh": 72.62,
+    "safe": 84.58,
+    "ret": 14.36
+   },
+   "cumulus": {
+    "flights": 305.0,
+    "finish": 17.05,
+    "reserve": 14.1,
+    "field": 72.79,
+    "crash": 10.16,
+    "late": 0.0,
+    "covered": 40.87,
+    "kmh": 71.82,
+    "safe": 87.75,
+    "ret": 10.56
+   },
+   "fading": {
+    "flights": 474.0,
+    "finish": 23.21,
+    "reserve": 20.04,
+    "field": 67.72,
+    "crash": 8.86,
+    "late": 0.21,
+    "covered": 50.74,
+    "kmh": 82.61,
+    "safe": 88.43,
+    "ret": 9.56
+   },
+   "highcloud": {
+    "flights": 176.0,
+    "finish": 18.18,
+    "reserve": 13.64,
+    "field": 70.45,
+    "crash": 10.8,
+    "late": 0.57,
+    "covered": 40.15,
+    "kmh": 68.13,
+    "safe": 86.71,
+    "ret": 9.57
+   },
+   "streets": {
+    "flights": 172.0,
+    "finish": 24.42,
+    "reserve": 16.86,
+    "field": 64.53,
+    "crash": 11.05,
+    "late": 0.0,
+    "covered": 45.17,
+    "kmh": 68.9,
+    "safe": 85.38,
+    "ret": 12.97
+   },
+   "weak": {
+    "flights": 247.0,
+    "finish": 7.69,
+    "reserve": 5.67,
+    "field": 84.21,
+    "crash": 8.1,
+    "late": 0.0,
+    "covered": 27.85,
+    "kmh": 75.22,
+    "safe": 91.23,
+    "ret": 4.69
+   },
+   "windy": {
+    "flights": 126.0,
+    "finish": 7.14,
+    "reserve": 6.35,
+    "field": 80.95,
+    "crash": 11.9,
+    "late": 0.0,
+    "covered": 25.13,
+    "kmh": 54.34,
+    "safe": 87.18,
+    "ret": 5.88
+   },
+   "all": {
+    "flights": 2048.0,
+    "finish": 19.97,
+    "reserve": 16.46,
+    "field": 69.73,
+    "crash": 10.16,
+    "late": 0.15,
+    "covered": 42.43,
+    "kmh": 74.19,
+    "safe": 87.29,
+    "ret": 10.47
+   }
+  },
+  "sees-the-true-lift": {
+   "blue": {
+    "flights": 548.0,
+    "finish": 53.28,
+    "reserve": 46.35,
+    "field": 41.42,
+    "crash": 5.29,
+    "late": 0.0,
+    "covered": 69.64,
+    "kmh": 85.91,
+    "safe": 88.67,
+    "ret": 25.51
+   },
+   "cumulus": {
+    "flights": 305.0,
+    "finish": 41.31,
+    "reserve": 37.38,
+    "field": 52.79,
+    "crash": 5.9,
+    "late": 0.0,
+    "covered": 58.66,
+    "kmh": 80.68,
+    "safe": 89.94,
+    "ret": 20.39
+   },
+   "fading": {
+    "flights": 474.0,
+    "finish": 37.34,
+    "reserve": 33.76,
+    "field": 58.65,
+    "crash": 3.8,
+    "late": 0.21,
+    "covered": 60.97,
+    "kmh": 81.81,
+    "safe": 93.92,
+    "ret": 15.38
+   },
+   "highcloud": {
+    "flights": 176.0,
+    "finish": 44.32,
+    "reserve": 36.93,
+    "field": 51.7,
+    "crash": 3.98,
+    "late": 0.0,
+    "covered": 62.22,
+    "kmh": 78.81,
+    "safe": 92.86,
+    "ret": 20.44
+   },
+   "streets": {
+    "flights": 172.0,
+    "finish": 44.19,
+    "reserve": 40.12,
+    "field": 52.91,
+    "crash": 2.91,
+    "late": 0.0,
+    "covered": 65.39,
+    "kmh": 82.34,
+    "safe": 94.79,
+    "ret": 22.2
+   },
+   "weak": {
+    "flights": 247.0,
+    "finish": 25.51,
+    "reserve": 18.22,
+    "field": 68.42,
+    "crash": 6.07,
+    "late": 0.0,
+    "covered": 44.78,
+    "kmh": 73.87,
+    "safe": 91.85,
+    "ret": 11.91
+   },
+   "windy": {
+    "flights": 126.0,
+    "finish": 11.9,
+    "reserve": 8.73,
+    "field": 73.81,
+    "crash": 14.29,
+    "late": 0.0,
+    "covered": 33.1,
+    "kmh": 69.87,
+    "safe": 83.78,
+    "ret": 7.7
+   },
+   "all": {
+    "flights": 2048.0,
+    "finish": 40.38,
+    "reserve": 35.06,
+    "field": 54.2,
+    "crash": 5.37,
+    "late": 0.05,
+    "covered": 59.76,
+    "kmh": 82.03,
+    "safe": 90.98,
+    "ret": 18.95
+   },
+   "versus conventional": {
+    "finish": [
+     20.41,
+     17.79,
+     22.87
+    ],
+    "reserve": [
+     18.6,
+     15.68,
+     21.47
+    ],
+    "blue": [
+     26.82,
+     23.22,
+     29.93
+    ],
+    "cumulus": [
+     24.26,
+     17.97,
+     30.69
+    ],
+    "fading": [
+     14.14,
+     10.12,
+     18.14
+    ],
+    "highcloud": [
+     26.14,
+     20.12,
+     32.1
+    ],
+    "streets": [
+     19.77,
+     14.48,
+     24.31
+    ],
+    "weak": [
+     17.81,
+     12.36,
+     24.05
+    ],
+    "windy": [
+     4.76,
+     2.17,
+     8.42
+    ]
+   },
+   "both finished": {
+    "flights": 366,
+    "kmh": 90.1,
+    "conventional": 70.8
+   }
+  },
+  "world-1": {
+   "blue": {
+    "flights": 548.0,
+    "finish": 32.48,
+    "reserve": 27.92,
+    "field": 60.04,
+    "crash": 7.48,
+    "late": 0.0,
+    "covered": 51.44,
+    "kmh": 76.67,
+    "safe": 88.92,
+    "ret": 17.15
+   },
+   "cumulus": {
+    "flights": 305.0,
+    "finish": 25.57,
+    "reserve": 19.34,
+    "field": 65.9,
+    "crash": 8.52,
+    "late": 0.0,
+    "covered": 47.04,
+    "kmh": 73.25,
+    "safe": 88.55,
+    "ret": 13.88
+   },
+   "fading": {
+    "flights": 474.0,
+    "finish": 29.32,
+    "reserve": 25.32,
+    "field": 64.56,
+    "crash": 6.12,
+    "late": 0.0,
+    "covered": 54.08,
+    "kmh": 78.11,
+    "safe": 91.34,
+    "ret": 12.0
+   },
+   "highcloud": {
+    "flights": 176.0,
+    "finish": 24.43,
+    "reserve": 18.75,
+    "field": 67.05,
+    "crash": 8.52,
+    "late": 0.0,
+    "covered": 45.42,
+    "kmh": 71.73,
+    "safe": 88.72,
+    "ret": 12.26
+   },
+   "streets": {
+    "flights": 172.0,
+    "finish": 30.81,
+    "reserve": 27.33,
+    "field": 61.05,
+    "crash": 8.14,
+    "late": 0.0,
+    "covered": 51.93,
+    "kmh": 72.57,
+    "safe": 88.24,
+    "ret": 16.22
+   },
+   "weak": {
+    "flights": 247.0,
+    "finish": 13.77,
+    "reserve": 10.93,
+    "field": 78.14,
+    "crash": 8.1,
+    "late": 0.0,
+    "covered": 34.8,
+    "kmh": 68.12,
+    "safe": 90.61,
+    "ret": 7.3
+   },
+   "windy": {
+    "flights": 126.0,
+    "finish": 4.76,
+    "reserve": 3.97,
+    "field": 82.54,
+    "crash": 12.7,
+    "late": 0.0,
+    "covered": 21.05,
+    "kmh": 67.55,
+    "safe": 86.67,
+    "ret": 4.71
+   },
+   "all": {
+    "flights": 2048.0,
+    "finish": 25.93,
+    "reserve": 21.68,
+    "field": 66.21,
+    "crash": 7.86,
+    "late": 0.0,
+    "covered": 47.04,
+    "kmh": 75.08,
+    "safe": 89.39,
+    "ret": 13.02
+   },
+   "versus conventional": {
+    "finish": [
+     5.96,
+     4.17,
+     7.74
+    ],
+    "reserve": [
+     5.22,
+     3.44,
+     6.98
+    ],
+    "blue": [
+     6.02,
+     2.38,
+     9.51
+    ],
+    "cumulus": [
+     8.52,
+     3.59,
+     13.35
+    ],
+    "fading": [
+     6.12,
+     2.57,
+     9.62
+    ],
+    "highcloud": [
+     6.25,
+     0.0,
+     12.5
+    ],
+    "streets": [
+     6.4,
+     -0.55,
+     12.36
+    ],
+    "weak": [
+     6.07,
+     2.38,
+     10.57
+    ],
+    "windy": [
+     -2.38,
+     -5.79,
+     0.0
+    ]
+   },
+   "both finished": {
+    "flights": 290,
+    "kmh": 78.3,
+    "conventional": 72.1
+   }
+  },
+  "world-2": {
+   "blue": {
+    "flights": 548.0,
+    "finish": 28.83,
+    "reserve": 24.45,
+    "field": 64.23,
+    "crash": 6.75,
+    "late": 0.18,
+    "covered": 48.69,
+    "kmh": 79.82,
+    "safe": 90.49,
+    "ret": 15.81
+   },
+   "cumulus": {
+    "flights": 305.0,
+    "finish": 20.98,
+    "reserve": 16.39,
+    "field": 68.52,
+    "crash": 10.49,
+    "late": 0.0,
+    "covered": 42.14,
+    "kmh": 77.18,
+    "safe": 86.72,
+    "ret": 11.92
+   },
+   "fading": {
+    "flights": 474.0,
+    "finish": 28.06,
+    "reserve": 23.84,
+    "field": 66.03,
+    "crash": 5.7,
+    "late": 0.21,
+    "covered": 51.72,
+    "kmh": 80.81,
+    "safe": 92.06,
+    "ret": 11.53
+   },
+   "highcloud": {
+    "flights": 176.0,
+    "finish": 25.57,
+    "reserve": 21.59,
+    "field": 66.48,
+    "crash": 7.95,
+    "late": 0.0,
+    "covered": 47.22,
+    "kmh": 73.9,
+    "safe": 89.31,
+    "ret": 12.9
+   },
+   "streets": {
+    "flights": 172.0,
+    "finish": 20.93,
+    "reserve": 16.86,
+    "field": 70.93,
+    "crash": 8.14,
+    "late": 0.0,
+    "covered": 43.4,
+    "kmh": 79.3,
+    "safe": 89.71,
+    "ret": 12.37
+   },
+   "weak": {
+    "flights": 247.0,
+    "finish": 12.96,
+    "reserve": 10.53,
+    "field": 79.76,
+    "crash": 7.29,
+    "late": 0.0,
+    "covered": 33.69,
+    "kmh": 74.25,
+    "safe": 91.63,
+    "ret": 7.08
+   },
+   "windy": {
+    "flights": 126.0,
+    "finish": 6.35,
+    "reserve": 1.59,
+    "field": 84.92,
+    "crash": 8.73,
+    "late": 0.0,
+    "covered": 23.21,
+    "kmh": 60.99,
+    "safe": 90.68,
+    "ret": 5.56
+   },
+   "all": {
+    "flights": 2048.0,
+    "finish": 23.24,
+    "reserve": 19.14,
+    "field": 69.19,
+    "crash": 7.47,
+    "late": 0.1,
+    "covered": 44.47,
+    "kmh": 78.45,
+    "safe": 90.25,
+    "ret": 12.02
+   },
+   "versus conventional": {
+    "finish": [
+     3.27,
+     1.42,
+     5.22
+    ],
+    "reserve": [
+     2.69,
+     0.92,
+     4.51
+    ],
+    "blue": [
+     2.37,
+     -2.08,
+     6.86
+    ],
+    "cumulus": [
+     3.93,
+     -1.47,
+     9.56
+    ],
+    "fading": [
+     4.85,
+     1.5,
+     8.26
+    ],
+    "highcloud": [
+     7.39,
+     0.0,
+     13.59
+    ],
+    "streets": [
+     -3.49,
+     -8.03,
+     1.85
+    ],
+    "weak": [
+     5.26,
+     2.28,
+     9.09
+    ],
+    "windy": [
+     -0.79,
+     -3.08,
+     2.66
+    ]
+   },
+   "both finished": {
+    "flights": 276,
+    "kmh": 80.9,
+    "conventional": 72.2
+   }
+  },
+  "world-3": {
+   "blue": {
+    "flights": 548.0,
+    "finish": 25.73,
+    "reserve": 21.9,
+    "field": 66.06,
+    "crash": 8.21,
+    "late": 0.0,
+    "covered": 47.29,
+    "kmh": 81.27,
+    "safe": 88.94,
+    "ret": 14.6
+   },
+   "cumulus": {
+    "flights": 305.0,
+    "finish": 22.3,
+    "reserve": 16.39,
+    "field": 68.2,
+    "crash": 9.51,
+    "late": 0.0,
+    "covered": 44.54,
+    "kmh": 76.46,
+    "safe": 87.76,
+    "ret": 12.67
+   },
+   "fading": {
+    "flights": 474.0,
+    "finish": 27.43,
+    "reserve": 24.26,
+    "field": 65.61,
+    "crash": 6.75,
+    "late": 0.21,
+    "covered": 51.4,
+    "kmh": 80.58,
+    "safe": 90.67,
+    "ret": 11.23
+   },
+   "highcloud": {
+    "flights": 176.0,
+    "finish": 23.86,
+    "reserve": 18.18,
+    "field": 68.18,
+    "crash": 7.95,
+    "late": 0.0,
+    "covered": 45.47,
+    "kmh": 75.27,
+    "safe": 89.55,
+    "ret": 12.21
+   },
+   "streets": {
+    "flights": 172.0,
+    "finish": 26.16,
+    "reserve": 20.35,
+    "field": 66.86,
+    "crash": 6.98,
+    "late": 0.0,
+    "covered": 46.09,
+    "kmh": 74.88,
+    "safe": 90.55,
+    "ret": 14.16
+   },
+   "weak": {
+    "flights": 247.0,
+    "finish": 14.57,
+    "reserve": 10.53,
+    "field": 79.76,
+    "crash": 5.67,
+    "late": 0.0,
+    "covered": 33.42,
+    "kmh": 73.42,
+    "safe": 93.36,
+    "ret": 7.58
+   },
+   "windy": {
+    "flights": 126.0,
+    "finish": 5.56,
+    "reserve": 2.38,
+    "field": 84.92,
+    "crash": 9.52,
+    "late": 0.0,
+    "covered": 21.95,
+    "kmh": 58.48,
+    "safe": 89.92,
+    "ret": 5.2
+   },
+   "all": {
+    "flights": 2048.0,
+    "finish": 22.9,
+    "reserve": 18.6,
+    "field": 69.34,
+    "crash": 7.71,
+    "late": 0.05,
+    "covered": 44.34,
+    "kmh": 78.29,
+    "safe": 89.99,
+    "ret": 11.86
+   },
+   "versus conventional": {
+    "finish": [
+     2.93,
+     1.46,
+     4.49
+    ],
+    "reserve": [
+     2.15,
+     0.68,
+     3.68
+    ],
+    "blue": [
+     -0.73,
+     -3.73,
+     2.1
+    ],
+    "cumulus": [
+     5.25,
+     0.37,
+     10.0
+    ],
+    "fading": [
+     4.22,
+     1.2,
+     7.29
+    ],
+    "highcloud": [
+     5.68,
+     1.66,
+     11.04
+    ],
+    "streets": [
+     1.74,
+     -2.76,
+     6.08
+    ],
+    "weak": [
+     6.88,
+     2.67,
+     12.43
+    ],
+    "windy": [
+     -1.59,
+     -4.93,
+     2.25
+    ]
+   },
+   "both finished": {
+    "flights": 271,
+    "kmh": 80.1,
+    "conventional": 71.0
+   }
+  },
+  "world-4": {
+   "blue": {
+    "flights": 548.0,
+    "finish": 29.38,
+    "reserve": 23.54,
+    "field": 62.59,
+    "crash": 8.03,
+    "late": 0.0,
+    "covered": 50.71,
+    "kmh": 80.54,
+    "safe": 88.63,
+    "ret": 16.01
+   },
+   "cumulus": {
+    "flights": 305.0,
+    "finish": 23.93,
+    "reserve": 18.69,
+    "field": 66.23,
+    "crash": 9.84,
+    "late": 0.0,
+    "covered": 42.73,
+    "kmh": 75.5,
+    "safe": 87.07,
+    "ret": 12.89
+   },
+   "fading": {
+    "flights": 474.0,
+    "finish": 26.37,
+    "reserve": 22.78,
+    "field": 66.67,
+    "crash": 6.96,
+    "late": 0.0,
+    "covered": 50.46,
+    "kmh": 79.91,
+    "safe": 90.54,
+    "ret": 10.78
+   },
+   "highcloud": {
+    "flights": 176.0,
+    "finish": 17.61,
+    "reserve": 14.2,
+    "field": 75.0,
+    "crash": 7.39,
+    "late": 0.0,
+    "covered": 39.97,
+    "kmh": 72.59,
+    "safe": 91.03,
+    "ret": 9.9
+   },
+   "streets": {
+    "flights": 172.0,
+    "finish": 20.35,
+    "reserve": 17.44,
+    "field": 71.51,
+    "crash": 8.14,
+    "late": 0.0,
+    "covered": 45.02,
+    "kmh": 80.71,
+    "safe": 89.78,
+    "ret": 12.32
+   },
+   "weak": {
+    "flights": 247.0,
+    "finish": 12.96,
+    "reserve": 9.72,
+    "field": 80.16,
+    "crash": 6.88,
+    "late": 0.0,
+    "covered": 32.48,
+    "kmh": 73.71,
+    "safe": 92.09,
+    "ret": 6.91
+   },
+   "windy": {
+    "flights": 126.0,
+    "finish": 3.17,
+    "reserve": 2.38,
+    "field": 90.48,
+    "crash": 6.35,
+    "late": 0.0,
+    "covered": 21.17,
+    "kmh": 78.89,
+    "safe": 93.44,
+    "ret": 4.75
+   },
+   "all": {
+    "flights": 2048.0,
+    "finish": 22.51,
+    "reserve": 18.36,
+    "field": 69.73,
+    "crash": 7.76,
+    "late": 0.0,
+    "covered": 44.05,
+    "kmh": 78.56,
+    "safe": 89.98,
+    "ret": 11.71
+   },
+   "versus conventional": {
+    "finish": [
+     2.54,
+     0.68,
+     4.48
+    ],
+    "reserve": [
+     1.9,
+     0.3,
+     3.51
+    ],
+    "blue": [
+     2.92,
+     -0.18,
+     6.3
+    ],
+    "cumulus": [
+     6.89,
+     2.28,
+     11.15
+    ],
+    "fading": [
+     3.16,
+     -0.42,
+     6.83
+    ],
+    "highcloud": [
+     -0.57,
+     -6.04,
+     5.73
+    ],
+    "streets": [
+     -4.07,
+     -9.45,
+     0.0
+    ],
+    "weak": [
+     5.26,
+     1.2,
+     10.08
+    ],
+    "windy": [
+     -3.97,
+     -10.62,
+     1.61
+    ]
+   },
+   "both finished": {
+    "flights": 262,
+    "kmh": 81.7,
+    "conventional": 72.0
+   }
+  },
+  "world-5": {
+   "blue": {
+    "flights": 548.0,
+    "finish": 29.01,
+    "reserve": 23.91,
+    "field": 62.41,
+    "crash": 8.58,
+    "late": 0.0,
+    "covered": 51.07,
+    "kmh": 79.78,
+    "safe": 87.92,
+    "ret": 15.9
+   },
+   "cumulus": {
+    "flights": 305.0,
+    "finish": 24.59,
+    "reserve": 20.66,
+    "field": 65.9,
+    "crash": 9.51,
+    "late": 0.0,
+    "covered": 44.88,
+    "kmh": 75.3,
+    "safe": 87.39,
+    "ret": 13.55
+   },
+   "fading": {
+    "flights": 474.0,
+    "finish": 26.16,
+    "reserve": 23.63,
+    "field": 68.35,
+    "crash": 5.49,
+    "late": 0.0,
+    "covered": 51.25,
+    "kmh": 79.25,
+    "safe": 92.57,
+    "ret": 10.96
+   },
+   "highcloud": {
+    "flights": 176.0,
+    "finish": 21.02,
+    "reserve": 17.61,
+    "field": 72.73,
+    "crash": 6.25,
+    "late": 0.0,
+    "covered": 44.8,
+    "kmh": 75.62,
+    "safe": 92.09,
+    "ret": 11.5
+   },
+   "streets": {
+    "flights": 172.0,
+    "finish": 30.23,
+    "reserve": 26.74,
+    "field": 62.79,
+    "crash": 6.98,
+    "late": 0.0,
+    "covered": 49.4,
+    "kmh": 76.36,
+    "safe": 90.0,
+    "ret": 16.03
+   },
+   "weak": {
+    "flights": 247.0,
+    "finish": 11.74,
+    "reserve": 9.72,
+    "field": 78.95,
+    "crash": 9.31,
+    "late": 0.0,
+    "covered": 31.93,
+    "kmh": 73.93,
+    "safe": 89.45,
+    "ret": 6.3
+   },
+   "windy": {
+    "flights": 126.0,
+    "finish": 6.35,
+    "reserve": 5.56,
+    "field": 85.71,
+    "crash": 7.94,
+    "late": 0.0,
+    "covered": 23.4,
+    "kmh": 72.15,
+    "safe": 91.53,
+    "ret": 5.87
+   },
+   "all": {
+    "flights": 2048.0,
+    "finish": 23.63,
+    "reserve": 20.21,
+    "field": 68.65,
+    "crash": 7.71,
+    "late": 0.0,
+    "covered": 45.5,
+    "kmh": 77.79,
+    "safe": 89.9,
+    "ret": 12.26
+   },
+   "versus conventional": {
+    "finish": [
+     3.66,
+     2.19,
+     5.21
+    ],
+    "reserve": [
+     3.76,
+     2.2,
+     5.32
+    ],
+    "blue": [
+     2.55,
+     -0.93,
+     5.91
+    ],
+    "cumulus": [
+     7.54,
+     2.41,
+     11.61
+    ],
+    "fading": [
+     2.95,
+     -0.22,
+     6.06
+    ],
+    "highcloud": [
+     2.84,
+     -2.08,
+     8.2
+    ],
+    "streets": [
+     5.81,
+     0.6,
+     10.86
+    ],
+    "weak": [
+     4.05,
+     0.66,
+     7.78
+    ],
+    "windy": [
+     -0.79,
+     -3.57,
+     1.77
+    ]
+   },
+   "both finished": {
+    "flights": 291,
+    "kmh": 80.2,
+    "conventional": 71.6
+   }
+  }
+ },
+ "large-eddy-sky": {
+  "conventional-+-lift-map": {
+   "blue": {
+    "flights": 538.0,
+    "finish": 59.85,
+    "reserve": 54.28,
+    "field": 37.92,
+    "crash": 1.86,
+    "late": 0.37,
+    "covered": 78.65,
+    "kmh": 57.56,
+    "safe": 95.33,
+    "ret": 28.73
+   },
+   "cumulus": {
+    "flights": 340.0,
+    "finish": 54.41,
+    "reserve": 47.65,
+    "field": 43.82,
+    "crash": 1.76,
+    "late": 0.0,
+    "covered": 74.11,
+    "kmh": 58.68,
+    "safe": 96.13,
+    "ret": 25.91
+   },
+   "fading": {
+    "flights": 470.0,
+    "finish": 40.0,
+    "reserve": 35.53,
+    "field": 58.94,
+    "crash": 1.06,
+    "late": 0.0,
+    "covered": 66.58,
+    "kmh": 62.19,
+    "safe": 98.23,
+    "ret": 16.52
+   },
+   "highcloud": {
+    "flights": 190.0,
+    "finish": 42.11,
+    "reserve": 38.95,
+    "field": 50.53,
+    "crash": 6.84,
+    "late": 0.53,
+    "covered": 66.92,
+    "kmh": 56.67,
+    "safe": 88.07,
+    "ret": 19.88
+   },
+   "streets": {
+    "flights": 152.0,
+    "finish": 36.18,
+    "reserve": 30.26,
+    "field": 59.21,
+    "crash": 3.29,
+    "late": 1.32,
+    "covered": 64.56,
+    "kmh": 55.18,
+    "safe": 94.74,
+    "ret": 19.69
+   },
+   "weak": {
+    "flights": 236.0,
+    "finish": 26.27,
+    "reserve": 18.64,
+    "field": 72.46,
+    "crash": 1.27,
+    "late": 0.0,
+    "covered": 50.3,
+    "kmh": 55.16,
+    "safe": 98.28,
+    "ret": 12.65
+   },
+   "windy": {
+    "flights": 122.0,
+    "finish": 9.84,
+    "reserve": 5.74,
+    "field": 85.25,
+    "crash": 4.92,
+    "late": 0.0,
+    "covered": 33.36,
+    "kmh": 45.73,
+    "safe": 94.55,
+    "ret": 8.56
+   },
+   "all": {
+    "flights": 2048.0,
+    "finish": 44.14,
+    "reserve": 38.67,
+    "field": 53.27,
+    "crash": 2.34,
+    "late": 0.24,
+    "covered": 67.03,
+    "kmh": 58.21,
+    "safe": 95.79,
+    "ret": 20.91
+   },
+   "versus conventional": {
+    "finish": [
+     0.63,
+     -0.9,
+     2.16
+    ],
+    "reserve": [
+     -0.1,
+     -1.66,
+     1.5
+    ],
+    "blue": [
+     -0.56,
+     -3.47,
+     2.6
+    ],
+    "cumulus": [
+     6.47,
+     3.27,
+     9.67
+    ],
+    "fading": [
+     1.06,
+     -2.26,
+     4.64
+    ],
+    "highcloud": [
+     -0.53,
+     -6.29,
+     4.63
+    ],
+    "streets": [
+     -1.32,
+     -9.79,
+     5.88
+    ],
+    "weak": [
+     -1.69,
+     -5.83,
+     2.94
+    ],
+    "windy": [
+     -3.28,
+     -10.48,
+     0.84
+    ]
+   },
+   "both finished": {
+    "flights": 723,
+    "kmh": 57.4,
+    "conventional": 60.4
+   }
+  },
+  "conventional": {
+   "blue": {
+    "flights": 538.0,
+    "finish": 60.41,
+    "reserve": 56.51,
+    "field": 37.55,
+    "crash": 1.86,
+    "late": 0.19,
+    "covered": 78.28,
+    "kmh": 61.01,
+    "safe": 95.28,
+    "ret": 29.06
+   },
+   "cumulus": {
+    "flights": 340.0,
+    "finish": 47.94,
+    "reserve": 41.76,
+    "field": 48.82,
+    "crash": 3.24,
+    "late": 0.0,
+    "covered": 70.87,
+    "kmh": 61.9,
+    "safe": 93.79,
+    "ret": 23.55
+   },
+   "fading": {
+    "flights": 470.0,
+    "finish": 38.94,
+    "reserve": 35.11,
+    "field": 60.21,
+    "crash": 0.43,
+    "late": 0.43,
+    "covered": 66.29,
+    "kmh": 68.08,
+    "safe": 99.3,
+    "ret": 16.38
+   },
+   "highcloud": {
+    "flights": 190.0,
+    "finish": 42.63,
+    "reserve": 38.42,
+    "field": 53.16,
+    "crash": 4.21,
+    "late": 0.0,
+    "covered": 68.43,
+    "kmh": 60.26,
+    "safe": 92.66,
+    "ret": 20.5
+   },
+   "streets": {
+    "flights": 152.0,
+    "finish": 37.5,
+    "reserve": 32.89,
+    "field": 56.58,
+    "crash": 3.95,
+    "late": 1.97,
+    "covered": 64.78,
+    "kmh": 56.07,
+    "safe": 93.48,
+    "ret": 20.09
+   },
+   "weak": {
+    "flights": 236.0,
+    "finish": 27.97,
+    "reserve": 22.03,
+    "field": 69.07,
+    "crash": 2.97,
+    "late": 0.0,
+    "covered": 52.24,
+    "kmh": 60.04,
+    "safe": 95.88,
+    "ret": 13.35
+   },
+   "windy": {
+    "flights": 122.0,
+    "finish": 13.11,
+    "reserve": 6.56,
+    "field": 78.69,
+    "crash": 7.38,
+    "late": 0.82,
+    "covered": 37.03,
+    "kmh": 53.89,
+    "safe": 91.43,
+    "ret": 9.48
+   },
+   "all": {
+    "flights": 2048.0,
+    "finish": 43.51,
+    "reserve": 38.77,
+    "field": 53.56,
+    "crash": 2.59,
+    "late": 0.34,
+    "covered": 66.92,
+    "kmh": 62.04,
+    "safe": 95.39,
+    "ret": 20.8
+   }
+  },
+  "sees-the-true-lift": {
+   "blue": {
+    "flights": 538.0,
+    "finish": 87.73,
+    "reserve": 84.76,
+    "field": 12.08,
+    "crash": 0.19,
+    "late": 0.0,
+    "covered": 94.96,
+    "kmh": 74.08,
+    "safe": 98.48,
+    "ret": 39.38
+   },
+   "cumulus": {
+    "flights": 340.0,
+    "finish": 81.18,
+    "reserve": 77.94,
+    "field": 18.53,
+    "crash": 0.29,
+    "late": 0.0,
+    "covered": 91.64,
+    "kmh": 70.54,
+    "safe": 98.44,
+    "ret": 36.39
+   },
+   "fading": {
+    "flights": 470.0,
+    "finish": 58.3,
+    "reserve": 54.68,
+    "field": 41.7,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 78.51,
+    "kmh": 66.7,
+    "safe": 100.0,
+    "ret": 23.42
+   },
+   "highcloud": {
+    "flights": 190.0,
+    "finish": 69.47,
+    "reserve": 65.26,
+    "field": 30.53,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 85.31,
+    "kmh": 67.39,
+    "safe": 100.0,
+    "ret": 30.88
+   },
+   "streets": {
+    "flights": 152.0,
+    "finish": 67.76,
+    "reserve": 66.45,
+    "field": 30.92,
+    "crash": 1.32,
+    "late": 0.0,
+    "covered": 85.3,
+    "kmh": 67.95,
+    "safe": 95.92,
+    "ret": 31.85
+   },
+   "weak": {
+    "flights": 236.0,
+    "finish": 60.17,
+    "reserve": 55.08,
+    "field": 38.98,
+    "crash": 0.85,
+    "late": 0.0,
+    "covered": 76.57,
+    "kmh": 56.73,
+    "safe": 97.87,
+    "ret": 25.93
+   },
+   "windy": {
+    "flights": 122.0,
+    "finish": 28.69,
+    "reserve": 24.59,
+    "field": 70.49,
+    "crash": 0.82,
+    "late": 0.0,
+    "covered": 58.75,
+    "kmh": 55.41,
+    "safe": 98.85,
+    "ret": 17.04
+   },
+   "all": {
+    "flights": 2048.0,
+    "finish": 70.02,
+    "reserve": 66.55,
+    "field": 29.64,
+    "crash": 0.34,
+    "late": 0.0,
+    "covered": 84.75,
+    "kmh": 68.76,
+    "safe": 98.86,
+    "ret": 30.99
+   },
+   "versus conventional": {
+    "finish": [
+     26.51,
+     23.56,
+     29.39
+    ],
+    "reserve": [
+     27.78,
+     24.63,
+     30.86
+    ],
+    "blue": [
+     27.32,
+     21.6,
+     33.52
+    ],
+    "cumulus": [
+     33.24,
+     25.78,
+     40.33
+    ],
+    "fading": [
+     19.36,
+     14.67,
+     24.34
+    ],
+    "highcloud": [
+     26.84,
+     20.09,
+     35.29
+    ],
+    "streets": [
+     30.26,
+     21.21,
+     38.3
+    ],
+    "weak": [
+     32.2,
+     24.53,
+     39.76
+    ],
+    "windy": [
+     15.57,
+     9.6,
+     21.98
+    ]
+   },
+   "both finished": {
+    "flights": 864,
+    "kmh": 73.8,
+    "conventional": 59.4
+   }
+  },
+  "world-1": {
+   "blue": {
+    "flights": 538.0,
+    "finish": 75.65,
+    "reserve": 69.52,
+    "field": 23.98,
+    "crash": 0.37,
+    "late": 0.0,
+    "covered": 89.06,
+    "kmh": 67.31,
+    "safe": 98.47,
+    "ret": 34.86
+   },
+   "cumulus": {
+    "flights": 340.0,
+    "finish": 65.88,
+    "reserve": 57.35,
+    "field": 33.53,
+    "crash": 0.29,
+    "late": 0.29,
+    "covered": 83.77,
+    "kmh": 64.76,
+    "safe": 99.13,
+    "ret": 30.61
+   },
+   "fading": {
+    "flights": 470.0,
+    "finish": 47.45,
+    "reserve": 41.06,
+    "field": 51.91,
+    "crash": 0.64,
+    "late": 0.0,
+    "covered": 70.87,
+    "kmh": 66.6,
+    "safe": 98.79,
+    "ret": 19.23
+   },
+   "highcloud": {
+    "flights": 190.0,
+    "finish": 55.79,
+    "reserve": 50.0,
+    "field": 43.16,
+    "crash": 1.05,
+    "late": 0.0,
+    "covered": 75.84,
+    "kmh": 63.53,
+    "safe": 97.62,
+    "ret": 25.55
+   },
+   "streets": {
+    "flights": 152.0,
+    "finish": 55.92,
+    "reserve": 49.34,
+    "field": 43.42,
+    "crash": 0.0,
+    "late": 0.66,
+    "covered": 77.6,
+    "kmh": 61.82,
+    "safe": 100.0,
+    "ret": 27.35
+   },
+   "weak": {
+    "flights": 236.0,
+    "finish": 41.1,
+    "reserve": 29.66,
+    "field": 58.47,
+    "crash": 0.42,
+    "late": 0.0,
+    "covered": 64.77,
+    "kmh": 54.79,
+    "safe": 99.28,
+    "ret": 18.52
+   },
+   "windy": {
+    "flights": 122.0,
+    "finish": 18.03,
+    "reserve": 13.93,
+    "field": 79.51,
+    "crash": 2.46,
+    "late": 0.0,
+    "covered": 45.22,
+    "kmh": 51.48,
+    "safe": 97.0,
+    "ret": 12.7
+   },
+   "all": {
+    "flights": 2048.0,
+    "finish": 56.84,
+    "reserve": 49.76,
+    "field": 42.48,
+    "crash": 0.59,
+    "late": 0.1,
+    "covered": 76.52,
+    "kmh": 64.6,
+    "safe": 98.64,
+    "ret": 25.94
+   },
+   "versus conventional": {
+    "finish": [
+     13.33,
+     11.35,
+     15.4
+    ],
+    "reserve": [
+     10.99,
+     9.19,
+     12.86
+    ],
+    "blue": [
+     15.24,
+     11.69,
+     18.99
+    ],
+    "cumulus": [
+     17.94,
+     12.25,
+     23.25
+    ],
+    "fading": [
+     8.51,
+     4.2,
+     13.18
+    ],
+    "highcloud": [
+     13.16,
+     7.37,
+     20.22
+    ],
+    "streets": [
+     18.42,
+     11.76,
+     25.0
+    ],
+    "weak": [
+     13.14,
+     5.8,
+     20.35
+    ],
+    "windy": [
+     4.92,
+     -4.08,
+     16.67
+    ]
+   },
+   "both finished": {
+    "flights": 807,
+    "kmh": 66.1,
+    "conventional": 59.8
+   }
+  },
+  "world-2": {
+   "blue": {
+    "flights": 538.0,
+    "finish": 72.86,
+    "reserve": 67.1,
+    "field": 26.21,
+    "crash": 0.93,
+    "late": 0.0,
+    "covered": 87.39,
+    "kmh": 66.06,
+    "safe": 96.58,
+    "ret": 33.79
+   },
+   "cumulus": {
+    "flights": 340.0,
+    "finish": 67.94,
+    "reserve": 58.82,
+    "field": 31.76,
+    "crash": 0.29,
+    "late": 0.0,
+    "covered": 84.87,
+    "kmh": 63.16,
+    "safe": 99.08,
+    "ret": 31.3
+   },
+   "fading": {
+    "flights": 470.0,
+    "finish": 50.0,
+    "reserve": 46.17,
+    "field": 49.57,
+    "crash": 0.43,
+    "late": 0.0,
+    "covered": 70.98,
+    "kmh": 65.38,
+    "safe": 99.15,
+    "ret": 20.22
+   },
+   "highcloud": {
+    "flights": 190.0,
+    "finish": 56.84,
+    "reserve": 49.47,
+    "field": 42.63,
+    "crash": 0.53,
+    "late": 0.0,
+    "covered": 77.07,
+    "kmh": 60.74,
+    "safe": 98.78,
+    "ret": 25.87
+   },
+   "streets": {
+    "flights": 152.0,
+    "finish": 55.26,
+    "reserve": 51.32,
+    "field": 42.76,
+    "crash": 1.97,
+    "late": 0.0,
+    "covered": 75.72,
+    "kmh": 60.53,
+    "safe": 95.59,
+    "ret": 27.04
+   },
+   "weak": {
+    "flights": 236.0,
+    "finish": 41.53,
+    "reserve": 34.32,
+    "field": 58.05,
+    "crash": 0.42,
+    "late": 0.0,
+    "covered": 62.19,
+    "kmh": 53.32,
+    "safe": 99.28,
+    "ret": 18.85
+   },
+   "windy": {
+    "flights": 122.0,
+    "finish": 17.21,
+    "reserve": 16.39,
+    "field": 80.33,
+    "crash": 1.64,
+    "late": 0.82,
+    "covered": 45.56,
+    "kmh": 51.29,
+    "safe": 98.0,
+    "ret": 12.65
+   },
+   "all": {
+    "flights": 2048.0,
+    "finish": 57.08,
+    "reserve": 51.32,
+    "field": 42.14,
+    "crash": 0.73,
+    "late": 0.05,
+    "covered": 75.98,
+    "kmh": 63.13,
+    "safe": 98.29,
+    "ret": 26.05
+   },
+   "versus conventional": {
+    "finish": [
+     13.57,
+     11.31,
+     15.99
+    ],
+    "reserve": [
+     12.55,
+     10.53,
+     14.65
+    ],
+    "blue": [
+     12.45,
+     8.65,
+     16.22
+    ],
+    "cumulus": [
+     20.0,
+     12.42,
+     26.52
+    ],
+    "fading": [
+     11.06,
+     7.36,
+     15.17
+    ],
+    "highcloud": [
+     14.21,
+     9.82,
+     19.89
+    ],
+    "streets": [
+     17.76,
+     9.4,
+     24.7
+    ],
+    "weak": [
+     13.56,
+     7.92,
+     19.67
+    ],
+    "windy": [
+     4.1,
+     -3.13,
+     11.11
+    ]
+   },
+   "both finished": {
+    "flights": 815,
+    "kmh": 64.9,
+    "conventional": 59.8
+   }
+  },
+  "world-3": {
+   "blue": {
+    "flights": 538.0,
+    "finish": 75.09,
+    "reserve": 69.33,
+    "field": 24.72,
+    "crash": 0.19,
+    "late": 0.0,
+    "covered": 87.92,
+    "kmh": 67.28,
+    "safe": 99.25,
+    "ret": 34.6
+   },
+   "cumulus": {
+    "flights": 340.0,
+    "finish": 67.35,
+    "reserve": 59.41,
+    "field": 31.47,
+    "crash": 1.18,
+    "late": 0.0,
+    "covered": 83.23,
+    "kmh": 66.4,
+    "safe": 96.4,
+    "ret": 30.98
+   },
+   "fading": {
+    "flights": 470.0,
+    "finish": 47.87,
+    "reserve": 42.13,
+    "field": 51.7,
+    "crash": 0.43,
+    "late": 0.0,
+    "covered": 70.85,
+    "kmh": 68.57,
+    "safe": 99.18,
+    "ret": 19.47
+   },
+   "highcloud": {
+    "flights": 190.0,
+    "finish": 54.21,
+    "reserve": 48.95,
+    "field": 44.74,
+    "crash": 1.05,
+    "late": 0.0,
+    "covered": 75.96,
+    "kmh": 63.87,
+    "safe": 97.7,
+    "ret": 25.13
+   },
+   "streets": {
+    "flights": 152.0,
+    "finish": 56.58,
+    "reserve": 47.37,
+    "field": 42.11,
+    "crash": 0.66,
+    "late": 0.66,
+    "covered": 75.79,
+    "kmh": 63.58,
+    "safe": 98.46,
+    "ret": 27.08
+   },
+   "weak": {
+    "flights": 236.0,
+    "finish": 41.95,
+    "reserve": 32.2,
+    "field": 57.63,
+    "crash": 0.42,
+    "late": 0.0,
+    "covered": 65.02,
+    "kmh": 58.18,
+    "safe": 99.27,
+    "ret": 18.98
+   },
+   "windy": {
+    "flights": 122.0,
+    "finish": 20.49,
+    "reserve": 14.75,
+    "field": 77.05,
+    "crash": 2.46,
+    "late": 0.0,
+    "covered": 46.88,
+    "kmh": 51.03,
+    "safe": 96.91,
+    "ret": 13.3
+   },
+   "all": {
+    "flights": 2048.0,
+    "finish": 57.18,
+    "reserve": 50.39,
+    "field": 42.09,
+    "crash": 0.68,
+    "late": 0.05,
+    "covered": 76.13,
+    "kmh": 65.67,
+    "safe": 98.4,
+    "ret": 26.02
+   },
+   "versus conventional": {
+    "finish": [
+     13.67,
+     11.7,
+     15.66
+    ],
+    "reserve": [
+     11.62,
+     9.51,
+     13.76
+    ],
+    "blue": [
+     14.68,
+     10.83,
+     18.41
+    ],
+    "cumulus": [
+     19.41,
+     15.12,
+     23.9
+    ],
+    "fading": [
+     8.94,
+     4.76,
+     13.35
+    ],
+    "highcloud": [
+     11.58,
+     5.7,
+     18.31
+    ],
+    "streets": [
+     19.08,
+     12.75,
+     25.76
+    ],
+    "weak": [
+     13.98,
+     7.44,
+     21.1
+    ],
+    "windy": [
+     7.38,
+     1.36,
+     16.09
+    ]
+   },
+   "both finished": {
+    "flights": 792,
+    "kmh": 67.4,
+    "conventional": 59.9
+   }
+  },
+  "world-4": {
+   "blue": {
+    "flights": 538.0,
+    "finish": 73.42,
+    "reserve": 66.54,
+    "field": 26.02,
+    "crash": 0.56,
+    "late": 0.0,
+    "covered": 87.31,
+    "kmh": 66.53,
+    "safe": 97.9,
+    "ret": 33.9
+   },
+   "cumulus": {
+    "flights": 340.0,
+    "finish": 65.29,
+    "reserve": 57.94,
+    "field": 34.71,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 81.85,
+    "kmh": 65.05,
+    "safe": 100.0,
+    "ret": 30.33
+   },
+   "fading": {
+    "flights": 470.0,
+    "finish": 49.36,
+    "reserve": 45.32,
+    "field": 50.43,
+    "crash": 0.21,
+    "late": 0.0,
+    "covered": 71.17,
+    "kmh": 63.54,
+    "safe": 99.58,
+    "ret": 20.03
+   },
+   "highcloud": {
+    "flights": 190.0,
+    "finish": 54.74,
+    "reserve": 50.0,
+    "field": 44.21,
+    "crash": 1.05,
+    "late": 0.0,
+    "covered": 76.24,
+    "kmh": 60.99,
+    "safe": 97.67,
+    "ret": 25.22
+   },
+   "streets": {
+    "flights": 152.0,
+    "finish": 53.95,
+    "reserve": 46.05,
+    "field": 44.74,
+    "crash": 0.66,
+    "late": 0.66,
+    "covered": 75.73,
+    "kmh": 62.41,
+    "safe": 98.55,
+    "ret": 26.42
+   },
+   "weak": {
+    "flights": 236.0,
+    "finish": 44.49,
+    "reserve": 33.9,
+    "field": 55.08,
+    "crash": 0.42,
+    "late": 0.0,
+    "covered": 63.77,
+    "kmh": 54.74,
+    "safe": 99.24,
+    "ret": 19.63
+   },
+   "windy": {
+    "flights": 122.0,
+    "finish": 15.57,
+    "reserve": 13.11,
+    "field": 83.61,
+    "crash": 0.82,
+    "late": 0.0,
+    "covered": 45.22,
+    "kmh": 55.2,
+    "safe": 99.03,
+    "ret": 12.05
+   },
+   "all": {
+    "flights": 2048.0,
+    "finish": 56.59,
+    "reserve": 50.24,
+    "field": 42.92,
+    "crash": 0.44,
+    "late": 0.05,
+    "covered": 75.59,
+    "kmh": 63.6,
+    "safe": 98.99,
+    "ret": 25.82
+   },
+   "versus conventional": {
+    "finish": [
+     13.09,
+     10.96,
+     15.39
+    ],
+    "reserve": [
+     11.47,
+     9.41,
+     13.71
+    ],
+    "blue": [
+     13.01,
+     9.6,
+     16.84
+    ],
+    "cumulus": [
+     17.35,
+     11.94,
+     23.08
+    ],
+    "fading": [
+     10.43,
+     6.34,
+     14.9
+    ],
+    "highcloud": [
+     12.11,
+     6.8,
+     19.05
+    ],
+    "streets": [
+     16.45,
+     6.73,
+     25.29
+    ],
+    "weak": [
+     16.53,
+     10.63,
+     22.35
+    ],
+    "windy": [
+     2.46,
+     -2.36,
+     6.94
+    ]
+   },
+   "both finished": {
+    "flights": 798,
+    "kmh": 65.8,
+    "conventional": 59.7
+   }
+  },
+  "world-5": {
+   "blue": {
+    "flights": 538.0,
+    "finish": 73.05,
+    "reserve": 65.99,
+    "field": 26.39,
+    "crash": 0.56,
+    "late": 0.0,
+    "covered": 86.53,
+    "kmh": 66.66,
+    "safe": 97.93,
+    "ret": 33.77
+   },
+   "cumulus": {
+    "flights": 340.0,
+    "finish": 67.35,
+    "reserve": 59.71,
+    "field": 32.35,
+    "crash": 0.29,
+    "late": 0.0,
+    "covered": 84.35,
+    "kmh": 64.7,
+    "safe": 99.1,
+    "ret": 31.21
+   },
+   "fading": {
+    "flights": 470.0,
+    "finish": 48.94,
+    "reserve": 44.04,
+    "field": 50.64,
+    "crash": 0.43,
+    "late": 0.0,
+    "covered": 70.94,
+    "kmh": 66.99,
+    "safe": 99.17,
+    "ret": 19.83
+   },
+   "highcloud": {
+    "flights": 190.0,
+    "finish": 53.16,
+    "reserve": 46.32,
+    "field": 45.79,
+    "crash": 1.05,
+    "late": 0.0,
+    "covered": 73.92,
+    "kmh": 62.15,
+    "safe": 97.75,
+    "ret": 24.38
+   },
+   "streets": {
+    "flights": 152.0,
+    "finish": 51.32,
+    "reserve": 44.74,
+    "field": 48.03,
+    "crash": 0.66,
+    "late": 0.0,
+    "covered": 72.12,
+    "kmh": 61.24,
+    "safe": 98.65,
+    "ret": 25.24
+   },
+   "weak": {
+    "flights": 236.0,
+    "finish": 43.22,
+    "reserve": 32.63,
+    "field": 55.93,
+    "crash": 0.85,
+    "late": 0.0,
+    "covered": 63.1,
+    "kmh": 54.15,
+    "safe": 98.51,
+    "ret": 19.07
+   },
+   "windy": {
+    "flights": 122.0,
+    "finish": 17.21,
+    "reserve": 11.48,
+    "field": 81.15,
+    "crash": 1.64,
+    "late": 0.0,
+    "covered": 44.73,
+    "kmh": 51.76,
+    "safe": 98.02,
+    "ret": 12.15
+   },
+   "all": {
+    "flights": 2048.0,
+    "finish": 56.35,
+    "reserve": 49.41,
+    "field": 43.02,
+    "crash": 0.63,
+    "late": 0.0,
+    "covered": 75.16,
+    "kmh": 64.2,
+    "safe": 98.55,
+    "ret": 25.66
+   },
+   "versus conventional": {
+    "finish": [
+     12.84,
+     10.81,
+     14.89
+    ],
+    "reserve": [
+     10.64,
+     8.59,
+     12.8
+    ],
+    "blue": [
+     12.64,
+     9.4,
+     16.08
+    ],
+    "cumulus": [
+     19.41,
+     12.96,
+     25.5
+    ],
+    "fading": [
+     10.0,
+     5.93,
+     14.23
+    ],
+    "highcloud": [
+     10.53,
+     6.64,
+     14.96
+    ],
+    "streets": [
+     13.82,
+     4.22,
+     22.27
+    ],
+    "weak": [
+     15.25,
+     8.33,
+     22.6
+    ],
+    "windy": [
+     4.1,
+     -2.04,
+     9.02
+    ]
+   },
+   "both finished": {
+    "flights": 804,
+    "kmh": 66.1,
+    "conventional": 60.0
+   }
+  }
+ },
+ "main": {
+  "conventional-+-lift-map": {
+   "blue": {
+    "flights": 1021.0,
+    "finish": 76.0,
+    "reserve": 71.2,
+    "field": 22.33,
+    "crash": 1.27,
+    "late": 0.39,
+    "covered": 85.96,
+    "kmh": 68.36,
+    "safe": 94.61,
+    "ret": 34.6
+   },
+   "cumulus": {
+    "flights": 671.0,
+    "finish": 65.42,
+    "reserve": 60.21,
+    "field": 32.94,
+    "crash": 1.64,
+    "late": 0.0,
+    "covered": 80.24,
+    "kmh": 68.62,
+    "safe": 95.26,
+    "ret": 30.05
+   },
+   "fading": {
+    "flights": 932.0,
+    "finish": 59.87,
+    "reserve": 55.36,
+    "field": 39.06,
+    "crash": 0.75,
+    "late": 0.32,
+    "covered": 77.66,
+    "kmh": 72.59,
+    "safe": 98.11,
+    "ret": 23.97
+   },
+   "highcloud": {
+    "flights": 365.0,
+    "finish": 68.77,
+    "reserve": 63.84,
+    "field": 31.23,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 81.82,
+    "kmh": 66.52,
+    "safe": 100.0,
+    "ret": 29.95
+   },
+   "streets": {
+    "flights": 367.0,
+    "finish": 64.85,
+    "reserve": 59.13,
+    "field": 34.33,
+    "crash": 0.82,
+    "late": 0.0,
+    "covered": 80.3,
+    "kmh": 66.44,
+    "safe": 97.67,
+    "ret": 30.08
+   },
+   "weak": {
+    "flights": 502.0,
+    "finish": 43.23,
+    "reserve": 37.05,
+    "field": 54.58,
+    "crash": 2.19,
+    "late": 0.0,
+    "covered": 63.06,
+    "kmh": 63.13,
+    "safe": 96.14,
+    "ret": 19.3
+   },
+   "windy": {
+    "flights": 238.0,
+    "finish": 24.79,
+    "reserve": 18.91,
+    "field": 72.27,
+    "crash": 1.68,
+    "late": 1.26,
+    "covered": 47.94,
+    "kmh": 53.7,
+    "safe": 97.73,
+    "ret": 14.32
+   },
+   "all": {
+    "flights": 4096.0,
+    "finish": 61.96,
+    "reserve": 56.84,
+    "field": 36.6,
+    "crash": 1.2,
+    "late": 0.24,
+    "covered": 77.24,
+    "kmh": 68.19,
+    "safe": 96.83,
+    "ret": 27.56
+   },
+   "versus conventional": {
+    "finish": [
+     0.51,
+     -0.61,
+     1.64
+    ],
+    "reserve": [
+     1.03,
+     -0.26,
+     2.24
+    ],
+    "blue": [
+     0.98,
+     -0.47,
+     2.23
+    ],
+    "cumulus": [
+     1.94,
+     0.0,
+     3.97
+    ],
+    "fading": [
+     0.64,
+     -1.65,
+     3.1
+    ],
+    "highcloud": [
+     1.64,
+     -1.26,
+     4.46
+    ],
+    "streets": [
+     -2.72,
+     -7.82,
+     2.56
+    ],
+    "weak": [
+     -1.0,
+     -3.88,
+     1.79
+    ],
+    "windy": [
+     0.42,
+     -3.19,
+     4.21
+    ]
+   },
+   "both finished": {
+    "flights": 2259,
+    "kmh": 66.0,
+    "conventional": 70.3
+   }
+  },
+  "conventional": {
+   "blue": {
+    "flights": 1021.0,
+    "finish": 75.02,
+    "reserve": 70.03,
+    "field": 24.09,
+    "crash": 0.78,
+    "late": 0.1,
+    "covered": 85.67,
+    "kmh": 71.82,
+    "safe": 96.85,
+    "ret": 34.4
+   },
+   "cumulus": {
+    "flights": 671.0,
+    "finish": 63.49,
+    "reserve": 57.82,
+    "field": 35.02,
+    "crash": 1.49,
+    "late": 0.0,
+    "covered": 78.97,
+    "kmh": 73.59,
+    "safe": 95.92,
+    "ret": 29.38
+   },
+   "fading": {
+    "flights": 932.0,
+    "finish": 59.23,
+    "reserve": 54.4,
+    "field": 40.24,
+    "crash": 0.43,
+    "late": 0.11,
+    "covered": 78.25,
+    "kmh": 78.91,
+    "safe": 98.94,
+    "ret": 23.96
+   },
+   "highcloud": {
+    "flights": 365.0,
+    "finish": 67.12,
+    "reserve": 60.82,
+    "field": 31.78,
+    "crash": 1.1,
+    "late": 0.0,
+    "covered": 82.1,
+    "kmh": 71.76,
+    "safe": 96.67,
+    "ret": 29.34
+   },
+   "streets": {
+    "flights": 367.0,
+    "finish": 67.57,
+    "reserve": 62.67,
+    "field": 31.61,
+    "crash": 0.82,
+    "late": 0.0,
+    "covered": 81.87,
+    "kmh": 70.25,
+    "safe": 97.48,
+    "ret": 31.2
+   },
+   "weak": {
+    "flights": 502.0,
+    "finish": 44.22,
+    "reserve": 35.46,
+    "field": 54.38,
+    "crash": 1.39,
+    "late": 0.0,
+    "covered": 63.31,
+    "kmh": 68.63,
+    "safe": 97.5,
+    "ret": 19.64
+   },
+   "windy": {
+    "flights": 238.0,
+    "finish": 24.37,
+    "reserve": 19.33,
+    "field": 72.69,
+    "crash": 2.1,
+    "late": 0.84,
+    "covered": 51.34,
+    "kmh": 60.81,
+    "safe": 97.19,
+    "ret": 14.52
+   },
+   "all": {
+    "flights": 4096.0,
+    "finish": 61.45,
+    "reserve": 55.81,
+    "field": 37.45,
+    "crash": 1.0,
+    "late": 0.1,
+    "covered": 77.49,
+    "kmh": 72.98,
+    "safe": 97.4,
+    "ret": 27.5
+   }
+  },
+  "old-default": {
+   "blue": {
+    "flights": 1021.0,
+    "finish": 50.93,
+    "reserve": 48.87,
+    "field": 16.45,
+    "crash": 14.1,
+    "late": 18.51,
+    "covered": 82.56,
+    "kmh": 39.36,
+    "safe": 53.85,
+    "ret": 26.31
+   },
+   "cumulus": {
+    "flights": 671.0,
+    "finish": 49.63,
+    "reserve": 46.05,
+    "field": 19.23,
+    "crash": 17.88,
+    "late": 13.26,
+    "covered": 82.07,
+    "kmh": 39.76,
+    "safe": 51.81,
+    "ret": 24.28
+   },
+   "fading": {
+    "flights": 932.0,
+    "finish": 51.39,
+    "reserve": 46.67,
+    "field": 20.71,
+    "crash": 24.57,
+    "late": 3.33,
+    "covered": 76.24,
+    "kmh": 41.61,
+    "safe": 45.73,
+    "ret": 17.66
+   },
+   "highcloud": {
+    "flights": 365.0,
+    "finish": 54.52,
+    "reserve": 51.23,
+    "field": 21.64,
+    "crash": 15.89,
+    "late": 7.95,
+    "covered": 82.38,
+    "kmh": 37.78,
+    "safe": 57.66,
+    "ret": 24.06
+   },
+   "streets": {
+    "flights": 367.0,
+    "finish": 44.41,
+    "reserve": 40.87,
+    "field": 20.44,
+    "crash": 26.16,
+    "late": 8.99,
+    "covered": 75.68,
+    "kmh": 41.81,
+    "safe": 43.86,
+    "ret": 21.74
+   },
+   "weak": {
+    "flights": 502.0,
+    "finish": 43.82,
+    "reserve": 35.86,
+    "field": 27.29,
+    "crash": 21.91,
+    "late": 6.97,
+    "covered": 70.39,
+    "kmh": 33.91,
+    "safe": 55.47,
+    "ret": 18.11
+   },
+   "windy": {
+    "flights": 238.0,
+    "finish": 10.08,
+    "reserve": 7.56,
+    "field": 35.71,
+    "crash": 40.76,
+    "late": 13.45,
+    "covered": 40.77,
+    "kmh": 31.72,
+    "safe": 46.7,
+    "ret": 7.04
+   },
+   "all": {
+    "flights": 4096.0,
+    "finish": 47.31,
+    "reserve": 43.41,
+    "field": 21.14,
+    "crash": 20.85,
+    "late": 10.69,
+    "covered": 76.49,
+    "kmh": 39.31,
+    "safe": 50.35,
+    "ret": 21.28
+   },
+   "versus conventional": {
+    "finish": [
+     -14.14,
+     -16.94,
+     -11.16
+    ],
+    "reserve": [
+     -12.4,
+     -15.16,
+     -9.53
+    ],
+    "blue": [
+     -24.09,
+     -28.82,
+     -18.91
+    ],
+    "cumulus": [
+     -13.86,
+     -18.44,
+     -8.58
+    ],
+    "fading": [
+     -7.83,
+     -11.55,
+     -4.08
+    ],
+    "highcloud": [
+     -12.6,
+     -20.63,
+     -4.33
+    ],
+    "streets": [
+     -23.16,
+     -31.9,
+     -15.11
+    ],
+    "weak": [
+     -0.4,
+     -5.49,
+     4.86
+    ],
+    "windy": [
+     -14.29,
+     -23.61,
+     -1.96
+    ]
+   },
+   "both finished": {
+    "flights": 1614,
+    "kmh": 39.2,
+    "conventional": 73.1
+   }
+  },
+  "sees-the-true-lift": {
+   "blue": {
+    "flights": 1021.0,
+    "finish": 91.09,
+    "reserve": 88.44,
+    "field": 8.72,
+    "crash": 0.2,
+    "late": 0.0,
+    "covered": 95.02,
+    "kmh": 91.95,
+    "safe": 97.8,
+    "ret": 40.85
+   },
+   "cumulus": {
+    "flights": 671.0,
+    "finish": 81.67,
+    "reserve": 78.09,
+    "field": 17.88,
+    "crash": 0.45,
+    "late": 0.0,
+    "covered": 90.68,
+    "kmh": 88.4,
+    "safe": 97.56,
+    "ret": 36.69
+   },
+   "fading": {
+    "flights": 932.0,
+    "finish": 72.85,
+    "reserve": 69.31,
+    "field": 27.15,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 85.04,
+    "kmh": 83.85,
+    "safe": 100.0,
+    "ret": 29.15
+   },
+   "highcloud": {
+    "flights": 365.0,
+    "finish": 83.84,
+    "reserve": 81.92,
+    "field": 15.89,
+    "crash": 0.27,
+    "late": 0.0,
+    "covered": 91.27,
+    "kmh": 86.58,
+    "safe": 98.31,
+    "ret": 36.23
+   },
+   "streets": {
+    "flights": 367.0,
+    "finish": 80.93,
+    "reserve": 77.66,
+    "field": 19.07,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 89.59,
+    "kmh": 88.22,
+    "safe": 100.0,
+    "ret": 36.55
+   },
+   "weak": {
+    "flights": 502.0,
+    "finish": 68.73,
+    "reserve": 59.76,
+    "field": 30.28,
+    "crash": 1.0,
+    "late": 0.0,
+    "covered": 80.89,
+    "kmh": 73.2,
+    "safe": 96.82,
+    "ret": 29.26
+   },
+   "windy": {
+    "flights": 238.0,
+    "finish": 55.88,
+    "reserve": 46.64,
+    "field": 42.86,
+    "crash": 1.26,
+    "late": 0.0,
+    "covered": 73.18,
+    "kmh": 65.47,
+    "safe": 97.14,
+    "ret": 25.94
+   },
+   "all": {
+    "flights": 4096.0,
+    "finish": 79.05,
+    "reserve": 74.9,
+    "field": 20.61,
+    "crash": 0.34,
+    "late": 0.0,
+    "covered": 88.22,
+    "kmh": 85.72,
+    "safe": 98.37,
+    "ret": 34.42
+   },
+   "versus conventional": {
+    "finish": [
+     17.6,
+     15.34,
+     19.94
+    ],
+    "reserve": [
+     19.09,
+     16.77,
+     21.35
+    ],
+    "blue": [
+     16.06,
+     11.91,
+     20.98
+    ],
+    "cumulus": [
+     18.18,
+     14.45,
+     21.79
+    ],
+    "fading": [
+     13.63,
+     10.65,
+     16.74
+    ],
+    "highcloud": [
+     16.71,
+     10.19,
+     23.68
+    ],
+    "streets": [
+     13.35,
+     7.34,
+     21.43
+    ],
+    "weak": [
+     24.5,
+     19.61,
+     29.5
+    ],
+    "windy": [
+     31.51,
+     22.59,
+     42.56
+    ]
+   },
+   "both finished": {
+    "flights": 2443,
+    "kmh": 89.3,
+    "conventional": 69.7
+   }
+  },
+  "world-1": {
+   "blue": {
+    "flights": 1021.0,
+    "finish": 87.27,
+    "reserve": 83.15,
+    "field": 12.14,
+    "crash": 0.59,
+    "late": 0.0,
+    "covered": 93.11,
+    "kmh": 81.26,
+    "safe": 95.38,
+    "ret": 39.2
+   },
+   "cumulus": {
+    "flights": 671.0,
+    "finish": 75.56,
+    "reserve": 70.79,
+    "field": 23.99,
+    "crash": 0.45,
+    "late": 0.0,
+    "covered": 87.16,
+    "kmh": 80.36,
+    "safe": 98.17,
+    "ret": 34.26
+   },
+   "fading": {
+    "flights": 932.0,
+    "finish": 67.6,
+    "reserve": 63.3,
+    "field": 32.3,
+    "crash": 0.0,
+    "late": 0.11,
+    "covered": 82.38,
+    "kmh": 80.81,
+    "safe": 100.0,
+    "ret": 27.12
+   },
+   "highcloud": {
+    "flights": 365.0,
+    "finish": 78.63,
+    "reserve": 73.7,
+    "field": 21.37,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 89.4,
+    "kmh": 78.24,
+    "safe": 100.0,
+    "ret": 34.07
+   },
+   "streets": {
+    "flights": 367.0,
+    "finish": 77.93,
+    "reserve": 73.84,
+    "field": 21.25,
+    "crash": 0.82,
+    "late": 0.0,
+    "covered": 88.41,
+    "kmh": 78.98,
+    "safe": 96.3,
+    "ret": 35.28
+   },
+   "weak": {
+    "flights": 502.0,
+    "finish": 60.96,
+    "reserve": 52.99,
+    "field": 37.85,
+    "crash": 1.2,
+    "late": 0.0,
+    "covered": 75.33,
+    "kmh": 67.7,
+    "safe": 96.94,
+    "ret": 26.26
+   },
+   "windy": {
+    "flights": 238.0,
+    "finish": 43.28,
+    "reserve": 34.45,
+    "field": 55.04,
+    "crash": 1.26,
+    "late": 0.42,
+    "covered": 64.45,
+    "kmh": 61.14,
+    "safe": 97.76,
+    "ret": 21.38
+   },
+   "all": {
+    "flights": 4096.0,
+    "finish": 73.49,
+    "reserve": 68.41,
+    "field": 25.95,
+    "crash": 0.51,
+    "late": 0.05,
+    "covered": 85.1,
+    "kmh": 78.44,
+    "safe": 98.06,
+    "ret": 32.21
+   },
+   "versus conventional": {
+    "finish": [
+     12.04,
+     10.38,
+     13.75
+    ],
+    "reserve": [
+     12.6,
+     10.94,
+     14.3
+    ],
+    "blue": [
+     12.24,
+     8.84,
+     16.42
+    ],
+    "cumulus": [
+     12.07,
+     8.45,
+     15.35
+    ],
+    "fading": [
+     8.37,
+     5.45,
+     11.43
+    ],
+    "highcloud": [
+     11.51,
+     6.96,
+     16.67
+    ],
+    "streets": [
+     10.35,
+     4.71,
+     17.2
+    ],
+    "weak": [
+     16.73,
+     12.05,
+     21.41
+    ],
+    "windy": [
+     18.91,
+     11.76,
+     26.46
+    ]
+   },
+   "both finished": {
+    "flights": 2378,
+    "kmh": 79.9,
+    "conventional": 69.9
+   }
+  },
+  "world-2": {
+   "blue": {
+    "flights": 1021.0,
+    "finish": 85.6,
+    "reserve": 80.8,
+    "field": 13.91,
+    "crash": 0.49,
+    "late": 0.0,
+    "covered": 92.26,
+    "kmh": 79.24,
+    "safe": 96.6,
+    "ret": 38.51
+   },
+   "cumulus": {
+    "flights": 671.0,
+    "finish": 75.86,
+    "reserve": 71.54,
+    "field": 23.55,
+    "crash": 0.6,
+    "late": 0.0,
+    "covered": 87.16,
+    "kmh": 79.37,
+    "safe": 97.53,
+    "ret": 34.33
+   },
+   "fading": {
+    "flights": 932.0,
+    "finish": 67.92,
+    "reserve": 62.77,
+    "field": 31.65,
+    "crash": 0.32,
+    "late": 0.11,
+    "covered": 81.75,
+    "kmh": 78.16,
+    "safe": 98.99,
+    "ret": 27.02
+   },
+   "highcloud": {
+    "flights": 365.0,
+    "finish": 77.81,
+    "reserve": 72.05,
+    "field": 21.92,
+    "crash": 0.27,
+    "late": 0.0,
+    "covered": 88.19,
+    "kmh": 75.51,
+    "safe": 98.77,
+    "ret": 33.56
+   },
+   "streets": {
+    "flights": 367.0,
+    "finish": 75.75,
+    "reserve": 72.75,
+    "field": 23.98,
+    "crash": 0.27,
+    "late": 0.0,
+    "covered": 86.79,
+    "kmh": 77.68,
+    "safe": 98.88,
+    "ret": 34.54
+   },
+   "weak": {
+    "flights": 502.0,
+    "finish": 61.95,
+    "reserve": 54.18,
+    "field": 37.65,
+    "crash": 0.4,
+    "late": 0.0,
+    "covered": 76.74,
+    "kmh": 66.49,
+    "safe": 98.95,
+    "ret": 26.81
+   },
+   "windy": {
+    "flights": 238.0,
+    "finish": 40.34,
+    "reserve": 33.19,
+    "field": 58.82,
+    "crash": 0.84,
+    "late": 0.0,
+    "covered": 62.35,
+    "kmh": 60.01,
+    "safe": 98.59,
+    "ret": 20.41
+   },
+   "all": {
+    "flights": 4096.0,
+    "finish": 72.88,
+    "reserve": 67.65,
+    "field": 26.66,
+    "crash": 0.44,
+    "late": 0.02,
+    "covered": 84.54,
+    "kmh": 76.59,
+    "safe": 98.38,
+    "ret": 31.93
+   },
+   "versus conventional": {
+    "finish": [
+     11.43,
+     9.61,
+     13.31
+    ],
+    "reserve": [
+     11.84,
+     9.88,
+     13.81
+    ],
+    "blue": [
+     10.58,
+     7.15,
+     14.52
+    ],
+    "cumulus": [
+     12.37,
+     8.46,
+     16.07
+    ],
+    "fading": [
+     8.69,
+     6.08,
+     11.39
+    ],
+    "highcloud": [
+     10.68,
+     5.52,
+     16.95
+    ],
+    "streets": [
+     8.17,
+     3.31,
+     14.32
+    ],
+    "weak": [
+     17.73,
+     12.96,
+     22.77
+    ],
+    "windy": [
+     15.97,
+     8.5,
+     25.79
+    ]
+   },
+   "both finished": {
+    "flights": 2366,
+    "kmh": 78.0,
+    "conventional": 69.9
+   }
+  },
+  "world-3": {
+   "blue": {
+    "flights": 1021.0,
+    "finish": 87.56,
+    "reserve": 82.86,
+    "field": 12.14,
+    "crash": 0.29,
+    "late": 0.0,
+    "covered": 93.19,
+    "kmh": 82.92,
+    "safe": 97.64,
+    "ret": 39.33
+   },
+   "cumulus": {
+    "flights": 671.0,
+    "finish": 77.79,
+    "reserve": 72.73,
+    "field": 21.91,
+    "crash": 0.3,
+    "late": 0.0,
+    "covered": 88.68,
+    "kmh": 82.04,
+    "safe": 98.66,
+    "ret": 35.13
+   },
+   "fading": {
+    "flights": 932.0,
+    "finish": 68.67,
+    "reserve": 63.73,
+    "field": 30.79,
+    "crash": 0.43,
+    "late": 0.11,
+    "covered": 82.4,
+    "kmh": 81.14,
+    "safe": 98.63,
+    "ret": 27.4
+   },
+   "highcloud": {
+    "flights": 365.0,
+    "finish": 78.63,
+    "reserve": 72.05,
+    "field": 20.82,
+    "crash": 0.55,
+    "late": 0.0,
+    "covered": 88.94,
+    "kmh": 79.57,
+    "safe": 97.44,
+    "ret": 33.9
+   },
+   "streets": {
+    "flights": 367.0,
+    "finish": 75.75,
+    "reserve": 70.03,
+    "field": 23.43,
+    "crash": 0.82,
+    "late": 0.0,
+    "covered": 87.04,
+    "kmh": 81.54,
+    "safe": 96.63,
+    "ret": 34.35
+   },
+   "weak": {
+    "flights": 502.0,
+    "finish": 60.16,
+    "reserve": 51.79,
+    "field": 38.25,
+    "crash": 1.59,
+    "late": 0.0,
+    "covered": 74.73,
+    "kmh": 70.06,
+    "safe": 96.0,
+    "ret": 25.92
+   },
+   "windy": {
+    "flights": 238.0,
+    "finish": 42.02,
+    "reserve": 32.77,
+    "field": 57.56,
+    "crash": 0.42,
+    "late": 0.0,
+    "covered": 63.57,
+    "kmh": 63.85,
+    "safe": 99.28,
+    "ret": 20.95
+   },
+   "all": {
+    "flights": 4096.0,
+    "finish": 73.8,
+    "reserve": 68.02,
+    "field": 25.61,
+    "crash": 0.56,
+    "late": 0.02,
+    "covered": 85.08,
+    "kmh": 80.03,
+    "safe": 97.85,
+    "ret": 32.29
+   },
+   "versus conventional": {
+    "finish": [
+     12.35,
+     10.62,
+     14.12
+    ],
+    "reserve": [
+     12.21,
+     10.22,
+     14.26
+    ],
+    "blue": [
+     12.54,
+     9.55,
+     16.18
+    ],
+    "cumulus": [
+     14.31,
+     10.5,
+     17.72
+    ],
+    "fading": [
+     9.44,
+     6.3,
+     12.75
+    ],
+    "highcloud": [
+     11.51,
+     6.38,
+     17.42
+    ],
+    "streets": [
+     8.17,
+     4.37,
+     13.18
+    ],
+    "weak": [
+     15.94,
+     11.61,
+     20.65
+    ],
+    "windy": [
+     17.65,
+     9.06,
+     29.07
+    ]
+   },
+   "both finished": {
+    "flights": 2377,
+    "kmh": 81.5,
+    "conventional": 69.9
+   }
+  },
+  "world-4": {
+   "blue": {
+    "flights": 1021.0,
+    "finish": 86.78,
+    "reserve": 82.66,
+    "field": 13.12,
+    "crash": 0.1,
+    "late": 0.0,
+    "covered": 92.91,
+    "kmh": 82.26,
+    "safe": 99.26,
+    "ret": 39.09
+   },
+   "cumulus": {
+    "flights": 671.0,
+    "finish": 77.35,
+    "reserve": 71.83,
+    "field": 22.35,
+    "crash": 0.3,
+    "late": 0.0,
+    "covered": 87.53,
+    "kmh": 81.19,
+    "safe": 98.68,
+    "ret": 34.85
+   },
+   "fading": {
+    "flights": 932.0,
+    "finish": 68.56,
+    "reserve": 65.34,
+    "field": 31.12,
+    "crash": 0.21,
+    "late": 0.11,
+    "covered": 82.71,
+    "kmh": 77.38,
+    "safe": 99.32,
+    "ret": 27.43
+   },
+   "highcloud": {
+    "flights": 365.0,
+    "finish": 79.45,
+    "reserve": 74.52,
+    "field": 20.55,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 88.28,
+    "kmh": 78.52,
+    "safe": 100.0,
+    "ret": 34.24
+   },
+   "streets": {
+    "flights": 367.0,
+    "finish": 76.02,
+    "reserve": 71.39,
+    "field": 23.43,
+    "crash": 0.54,
+    "late": 0.0,
+    "covered": 87.14,
+    "kmh": 80.14,
+    "safe": 97.73,
+    "ret": 34.6
+   },
+   "weak": {
+    "flights": 502.0,
+    "finish": 64.74,
+    "reserve": 54.98,
+    "field": 35.06,
+    "crash": 0.2,
+    "late": 0.0,
+    "covered": 77.57,
+    "kmh": 66.38,
+    "safe": 99.44,
+    "ret": 27.67
+   },
+   "windy": {
+    "flights": 238.0,
+    "finish": 39.08,
+    "reserve": 30.25,
+    "field": 60.08,
+    "crash": 0.84,
+    "late": 0.0,
+    "covered": 60.74,
+    "kmh": 64.82,
+    "safe": 98.62,
+    "ret": 19.69
+   },
+   "all": {
+    "flights": 4096.0,
+    "finish": 74.0,
+    "reserve": 68.77,
+    "field": 25.73,
+    "crash": 0.24,
+    "late": 0.02,
+    "covered": 85.03,
+    "kmh": 78.26,
+    "safe": 99.06,
+    "ret": 32.38
+   },
+   "versus conventional": {
+    "finish": [
+     12.55,
+     10.71,
+     14.54
+    ],
+    "reserve": [
+     12.96,
+     11.11,
+     14.84
+    ],
+    "blue": [
+     11.75,
+     8.22,
+     16.07
+    ],
+    "cumulus": [
+     13.86,
+     10.1,
+     17.6
+    ],
+    "fading": [
+     9.33,
+     6.33,
+     12.51
+    ],
+    "highcloud": [
+     12.33,
+     7.25,
+     18.46
+    ],
+    "streets": [
+     8.45,
+     3.32,
+     15.79
+    ],
+    "weak": [
+     20.52,
+     15.16,
+     26.43
+    ],
+    "windy": [
+     14.71,
+     10.59,
+     22.35
+    ]
+   },
+   "both finished": {
+    "flights": 2376,
+    "kmh": 80.5,
+    "conventional": 69.9
+   }
+  },
+  "world-5": {
+   "blue": {
+    "flights": 1021.0,
+    "finish": 87.27,
+    "reserve": 82.57,
+    "field": 12.14,
+    "crash": 0.49,
+    "late": 0.1,
+    "covered": 92.48,
+    "kmh": 81.7,
+    "safe": 96.12,
+    "ret": 39.1
+   },
+   "cumulus": {
+    "flights": 671.0,
+    "finish": 76.15,
+    "reserve": 71.24,
+    "field": 23.55,
+    "crash": 0.3,
+    "late": 0.0,
+    "covered": 87.42,
+    "kmh": 79.49,
+    "safe": 98.75,
+    "ret": 34.44
+   },
+   "fading": {
+    "flights": 932.0,
+    "finish": 68.67,
+    "reserve": 63.3,
+    "field": 31.22,
+    "crash": 0.11,
+    "late": 0.0,
+    "covered": 82.33,
+    "kmh": 78.93,
+    "safe": 99.66,
+    "ret": 27.34
+   },
+   "highcloud": {
+    "flights": 365.0,
+    "finish": 77.81,
+    "reserve": 73.7,
+    "field": 22.19,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 88.79,
+    "kmh": 77.52,
+    "safe": 100.0,
+    "ret": 33.81
+   },
+   "streets": {
+    "flights": 367.0,
+    "finish": 74.39,
+    "reserve": 69.21,
+    "field": 25.07,
+    "crash": 0.54,
+    "late": 0.0,
+    "covered": 86.09,
+    "kmh": 79.21,
+    "safe": 97.87,
+    "ret": 33.87
+   },
+   "weak": {
+    "flights": 502.0,
+    "finish": 60.56,
+    "reserve": 53.78,
+    "field": 38.84,
+    "crash": 0.6,
+    "late": 0.0,
+    "covered": 74.07,
+    "kmh": 68.21,
+    "safe": 98.48,
+    "ret": 26.19
+   },
+   "windy": {
+    "flights": 238.0,
+    "finish": 38.66,
+    "reserve": 33.61,
+    "field": 59.24,
+    "crash": 2.1,
+    "late": 0.0,
+    "covered": 61.59,
+    "kmh": 63.42,
+    "safe": 96.58,
+    "ret": 19.76
+   },
+   "all": {
+    "flights": 4096.0,
+    "finish": 73.12,
+    "reserve": 67.97,
+    "field": 26.42,
+    "crash": 0.44,
+    "late": 0.02,
+    "covered": 84.39,
+    "kmh": 78.18,
+    "safe": 98.36,
+    "ret": 32.01
+   },
+   "versus conventional": {
+    "finish": [
+     11.67,
+     9.92,
+     13.5
+    ],
+    "reserve": [
+     12.16,
+     10.43,
+     13.97
+    ],
+    "blue": [
+     12.24,
+     8.82,
+     16.31
+    ],
+    "cumulus": [
+     12.67,
+     8.73,
+     16.85
+    ],
+    "fading": [
+     9.44,
+     6.9,
+     12.23
+    ],
+    "highcloud": [
+     10.68,
+     4.93,
+     17.38
+    ],
+    "streets": [
+     6.81,
+     2.05,
+     13.97
+    ],
+    "weak": [
+     16.33,
+     12.24,
+     20.58
+    ],
+    "windy": [
+     14.29,
+     9.95,
+     21.91
+    ]
+   },
+   "both finished": {
+    "flights": 2367,
+    "kmh": 79.9,
+    "conventional": 69.9
+   }
+  }
+ },
+ "new-glider": {
+  "conventional-+-lift-map": {
+   "blue": {
+    "flights": 523.0,
+    "finish": 76.29,
+    "reserve": 71.89,
+    "field": 23.14,
+    "crash": 0.38,
+    "late": 0.19,
+    "covered": 85.79,
+    "kmh": 72.0,
+    "safe": 98.37,
+    "ret": 34.73
+   },
+   "cumulus": {
+    "flights": 338.0,
+    "finish": 68.05,
+    "reserve": 61.54,
+    "field": 30.47,
+    "crash": 1.48,
+    "late": 0.0,
+    "covered": 81.45,
+    "kmh": 72.11,
+    "safe": 95.37,
+    "ret": 30.7
+   },
+   "fading": {
+    "flights": 447.0,
+    "finish": 62.64,
+    "reserve": 57.05,
+    "field": 37.36,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 79.49,
+    "kmh": 76.41,
+    "safe": 100.0,
+    "ret": 25.03
+   },
+   "highcloud": {
+    "flights": 198.0,
+    "finish": 65.15,
+    "reserve": 58.08,
+    "field": 32.32,
+    "crash": 2.53,
+    "late": 0.0,
+    "covered": 80.81,
+    "kmh": 68.82,
+    "safe": 92.75,
+    "ret": 28.46
+   },
+   "streets": {
+    "flights": 163.0,
+    "finish": 66.26,
+    "reserve": 59.51,
+    "field": 33.13,
+    "crash": 0.61,
+    "late": 0.0,
+    "covered": 80.97,
+    "kmh": 68.13,
+    "safe": 98.18,
+    "ret": 30.6
+   },
+   "weak": {
+    "flights": 238.0,
+    "finish": 44.54,
+    "reserve": 34.87,
+    "field": 54.62,
+    "crash": 0.84,
+    "late": 0.0,
+    "covered": 62.28,
+    "kmh": 68.55,
+    "safe": 98.48,
+    "ret": 19.64
+   },
+   "windy": {
+    "flights": 141.0,
+    "finish": 22.7,
+    "reserve": 17.02,
+    "field": 74.47,
+    "crash": 2.13,
+    "late": 0.71,
+    "covered": 49.7,
+    "kmh": 58.09,
+    "safe": 97.22,
+    "ret": 13.68
+   },
+   "all": {
+    "flights": 2048.0,
+    "finish": 62.7,
+    "reserve": 56.54,
+    "field": 36.33,
+    "crash": 0.88,
+    "late": 0.1,
+    "covered": 77.62,
+    "kmh": 71.7,
+    "safe": 97.64,
+    "ret": 27.81
+   },
+   "versus conventional": {
+    "finish": [
+     -0.49,
+     -2.14,
+     1.09
+    ],
+    "reserve": [
+     -0.98,
+     -2.6,
+     0.64
+    ],
+    "blue": [
+     -3.82,
+     -6.72,
+     -1.03
+    ],
+    "cumulus": [
+     0.89,
+     -3.58,
+     4.83
+    ],
+    "fading": [
+     2.01,
+     -1.07,
+     5.06
+    ],
+    "highcloud": [
+     2.02,
+     -2.48,
+     6.74
+    ],
+    "streets": [
+     -0.61,
+     -6.98,
+     6.71
+    ],
+    "weak": [
+     -2.1,
+     -6.2,
+     2.59
+    ],
+    "windy": [
+     0.0,
+     -2.0,
+     4.05
+    ]
+   },
+   "both finished": {
+    "flights": 1159,
+    "kmh": 70.0,
+    "conventional": 74.0
+   }
+  },
+  "conventional": {
+   "blue": {
+    "flights": 523.0,
+    "finish": 80.11,
+    "reserve": 74.57,
+    "field": 19.5,
+    "crash": 0.38,
+    "late": 0.0,
+    "covered": 87.35,
+    "kmh": 75.32,
+    "safe": 98.08,
+    "ret": 36.06
+   },
+   "cumulus": {
+    "flights": 338.0,
+    "finish": 67.16,
+    "reserve": 59.76,
+    "field": 32.25,
+    "crash": 0.59,
+    "late": 0.0,
+    "covered": 82.39,
+    "kmh": 76.23,
+    "safe": 98.2,
+    "ret": 30.62
+   },
+   "fading": {
+    "flights": 447.0,
+    "finish": 60.63,
+    "reserve": 55.48,
+    "field": 38.26,
+    "crash": 1.12,
+    "late": 0.0,
+    "covered": 79.13,
+    "kmh": 83.14,
+    "safe": 97.16,
+    "ret": 24.44
+   },
+   "highcloud": {
+    "flights": 198.0,
+    "finish": 63.13,
+    "reserve": 59.6,
+    "field": 35.86,
+    "crash": 1.01,
+    "late": 0.0,
+    "covered": 78.79,
+    "kmh": 73.29,
+    "safe": 97.26,
+    "ret": 28.12
+   },
+   "streets": {
+    "flights": 163.0,
+    "finish": 66.87,
+    "reserve": 61.35,
+    "field": 32.52,
+    "crash": 0.61,
+    "late": 0.0,
+    "covered": 82.43,
+    "kmh": 72.21,
+    "safe": 98.15,
+    "ret": 31.06
+   },
+   "weak": {
+    "flights": 238.0,
+    "finish": 46.64,
+    "reserve": 39.92,
+    "field": 52.52,
+    "crash": 0.84,
+    "late": 0.0,
+    "covered": 64.06,
+    "kmh": 73.47,
+    "safe": 98.43,
+    "ret": 20.65
+   },
+   "windy": {
+    "flights": 141.0,
+    "finish": 22.7,
+    "reserve": 17.73,
+    "field": 74.47,
+    "crash": 2.13,
+    "late": 0.71,
+    "covered": 50.53,
+    "kmh": 62.65,
+    "safe": 97.22,
+    "ret": 13.83
+   },
+   "all": {
+    "flights": 2048.0,
+    "finish": 63.18,
+    "reserve": 57.52,
+    "field": 35.94,
+    "crash": 0.83,
+    "late": 0.05,
+    "covered": 78.28,
+    "kmh": 76.19,
+    "safe": 97.74,
+    "ret": 28.14
+   }
+  },
+  "sees-the-true-lift": {
+   "blue": {
+    "flights": 523.0,
+    "finish": 91.97,
+    "reserve": 90.06,
+    "field": 7.65,
+    "crash": 0.38,
+    "late": 0.0,
+    "covered": 95.8,
+    "kmh": 96.59,
+    "safe": 95.24,
+    "ret": 41.16
+   },
+   "cumulus": {
+    "flights": 338.0,
+    "finish": 84.02,
+    "reserve": 80.77,
+    "field": 15.98,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 92.34,
+    "kmh": 91.04,
+    "safe": 100.0,
+    "ret": 37.45
+   },
+   "fading": {
+    "flights": 447.0,
+    "finish": 74.72,
+    "reserve": 70.69,
+    "field": 24.83,
+    "crash": 0.45,
+    "late": 0.0,
+    "covered": 86.01,
+    "kmh": 87.72,
+    "safe": 98.23,
+    "ret": 29.78
+   },
+   "highcloud": {
+    "flights": 198.0,
+    "finish": 76.77,
+    "reserve": 73.74,
+    "field": 23.23,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 87.28,
+    "kmh": 89.64,
+    "safe": 100.0,
+    "ret": 33.7
+   },
+   "streets": {
+    "flights": 163.0,
+    "finish": 85.89,
+    "reserve": 82.82,
+    "field": 14.11,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 92.77,
+    "kmh": 89.95,
+    "safe": 100.0,
+    "ret": 38.48
+   },
+   "weak": {
+    "flights": 238.0,
+    "finish": 64.71,
+    "reserve": 58.4,
+    "field": 34.45,
+    "crash": 0.84,
+    "late": 0.0,
+    "covered": 77.74,
+    "kmh": 80.15,
+    "safe": 97.62,
+    "ret": 27.82
+   },
+   "windy": {
+    "flights": 141.0,
+    "finish": 63.83,
+    "reserve": 50.35,
+    "field": 34.75,
+    "crash": 1.42,
+    "late": 0.0,
+    "covered": 78.86,
+    "kmh": 70.18,
+    "safe": 96.08,
+    "ret": 28.88
+   },
+   "all": {
+    "flights": 2048.0,
+    "finish": 79.83,
+    "reserve": 75.73,
+    "field": 19.78,
+    "crash": 0.39,
+    "late": 0.0,
+    "covered": 88.76,
+    "kmh": 89.6,
+    "safe": 98.06,
+    "ret": 34.73
+   },
+   "versus conventional": {
+    "finish": [
+     16.65,
+     13.52,
+     20.06
+    ],
+    "reserve": [
+     18.21,
+     15.49,
+     21.1
+    ],
+    "blue": [
+     11.85,
+     7.14,
+     17.58
+    ],
+    "cumulus": [
+     16.86,
+     10.81,
+     23.02
+    ],
+    "fading": [
+     14.09,
+     9.98,
+     18.22
+    ],
+    "highcloud": [
+     13.64,
+     6.4,
+     20.54
+    ],
+    "streets": [
+     19.02,
+     10.1,
+     29.6
+    ],
+    "weak": [
+     18.07,
+     11.72,
+     24.53
+    ],
+    "windy": [
+     41.13,
+     30.17,
+     51.6
+    ]
+   },
+   "both finished": {
+    "flights": 1262,
+    "kmh": 93.7,
+    "conventional": 73.2
+   }
+  },
+  "world-1": {
+   "blue": {
+    "flights": 523.0,
+    "finish": 86.42,
+    "reserve": 81.64,
+    "field": 13.58,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 92.04,
+    "kmh": 86.76,
+    "safe": 100.0,
+    "ret": 38.79
+   },
+   "cumulus": {
+    "flights": 338.0,
+    "finish": 80.77,
+    "reserve": 73.96,
+    "field": 19.23,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 90.7,
+    "kmh": 82.64,
+    "safe": 100.0,
+    "ret": 35.95
+   },
+   "fading": {
+    "flights": 447.0,
+    "finish": 67.79,
+    "reserve": 63.76,
+    "field": 31.32,
+    "crash": 0.89,
+    "late": 0.0,
+    "covered": 82.37,
+    "kmh": 86.29,
+    "safe": 97.22,
+    "ret": 27.19
+   },
+   "highcloud": {
+    "flights": 198.0,
+    "finish": 75.25,
+    "reserve": 71.72,
+    "field": 24.24,
+    "crash": 0.51,
+    "late": 0.0,
+    "covered": 86.8,
+    "kmh": 80.71,
+    "safe": 97.96,
+    "ret": 32.98
+   },
+   "streets": {
+    "flights": 163.0,
+    "finish": 77.91,
+    "reserve": 73.62,
+    "field": 22.09,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 88.98,
+    "kmh": 82.98,
+    "safe": 100.0,
+    "ret": 35.46
+   },
+   "weak": {
+    "flights": 238.0,
+    "finish": 60.92,
+    "reserve": 54.62,
+    "field": 38.66,
+    "crash": 0.42,
+    "late": 0.0,
+    "covered": 74.63,
+    "kmh": 73.3,
+    "safe": 98.92,
+    "ret": 26.38
+   },
+   "windy": {
+    "flights": 141.0,
+    "finish": 44.68,
+    "reserve": 35.46,
+    "field": 53.9,
+    "crash": 1.42,
+    "late": 0.0,
+    "covered": 67.26,
+    "kmh": 63.64,
+    "safe": 97.44,
+    "ret": 22.17
+   },
+   "all": {
+    "flights": 2048.0,
+    "finish": 73.83,
+    "reserve": 68.55,
+    "field": 25.78,
+    "crash": 0.39,
+    "late": 0.0,
+    "covered": 85.23,
+    "kmh": 82.75,
+    "safe": 98.51,
+    "ret": 32.38
+   },
+   "versus conventional": {
+    "finish": [
+     10.64,
+     8.38,
+     13.05
+    ],
+    "reserve": [
+     11.04,
+     9.05,
+     13.13
+    ],
+    "blue": [
+     6.31,
+     2.25,
+     11.07
+    ],
+    "cumulus": [
+     13.61,
+     7.89,
+     19.21
+    ],
+    "fading": [
+     7.16,
+     3.51,
+     11.02
+    ],
+    "highcloud": [
+     12.12,
+     5.56,
+     17.86
+    ],
+    "streets": [
+     11.04,
+     6.22,
+     17.39
+    ],
+    "weak": [
+     14.29,
+     8.16,
+     21.49
+    ],
+    "windy": [
+     21.99,
+     15.1,
+     30.37
+    ]
+   },
+   "both finished": {
+    "flights": 1223,
+    "kmh": 84.5,
+    "conventional": 73.4
+   }
+  },
+  "world-2": {
+   "blue": {
+    "flights": 523.0,
+    "finish": 86.23,
+    "reserve": 78.97,
+    "field": 13.77,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 92.22,
+    "kmh": 85.64,
+    "safe": 100.0,
+    "ret": 38.57
+   },
+   "cumulus": {
+    "flights": 338.0,
+    "finish": 78.11,
+    "reserve": 72.49,
+    "field": 21.6,
+    "crash": 0.3,
+    "late": 0.0,
+    "covered": 89.56,
+    "kmh": 83.75,
+    "safe": 98.65,
+    "ret": 34.99
+   },
+   "fading": {
+    "flights": 447.0,
+    "finish": 70.47,
+    "reserve": 68.01,
+    "field": 29.53,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 84.48,
+    "kmh": 85.02,
+    "safe": 100.0,
+    "ret": 28.41
+   },
+   "highcloud": {
+    "flights": 198.0,
+    "finish": 72.22,
+    "reserve": 67.17,
+    "field": 27.78,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 83.84,
+    "kmh": 80.74,
+    "safe": 100.0,
+    "ret": 31.67
+   },
+   "streets": {
+    "flights": 163.0,
+    "finish": 77.3,
+    "reserve": 72.39,
+    "field": 22.7,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 86.4,
+    "kmh": 81.87,
+    "safe": 100.0,
+    "ret": 34.97
+   },
+   "weak": {
+    "flights": 238.0,
+    "finish": 61.34,
+    "reserve": 52.52,
+    "field": 38.66,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 76.74,
+    "kmh": 73.73,
+    "safe": 100.0,
+    "ret": 26.53
+   },
+   "windy": {
+    "flights": 141.0,
+    "finish": 46.81,
+    "reserve": 36.17,
+    "field": 53.19,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 65.87,
+    "kmh": 65.11,
+    "safe": 100.0,
+    "ret": 22.69
+   },
+   "all": {
+    "flights": 2048.0,
+    "finish": 73.78,
+    "reserve": 67.82,
+    "field": 26.17,
+    "crash": 0.05,
+    "late": 0.0,
+    "covered": 85.2,
+    "kmh": 82.35,
+    "safe": 99.81,
+    "ret": 32.32
+   },
+   "versus conventional": {
+    "finish": [
+     10.6,
+     8.17,
+     13.16
+    ],
+    "reserve": [
+     10.3,
+     8.11,
+     12.69
+    ],
+    "blue": [
+     6.12,
+     2.23,
+     11.0
+    ],
+    "cumulus": [
+     10.95,
+     5.6,
+     15.93
+    ],
+    "fading": [
+     9.84,
+     6.07,
+     13.97
+    ],
+    "highcloud": [
+     9.09,
+     2.82,
+     15.57
+    ],
+    "streets": [
+     10.43,
+     3.78,
+     18.5
+    ],
+    "weak": [
+     14.71,
+     9.52,
+     19.82
+    ],
+    "windy": [
+     24.11,
+     15.0,
+     36.96
+    ]
+   },
+   "both finished": {
+    "flights": 1229,
+    "kmh": 84.0,
+    "conventional": 73.4
+   }
+  },
+  "world-3": {
+   "blue": {
+    "flights": 523.0,
+    "finish": 84.89,
+    "reserve": 79.54,
+    "field": 14.91,
+    "crash": 0.19,
+    "late": 0.0,
+    "covered": 90.8,
+    "kmh": 89.78,
+    "safe": 98.73,
+    "ret": 38.21
+   },
+   "cumulus": {
+    "flights": 338.0,
+    "finish": 79.88,
+    "reserve": 74.56,
+    "field": 19.82,
+    "crash": 0.3,
+    "late": 0.0,
+    "covered": 89.36,
+    "kmh": 86.31,
+    "safe": 98.53,
+    "ret": 35.65
+   },
+   "fading": {
+    "flights": 447.0,
+    "finish": 69.57,
+    "reserve": 63.31,
+    "field": 29.98,
+    "crash": 0.45,
+    "late": 0.0,
+    "covered": 83.26,
+    "kmh": 87.21,
+    "safe": 98.53,
+    "ret": 27.78
+   },
+   "highcloud": {
+    "flights": 198.0,
+    "finish": 72.22,
+    "reserve": 66.67,
+    "field": 27.78,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 84.68,
+    "kmh": 82.75,
+    "safe": 100.0,
+    "ret": 31.77
+   },
+   "streets": {
+    "flights": 163.0,
+    "finish": 77.3,
+    "reserve": 68.1,
+    "field": 22.7,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 87.06,
+    "kmh": 83.26,
+    "safe": 100.0,
+    "ret": 34.8
+   },
+   "weak": {
+    "flights": 238.0,
+    "finish": 60.08,
+    "reserve": 54.2,
+    "field": 39.92,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 75.09,
+    "kmh": 76.85,
+    "safe": 100.0,
+    "ret": 26.18
+   },
+   "windy": {
+    "flights": 141.0,
+    "finish": 44.68,
+    "reserve": 36.17,
+    "field": 53.19,
+    "crash": 2.13,
+    "late": 0.0,
+    "covered": 63.1,
+    "kmh": 68.21,
+    "safe": 96.15,
+    "ret": 21.88
+   },
+   "all": {
+    "flights": 2048.0,
+    "finish": 73.24,
+    "reserve": 67.09,
+    "field": 26.42,
+    "crash": 0.34,
+    "late": 0.0,
+    "covered": 84.3,
+    "kmh": 85.27,
+    "safe": 98.72,
+    "ret": 32.09
+   },
+   "versus conventional": {
+    "finish": [
+     10.06,
+     7.62,
+     12.64
+    ],
+    "reserve": [
+     9.57,
+     7.35,
+     11.93
+    ],
+    "blue": [
+     4.78,
+     0.93,
+     9.27
+    ],
+    "cumulus": [
+     12.72,
+     7.8,
+     18.09
+    ],
+    "fading": [
+     8.95,
+     5.05,
+     12.92
+    ],
+    "highcloud": [
+     9.09,
+     2.36,
+     14.93
+    ],
+    "streets": [
+     10.43,
+     1.05,
+     20.93
+    ],
+    "weak": [
+     13.45,
+     7.2,
+     20.25
+    ],
+    "windy": [
+     21.99,
+     15.89,
+     31.58
+    ]
+   },
+   "both finished": {
+    "flights": 1223,
+    "kmh": 87.2,
+    "conventional": 73.5
+   }
+  },
+  "world-4": {
+   "blue": {
+    "flights": 523.0,
+    "finish": 87.57,
+    "reserve": 82.03,
+    "field": 12.43,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 93.31,
+    "kmh": 87.62,
+    "safe": 100.0,
+    "ret": 39.25
+   },
+   "cumulus": {
+    "flights": 338.0,
+    "finish": 79.59,
+    "reserve": 73.37,
+    "field": 20.12,
+    "crash": 0.3,
+    "late": 0.0,
+    "covered": 89.54,
+    "kmh": 84.34,
+    "safe": 98.55,
+    "ret": 35.48
+   },
+   "fading": {
+    "flights": 447.0,
+    "finish": 72.04,
+    "reserve": 67.79,
+    "field": 27.74,
+    "crash": 0.22,
+    "late": 0.0,
+    "covered": 84.09,
+    "kmh": 81.03,
+    "safe": 99.2,
+    "ret": 28.65
+   },
+   "highcloud": {
+    "flights": 198.0,
+    "finish": 73.23,
+    "reserve": 68.69,
+    "field": 26.77,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 85.71,
+    "kmh": 81.47,
+    "safe": 100.0,
+    "ret": 32.23
+   },
+   "streets": {
+    "flights": 163.0,
+    "finish": 71.78,
+    "reserve": 67.48,
+    "field": 28.22,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 82.78,
+    "kmh": 85.84,
+    "safe": 100.0,
+    "ret": 33.04
+   },
+   "weak": {
+    "flights": 238.0,
+    "finish": 59.66,
+    "reserve": 53.36,
+    "field": 40.34,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 73.52,
+    "kmh": 73.84,
+    "safe": 100.0,
+    "ret": 25.89
+   },
+   "windy": {
+    "flights": 141.0,
+    "finish": 46.1,
+    "reserve": 38.3,
+    "field": 51.77,
+    "crash": 2.13,
+    "late": 0.0,
+    "covered": 67.29,
+    "kmh": 69.51,
+    "safe": 96.05,
+    "ret": 22.76
+   },
+   "all": {
+    "flights": 2048.0,
+    "finish": 74.12,
+    "reserve": 68.7,
+    "field": 25.63,
+    "crash": 0.24,
+    "late": 0.0,
+    "covered": 85.01,
+    "kmh": 82.85,
+    "safe": 99.06,
+    "ret": 32.45
+   },
+   "versus conventional": {
+    "finish": [
+     10.94,
+     8.36,
+     13.59
+    ],
+    "reserve": [
+     11.18,
+     8.75,
+     13.74
+    ],
+    "blue": [
+     7.46,
+     3.18,
+     13.05
+    ],
+    "cumulus": [
+     12.43,
+     5.9,
+     18.73
+    ],
+    "fading": [
+     11.41,
+     7.19,
+     15.91
+    ],
+    "highcloud": [
+     10.1,
+     3.61,
+     15.62
+    ],
+    "streets": [
+     4.91,
+     -2.14,
+     12.25
+    ],
+    "weak": [
+     13.03,
+     7.69,
+     18.59
+    ],
+    "windy": [
+     23.4,
+     14.29,
+     34.13
+    ]
+   },
+   "both finished": {
+    "flights": 1225,
+    "kmh": 85.6,
+    "conventional": 73.5
+   }
+  },
+  "world-5": {
+   "blue": {
+    "flights": 523.0,
+    "finish": 86.42,
+    "reserve": 80.69,
+    "field": 13.0,
+    "crash": 0.57,
+    "late": 0.0,
+    "covered": 91.65,
+    "kmh": 87.33,
+    "safe": 95.77,
+    "ret": 38.65
+   },
+   "cumulus": {
+    "flights": 338.0,
+    "finish": 78.7,
+    "reserve": 73.08,
+    "field": 21.3,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 88.63,
+    "kmh": 83.18,
+    "safe": 100.0,
+    "ret": 35.16
+   },
+   "fading": {
+    "flights": 447.0,
+    "finish": 68.23,
+    "reserve": 64.88,
+    "field": 31.1,
+    "crash": 0.67,
+    "late": 0.0,
+    "covered": 83.6,
+    "kmh": 85.56,
+    "safe": 97.89,
+    "ret": 27.45
+   },
+   "highcloud": {
+    "flights": 198.0,
+    "finish": 72.73,
+    "reserve": 68.69,
+    "field": 27.27,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 84.57,
+    "kmh": 80.85,
+    "safe": 100.0,
+    "ret": 31.95
+   },
+   "streets": {
+    "flights": 163.0,
+    "finish": 74.23,
+    "reserve": 69.94,
+    "field": 25.77,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 85.11,
+    "kmh": 83.15,
+    "safe": 100.0,
+    "ret": 33.89
+   },
+   "weak": {
+    "flights": 238.0,
+    "finish": 59.66,
+    "reserve": 50.42,
+    "field": 40.34,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 74.99,
+    "kmh": 72.96,
+    "safe": 100.0,
+    "ret": 25.83
+   },
+   "windy": {
+    "flights": 141.0,
+    "finish": 39.72,
+    "reserve": 27.66,
+    "field": 58.16,
+    "crash": 2.13,
+    "late": 0.0,
+    "covered": 61.93,
+    "kmh": 68.57,
+    "safe": 96.47,
+    "ret": 19.72
+   },
+   "all": {
+    "flights": 2048.0,
+    "finish": 72.56,
+    "reserve": 66.8,
+    "field": 27.0,
+    "crash": 0.44,
+    "late": 0.0,
+    "covered": 84.21,
+    "kmh": 83.17,
+    "safe": 98.4,
+    "ret": 31.81
+   },
+   "versus conventional": {
+    "finish": [
+     9.38,
+     7.15,
+     11.7
+    ],
+    "reserve": [
+     9.28,
+     7.25,
+     11.3
+    ],
+    "blue": [
+     6.31,
+     2.61,
+     10.8
+    ],
+    "cumulus": [
+     11.54,
+     6.11,
+     16.26
+    ],
+    "fading": [
+     7.61,
+     4.21,
+     11.08
+    ],
+    "highcloud": [
+     9.6,
+     2.76,
+     15.98
+    ],
+    "streets": [
+     7.36,
+     0.0,
+     15.08
+    ],
+    "weak": [
+     13.03,
+     6.8,
+     18.99
+    ],
+    "windy": [
+     17.02,
+     9.8,
+     26.49
+    ]
+   },
+   "both finished": {
+    "flights": 1209,
+    "kmh": 85.1,
+    "conventional": 73.6
+   }
+  }
+ },
+ "new-region": {
+  "conventional-+-lift-map": {
+   "blue": {
+    "flights": 577.0,
+    "finish": 77.64,
+    "reserve": 72.44,
+    "field": 21.14,
+    "crash": 0.87,
+    "late": 0.35,
+    "covered": 83.56,
+    "kmh": 70.69,
+    "safe": 96.06,
+    "ret": 34.98
+   },
+   "cumulus": {
+    "flights": 145.0,
+    "finish": 76.55,
+    "reserve": 73.1,
+    "field": 23.45,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 84.63,
+    "kmh": 74.2,
+    "safe": 100.0,
+    "ret": 34.96
+   },
+   "fading": {
+    "flights": 462.0,
+    "finish": 67.53,
+    "reserve": 63.42,
+    "field": 30.52,
+    "crash": 0.87,
+    "late": 1.08,
+    "covered": 82.21,
+    "kmh": 73.53,
+    "safe": 97.24,
+    "ret": 26.82
+   },
+   "highcloud": {
+    "flights": 229.0,
+    "finish": 74.67,
+    "reserve": 68.56,
+    "field": 24.45,
+    "crash": 0.87,
+    "late": 0.0,
+    "covered": 81.33,
+    "kmh": 69.95,
+    "safe": 96.55,
+    "ret": 32.73
+   },
+   "streets": {
+    "flights": 95.0,
+    "finish": 84.21,
+    "reserve": 78.95,
+    "field": 15.79,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 89.93,
+    "kmh": 71.36,
+    "safe": 100.0,
+    "ret": 37.15
+   },
+   "weak": {
+    "flights": 106.0,
+    "finish": 33.02,
+    "reserve": 24.53,
+    "field": 64.15,
+    "crash": 2.83,
+    "late": 0.0,
+    "covered": 43.49,
+    "kmh": 56.74,
+    "safe": 95.77,
+    "ret": 15.34
+   },
+   "windy": {
+    "flights": 434.0,
+    "finish": 65.9,
+    "reserve": 61.06,
+    "field": 27.88,
+    "crash": 2.3,
+    "late": 3.92,
+    "covered": 82.7,
+    "kmh": 61.09,
+    "safe": 92.37,
+    "ret": 30.79
+   },
+   "all": {
+    "flights": 2048.0,
+    "finish": 70.46,
+    "reserve": 65.43,
+    "field": 27.2,
+    "crash": 1.17,
+    "late": 1.17,
+    "covered": 81.12,
+    "kmh": 69.28,
+    "safe": 95.87,
+    "ret": 31.08
+   },
+   "versus conventional": {
+    "finish": [
+     -0.44,
+     -1.79,
+     0.96
+    ],
+    "reserve": [
+     1.03,
+     -0.56,
+     2.59
+    ],
+    "blue": [
+     -0.52,
+     -3.82,
+     2.24
+    ],
+    "cumulus": [
+     0.69,
+     -1.72,
+     2.7
+    ],
+    "fading": [
+     1.52,
+     -1.81,
+     4.9
+    ],
+    "highcloud": [
+     -0.87,
+     -6.21,
+     3.52
+    ],
+    "streets": [
+     2.11,
+     0.0,
+     7.69
+    ],
+    "weak": [
+     1.89,
+     -1.64,
+     5.49
+    ],
+    "windy": [
+     -3.69,
+     -6.71,
+     -0.24
+    ]
+   },
+   "both finished": {
+    "flights": 1321,
+    "kmh": 66.0,
+    "conventional": 70.4
+   }
+  },
+  "conventional": {
+   "blue": {
+    "flights": 577.0,
+    "finish": 78.16,
+    "reserve": 70.71,
+    "field": 21.14,
+    "crash": 0.69,
+    "late": 0.0,
+    "covered": 84.07,
+    "kmh": 74.42,
+    "safe": 96.83,
+    "ret": 35.17
+   },
+   "cumulus": {
+    "flights": 145.0,
+    "finish": 75.86,
+    "reserve": 72.41,
+    "field": 24.14,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 85.59,
+    "kmh": 78.61,
+    "safe": 100.0,
+    "ret": 34.98
+   },
+   "fading": {
+    "flights": 462.0,
+    "finish": 66.02,
+    "reserve": 61.9,
+    "field": 31.82,
+    "crash": 0.65,
+    "late": 1.52,
+    "covered": 81.93,
+    "kmh": 79.49,
+    "safe": 98.0,
+    "ret": 26.47
+   },
+   "highcloud": {
+    "flights": 229.0,
+    "finish": 75.55,
+    "reserve": 65.07,
+    "field": 23.14,
+    "crash": 1.31,
+    "late": 0.0,
+    "covered": 82.68,
+    "kmh": 73.5,
+    "safe": 94.64,
+    "ret": 32.82
+   },
+   "streets": {
+    "flights": 95.0,
+    "finish": 82.11,
+    "reserve": 80.0,
+    "field": 16.84,
+    "crash": 1.05,
+    "late": 0.0,
+    "covered": 85.62,
+    "kmh": 76.65,
+    "safe": 94.12,
+    "ret": 36.35
+   },
+   "weak": {
+    "flights": 106.0,
+    "finish": 31.13,
+    "reserve": 22.64,
+    "field": 63.21,
+    "crash": 5.66,
+    "late": 0.0,
+    "covered": 41.44,
+    "kmh": 60.93,
+    "safe": 91.78,
+    "ret": 14.29
+   },
+   "windy": {
+    "flights": 434.0,
+    "finish": 69.59,
+    "reserve": 62.44,
+    "field": 26.04,
+    "crash": 2.3,
+    "late": 2.07,
+    "covered": 82.48,
+    "kmh": 64.23,
+    "safe": 91.87,
+    "ret": 31.69
+   },
+   "all": {
+    "flights": 2048.0,
+    "finish": 70.9,
+    "reserve": 64.4,
+    "field": 27.0,
+    "crash": 1.32,
+    "late": 0.78,
+    "covered": 81.07,
+    "kmh": 73.39,
+    "safe": 95.34,
+    "ret": 31.17
+   }
+  },
+  "sees-the-true-lift": {
+   "blue": {
+    "flights": 577.0,
+    "finish": 94.8,
+    "reserve": 89.6,
+    "field": 4.51,
+    "crash": 0.69,
+    "late": 0.0,
+    "covered": 96.28,
+    "kmh": 94.61,
+    "safe": 86.67,
+    "ret": 42.11
+   },
+   "cumulus": {
+    "flights": 145.0,
+    "finish": 91.03,
+    "reserve": 86.21,
+    "field": 8.28,
+    "crash": 0.69,
+    "late": 0.0,
+    "covered": 94.7,
+    "kmh": 95.69,
+    "safe": 92.31,
+    "ret": 40.77
+   },
+   "fading": {
+    "flights": 462.0,
+    "finish": 87.01,
+    "reserve": 83.33,
+    "field": 12.34,
+    "crash": 0.43,
+    "late": 0.22,
+    "covered": 93.53,
+    "kmh": 84.94,
+    "safe": 96.61,
+    "ret": 34.33
+   },
+   "highcloud": {
+    "flights": 229.0,
+    "finish": 92.58,
+    "reserve": 88.21,
+    "field": 7.42,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 94.11,
+    "kmh": 90.81,
+    "safe": 100.0,
+    "ret": 40.24
+   },
+   "streets": {
+    "flights": 95.0,
+    "finish": 97.89,
+    "reserve": 96.84,
+    "field": 2.11,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 98.38,
+    "kmh": 98.34,
+    "safe": 100.0,
+    "ret": 43.08
+   },
+   "weak": {
+    "flights": 106.0,
+    "finish": 66.04,
+    "reserve": 54.72,
+    "field": 33.02,
+    "crash": 0.94,
+    "late": 0.0,
+    "covered": 73.17,
+    "kmh": 66.45,
+    "safe": 97.22,
+    "ret": 28.92
+   },
+   "windy": {
+    "flights": 434.0,
+    "finish": 93.09,
+    "reserve": 90.09,
+    "field": 5.99,
+    "crash": 0.92,
+    "late": 0.0,
+    "covered": 95.72,
+    "kmh": 88.35,
+    "safe": 86.67,
+    "ret": 40.92
+   },
+   "all": {
+    "flights": 2048.0,
+    "finish": 90.82,
+    "reserve": 86.43,
+    "field": 8.54,
+    "crash": 0.59,
+    "late": 0.05,
+    "covered": 94.09,
+    "kmh": 89.93,
+    "safe": 93.58,
+    "ret": 39.16
+   },
+   "versus conventional": {
+    "finish": [
+     19.92,
+     15.45,
+     24.53
+    ],
+    "reserve": [
+     22.02,
+     18.11,
+     26.14
+    ],
+    "blue": [
+     16.64,
+     10.34,
+     23.09
+    ],
+    "cumulus": [
+     15.17,
+     1.72,
+     40.0
+    ],
+    "fading": [
+     21.0,
+     13.89,
+     28.41
+    ],
+    "highcloud": [
+     17.03,
+     8.29,
+     23.12
+    ],
+    "streets": [
+     15.79,
+     3.51,
+     48.0
+    ],
+    "weak": [
+     34.91,
+     28.32,
+     46.25
+    ],
+    "windy": [
+     23.5,
+     16.81,
+     30.16
+    ]
+   },
+   "both finished": {
+    "flights": 1426,
+    "kmh": 94.3,
+    "conventional": 69.1
+   }
+  },
+  "world-1": {
+   "blue": {
+    "flights": 577.0,
+    "finish": 90.29,
+    "reserve": 84.75,
+    "field": 9.19,
+    "crash": 0.52,
+    "late": 0.0,
+    "covered": 92.85,
+    "kmh": 84.73,
+    "safe": 94.64,
+    "ret": 40.21
+   },
+   "cumulus": {
+    "flights": 145.0,
+    "finish": 86.21,
+    "reserve": 80.69,
+    "field": 13.1,
+    "crash": 0.69,
+    "late": 0.0,
+    "covered": 93.42,
+    "kmh": 86.57,
+    "safe": 95.0,
+    "ret": 38.96
+   },
+   "fading": {
+    "flights": 462.0,
+    "finish": 76.62,
+    "reserve": 72.29,
+    "field": 22.29,
+    "crash": 0.87,
+    "late": 0.22,
+    "covered": 87.62,
+    "kmh": 84.08,
+    "safe": 96.26,
+    "ret": 30.43
+   },
+   "highcloud": {
+    "flights": 229.0,
+    "finish": 89.96,
+    "reserve": 84.28,
+    "field": 9.61,
+    "crash": 0.44,
+    "late": 0.0,
+    "covered": 92.32,
+    "kmh": 80.46,
+    "safe": 95.65,
+    "ret": 38.99
+   },
+   "streets": {
+    "flights": 95.0,
+    "finish": 91.58,
+    "reserve": 88.42,
+    "field": 8.42,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 96.39,
+    "kmh": 88.28,
+    "safe": 100.0,
+    "ret": 40.69
+   },
+   "weak": {
+    "flights": 106.0,
+    "finish": 61.32,
+    "reserve": 45.28,
+    "field": 37.74,
+    "crash": 0.94,
+    "late": 0.0,
+    "covered": 67.91,
+    "kmh": 60.85,
+    "safe": 97.56,
+    "ret": 26.62
+   },
+   "windy": {
+    "flights": 434.0,
+    "finish": 84.56,
+    "reserve": 78.34,
+    "field": 14.29,
+    "crash": 1.15,
+    "late": 0.0,
+    "covered": 91.07,
+    "kmh": 78.65,
+    "safe": 92.54,
+    "ret": 37.39
+   },
+   "all": {
+    "flights": 2048.0,
+    "finish": 84.23,
+    "reserve": 78.37,
+    "field": 14.99,
+    "crash": 0.73,
+    "late": 0.05,
+    "covered": 90.15,
+    "kmh": 82.2,
+    "safe": 95.34,
+    "ret": 36.5
+   },
+   "versus conventional": {
+    "finish": [
+     13.33,
+     10.06,
+     16.61
+    ],
+    "reserve": [
+     13.96,
+     10.87,
+     17.18
+    ],
+    "blue": [
+     12.13,
+     7.15,
+     17.52
+    ],
+    "cumulus": [
+     10.34,
+     -5.41,
+     36.0
+    ],
+    "fading": [
+     10.61,
+     5.82,
+     15.77
+    ],
+    "highcloud": [
+     14.41,
+     7.61,
+     19.57
+    ],
+    "streets": [
+     9.47,
+     0.0,
+     32.0
+    ],
+    "weak": [
+     30.19,
+     18.75,
+     45.57
+    ],
+    "windy": [
+     14.98,
+     9.37,
+     19.58
+    ]
+   },
+   "both finished": {
+    "flights": 1375,
+    "kmh": 84.2,
+    "conventional": 69.5
+   }
+  },
+  "world-2": {
+   "blue": {
+    "flights": 577.0,
+    "finish": 89.25,
+    "reserve": 83.02,
+    "field": 10.05,
+    "crash": 0.69,
+    "late": 0.0,
+    "covered": 92.67,
+    "kmh": 82.03,
+    "safe": 93.55,
+    "ret": 39.72
+   },
+   "cumulus": {
+    "flights": 145.0,
+    "finish": 90.34,
+    "reserve": 85.52,
+    "field": 9.66,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 96.14,
+    "kmh": 83.73,
+    "safe": 100.0,
+    "ret": 40.56
+   },
+   "fading": {
+    "flights": 462.0,
+    "finish": 76.62,
+    "reserve": 72.51,
+    "field": 22.94,
+    "crash": 0.22,
+    "late": 0.22,
+    "covered": 87.85,
+    "kmh": 81.54,
+    "safe": 99.07,
+    "ret": 30.44
+   },
+   "highcloud": {
+    "flights": 229.0,
+    "finish": 88.21,
+    "reserve": 82.53,
+    "field": 10.48,
+    "crash": 1.31,
+    "late": 0.0,
+    "covered": 91.83,
+    "kmh": 78.45,
+    "safe": 88.89,
+    "ret": 38.17
+   },
+   "streets": {
+    "flights": 95.0,
+    "finish": 92.63,
+    "reserve": 87.37,
+    "field": 7.37,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 94.29,
+    "kmh": 87.05,
+    "safe": 100.0,
+    "ret": 40.6
+   },
+   "weak": {
+    "flights": 106.0,
+    "finish": 60.38,
+    "reserve": 46.23,
+    "field": 36.79,
+    "crash": 2.83,
+    "late": 0.0,
+    "covered": 66.57,
+    "kmh": 61.79,
+    "safe": 92.86,
+    "ret": 26.14
+   },
+   "windy": {
+    "flights": 434.0,
+    "finish": 83.87,
+    "reserve": 76.96,
+    "field": 15.67,
+    "crash": 0.46,
+    "late": 0.0,
+    "covered": 91.82,
+    "kmh": 75.4,
+    "safe": 97.14,
+    "ret": 37.22
+   },
+   "all": {
+    "flights": 2048.0,
+    "finish": 83.89,
+    "reserve": 77.78,
+    "field": 15.43,
+    "crash": 0.63,
+    "late": 0.05,
+    "covered": 90.28,
+    "kmh": 79.74,
+    "safe": 96.05,
+    "ret": 36.32
+   },
+   "versus conventional": {
+    "finish": [
+     12.99,
+     9.86,
+     16.31
+    ],
+    "reserve": [
+     13.38,
+     10.34,
+     16.5
+    ],
+    "blue": [
+     11.09,
+     6.48,
+     15.2
+    ],
+    "cumulus": [
+     14.48,
+     0.0,
+     40.0
+    ],
+    "fading": [
+     10.61,
+     5.65,
+     15.63
+    ],
+    "highcloud": [
+     12.66,
+     6.67,
+     18.5
+    ],
+    "streets": [
+     10.53,
+     -1.75,
+     40.0
+    ],
+    "weak": [
+     29.25,
+     21.7,
+     41.56
+    ],
+    "windy": [
+     14.29,
+     9.02,
+     18.34
+    ]
+   },
+   "both finished": {
+    "flights": 1374,
+    "kmh": 81.1,
+    "conventional": 69.3
+   }
+  },
+  "world-3": {
+   "blue": {
+    "flights": 577.0,
+    "finish": 89.08,
+    "reserve": 83.36,
+    "field": 10.57,
+    "crash": 0.35,
+    "late": 0.0,
+    "covered": 92.27,
+    "kmh": 86.54,
+    "safe": 96.83,
+    "ret": 39.78
+   },
+   "cumulus": {
+    "flights": 145.0,
+    "finish": 88.28,
+    "reserve": 82.07,
+    "field": 11.03,
+    "crash": 0.69,
+    "late": 0.0,
+    "covered": 92.84,
+    "kmh": 88.72,
+    "safe": 94.12,
+    "ret": 39.54
+   },
+   "fading": {
+    "flights": 462.0,
+    "finish": 78.79,
+    "reserve": 72.73,
+    "field": 20.56,
+    "crash": 0.65,
+    "late": 0.0,
+    "covered": 88.63,
+    "kmh": 84.63,
+    "safe": 96.94,
+    "ret": 31.13
+   },
+   "highcloud": {
+    "flights": 229.0,
+    "finish": 89.52,
+    "reserve": 83.41,
+    "field": 9.17,
+    "crash": 1.31,
+    "late": 0.0,
+    "covered": 93.11,
+    "kmh": 83.03,
+    "safe": 87.5,
+    "ret": 38.85
+   },
+   "streets": {
+    "flights": 95.0,
+    "finish": 95.79,
+    "reserve": 90.53,
+    "field": 4.21,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 97.22,
+    "kmh": 89.82,
+    "safe": 100.0,
+    "ret": 41.96
+   },
+   "weak": {
+    "flights": 106.0,
+    "finish": 66.04,
+    "reserve": 46.23,
+    "field": 33.02,
+    "crash": 0.94,
+    "late": 0.0,
+    "covered": 70.25,
+    "kmh": 65.18,
+    "safe": 97.22,
+    "ret": 28.2
+   },
+   "windy": {
+    "flights": 434.0,
+    "finish": 83.64,
+    "reserve": 77.88,
+    "field": 15.44,
+    "crash": 0.92,
+    "late": 0.0,
+    "covered": 91.74,
+    "kmh": 81.16,
+    "safe": 94.37,
+    "ret": 37.26
+   },
+   "all": {
+    "flights": 2048.0,
+    "finish": 84.72,
+    "reserve": 78.12,
+    "field": 14.6,
+    "crash": 0.68,
+    "late": 0.0,
+    "covered": 90.56,
+    "kmh": 84.07,
+    "safe": 95.53,
+    "ret": 36.68
+   },
+   "versus conventional": {
+    "finish": [
+     13.82,
+     10.88,
+     17.08
+    ],
+    "reserve": [
+     13.72,
+     11.31,
+     16.38
+    ],
+    "blue": [
+     10.92,
+     5.92,
+     16.27
+    ],
+    "cumulus": [
+     12.41,
+     0.0,
+     34.0
+    ],
+    "fading": [
+     12.77,
+     7.73,
+     18.27
+    ],
+    "highcloud": [
+     13.97,
+     5.7,
+     20.61
+    ],
+    "streets": [
+     13.68,
+     1.75,
+     44.0
+    ],
+    "weak": [
+     34.91,
+     24.63,
+     52.44
+    ],
+    "windy": [
+     14.06,
+     9.66,
+     18.22
+    ]
+   },
+   "both finished": {
+    "flights": 1381,
+    "kmh": 86.0,
+    "conventional": 69.5
+   }
+  },
+  "world-4": {
+   "blue": {
+    "flights": 577.0,
+    "finish": 90.29,
+    "reserve": 83.19,
+    "field": 8.49,
+    "crash": 1.21,
+    "late": 0.0,
+    "covered": 93.31,
+    "kmh": 84.87,
+    "safe": 87.5,
+    "ret": 40.08
+   },
+   "cumulus": {
+    "flights": 145.0,
+    "finish": 86.9,
+    "reserve": 82.07,
+    "field": 13.1,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 92.47,
+    "kmh": 87.81,
+    "safe": 100.0,
+    "ret": 39.24
+   },
+   "fading": {
+    "flights": 462.0,
+    "finish": 79.22,
+    "reserve": 74.24,
+    "field": 20.56,
+    "crash": 0.22,
+    "late": 0.0,
+    "covered": 88.93,
+    "kmh": 77.92,
+    "safe": 98.96,
+    "ret": 31.19
+   },
+   "highcloud": {
+    "flights": 229.0,
+    "finish": 87.34,
+    "reserve": 82.1,
+    "field": 12.66,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 91.58,
+    "kmh": 82.9,
+    "safe": 100.0,
+    "ret": 38.16
+   },
+   "streets": {
+    "flights": 95.0,
+    "finish": 93.68,
+    "reserve": 91.58,
+    "field": 6.32,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 95.86,
+    "kmh": 88.66,
+    "safe": 100.0,
+    "ret": 41.28
+   },
+   "weak": {
+    "flights": 106.0,
+    "finish": 67.92,
+    "reserve": 56.6,
+    "field": 32.08,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 73.23,
+    "kmh": 61.14,
+    "safe": 100.0,
+    "ret": 29.64
+   },
+   "windy": {
+    "flights": 434.0,
+    "finish": 84.33,
+    "reserve": 77.65,
+    "field": 14.75,
+    "crash": 0.92,
+    "late": 0.0,
+    "covered": 91.37,
+    "kmh": 79.67,
+    "safe": 94.12,
+    "ret": 37.36
+   },
+   "all": {
+    "flights": 2048.0,
+    "finish": 84.96,
+    "reserve": 78.81,
+    "field": 14.45,
+    "crash": 0.59,
+    "late": 0.0,
+    "covered": 90.73,
+    "kmh": 81.51,
+    "safe": 96.1,
+    "ret": 36.74
+   },
+   "versus conventional": {
+    "finish": [
+     14.06,
+     10.82,
+     17.3
+    ],
+    "reserve": [
+     14.4,
+     11.16,
+     17.71
+    ],
+    "blue": [
+     12.13,
+     6.72,
+     17.75
+    ],
+    "cumulus": [
+     11.03,
+     0.0,
+     32.0
+    ],
+    "fading": [
+     13.2,
+     8.41,
+     17.88
+    ],
+    "highcloud": [
+     11.79,
+     6.59,
+     17.48
+    ],
+    "streets": [
+     11.58,
+     -3.51,
+     48.0
+    ],
+    "weak": [
+     36.79,
+     27.27,
+     51.22
+    ],
+    "windy": [
+     14.75,
+     9.39,
+     19.35
+    ]
+   },
+   "both finished": {
+    "flights": 1379,
+    "kmh": 84.6,
+    "conventional": 69.4
+   }
+  },
+  "world-5": {
+   "blue": {
+    "flights": 577.0,
+    "finish": 91.16,
+    "reserve": 84.92,
+    "field": 8.32,
+    "crash": 0.52,
+    "late": 0.0,
+    "covered": 93.68,
+    "kmh": 84.17,
+    "safe": 94.12,
+    "ret": 40.5
+   },
+   "cumulus": {
+    "flights": 145.0,
+    "finish": 87.59,
+    "reserve": 80.69,
+    "field": 12.41,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 92.44,
+    "kmh": 87.15,
+    "safe": 100.0,
+    "ret": 39.27
+   },
+   "fading": {
+    "flights": 462.0,
+    "finish": 78.35,
+    "reserve": 74.03,
+    "field": 21.21,
+    "crash": 0.22,
+    "late": 0.22,
+    "covered": 89.43,
+    "kmh": 80.57,
+    "safe": 98.99,
+    "ret": 31.08
+   },
+   "highcloud": {
+    "flights": 229.0,
+    "finish": 85.15,
+    "reserve": 80.79,
+    "field": 14.85,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 89.24,
+    "kmh": 81.82,
+    "safe": 100.0,
+    "ret": 37.24
+   },
+   "streets": {
+    "flights": 95.0,
+    "finish": 88.42,
+    "reserve": 85.26,
+    "field": 11.58,
+    "crash": 0.0,
+    "late": 0.0,
+    "covered": 92.63,
+    "kmh": 88.2,
+    "safe": 100.0,
+    "ret": 39.27
+   },
+   "weak": {
+    "flights": 106.0,
+    "finish": 60.38,
+    "reserve": 45.28,
+    "field": 37.74,
+    "crash": 1.89,
+    "late": 0.0,
+    "covered": 67.22,
+    "kmh": 62.43,
+    "safe": 95.24,
+    "ret": 26.3
+   },
+   "windy": {
+    "flights": 434.0,
+    "finish": 81.57,
+    "reserve": 77.19,
+    "field": 17.28,
+    "crash": 1.15,
+    "late": 0.0,
+    "covered": 89.66,
+    "kmh": 79.4,
+    "safe": 93.75,
+    "ret": 36.46
+   },
+   "all": {
+    "flights": 2048.0,
+    "finish": 83.59,
+    "reserve": 78.03,
+    "field": 15.82,
+    "crash": 0.54,
+    "late": 0.05,
+    "covered": 89.87,
+    "kmh": 81.76,
+    "safe": 96.72,
+    "ret": 36.28
+   },
+   "versus conventional": {
+    "finish": [
+     12.7,
+     9.96,
+     15.7
+    ],
+    "reserve": [
+     13.62,
+     11.16,
+     16.18
+    ],
+    "blue": [
+     13.0,
+     7.86,
+     18.48
+    ],
+    "cumulus": [
+     11.72,
+     0.0,
+     32.0
+    ],
+    "fading": [
+     12.34,
+     6.63,
+     17.75
+    ],
+    "highcloud": [
+     9.61,
+     5.08,
+     12.91
+    ],
+    "streets": [
+     6.32,
+     0.0,
+     20.0
+    ],
+    "weak": [
+     29.25,
+     19.44,
+     43.91
+    ],
+    "windy": [
+     11.98,
+     9.01,
+     14.87
+    ]
+   },
+   "both finished": {
+    "flights": 1372,
+    "kmh": 84.0,
+    "conventional": 69.4
+   }
+  }
+ },
+ "across seeds": {
+  "changed-simulator": {
+   "flights": [
+    2048.0,
+    2048.0,
+    2048.0
+   ],
+   "finish": [
+    23.64,
+    22.51,
+    25.93
+   ],
+   "reserve": [
+    19.6,
+    18.36,
+    21.68
+   ],
+   "field": [
+    68.62,
+    66.21,
+    69.73
+   ],
+   "crash": [
+    7.7,
+    7.47,
+    7.86
+   ],
+   "late": [
+    0.03,
+    0.0,
+    0.1
+   ],
+   "covered": [
+    45.08,
+    44.05,
+    47.04
+   ],
+   "kmh": [
+    77.63,
+    75.08,
+    78.56
+   ],
+   "safe": [
+    89.9,
+    89.39,
+    90.25
+   ],
+   "ret": [
+    12.17,
+    11.71,
+    13.02
+   ]
+  },
+  "large-eddy-sky": {
+   "flights": [
+    2048.0,
+    2048.0,
+    2048.0
+   ],
+   "finish": [
+    56.81,
+    56.35,
+    57.18
+   ],
+   "reserve": [
+    50.22,
+    49.41,
+    51.32
+   ],
+   "field": [
+    42.53,
+    42.09,
+    43.02
+   ],
+   "crash": [
+    0.61,
+    0.44,
+    0.73
+   ],
+   "late": [
+    0.05,
+    0.0,
+    0.1
+   ],
+   "covered": [
+    75.88,
+    75.16,
+    76.52
+   ],
+   "kmh": [
+    64.24,
+    63.13,
+    65.67
+   ],
+   "safe": [
+    98.57,
+    98.29,
+    98.99
+   ],
+   "ret": [
+    25.9,
+    25.66,
+    26.05
+   ]
+  },
+  "main": {
+   "flights": [
+    4096.0,
+    4096.0,
+    4096.0
+   ],
+   "finish": [
+    73.46,
+    72.88,
+    74.0
+   ],
+   "reserve": [
+    68.16,
+    67.65,
+    68.77
+   ],
+   "field": [
+    26.07,
+    25.61,
+    26.66
+   ],
+   "crash": [
+    0.44,
+    0.24,
+    0.56
+   ],
+   "late": [
+    0.03,
+    0.02,
+    0.05
+   ],
+   "covered": [
+    84.83,
+    84.39,
+    85.1
+   ],
+   "kmh": [
+    78.3,
+    76.59,
+    80.03
+   ],
+   "safe": [
+    98.34,
+    97.85,
+    99.06
+   ],
+   "ret": [
+    32.16,
+    31.93,
+    32.38
+   ]
+  },
+  "new-glider": {
+   "flights": [
+    2048.0,
+    2048.0,
+    2048.0
+   ],
+   "finish": [
+    73.51,
+    72.56,
+    74.12
+   ],
+   "reserve": [
+    67.79,
+    66.8,
+    68.7
+   ],
+   "field": [
+    26.2,
+    25.63,
+    27.0
+   ],
+   "crash": [
+    0.29,
+    0.05,
+    0.44
+   ],
+   "late": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "covered": [
+    84.79,
+    84.21,
+    85.23
+   ],
+   "kmh": [
+    83.28,
+    82.35,
+    85.27
+   ],
+   "safe": [
+    98.9,
+    98.4,
+    99.81
+   ],
+   "ret": [
+    32.21,
+    31.81,
+    32.45
+   ]
+  },
+  "new-region": {
+   "flights": [
+    2048.0,
+    2048.0,
+    2048.0
+   ],
+   "finish": [
+    84.28,
+    83.59,
+    84.96
+   ],
+   "reserve": [
+    78.22,
+    77.78,
+    78.81
+   ],
+   "field": [
+    15.06,
+    14.45,
+    15.82
+   ],
+   "crash": [
+    0.63,
+    0.54,
+    0.73
+   ],
+   "late": [
+    0.03,
+    0.0,
+    0.05
+   ],
+   "covered": [
+    90.32,
+    89.87,
+    90.73
+   ],
+   "kmh": [
+    81.86,
+    79.74,
+    84.07
+   ],
+   "safe": [
+    95.95,
+    95.34,
+    96.72
+   ],
+   "ret": [
+    36.5,
+    36.28,
+    36.74
+   ]
+  }
+ }
+}
