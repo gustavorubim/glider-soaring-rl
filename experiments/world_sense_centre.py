@@ -53,6 +53,8 @@ SETTINGS = {
     "map": dict(centring=FROZEN, centre="map"),
     "map-filter": dict(centre="map"),
     "map-miss1": dict(centring=dict(miss=1.0), centre="map"),
+    "map20-miss1": dict(centring=dict(miss=1.0), centre="map20"),
+    "map50-miss1": dict(centring=dict(miss=1.0), centre="map50"),
 }
 
 
@@ -114,12 +116,15 @@ def map_network():
 
 
 class Mapped(Learned):
-    """Scores every nearby circle from the glider's own record and picks the best, to a fraction of a cell."""
+    """Scores every nearby circle from the glider's own record and picks the best, to a fraction of a cell.
 
-    def __init__(self, path=None, device="cuda"):
+    hold: lift (m/s) a new centre must add for every 100 m it lies from the present one.
+    """
+
+    def __init__(self, path=None, device="cuda", hold=0.0):
         self.net = map_network().to(device).eval()
         self.net.load_state_dict(torch.load(path or OUT / "map.pt", map_location=device, weights_only=True))
-        self.device, self.ctx = device, None
+        self.device, self.ctx, self.hold = device, None, hold
 
     @torch.no_grad()
     def __call__(self, flt, due):
@@ -127,7 +132,13 @@ class Mapped(Learned):
             return np.zeros((len(due), 3))
         i = torch.as_tensor(due, device=self.device)
         y = 3 * self.net[1:](self.net[0].embed(self.ctx[0][i], self.ctx[1][i])).cpu().numpy().reshape(-1, SIDE, SIDE)
-        n, k = np.arange(len(y)), y.reshape(len(y), -1).argmax(1)
+        s = flt.st[due]
+        n, raw = np.arange(len(y)), y
+        if self.hold:
+            u = GRID[None, :, None] - (s[:, f.S["ex"]] - s[:, f.S["gx"]])[:, None, None]
+            v = GRID[None, None, :] - (s[:, f.S["ey"]] - s[:, f.S["gy"]])[:, None, None]
+            y = y - self.hold * np.hypot(u, v) / 100
+        k = y.reshape(len(y), -1).argmax(1)
         a, b = k // SIDE, k % SIDE
         top = y[n, a, b]
 
@@ -137,8 +148,7 @@ class Mapped(Learned):
 
         da = between(y[n, np.maximum(a - 1, 0), b], y[n, np.minimum(a + 1, SIDE - 1), b])
         db = between(y[n, a, np.maximum(b - 1, 0)], y[n, a, np.minimum(b + 1, SIDE - 1)])
-        s = flt.st[due]
-        return np.stack((s[:, f.S["gx"]] + GRID[a] + STEP * da, s[:, f.S["gy"]] + GRID[b] + STEP * db, top), 1)
+        return np.stack((s[:, f.S["gx"]] + GRID[a] + STEP * da, s[:, f.S["gy"]] + GRID[b] + STEP * db, raw[n, a, b]), 1)
 
 
 def record(flt):
@@ -171,7 +181,9 @@ class Spy:
 
 
 def centre(name):
-    return {"learned": Learned, "map": Mapped}[name]() if name != "true" else W.true_centres
+    if name == "true":
+        return W.true_centres
+    return Learned() if name == "learned" else Mapped(hold=float(name[3:] or 0) / 100)
 
 
 def tune(names, panels, seed, worker, workers):
