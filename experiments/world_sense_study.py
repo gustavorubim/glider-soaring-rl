@@ -31,7 +31,7 @@ MIX = (0.0, 0.5, 1.0, 0.5)
 T, N, BATCH = 64, 2048, 8192
 EVERY = 24
 NOW, LATER = (0.0, 0.0), (0.0, 600.0)
-FILTER = {}  # the best filter from experiment 1, filled in after its sweep
+FILTER = dict(jump=2.0, lag=1.5)  # best mean change over normal and rough air in the sweep (seed 4, 955000000)
 
 
 def info(radius=None, leads=NOW):
