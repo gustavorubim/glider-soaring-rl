@@ -1875,3 +1875,121 @@ approximate. The cloud map is bit-identical on 12,250,000 compared values, and
 `verify_checkpoints.py` reproduces all eight published replays. GPU updates round
 differently, so a new run will not match an older CPU run weight for weight.
 `altair_train.py` and `day_train.py` keep their own frozen training loops.
+
+## Cloud map and launch height checks (15 December 2026)
+
+`python experiments/cloud_map_ablation.py` flew the packaged pilots with the 7 x 7 cloud map intact and
+set to zero. Both arms used the same 60 starts per level, seeds 471000000-471000059.
+[Flights](../docs/roadmap-data/cloud-map.csv).
+
+| Pilot | Level | With map | Map at zero |
+|---|---|---:|---:|
+| Autonomous | `test:boss` | 38/60 | 20/60 |
+| Autonomous | `night:ordinary` | 50/60 | 36/60 |
+| Cockpit | `test:boss` | 38/60 | 13/60 |
+| Cockpit | `night:ordinary` | 49/60 | 32/60 |
+
+Autonomous lost 41 finishes and gained 9. Cockpit lost 46 and gained 4. Both trained with the map, so
+this measures reliance on it, not what a pilot trained without it could do. A first attempt was
+discarded: reused worker processes kept the map at zero for the normal flights too.
+
+We also reset `StudySky` for the 82 fixed 60 km regional cases (41 dates, seed bases 435000000 and
+436000000). The glider began above the median thermal top in 20, and above every top in 13.
+
+Printing the reward settings inside the training environments gave `energy_ld=20`, no cap and no wind for
+the day, season, regional and legacy skies used by `day_train.py` and `altair_train.py`. The autonomous
+pilot's training used 34, a cap of 0 and wind. The effect has not been measured.
+
+## Reward rerun for Cockpit and Strategic (E1, 15 December 2026)
+
+The day, season and regional studies trained with `energy_ld=20`, no cap and no wind by accident. This
+test asks whether that held the pilots back. `python experiments/reward_rerun.py` retrained both pilots
+from scratch with that reward (`glide20`) and the corrected one (`surplus34`: 34, cap 0, wind on). Both
+used the same skies, seeds 472000000, 473000000, 474000000, 475000000 and 476000000, and the original
+budget of 131,072 simulated seconds. Each of the 20 checkpoints flew the same 82 regional 60 km cases
+(41 dates, deterministic). [Flights](../docs/roadmap-data/reward-rerun.csv).
+
+| Pilot | Reward | Finished | Finished, never below 300 m | Finished by seed (of 82) |
+|---|---|---:|---:|---|
+| Cockpit | `glide20` | 188/410 | 117/410 | 37, 39, 35, 36, 41 |
+| Cockpit | `surplus34` | 178/410 | 108/410 | 36, 34, 39, 39, 30 |
+| Strategic | `glide20` | 197/410 | 119/410 | 45, 41, 35, 33, 43 |
+| Strategic | `surplus34` | 182/410 | 116/410 | 38, 34, 31, 35, 44 |
+
+Change from correcting the reward, in points, with a 95% interval that resamples dates and training seeds:
+
+| Pilot | Finished | Finished with the reserve |
+|---|---:|---:|
+| Cockpit | -2.4 (-12.0 to +7.1) | -2.2 (-9.8 to +5.6) |
+| Strategic | -3.7 (-11.2 to +4.1) | -0.7 (-7.8 to +6.1) |
+
+Correcting the reward did not help either pilot, and every interval includes zero. At this small budget,
+the accidental reward does not explain their results. The test does not say what either reward would do
+with longer training, and these 2025 dates have been used many times before.
+
+## World pilot: the honest-input rebuild (15 December 2026)
+
+Roadmap steps 2 to 6 in one day, on one RTX 4070 and 24 CPU threads. [Results](../docs/world/README.md),
+[model card](../models/world/README.md). Validation (`val`) means 2025 days in Florida, Georgia, Texas and Illinois. Scores are
+finish / finish with the 300 m reserve / crash, in percent.
+
+**Seeds.** Training: 1,000,000,000 + 50,000,000 × seed. Checkpoint choice: 920,000,000 (2,048 flights). Comparison table:
+921,000,000 (4,096). Later checks: 922,000,000 to 927,000,000. Locked test: 700,000,000 to 740,000,000, one block per panel.
+
+**Data.** 619 of 620 HRRR region-days, each with a 13 UTC forecast for the pilot and a 16 UTC run as the hidden weather. 10 large-eddy skies for
+training and 4 for validation.
+
+### Final pilots
+
+`world_train.py --name world --seed N --decisions 80e6 --les 0.15`, then 8,192 validation flights from seed 924,000,000.
+
+| Seed | Validation | Speed (km/h) | Locked 2026 test |
+|---|---|---:|---|
+| 1 | 78.3 / 72.8 / 0.5 | 78 | 73.5 / 68.4 / 0.5 |
+| 2 | 78.2 / 73.1 / 0.4 | 76 | 72.9 / 67.7 / 0.4 |
+| 3 | 77.7 / 71.2 / 0.4 | 80 | 73.8 / 68.0 / 0.6 |
+| **4, chosen** | 78.7 / 73.0 / 0.3 | 78 | 74.0 / 68.8 / 0.2 |
+| 5 | 77.0 / 71.7 / 0.5 | 78 | 73.1 / 68.0 / 0.4 |
+| Conventional, 100 tuning trials (other validation seeds) | 64.8 / 58.3 / 1.1 | 73 | 61.5 / 55.8 / 1.0 |
+| Conventional with lift map, 70 trials (other validation seeds) | 64.6 / 58.7 / 1.0 | 68 | 62.0 / 56.8 / 1.2 |
+| Shown the true lift (`upper`, 40 million decisions) | see table below | | 79.1 / 74.9 / 0.3 |
+
+`world_score.py freeze` recorded the hashes at 19:36, before `world_score.py run`. The four extra panels were flown twice by
+two overlapping processes with the same seeds. No pilot was changed or chosen after the test opened.
+
+### Comparison runs
+
+One seed each, 24 million decisions (20 s used 12 million and 5 s used 48 million, for equal flying time). `ab-full` is the final recipe at
+this length. The interval resamples days, not training seeds.
+
+| Run | Change | Validation | Finish against `ab-full` |
+|---|---|---|---:|
+| `ab-full` | none | 77.8 / 72.3 / 0.4 | |
+| `ab-nomap` | no lift map | 77.7 / 72.3 / 0.7 | 0.0 (-0.9 to +0.9) |
+| `ab-noforecast` | no forecast or lift map | 76.9 / 70.9 / 0.6 | -0.9 (-2.0 to +0.1) |
+| `ab-nonotes` | no notes of past climbs | 77.2 / 71.3 / 0.4 | -0.6 (-1.5 to +0.5) |
+| `ab-oldreward` | first reward of this project, γ 0.998 | 75.7 / 68.6 / 0.7 | -2.1 (-3.5 to -0.6) |
+| `ab-plaincritic` | critic without hidden state | 75.9 / 69.3 / 0.4 | -1.8 (-3.1 to -0.6) |
+| `ab-aux` | also predicts hidden state | 75.8 / 70.1 / 0.4 | -2.0 (-3.2 to -0.8) |
+| `ab-guided` | teacher that sees true lift | 78.0 / 72.0 / 0.5 | +0.2 (-0.9 to +1.2) |
+| `ab-scratch` | no imitation first | 61.0 / 49.8 / 0.5 | -16.7 (-18.8 to -14.7) |
+| `ab-20s` | decides every 20 s | 71.9 / 65.3 / 0.6 | -5.9 (-7.3 to -4.6) |
+| `ab-5s` | decides every 5 s | 77.3 / 71.3 / 0.5 | -0.5 (-1.3 to +0.4) |
+| `ab-sac` | SAC, about 0.5 hours | 59.5 / 52.5 / 1.5 | -18.3 (-20.8 to -15.8) |
+
+### What did not work
+
+- **Voting crew.** Five pilots averaged: +0.04 points (-0.8 to +0.9) over seed 4. Three pilots had looked 1.3 points better than seed 3.
+- **Fine-tuning** seed 4 for 60 million more decisions at a lower learning rate: -0.3 (-1.1 to +0.5).
+- **A network 3.3 times larger** with teacher guidance, 80 million decisions: +0.3 (-0.4 to +1.0).
+- **SAC** fell from 58% to 12% finishes as the pull towards its imitation start faded. Three short tuning tries also dipped.
+- **Recurrent network.** Stopped at 10 million decisions because it trained at 5,500 decisions a second, against about 25,000. Inconclusive.
+- **First lift-map target,** the strongest point in each cell, could not be told apart between cells. Replaced with usable climb.
+- **Ground heating as an anchor for thermals.** Large-eddy skies showed almost no link with moderate land contrasts, so it was cut from 0.25 to 0.05.
+- **Landing fields.** Early pilots never chose to land, and about 8% of flights crashed. A rule in the shared autopilot fixed that, at a cost of up to a point of finishes.
+
+### Mistakes to avoid repeating
+
+- Numba kept compiled code after `air.py` changed, so several hours of early flights used the old sky. They were discarded. The cache is now keyed on all source files.
+- A 1,024-flight input check suggested that hiding landing fields *helped* by 3.5 points (+1.7 to +5.4). On 6,144 new flights it cost
+  0.4 (-0.4 to +1.3) for seed 4 and 1.0 (0.0 to +1.9) for seed 1. The published table uses 4,096 flights.
