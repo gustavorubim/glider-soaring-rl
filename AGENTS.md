@@ -18,8 +18,8 @@ Rules for new pilots:
   during training, never as a pilot input.
 - **Reward.** Set every reward option explicitly. `SoaringEnv` defaults to `energy_ld=20`, no cap and no
   wind, a known bad setup that the day, season, horizon, stride, altair and relay studies used by accident.
-- **Evidence.** The 2025 and 2026 test dates are used up. Confirm gains on new dates, with at least 5 training
-  seeds, and report each flying condition. A single 82-flight test carries about ±11 points of noise.
+- **Evidence.** The 2025 and 2026 test dates and the 2022 confirmation dates are used up. Confirm gains on new dates, with at
+  least 5 training seeds, and report each flying condition. A single 82-flight test carries about ±11 points of noise.
 - **Data.** Split real flights by date, region and pilot. Check training rights before using logs, and
   never commit raw tracks or pilot names.
 
@@ -28,14 +28,24 @@ Rules for new pilots:
 **New work uses the `world` pilot and simulator.** It finished 74.0% of the locked 2026 test, against 61.5% for a
 tuned conventional pilot. Read the [results](docs/world/README.md) and [model card](models/world/README.md) first.
 
+**Start new experiments from `models/world/wide.pt`.** It is `pilot.pt` with a little more training on wider conditions. It finishes
+about 1 point more of the altered-simulator tasks and no more of the normal ones
+([study](docs/world/robustness/README.md)). Keep `pilot.pt` for comparisons with the 2026 test.
+
 - Simulator: `soaring_rl/world/`. 4,096 gliders at once in numba, on real HRRR days. `cockpit.py` defines what the pilot sees.
 - Scripts: `experiments/world_*.py`. Train with `world_train.py`, score with `world_tools.py`, draw with `world_media.py`.
 - It needs `data/world/hrrr.npz`, which is not in git. The model card says how to rebuild it.
+- The simulator changed after the 2026 test: cloud pictures now use the weather and drift at the time of the scan, and the first altitude
+  reading carries the altimeter error. Three original pilots moved by -0.9 to +0.4 points, within noise. `world_score.py run` refuses to add flights to the 2026 test
+  from a changed simulator.
+- `world_tools.py` scores `pilot.pt` unless given a path, so pass `models/world/wide.pt`. The robustness study locks that file, `world_train.py`,
+  `world_transfer.py`, `world_holdout.py`, `world_robustness.py` and `soaring_rl/world/` by hash. After editing any of them, its report only rebuilds from commit `442aaed`.
 - Editing any file in `soaring_rl/world/` recompiles everything and can change the physics. Never edit while runs are queued.
-- The 2026 test days and Kansas are used up. Choose on `split="val"` and lock new days before the next claim.
+- The 2026 test days, Kansas and the 2022 days in `data/world/world-2022.npz` are used up. Choose on `split="val"` and lock new days before the next claim.
 - Compare pilots on the same seeds with `world_tools.paired`. Training seeds differ by about a point, and 1,024-flight checks can
   mislead by 3 points, so use at least 4,096.
-- More training, bigger networks and voting did not help. Better information about lift and wider training skies are next.
+- More training, bigger networks and voting did not help. Training on wider
+  conditions helped by about a point. Better information about lift is next.
 
 **The rest of this section describes the older pilots.**
 

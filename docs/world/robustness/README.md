@@ -55,6 +55,24 @@ pilot completed 933. All 12 standard-instrument entrants failed 1,769.
 That last group may contain exceptionally difficult tasks and common pilot
 weaknesses. These results do not prove those tasks impossible.
 
+### Was it the wider weather or just more training?
+
+The confirmation compared the wider pilots with their parents only. After it was opened, we flew the
+equal-budget PPO control on the same 2022 tasks. This could not change the promotion.
+
+| Confirmation outcome | Original | Extra PPO | Wider | Wider minus extra PPO (95% interval) |
+|---|---:|---:|---:|---:|
+| Normal completion | 81.37% | 81.31% | 81.65% | +0.33 (−0.43 to +1.12) |
+| Normal with 300 m reserve | 75.39% | 75.69% | 75.96% | +0.28 (−0.58 to +1.08) |
+| Stress completion | 26.60% | 26.27% | 27.46% | **+1.19 (+0.34 to +2.06)** |
+| Stress with 300 m reserve | 22.08% | 22.10% | 23.10% | **+1.00 (+0.16 to +1.84)** |
+| Stress field miss | 6.62% | 7.28% | 6.72% | −0.56 (−1.17 to +0.03) |
+
+Wider training beat extra PPO under stress in all five seeds, so the gain comes from the wider
+conditions. In normal weather no difference is clear. [Rebuild the intervals](reproduction.md#how-the-study-ran).
+
+<!-- other-skies -->
+
 ### Completion by forecast condition
 
 Each entry goes from the five original pilots to the five continuations.
@@ -84,6 +102,14 @@ The wider recipe alternated standard, intermediate, full stress and intermediate
 simulator settings. Stress changes thermal width and strength, aircraft drag,
 sensor noise, weather error and data availability together. It is a sensitivity
 test. Its frequency in this study has no interpretation as a real weather probability.
+The stress panel uses the same full stress setting that the wider recipe trained on,
+with new days and tasks. A gain there shows that the pilot learned those conditions.
+It does not show that the pilot copes with other kinds of bad weather.
+
+Eight updates are a short continuation. Each simulated glider started at launch and flew
+5,120 s (85 min), while 55% of the original seed 4 pilot's normal finishes in 2022 took longer.
+Late decisions and final glides therefore got little practice in every arm. The results below for
+extra PPO and the teacher apply to this short recipe, and a longer run could differ.
 Teacher guidance added a decaying loss for imitating the privileged pilot's
 choice of flight mode and control targets on states the student visited.
 

@@ -4,6 +4,8 @@ Usage: world_score.py freeze <chosen.pt> <other seed.pt>...   copy the chosen pi
                                                              every file hash before the test is opened
        world_score.py run [panel ...]        fly every frozen pilot and the comparison pilots
        world_score.py report                 write docs/world/benchmark.json and benchmark.png from saved flights
+
+The published 2026 flights used the simulator at 9c41168. `run` refuses to add flights from any other version.
 """
 
 import hashlib
@@ -33,8 +35,20 @@ PANELS = {
 }
 
 
+# The simulator at 9c41168. frozen.json for the 2026 test predates this check and is itself locked by a later study.
+SIMULATOR_2026 = "b9d6905edd1c88fc20ec71a822ac09d4d89a9cd887afe3946bb8c146a2212f3a"
+
+
 def digest(path):
     return hashlib.sha256(open(path, "rb").read()).hexdigest()
+
+
+def simulator():
+    """One hash for every simulator source file, whatever the line endings."""
+    h = hashlib.sha256()
+    for path in sorted((fleet.ROOT / "soaring_rl/world").glob("*.py")):
+        h.update(path.name.encode() + b"\0" + path.read_bytes().replace(b"\r\n", b"\n") + b"\0")
+    return h.hexdigest()
 
 
 def flights(pilot, panel, est):
@@ -56,6 +70,7 @@ def freeze(paths):
     upper = OUT.parent / "pilots/upper-1.pt"
     out = dict(
         at=datetime.now().isoformat(timespec="minutes"), chosen=Path(paths[0]).stem, pilots=rows, lift=digest(lift.MODEL),
+        simulator=simulator(),
         upper=dict(path=upper.relative_to(fleet.ROOT).as_posix(), sha256=digest(upper)),
     )  # fmt: skip
     (DOCS / "frozen.json").write_text(json.dumps(out, indent=1))
@@ -63,6 +78,8 @@ def freeze(paths):
 
 def run(panels):
     frozen = json.loads((DOCS / "frozen.json").read_text())
+    if simulator() != frozen.get("simulator", SIMULATOR_2026):
+        raise SystemExit("The simulator changed after the test was frozen. Check out that version to fly these panels.")
     OUT.mkdir(parents=True, exist_ok=True)
     tuned = json.loads((DOCS / "classic.json").read_text())
     pilots = {
