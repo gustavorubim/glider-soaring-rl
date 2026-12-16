@@ -11,17 +11,20 @@ pilot with the same inputs. It was ahead in all seven flying conditions and 15% 
 missed our targets of 80% finished and 75% never below 300 m, and it does badly when the simulator's
 thermals are made narrower and weaker. [Results, more flights and limits](docs/world/README.md).
 
-**Recommended for new experiments** · The [World pilot trained on wider conditions](models/world/wide.pt) improved stress
-completion from 26.60% to 27.46% across five training seeds on separate 2022 forecast days.
-Normal completion averaged 81.65%, a change of +0.27 points with an interval spanning zero.
-[Results, limits and flight comparisons](docs/world/robustness/README.md).
+**New completion baseline** · [no-map.pt](models/world/no-map.pt) uses cockpit instruments and
+forecast information without the learned lift map. On independent dates in six new states, stress
+completion improved from 26.37% to 28.37% across five seeds. Normal completion averaged 80.70%.
+Common normal finishes were 0.90 km/h slower with 2.17 more minutes of circling.
+[Study, limits and side-by-side replays](docs/world/frontier/README.md).
+
+The [wider-trained parent](docs/world/robustness/README.md) remains the faster comparison.
 The 2026 results and flights here refer to the original pilot and simulator.
 
 ![Tasks finished on the locked 2026 test](docs/world/benchmark.png)
 
 | Pilot | What it sees | Status |
 |---|---|---|
-| [`world`](models/world/) | Instruments, its own climbs, forecast and delayed cloud pictures. One plan every 10 seconds | **Use `wide.pt` for new work** · `pilot.pt` for the original comparison |
+| [`world`](models/world/) | Instruments, own climbs and forecast, with an optional lift map from delayed imagery. One plan every 10 seconds | **`no-map.pt` for completion** · `wide.pt` for pace · `pilot.pt` for the original comparison |
 | [`autonomous`](models/autonomous_pilot/) | Simulated instruments plus a 7 × 7 cloud map drawn from the true lift, at 1 Hz | Default of the older evaluators |
 | [`cockpit`](models/cockpit_pilot/) | The same, plus a SAC adjustment every four seconds | Older cockpit experiments |
 

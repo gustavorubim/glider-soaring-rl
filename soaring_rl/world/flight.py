@@ -39,7 +39,7 @@ globals().update({"S_" + k.upper(): v for k, v in S.items()})
 # Per-flight constants: hidden first, then what the pilot knows.
 PARAMS = (
     "day row zmul wmul t_shift u_err v_err drag area mass cd0 k vne clmax lag te_noise ias_bias alt_bias "
-    "field_seed field_prob rough limit t0 delay sat_drop "
+    "field_seed field_prob rough limit t0 delay sat_drop alt_drift "
     "d_mass d_cd0 d_k n_wp goal km margin v_top roll cadence"
 ).split()
 Q = {k: i for i, k in enumerate(PARAMS)}
@@ -287,7 +287,8 @@ def second(s, p, sky, vol, meta, climbs, r, i, cmd):
     # Instruments.
     s[S_GX] = s[S_X] + 2.0 * gauss(r, i)
     s[S_GY] = s[S_Y] + 2.0 * gauss(r, i)
-    s[S_GH] = s[S_H] + p[P_ALT_BIAS] + 1.0 * gauss(r, i)
+    bias = p[P_ALT_BIAS] + p[P_ALT_DRIFT] * ((s[S_T] - p[P_T0]) / 3600.0)
+    s[S_GH] = s[S_H] + bias + gauss(r, i)
     s[S_IAS] = v2 * sigma * p[P_IAS_BIAS] + 0.3 * gauss(r, i)
     s[S_TAS] = s[S_IAS] / math.sqrt(density(s[S_GH]) / 1.225)
     s[S_GVX] = vm * math.sin(mid) + u + 0.12 * gauss(r, i)

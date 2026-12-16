@@ -109,7 +109,7 @@ def copy_loss(logits, mu, kind, target):
     return torch.nn.functional.cross_entropy(logits.flatten(0, -2), kind.flatten()) + (((mu - target) ** 2) * used).sum(-1).mean()
 
 
-def train(a, *, volumes=None):
+def train(a, *, volumes=None, estimator_factory=None, reward_adjustment=None):
     torch.manual_seed(a.seed)
     np.random.seed(a.seed)
     torch.set_num_threads(1)
@@ -121,13 +121,16 @@ def train(a, *, volumes=None):
         from world_les import library
 
         volumes = library("train")
-    est = {"learned": lambda: lift.load(), "true": lift.Perfect, "none": lambda: None}[a.map]()
+    factories = {"learned": lambda: lift.load(), "true": lift.Perfect, "none": lambda: None}
+    est = (estimator_factory or factories[a.map])()
     make = dict(reward=reward, estimator=est, volumes=volumes, les=a.les, seconds=a.seconds, every=max(1, round(a.every * 10 / a.seconds)))
     flt = fleet.Fleet(a.envs, seed=1_000_000_000 + 50_000_000 * a.seed, shift=a.mix or a.shift,
                       keep_truth=bool(a.teacher), **make)
     if a.start:
         pilot, _ = load(a.start, device)
         pilot.train()
+        if a.drop:
+            pilot.mask.mul_(mask_for(a.drop).to(device))
     else:
         pilot = Pilot(hidden=tuple(map(int, a.hidden.split(","))), extra=0 if a.plain_critic else EXTRA, memory=a.memory, aux=EXTRA if a.aux else 0).to(device)
         pilot.mask.copy_(mask_for(a.drop))
@@ -170,7 +173,11 @@ def train(a, *, volumes=None):
                     cockpit.observe(flt.st, flt.pr, flt.climbs, flt.wx, flt.wy, flt.book.W, lift.scaled(flt.truth), flt.lift_at, flt.book.season, shown)
                     buf["gl"][t], buf["gm"][t], _, _ = guide.heads(torch.as_tensor(shown, device=device))
             buf["x"][t], buf["e"][t], buf["k"][t], buf["a"][t], buf["lp"][t], buf["v"][t] = x, e, kind, raw, lp, v
-            rew, ended = flt.step(*plans(kind.cpu().numpy(), raw.cpu().numpy(), flt))
+            action = kind.cpu().numpy()
+            adjustment = reward_adjustment(obs, action) if reward_adjustment else None
+            rew, ended = flt.step(*plans(action, raw.cpu().numpy(), flt))
+            if adjustment is not None:
+                rew += adjustment
             buf["r"][t] = torch.as_tensor(rew, device=device, dtype=torch.float32)
             buf["d"][t] = torch.as_tensor(ended, device=device, dtype=torch.float32)
             if state is not None:

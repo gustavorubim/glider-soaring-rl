@@ -1,0 +1,114 @@
+{
+  "split": "val",
+  "shift": 1.0,
+  "seed_start": 975000000,
+  "pool_size": 128,
+  "every": 24,
+  "seconds": 10,
+  "winner": "blind",
+  "weather": "bdc52e6bcecb277e868590ad41f109425c715dd86f902d6884d6816ed5b8622e",
+  "gain": {
+    "wide": {
+      "result": {
+        "seed": 975000048,
+        "region": "florida",
+        "day": "20250429",
+        "hour": 1,
+        "condition": "blue",
+        "glider": "LS4",
+        "km": 223.0359033889654,
+        "les": false,
+        "elev": 39.04342269897461,
+        "outcome": 2,
+        "seconds": 9700.0,
+        "limit": 20848.076283581093,
+        "low": 195.10919746905867,
+        "circles": 29,
+        "circle_s": 4040.0,
+        "cruise_s": 5660.0,
+        "low_s": 62.0,
+        "done_km": 192.97434709573855,
+        "overrides": 3
+      },
+      "scored": "0b2ad856995ae12d4dd0d0967bc2d0e65125761b1d0a01121dd1c0bccaef58a3",
+      "weights": "3867f88b1135a8b64e2dcc106b68f81457825ac5f929bb8ec9d82d62b6b218c3"
+    },
+    "blind": {
+      "result": {
+        "seed": 975000048,
+        "region": "florida",
+        "day": "20250429",
+        "hour": 1,
+        "condition": "blue",
+        "glider": "LS4",
+        "km": 223.0359033889654,
+        "les": false,
+        "elev": 39.04342269897461,
+        "outcome": 1,
+        "seconds": 9872.0,
+        "limit": 20848.076283581093,
+        "low": 310.9939783454401,
+        "circles": 28,
+        "circle_s": 3150.0,
+        "cruise_s": 6722.0,
+        "low_s": 0.0,
+        "done_km": 223.0359033889654,
+        "overrides": 0
+      },
+      "scored": "af2abb5d737836ef62998926955a6f2c09d5c7c4237f357da4eb790cadb8e2eb",
+      "weights": "5065cc14024c3f55235c5af9742fd74fbbd429a04bc4415074510aa80f32a48d"
+    }
+  },
+  "loss": {
+    "wide": {
+      "result": {
+        "seed": 975000001,
+        "region": "texas",
+        "day": "20250731",
+        "hour": 4,
+        "condition": "blue",
+        "glider": "LS8-15",
+        "km": 94.07758536280814,
+        "les": false,
+        "elev": 195.12632751464844,
+        "outcome": 1,
+        "seconds": 3827.0,
+        "limit": 14370.260846143836,
+        "low": 677.0611657279042,
+        "circles": 9,
+        "circle_s": 1500.0,
+        "cruise_s": 2327.0,
+        "low_s": 0.0,
+        "done_km": 94.07758536280814,
+        "overrides": 0
+      },
+      "scored": "3a7705b46b55ac1821233688efd1bb3655d9aa0c5e85178725c68677b45a372c",
+      "weights": "3867f88b1135a8b64e2dcc106b68f81457825ac5f929bb8ec9d82d62b6b218c3"
+    },
+    "blind": {
+      "result": {
+        "seed": 975000001,
+        "region": "texas",
+        "day": "20250731",
+        "hour": 4,
+        "condition": "blue",
+        "glider": "LS8-15",
+        "km": 94.07758536280814,
+        "les": false,
+        "elev": 195.12632751464844,
+        "outcome": 2,
+        "seconds": 3129.0,
+        "limit": 14370.260846143836,
+        "low": 198.14143089400778,
+        "circles": 6,
+        "circle_s": 1160.0,
+        "cruise_s": 1969.0,
+        "low_s": 61.0,
+        "done_km": 75.52807471313933,
+        "overrides": 2
+      },
+      "scored": "034c6149bfba2b16174a1fe6833235bae458aa88103a2aaa975e9bf5d3329b18",
+      "weights": "5065cc14024c3f55235c5af9742fd74fbbd429a04bc4415074510aa80f32a48d"
+    }
+  }
+}

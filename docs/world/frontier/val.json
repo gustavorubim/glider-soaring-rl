@@ -1,0 +1,2168 @@
+{
+  "weather": "bdc52e6bcecb277e868590ad41f109425c715dd86f902d6884d6816ed5b8622e",
+  "receipts": {
+    "normal/wide-4": {
+      "weights": "3867f88b1135a8b64e2dcc106b68f81457825ac5f929bb8ec9d82d62b6b218c3",
+      "map_sha": null,
+      "csv": "5b94538b4aebb944d2078425c72a949eceda25c3365a5ef6748df0f7b157c937"
+    },
+    "stress/wide-4": {
+      "weights": "3867f88b1135a8b64e2dcc106b68f81457825ac5f929bb8ec9d82d62b6b218c3",
+      "map_sha": null,
+      "csv": "4c1dcb705e4fb4137cba92a19f1f699ae98e98dadbe9e521772ea6f4914194bb"
+    },
+    "normal/extra-4": {
+      "weights": "ed2785431a94ed3634c5e53d1308bb95bb7f686f59bd0d105662531c3570a54c",
+      "map_sha": null,
+      "csv": "576ec83318e1a37fa2f82d6885e036377381ae9097d4c400c6a7e3666a9a5261"
+    },
+    "stress/extra-4": {
+      "weights": "ed2785431a94ed3634c5e53d1308bb95bb7f686f59bd0d105662531c3570a54c",
+      "map_sha": null,
+      "csv": "02c28bebf43e3332f93d387489d52871787e124ce95697b558f0aa562e4b59c4"
+    },
+    "normal/blind-4": {
+      "weights": "5065cc14024c3f55235c5af9742fd74fbbd429a04bc4415074510aa80f32a48d",
+      "map_sha": null,
+      "csv": "1125152109703c5799693698c62f286df5b502054139447f66e00447d409f142"
+    },
+    "stress/blind-4": {
+      "weights": "5065cc14024c3f55235c5af9742fd74fbbd429a04bc4415074510aa80f32a48d",
+      "map_sha": null,
+      "csv": "e73e8148b13bf693a65a2754a0eaf0af4e3cd372506ad32f13e1a4cd414ef2c3"
+    },
+    "normal/prob-4": {
+      "weights": "4f3320bc1e27825779150a95a5cfc77e4749c62e18782a0d3bb0e234acbc9aaf",
+      "map_sha": "06c726900ead9db57e4507bad50f56ff0e5da600ff1abe7be59614e27225001b",
+      "csv": "429db5841666380cba7b6b6887f8c2b162845ae1232bf6b3c8d86235d8043e6a"
+    },
+    "stress/prob-4": {
+      "weights": "4f3320bc1e27825779150a95a5cfc77e4749c62e18782a0d3bb0e234acbc9aaf",
+      "map_sha": "06c726900ead9db57e4507bad50f56ff0e5da600ff1abe7be59614e27225001b",
+      "csv": "0bd7909addead41dc08a2bd40ead8dbed68948b1239e80b38191bd9ee736e2a1"
+    },
+    "normal/thermal-4": {
+      "weights": "032b956aea52b25c13d56af3ea2c354afe1bc5920bc841a040bc8c5e68d69829",
+      "map_sha": null,
+      "csv": "e6735c2ebfe198ac5ec5ac3ca7f090c89f9b5f4c7e187bd2e3c2420c25b783c5"
+    },
+    "stress/thermal-4": {
+      "weights": "032b956aea52b25c13d56af3ea2c354afe1bc5920bc841a040bc8c5e68d69829",
+      "map_sha": null,
+      "csv": "0e02e2980237eccc6fb4ddad33e0a4ad2e436a904118ede854f00b89982a7638"
+    },
+    "normal/both-4": {
+      "weights": "20f734dc4d0124a228f4814c2ca4a9ab58b716f3858dea0a9b50c706b771ccfd",
+      "map_sha": "06c726900ead9db57e4507bad50f56ff0e5da600ff1abe7be59614e27225001b",
+      "csv": "d441ccc0e0e5f38799fd8de3564dc12c501a1614ba29304a747ccbb6ab185bc1"
+    },
+    "stress/both-4": {
+      "weights": "20f734dc4d0124a228f4814c2ca4a9ab58b716f3858dea0a9b50c706b771ccfd",
+      "map_sha": "06c726900ead9db57e4507bad50f56ff0e5da600ff1abe7be59614e27225001b",
+      "csv": "1def537c23c4c68b288921e1756a99640c8d4e33bc85a973170149015e1eb6ee"
+    },
+    "width/wide-4": {
+      "weights": "3867f88b1135a8b64e2dcc106b68f81457825ac5f929bb8ec9d82d62b6b218c3",
+      "map_sha": null,
+      "csv": "46fc731bd82a54f1bc6b8877a024c17c5735c8e516c5acb83c143e6a67a2c629"
+    },
+    "strength/wide-4": {
+      "weights": "3867f88b1135a8b64e2dcc106b68f81457825ac5f929bb8ec9d82d62b6b218c3",
+      "map_sha": null,
+      "csv": "a67a9344f070eb855cc52f25aba0f1a61b47d5bafc90fc30c654a66d62bfaae4"
+    },
+    "drag/wide-4": {
+      "weights": "3867f88b1135a8b64e2dcc106b68f81457825ac5f929bb8ec9d82d62b6b218c3",
+      "map_sha": null,
+      "csv": "15525feb9b1cc7d50baa496849016ce9dce57aa9be1cb5c6508afd6f9d73d040"
+    },
+    "instruments/wide-4": {
+      "weights": "3867f88b1135a8b64e2dcc106b68f81457825ac5f929bb8ec9d82d62b6b218c3",
+      "map_sha": null,
+      "csv": "443c1df385b0d6413a62c525e6fb019631d1350fc483fdcaf0f7005283afc95e"
+    },
+    "latency/wide-4": {
+      "weights": "3867f88b1135a8b64e2dcc106b68f81457825ac5f929bb8ec9d82d62b6b218c3",
+      "map_sha": null,
+      "csv": "fa8eeba9885672629ff8142b4aec9cb09e04b0cfaba7e8d2940e84deca98f3c1"
+    },
+    "unguarded/wide-4": {
+      "weights": "3867f88b1135a8b64e2dcc106b68f81457825ac5f929bb8ec9d82d62b6b218c3",
+      "map_sha": null,
+      "csv": "64dee3e82f500f1a089059563400179e2e3a12b888b1d351f962b50cb0f8187c"
+    },
+    "drift/wide-4": {
+      "weights": "3867f88b1135a8b64e2dcc106b68f81457825ac5f929bb8ec9d82d62b6b218c3",
+      "map_sha": null,
+      "csv": "3e113a72c8a7f833ec001c3be09ac4384d31f30a031594633e296bf201669bf0"
+    },
+    "reference/wide-4": {
+      "weights": "3867f88b1135a8b64e2dcc106b68f81457825ac5f929bb8ec9d82d62b6b218c3",
+      "map_sha": null,
+      "csv": "ac2f488e8c8922b74e76ccb849e4383429ff3e45807572f791b7a4aff74cd8f0"
+    },
+    "poor-reference/wide-4": {
+      "weights": "3867f88b1135a8b64e2dcc106b68f81457825ac5f929bb8ec9d82d62b6b218c3",
+      "map_sha": null,
+      "csv": "faae8f87bc2c54fa89ab2e332b2e60f3848bdcefc545ca660d8feaf1be0d5734"
+    },
+    "normal/wide-1": {
+      "weights": "e390dc01e67a390a284d9a380fafaa645a895138a2c7d1c332a5e8ab59c92b18",
+      "map_sha": null,
+      "csv": "ae02bc6cf66e8c02f7890c42d03af6cabdb5dd665fd7ab1864cd684676183f1e"
+    },
+    "stress/wide-1": {
+      "weights": "e390dc01e67a390a284d9a380fafaa645a895138a2c7d1c332a5e8ab59c92b18",
+      "map_sha": null,
+      "csv": "7120afddc53136f9f5301ca3ece6c6fd98d47aa676e08ea9b2b3af79b4afd2b6"
+    },
+    "normal/extra-1": {
+      "weights": "8070f7126a2d0d174bcb318c66924fe016badbd2159e21e32e35a6a2f8f83559",
+      "map_sha": null,
+      "csv": "c15a1f4f0df265a0f796b0234750d48fbf828bb331258bca1c3412b13eaf59f0"
+    },
+    "stress/extra-1": {
+      "weights": "8070f7126a2d0d174bcb318c66924fe016badbd2159e21e32e35a6a2f8f83559",
+      "map_sha": null,
+      "csv": "be553ab0fdf491e1909f066ad2e870c5f7b1752f9dc8d484015b789025e7f275"
+    },
+    "normal/blind-1": {
+      "weights": "90f8f9288ca1a1c64f893ac198a98e975d9327e76e31570868189277a59276d7",
+      "map_sha": null,
+      "csv": "7630ab78d1e97c7aa88926c4a7adb46042bc0889295874e06386bc0e531ccb32"
+    },
+    "stress/blind-1": {
+      "weights": "90f8f9288ca1a1c64f893ac198a98e975d9327e76e31570868189277a59276d7",
+      "map_sha": null,
+      "csv": "aa123a2fb65aa06c0bd6d3908aa62d7785709f6c975df13b87f78356e56376f0"
+    },
+    "normal/prob-1": {
+      "weights": "8345041d5655c3e2c7e12c4a4e43b915b4aa343a7ccc0f75a2dd3fe844f1aace",
+      "map_sha": "1c4ccb36b12e27b5eaf231bcc0246eb5ea2c251f9fef648a05ae9642f5783b3e",
+      "csv": "cf199f892b8357d5b6be7847ce2082b39b9563bc316d7aeea7fd900c1baaa367"
+    },
+    "stress/prob-1": {
+      "weights": "8345041d5655c3e2c7e12c4a4e43b915b4aa343a7ccc0f75a2dd3fe844f1aace",
+      "map_sha": "1c4ccb36b12e27b5eaf231bcc0246eb5ea2c251f9fef648a05ae9642f5783b3e",
+      "csv": "9780df8f6870d1bc177a0d854ef14413b3d58ccf1c13c8c76643bf69bd5464bd"
+    },
+    "normal/thermal-1": {
+      "weights": "945dfc69cfae546d51a2fce27f49d05e6225f9724e0443053e6dd9c1553b60d0",
+      "map_sha": null,
+      "csv": "bb782d08eab6075f22aaabcf68a63e3a9ea58f097043494f2ef3605224535900"
+    },
+    "stress/thermal-1": {
+      "weights": "945dfc69cfae546d51a2fce27f49d05e6225f9724e0443053e6dd9c1553b60d0",
+      "map_sha": null,
+      "csv": "c629bf51ff34c0f8552126b678995053f258a8e9ac1b52a6eca3946507204b35"
+    },
+    "normal/both-1": {
+      "weights": "78e8affbaf014fab68dd813961e803074451606bddcdc88302c3b150a10a878b",
+      "map_sha": "1c4ccb36b12e27b5eaf231bcc0246eb5ea2c251f9fef648a05ae9642f5783b3e",
+      "csv": "f6c826fe872476c0fd0c8b01d3d9d5e183beccd350a87962427bd219f8c442ac"
+    },
+    "stress/both-1": {
+      "weights": "78e8affbaf014fab68dd813961e803074451606bddcdc88302c3b150a10a878b",
+      "map_sha": "1c4ccb36b12e27b5eaf231bcc0246eb5ea2c251f9fef648a05ae9642f5783b3e",
+      "csv": "e90462fdea84f939cf90a057c660797b2175ff22ded502689c1a83a3907cb883"
+    },
+    "width/wide-1": {
+      "weights": "e390dc01e67a390a284d9a380fafaa645a895138a2c7d1c332a5e8ab59c92b18",
+      "map_sha": null,
+      "csv": "8f6a00657048540918359189a34e82533e38489ccc608d83468fd3f21bd38eec"
+    },
+    "strength/wide-1": {
+      "weights": "e390dc01e67a390a284d9a380fafaa645a895138a2c7d1c332a5e8ab59c92b18",
+      "map_sha": null,
+      "csv": "60f753a3fe2fce57ae911418b61bbf25df3e6bda08d175f09f5a63e141262f12"
+    },
+    "drag/wide-1": {
+      "weights": "e390dc01e67a390a284d9a380fafaa645a895138a2c7d1c332a5e8ab59c92b18",
+      "map_sha": null,
+      "csv": "92eca62655da038297d5754a93219ac664123e78a84f21676b5bd683712e3d45"
+    },
+    "instruments/wide-1": {
+      "weights": "e390dc01e67a390a284d9a380fafaa645a895138a2c7d1c332a5e8ab59c92b18",
+      "map_sha": null,
+      "csv": "f4de22aab220422204669351548f4f0fda1a96ca190c9f3403a11bf3c2d80ed4"
+    },
+    "latency/wide-1": {
+      "weights": "e390dc01e67a390a284d9a380fafaa645a895138a2c7d1c332a5e8ab59c92b18",
+      "map_sha": null,
+      "csv": "bf9b412c8738a71d0161d3b064092a6815a4586c1bd1053d264b405bdb11c129"
+    },
+    "unguarded/wide-1": {
+      "weights": "e390dc01e67a390a284d9a380fafaa645a895138a2c7d1c332a5e8ab59c92b18",
+      "map_sha": null,
+      "csv": "956a51831c6d12d397532302fb8b7c5c3a0564e4b14e3750d9ecdda542deab03"
+    },
+    "drift/wide-1": {
+      "weights": "e390dc01e67a390a284d9a380fafaa645a895138a2c7d1c332a5e8ab59c92b18",
+      "map_sha": null,
+      "csv": "16d3b6a29b2fcf92dcee67ccacf8ff396bee7ed8da08afb62e32672f554d76b9"
+    },
+    "reference/wide-1": {
+      "weights": "e390dc01e67a390a284d9a380fafaa645a895138a2c7d1c332a5e8ab59c92b18",
+      "map_sha": null,
+      "csv": "e0b65c0069cd2a90a548ab2c881f7dd04ee3c4f435330ffc04f11e8bd5f553f0"
+    },
+    "poor-reference/wide-1": {
+      "weights": "e390dc01e67a390a284d9a380fafaa645a895138a2c7d1c332a5e8ab59c92b18",
+      "map_sha": null,
+      "csv": "3c717b3ddc0b7ae499f3f83c14a1ce3fb0956cbf7b417c16c3c76bded6c5cd98"
+    },
+    "normal/wide-2": {
+      "weights": "4a42803ec81dbfa87289623761f4c13eabfd258e7620c459fe50b8391995c6db",
+      "map_sha": null,
+      "csv": "a4b1dc61446b9662619112048bbda57ac31a98156ed62f4fd6656dd8b05b893c"
+    },
+    "stress/wide-2": {
+      "weights": "4a42803ec81dbfa87289623761f4c13eabfd258e7620c459fe50b8391995c6db",
+      "map_sha": null,
+      "csv": "6f3b43f5f7223e1b481b5646b6807cef449f7465d4fa522de3f1c40fa5a76a31"
+    },
+    "normal/extra-2": {
+      "weights": "f8eb15a7677908d0ca90676699dc0a4bb5ecc6cfb35d10f690c8fe67f70c15e8",
+      "map_sha": null,
+      "csv": "7d0cf103256be3be4f0d3f2134bebbb7e0b2a6862cb89556b4a05a89e07be883"
+    },
+    "stress/extra-2": {
+      "weights": "f8eb15a7677908d0ca90676699dc0a4bb5ecc6cfb35d10f690c8fe67f70c15e8",
+      "map_sha": null,
+      "csv": "84b4fe8587c67ab9ae285fd3a359e4fad855bcf06d68a3a3bc88057e6ee5bdac"
+    },
+    "normal/blind-2": {
+      "weights": "7f59f99afb805a5498c5f4ade1c5e8f370e6b0d704389be239bd92f558249ee5",
+      "map_sha": null,
+      "csv": "d1b72ac2172924b2f1beb362fa22a76f3c89fc9d83c0deb9c42581026eea5278"
+    },
+    "stress/blind-2": {
+      "weights": "7f59f99afb805a5498c5f4ade1c5e8f370e6b0d704389be239bd92f558249ee5",
+      "map_sha": null,
+      "csv": "468c381d6cb0529311728440766726b835cf2c73dd4fc9ffaa54bbc23ebca4b4"
+    },
+    "normal/prob-2": {
+      "weights": "ea464e8b5519ee3115590be11bc62432212d64f2ff9da29602cc0932e85ffbfe",
+      "map_sha": "3b9cd8a8c17a5b04ac1242b7b3f29e04f1f96ecfdaf1c083fc11b75274bc5d7e",
+      "csv": "398d242b6cd13ba95e524e4a0523aa190657aa0df8f17e3086fd17bca17ed0f8"
+    },
+    "stress/prob-2": {
+      "weights": "ea464e8b5519ee3115590be11bc62432212d64f2ff9da29602cc0932e85ffbfe",
+      "map_sha": "3b9cd8a8c17a5b04ac1242b7b3f29e04f1f96ecfdaf1c083fc11b75274bc5d7e",
+      "csv": "82b4470233e012f7eb59f93d35b66bf2576adc1a94def32538b41907f86bf6c0"
+    },
+    "normal/thermal-2": {
+      "weights": "1ba413dcf9a7440387ea0454c3e4813c9659e8ea6ff3871cb9a87600996f370e",
+      "map_sha": null,
+      "csv": "a82c02c5aab16f3f8fc39777c2ded6cc8cd2ba5a107a8579fd9285d34bfa3264"
+    },
+    "stress/thermal-2": {
+      "weights": "1ba413dcf9a7440387ea0454c3e4813c9659e8ea6ff3871cb9a87600996f370e",
+      "map_sha": null,
+      "csv": "8a6e40816da58b2867465afaf1ae7451f7a416126cf9831f589ab1dd80ca19a5"
+    },
+    "normal/both-2": {
+      "weights": "3cf063953dcc4d20fc45e80031d267231b24df6b4f11198e121b303e9ae90059",
+      "map_sha": "3b9cd8a8c17a5b04ac1242b7b3f29e04f1f96ecfdaf1c083fc11b75274bc5d7e",
+      "csv": "a62031967a64dd35f2936098d8636f72540d67d66c71b87e060e207a87eba486"
+    },
+    "stress/both-2": {
+      "weights": "3cf063953dcc4d20fc45e80031d267231b24df6b4f11198e121b303e9ae90059",
+      "map_sha": "3b9cd8a8c17a5b04ac1242b7b3f29e04f1f96ecfdaf1c083fc11b75274bc5d7e",
+      "csv": "b872fb257b303666a30414cddbce4269344c5fd51c3c2f792fb6d4a766457ba4"
+    },
+    "width/wide-2": {
+      "weights": "4a42803ec81dbfa87289623761f4c13eabfd258e7620c459fe50b8391995c6db",
+      "map_sha": null,
+      "csv": "31a4128681c744655d8034126b39febb34046fd21d03cc258451bbdacb5f56d7"
+    },
+    "strength/wide-2": {
+      "weights": "4a42803ec81dbfa87289623761f4c13eabfd258e7620c459fe50b8391995c6db",
+      "map_sha": null,
+      "csv": "3885db435c30ed72b1614f263df7a9d6101b9d6a958df50cc3784abff7cd045c"
+    },
+    "drag/wide-2": {
+      "weights": "4a42803ec81dbfa87289623761f4c13eabfd258e7620c459fe50b8391995c6db",
+      "map_sha": null,
+      "csv": "e22cce3146c8672648ec9803731b7d80c30269bc6fda8df01b7b5ef67ebabe01"
+    },
+    "instruments/wide-2": {
+      "weights": "4a42803ec81dbfa87289623761f4c13eabfd258e7620c459fe50b8391995c6db",
+      "map_sha": null,
+      "csv": "247c1e3c37c39af3ae891d4d4fb71ea623d09ae55cb16a52ece6c9070e713eb1"
+    },
+    "latency/wide-2": {
+      "weights": "4a42803ec81dbfa87289623761f4c13eabfd258e7620c459fe50b8391995c6db",
+      "map_sha": null,
+      "csv": "a289f01f20927e11210b57853463b2ac7b775ed864b2c04398efb332c4608847"
+    },
+    "unguarded/wide-2": {
+      "weights": "4a42803ec81dbfa87289623761f4c13eabfd258e7620c459fe50b8391995c6db",
+      "map_sha": null,
+      "csv": "a22b64623ec5ed99f995f2745c6696839fbefa20f5ee16c32f3bb243967d55d6"
+    },
+    "drift/wide-2": {
+      "weights": "4a42803ec81dbfa87289623761f4c13eabfd258e7620c459fe50b8391995c6db",
+      "map_sha": null,
+      "csv": "7ac669d4962940d307978a6e37dba3353c5fcf74069975dc8104d6924c10027c"
+    },
+    "reference/wide-2": {
+      "weights": "4a42803ec81dbfa87289623761f4c13eabfd258e7620c459fe50b8391995c6db",
+      "map_sha": null,
+      "csv": "aefd924d5ba44e0031e2b6c43a6d329fa7f1500b9890f9c3ec43968d2df63daa"
+    },
+    "poor-reference/wide-2": {
+      "weights": "4a42803ec81dbfa87289623761f4c13eabfd258e7620c459fe50b8391995c6db",
+      "map_sha": null,
+      "csv": "9eab27ca36aedb3723e83cad0724364e4240fd02e6020105d093cffb5b3ba881"
+    },
+    "normal/wide-3": {
+      "weights": "54087262f041f7a0b4b8bcf494c61411ce256ce6d07cdf1245176c62d73f8557",
+      "map_sha": null,
+      "csv": "99c749f66a91497ea93dcad2d25af3519224e3d009cc8f053d4cf7f692e14544"
+    },
+    "stress/wide-3": {
+      "weights": "54087262f041f7a0b4b8bcf494c61411ce256ce6d07cdf1245176c62d73f8557",
+      "map_sha": null,
+      "csv": "2f3ae61db90ebffbe0a42e9312edfb84d5657c7ae4aba6a4203cfabdb5b36210"
+    },
+    "normal/extra-3": {
+      "weights": "b3b9aedef9ebcb35d0e6f68c218bfd412c8aefce449ede2d5cc0439456d47e1e",
+      "map_sha": null,
+      "csv": "1e43cbc692794be32e3af1eb8fd63128cc63e39fe7213e8ee6639ea4b0e6369b"
+    },
+    "stress/extra-3": {
+      "weights": "b3b9aedef9ebcb35d0e6f68c218bfd412c8aefce449ede2d5cc0439456d47e1e",
+      "map_sha": null,
+      "csv": "88364740697456ff3e2712e094d26a475f9ce733ff0e61e0801ea94ad211411a"
+    },
+    "normal/blind-3": {
+      "weights": "d45bdcc92f4b9b6426d79a3622173e78649fb97bc11639c815ed959d69eb1855",
+      "map_sha": null,
+      "csv": "403f52b165f79d60d26e68efad4575272ce7d1ddb3916e89e5c2cd9ff9b3f671"
+    },
+    "stress/blind-3": {
+      "weights": "d45bdcc92f4b9b6426d79a3622173e78649fb97bc11639c815ed959d69eb1855",
+      "map_sha": null,
+      "csv": "95b170c33ed629a6cef532b46ba41cc8544bf912b5934e90692989d4f176e38e"
+    },
+    "normal/prob-3": {
+      "weights": "68bbb01339dbe8efca6b03859dfcd8d925d17beab5eb57cbd1d1dd15205a3cc2",
+      "map_sha": "2fa312aed6babf164f3899a375df255d6e61dae578d53ce6e43fb686549dce17",
+      "csv": "de56903983b64f2b5b28ae3ce4babaee22fbe3cedfb76fde269e374af47db305"
+    },
+    "stress/prob-3": {
+      "weights": "68bbb01339dbe8efca6b03859dfcd8d925d17beab5eb57cbd1d1dd15205a3cc2",
+      "map_sha": "2fa312aed6babf164f3899a375df255d6e61dae578d53ce6e43fb686549dce17",
+      "csv": "ef6748df8d9d630453b9ae6b6a317c675adeac6ad28481240966ce90c8210199"
+    },
+    "normal/thermal-3": {
+      "weights": "9720381f2b2aae3ea8709166e59f5d598fcbad80ca0a3267f360361f8dd2f9d3",
+      "map_sha": null,
+      "csv": "1bde46ff8bdbd2d199a82c6f821bb1fbde3d8b3275d73b32f4499447aae5396e"
+    },
+    "stress/thermal-3": {
+      "weights": "9720381f2b2aae3ea8709166e59f5d598fcbad80ca0a3267f360361f8dd2f9d3",
+      "map_sha": null,
+      "csv": "b756b827ce0f312a87d2a50dc0496cc36a7e8bb58bd6bc4d01ba867606202251"
+    },
+    "normal/both-3": {
+      "weights": "111ff7094393fd65a63a6d1c07e41e5ce87a488fe292a9d6c193e3095586ea4e",
+      "map_sha": "2fa312aed6babf164f3899a375df255d6e61dae578d53ce6e43fb686549dce17",
+      "csv": "e54d1a5d8fcb7c8e4e1f9213cbeee66179bb07446578f14d00a3096ae11fea15"
+    },
+    "stress/both-3": {
+      "weights": "111ff7094393fd65a63a6d1c07e41e5ce87a488fe292a9d6c193e3095586ea4e",
+      "map_sha": "2fa312aed6babf164f3899a375df255d6e61dae578d53ce6e43fb686549dce17",
+      "csv": "f05fbad0c71631d9642f887e614cceef47a88f73d999608dd567bd8fbdc9b654"
+    },
+    "width/wide-3": {
+      "weights": "54087262f041f7a0b4b8bcf494c61411ce256ce6d07cdf1245176c62d73f8557",
+      "map_sha": null,
+      "csv": "13b2065d97f37fe961ac6fb4ea778c470318e6c015dc6dcf2c2f0cadcfced11e"
+    },
+    "strength/wide-3": {
+      "weights": "54087262f041f7a0b4b8bcf494c61411ce256ce6d07cdf1245176c62d73f8557",
+      "map_sha": null,
+      "csv": "7415cfa3c2aec44a0a80a9e9d72ce0226193e1d29b0de85e49f5c5a40da5614a"
+    },
+    "drag/wide-3": {
+      "weights": "54087262f041f7a0b4b8bcf494c61411ce256ce6d07cdf1245176c62d73f8557",
+      "map_sha": null,
+      "csv": "57c625fcabdd8ad00a3b4fc889f45eb6aa260e1a7113da6649032b2f4747a304"
+    },
+    "instruments/wide-3": {
+      "weights": "54087262f041f7a0b4b8bcf494c61411ce256ce6d07cdf1245176c62d73f8557",
+      "map_sha": null,
+      "csv": "78353c7727763efc4636e1067022497a27c5624b7dcdd9515831cf388d1725aa"
+    },
+    "latency/wide-3": {
+      "weights": "54087262f041f7a0b4b8bcf494c61411ce256ce6d07cdf1245176c62d73f8557",
+      "map_sha": null,
+      "csv": "372712e13a158f0565a662aef93a307c69d623b0baa198c6557e78df3a0696c4"
+    },
+    "unguarded/wide-3": {
+      "weights": "54087262f041f7a0b4b8bcf494c61411ce256ce6d07cdf1245176c62d73f8557",
+      "map_sha": null,
+      "csv": "96dcd6125edc36a4df8b4a471779fd854734a9bf3f6c08ee528288344873015d"
+    },
+    "drift/wide-3": {
+      "weights": "54087262f041f7a0b4b8bcf494c61411ce256ce6d07cdf1245176c62d73f8557",
+      "map_sha": null,
+      "csv": "3fb4e44e4874264ff4843e02706a7f274ffd639580983c536c25e6d2d1efc7be"
+    },
+    "reference/wide-3": {
+      "weights": "54087262f041f7a0b4b8bcf494c61411ce256ce6d07cdf1245176c62d73f8557",
+      "map_sha": null,
+      "csv": "c015858a730b2b1c4ada232c671ec0f52da0c4d387d861daec6acdb5bbc319a3"
+    },
+    "poor-reference/wide-3": {
+      "weights": "54087262f041f7a0b4b8bcf494c61411ce256ce6d07cdf1245176c62d73f8557",
+      "map_sha": null,
+      "csv": "e42bafd20afb69577bdc6b187fc36bcfae19947a5d36fd3ff1ab6de446eca334"
+    },
+    "normal/wide-5": {
+      "weights": "729245be3101c492b3552552e16f70805b770bf376ea049e25a577e4405cb953",
+      "map_sha": null,
+      "csv": "1459d8aebe27e0d90e5df61ce6013500adeca94e398da8baf4948f36e21512d4"
+    },
+    "stress/wide-5": {
+      "weights": "729245be3101c492b3552552e16f70805b770bf376ea049e25a577e4405cb953",
+      "map_sha": null,
+      "csv": "141d1b9a7bc8b1875eb3831c0ae6ec690358dd2ddb13331e831461011c1e8e0e"
+    },
+    "normal/extra-5": {
+      "weights": "9585f5948310122deff932069dca0a13b14a9c80a9319c5cad2358619237ae30",
+      "map_sha": null,
+      "csv": "fac1b811df5f68eae6d626d731a8bda55a4e6ee5c73c503fae7ba39876e96620"
+    },
+    "stress/extra-5": {
+      "weights": "9585f5948310122deff932069dca0a13b14a9c80a9319c5cad2358619237ae30",
+      "map_sha": null,
+      "csv": "341da6dc6e275161f54fcf21a52d15cf57fb6a139be18ad961bbd37f32b5484f"
+    },
+    "normal/blind-5": {
+      "weights": "4d0e526c783f6085b85ae0024fadfcdba9f388b2b9f1d172faa8c3829c5374ac",
+      "map_sha": null,
+      "csv": "483642a07838b45ab8c99246a9bc7c229dbe8f7bb5f1860cc07aafb943d75e6e"
+    },
+    "stress/blind-5": {
+      "weights": "4d0e526c783f6085b85ae0024fadfcdba9f388b2b9f1d172faa8c3829c5374ac",
+      "map_sha": null,
+      "csv": "0c26d81d8cf4612491358dd56b2adc660c3c5b80ccb584083d0c78b98859ed59"
+    },
+    "normal/prob-5": {
+      "weights": "32cbf3c93d7e88fd231adf55b53c751fadf1b820ca4faf751c24233aa8321c4a",
+      "map_sha": "8770d5dea7bb85d5413fa8c3144577096efad9b5adb32b4c1a4729780cf8fe92",
+      "csv": "1e3719e2275f2813a7e7ad63d3a7e1dfb19ca190e3c04da9d30123be62362136"
+    },
+    "stress/prob-5": {
+      "weights": "32cbf3c93d7e88fd231adf55b53c751fadf1b820ca4faf751c24233aa8321c4a",
+      "map_sha": "8770d5dea7bb85d5413fa8c3144577096efad9b5adb32b4c1a4729780cf8fe92",
+      "csv": "5c6d28d16880d391a1836fdd9813849379480993d9d4f7ba584cc09cfae8732a"
+    },
+    "normal/thermal-5": {
+      "weights": "07932b66447d0c6e2eac97cfe7d6f6718d877abfad157bf7acc4fb4217ff2526",
+      "map_sha": null,
+      "csv": "81c2431381c62d94139e0fc0beed5d3c33adbc93f48f6d26566c336808f30782"
+    },
+    "stress/thermal-5": {
+      "weights": "07932b66447d0c6e2eac97cfe7d6f6718d877abfad157bf7acc4fb4217ff2526",
+      "map_sha": null,
+      "csv": "0dd3e1794a6d5dbaaadff3f2faf1cceebfa86b881113382e0e82555bc434bca8"
+    },
+    "normal/both-5": {
+      "weights": "e4ce99a4c6e7d52c911dd0c6789d358e6f17e11461a7799623cd25078dd63587",
+      "map_sha": "8770d5dea7bb85d5413fa8c3144577096efad9b5adb32b4c1a4729780cf8fe92",
+      "csv": "c9653a84eeb79eb129f6a112cadcff607ac29169797f5aa7e595da817759cdba"
+    },
+    "stress/both-5": {
+      "weights": "e4ce99a4c6e7d52c911dd0c6789d358e6f17e11461a7799623cd25078dd63587",
+      "map_sha": "8770d5dea7bb85d5413fa8c3144577096efad9b5adb32b4c1a4729780cf8fe92",
+      "csv": "03c08640609e064e747de2d2a6a77ff38f4da4bf7cfcce07340709d3e419ea8f"
+    },
+    "width/wide-5": {
+      "weights": "729245be3101c492b3552552e16f70805b770bf376ea049e25a577e4405cb953",
+      "map_sha": null,
+      "csv": "b255c7319aba5d57a6ccf4d3cdbcebd1465137d4a046804dfebeb34e844f2b8a"
+    },
+    "strength/wide-5": {
+      "weights": "729245be3101c492b3552552e16f70805b770bf376ea049e25a577e4405cb953",
+      "map_sha": null,
+      "csv": "9dcdc98d27619c34d54a3cc42099423f454d7a9ad588e73780b9c2eb59a161f1"
+    },
+    "drag/wide-5": {
+      "weights": "729245be3101c492b3552552e16f70805b770bf376ea049e25a577e4405cb953",
+      "map_sha": null,
+      "csv": "f957e76fb1bb6eeb436e6f02051b6d0b7e419a68a1ee375f6dd846069df4a05b"
+    },
+    "instruments/wide-5": {
+      "weights": "729245be3101c492b3552552e16f70805b770bf376ea049e25a577e4405cb953",
+      "map_sha": null,
+      "csv": "c9f3e30c962b080555953951e364cfe920c51789a0d65444a682d40195dd8e7a"
+    },
+    "latency/wide-5": {
+      "weights": "729245be3101c492b3552552e16f70805b770bf376ea049e25a577e4405cb953",
+      "map_sha": null,
+      "csv": "a405de0ba54515adfc5534d90ab5208ff90f86235fd2db299ca591659f6f1c7d"
+    },
+    "unguarded/wide-5": {
+      "weights": "729245be3101c492b3552552e16f70805b770bf376ea049e25a577e4405cb953",
+      "map_sha": null,
+      "csv": "c13f1295d4b52e176b0a2f4ef691931cb5032df8006f8a6d695b194ae1465ceb"
+    },
+    "drift/wide-5": {
+      "weights": "729245be3101c492b3552552e16f70805b770bf376ea049e25a577e4405cb953",
+      "map_sha": null,
+      "csv": "c4b68b34ca326c74fdfdf4168e2ccd8738b3df32fe791424d1989947c3a74d38"
+    },
+    "reference/wide-5": {
+      "weights": "729245be3101c492b3552552e16f70805b770bf376ea049e25a577e4405cb953",
+      "map_sha": null,
+      "csv": "37cccac608cf8c797fdd63402c60e417487f720b536341848e764066805bf925"
+    },
+    "poor-reference/wide-5": {
+      "weights": "729245be3101c492b3552552e16f70805b770bf376ea049e25a577e4405cb953",
+      "map_sha": null,
+      "csv": "bca190a891abf30657cab001ff610cfed207608cf13db2eae913c43682c82054"
+    }
+  },
+  "differences": {
+    "extra": {
+      "normal": {
+        "finish": [
+          0.078125,
+          -0.698616688600249,
+          0.800240879195577
+        ],
+        "reserve": [
+          0.33203125,
+          -0.46389402243376104,
+          1.0849716194705477
+        ],
+        "field": [
+          -0.1416015625,
+          -0.9084651578443731,
+          0.6781320337269882
+        ],
+        "no_field": [
+          0.0244140625,
+          -0.18023690963295697,
+          0.25200313411364694
+        ],
+        "timeout": [
+          0.0390625,
+          -0.018928653989588363,
+          0.11740106558133213
+        ],
+        "override": [
+          -0.361328125,
+          -1.1311888912217432,
+          0.4483836783192598
+        ],
+        "speed": [
+          -1.281472664628248,
+          -1.5346748211969214,
+          -0.9976655665327909
+        ],
+        "circle": [
+          1.9327033041595043,
+          1.584641175828593,
+          2.323239739414346
+        ],
+        "low": [
+          8.780147587662764,
+          5.28594111143667,
+          12.433535143929891
+        ]
+      },
+      "stress": {
+        "finish": [
+          2.3046875,
+          1.3052973321327046,
+          3.3594512821689926
+        ],
+        "reserve": [
+          2.08984375,
+          1.0136345313351407,
+          3.2340536280974237
+        ],
+        "field": [
+          -2.333984375,
+          -3.5520054783799644,
+          -1.1309176453294623
+        ],
+        "no_field": [
+          0.0244140625,
+          -0.601295122979674,
+          0.7385100954310194
+        ],
+        "timeout": [
+          0.0048828125,
+          -0.020125786163522015,
+          0.04351295405102512
+        ],
+        "override": [
+          -2.080078125,
+          -3.173489870893983,
+          -1.0154138594840523
+        ],
+        "speed": [
+          -1.0886164763433208,
+          -1.661001902775669,
+          -0.5275464470333906
+        ],
+        "circle": [
+          1.508967743989092,
+          0.9197480053282253,
+          2.1219266045568626
+        ],
+        "low": [
+          10.903185549523899,
+          -0.20864505621800375,
+          21.362440245118094
+        ]
+      }
+    },
+    "blind": {
+      "normal": {
+        "finish": [
+          -0.3369140625,
+          -1.1647092386637117,
+          0.39446805275708147
+        ],
+        "reserve": [
+          0.3125,
+          -0.4979688971221198,
+          1.1296040234761155
+        ],
+        "field": [
+          0.3369140625,
+          -0.33883414330374045,
+          1.0926082651730842
+        ],
+        "no_field": [
+          -0.009765625,
+          -0.2679067697239068,
+          0.24017988298137202
+        ],
+        "timeout": [
+          0.009765625,
+          -0.050268794871262304,
+          0.050711538587109146
+        ],
+        "override": [
+          -0.478515625,
+          -1.2370882826473075,
+          0.29746727707224746
+        ],
+        "speed": [
+          -0.9704454112575233,
+          -1.39517062819999,
+          -0.478373893150165
+        ],
+        "circle": [
+          2.1987074518537613,
+          1.7795775395768376,
+          2.608116824635008
+        ],
+        "low": [
+          7.160747725559055,
+          3.927604298890115,
+          10.661411694230656
+        ]
+      },
+      "stress": {
+        "finish": [
+          2.0263671875,
+          0.7494994149932939,
+          3.45971630410406
+        ],
+        "reserve": [
+          2.1923828125,
+          0.9097224035724544,
+          3.5883050720196588
+        ],
+        "field": [
+          -1.884765625,
+          -3.4341746314736077,
+          -0.41006646444439765
+        ],
+        "no_field": [
+          -0.15625,
+          -0.7794007713072502,
+          0.5126574623923028
+        ],
+        "timeout": [
+          0.0146484375,
+          -0.009751459728151645,
+          0.049116215176684574
+        ],
+        "override": [
+          -2.1435546875,
+          -3.4596296099367914,
+          -0.9320574094315494
+        ],
+        "speed": [
+          -0.405196884219471,
+          -1.4651342799370666,
+          0.7969888853657182
+        ],
+        "circle": [
+          0.9063599449461816,
+          -0.7303188599484669,
+          2.583051440036044
+        ],
+        "low": [
+          12.421212423434849,
+          -0.006808340992453229,
+          23.818343088069554
+        ]
+      }
+    },
+    "blind-vs-extra": {
+      "normal": {
+        "finish": [
+          -0.4150390625,
+          -1.1452206542210397,
+          0.29714014579854625
+        ],
+        "reserve": [
+          -0.01953125,
+          -0.7919555110023246,
+          0.7610651574901405
+        ],
+        "field": [
+          0.478515625,
+          -0.19316044005876593,
+          1.1790826738017306
+        ],
+        "no_field": [
+          -0.0341796875,
+          -0.2572685795799622,
+          0.185766795791663
+        ],
+        "timeout": [
+          -0.029296875,
+          -0.11965230153921523,
+          0.033915756899751265
+        ],
+        "override": [
+          -0.1171875,
+          -0.9854212904006565,
+          0.6735333383362558
+        ],
+        "speed": [
+          0.32213562266915013,
+          -0.05154932139624922,
+          0.6600026580067195
+        ],
+        "circle": [
+          0.22923071913891144,
+          -0.32341892709037473,
+          0.7927529647500633
+        ],
+        "low": [
+          -1.5880165247951799,
+          -5.676773228227192,
+          2.4945553900462882
+        ]
+      },
+      "stress": {
+        "finish": [
+          -0.2783203125,
+          -1.2018741685447936,
+          0.6621624182963848
+        ],
+        "reserve": [
+          0.1025390625,
+          -0.7724658702706669,
+          0.9470233526226589
+        ],
+        "field": [
+          0.44921875,
+          -0.6246144524869292,
+          1.4766673791305096
+        ],
+        "no_field": [
+          -0.1806640625,
+          -0.8934747317899492,
+          0.46277797353012423
+        ],
+        "timeout": [
+          0.009765625,
+          -0.03129443213456304,
+          0.04950525691341108
+        ],
+        "override": [
+          -0.0634765625,
+          -1.0370539104024297,
+          0.9494810065500633
+        ],
+        "speed": [
+          0.637502088020384,
+          -0.3348953682551611,
+          1.6223244579156137
+        ],
+        "circle": [
+          -0.6034325610537299,
+          -2.0984245576227423,
+          0.9213994091912767
+        ],
+        "low": [
+          0.7136589158662329,
+          -5.762561840461123,
+          7.919339266121626
+        ]
+      }
+    },
+    "prob": {
+      "normal": {
+        "finish": [
+          -0.0341796875,
+          -0.6764350280137041,
+          0.655597083839032
+        ],
+        "reserve": [
+          0.302734375,
+          -0.6532541617875536,
+          1.2506934951216626
+        ],
+        "field": [
+          0.1025390625,
+          -0.555990974494054,
+          0.7146539805126275
+        ],
+        "no_field": [
+          -0.087890625,
+          -0.29299361650353756,
+          0.08227084372056952
+        ],
+        "timeout": [
+          0.01953125,
+          -0.04698504010802632,
+          0.08745490949479413
+        ],
+        "override": [
+          -0.5517578125,
+          -1.3268581813346603,
+          0.23630852906374467
+        ],
+        "speed": [
+          -1.6596730240422488,
+          -1.907125135625976,
+          -1.4191308263938995
+        ],
+        "circle": [
+          2.2918225094924582,
+          1.9860726824426456,
+          2.604672010168086
+        ],
+        "low": [
+          12.494071513106231,
+          7.82557757630757,
+          16.732466392869203
+        ]
+      },
+      "stress": {
+        "finish": [
+          2.7587890625,
+          1.6824612050971324,
+          3.9251639163176906
+        ],
+        "reserve": [
+          2.4853515625,
+          1.4285452386772357,
+          3.7574940881902905
+        ],
+        "field": [
+          -2.509765625,
+          -3.7125647151223626,
+          -1.4549746355089133
+        ],
+        "no_field": [
+          -0.2734375,
+          -0.8863281569240189,
+          0.42657889932104515
+        ],
+        "timeout": [
+          0.0244140625,
+          -0.00967135538321787,
+          0.068460495026292
+        ],
+        "override": [
+          -2.2900390625,
+          -3.7660279070094522,
+          -1.1220109299329095
+        ],
+        "speed": [
+          -0.9130217164746227,
+          -1.6561458149600992,
+          -0.11578142611097877
+        ],
+        "circle": [
+          1.2886707064603378,
+          0.3793872227745839,
+          2.156072396065156
+        ],
+        "low": [
+          19.002415618568065,
+          7.958376894079839,
+          30.980298390233187
+        ]
+      }
+    },
+    "prob-vs-extra": {
+      "normal": {
+        "finish": [
+          -0.1123046875,
+          -0.8736157576501642,
+          0.6169013017753268
+        ],
+        "reserve": [
+          -0.029296875,
+          -0.9815199280551544,
+          0.8563243889308222
+        ],
+        "field": [
+          0.244140625,
+          -0.5008350382690485,
+          1.0170514304104301
+        ],
+        "no_field": [
+          -0.1123046875,
+          -0.3232311804466346,
+          0.07293737336128722
+        ],
+        "timeout": [
+          -0.01953125,
+          -0.09693509684185653,
+          0.057519353562750765
+        ],
+        "override": [
+          -0.1904296875,
+          -1.0352234283724386,
+          0.604559693967873
+        ],
+        "speed": [
+          -0.33868664332181275,
+          -0.6480978207342425,
+          -0.02095486403836127
+        ],
+        "circle": [
+          0.30532650043093923,
+          -0.11780391206189322,
+          0.7491200784011648
+        ],
+        "low": [
+          3.707047959475335,
+          -0.6424424117812172,
+          7.809528747613817
+        ]
+      },
+      "stress": {
+        "finish": [
+          0.4541015625,
+          -0.38566274442161264,
+          1.3286531019800052
+        ],
+        "reserve": [
+          0.3955078125,
+          -0.4415098133768649,
+          1.2995580514012564
+        ],
+        "field": [
+          -0.17578125,
+          -1.0899896256443005,
+          0.6997836433229695
+        ],
+        "no_field": [
+          -0.2978515625,
+          -1.0684535709706977,
+          0.4096241470394013
+        ],
+        "timeout": [
+          0.01953125,
+          -0.010574578569473634,
+          0.06060835977376191
+        ],
+        "override": [
+          -0.2099609375,
+          -1.3262060985509323,
+          0.7829224236901426
+        ],
+        "speed": [
+          0.2147495743782318,
+          -0.4570617881932014,
+          0.9061163269408271
+        ],
+        "circle": [
+          -0.16244775355757185,
+          -0.9713274310708988,
+          0.5385681837241881
+        ],
+        "low": [
+          5.499651849794147,
+          -2.81289843624012,
+          14.12886533062074
+        ]
+      }
+    },
+    "thermal": {
+      "normal": {
+        "finish": [
+          -0.0244140625,
+          -0.732743733612082,
+          0.6599849442674861
+        ],
+        "reserve": [
+          0.2197265625,
+          -0.8758365952405668,
+          1.3161433043911481
+        ],
+        "field": [
+          0.1025390625,
+          -0.610788756184421,
+          0.8487631942502923
+        ],
+        "no_field": [
+          -0.068359375,
+          -0.28825886010458435,
+          0.13996871382305542
+        ],
+        "timeout": [
+          -0.009765625,
+          -0.06879776078005295,
+          0.02885378410354475
+        ],
+        "override": [
+          -0.595703125,
+          -1.356674332389612,
+          0.14314098795158364
+        ],
+        "speed": [
+          -0.9929415499633547,
+          -1.1964567203627097,
+          -0.7600855032114016
+        ],
+        "circle": [
+          1.3953351934565745,
+          1.0385504606268594,
+          1.7645313859316318
+        ],
+        "low": [
+          8.134442294386556,
+          4.343035875795159,
+          11.88951346742241
+        ]
+      },
+      "stress": {
+        "finish": [
+          1.6845703125,
+          0.8185040141501441,
+          2.560861824262585
+        ],
+        "reserve": [
+          1.50390625,
+          0.4786333151845561,
+          2.5687391074088617
+        ],
+        "field": [
+          -1.533203125,
+          -2.6576325203586095,
+          -0.5205953312536534
+        ],
+        "no_field": [
+          -0.146484375,
+          -0.8882477426494293,
+          0.6802865827181936
+        ],
+        "timeout": [
+          -0.0048828125,
+          -0.028110451586704093,
+          0.0
+        ],
+        "override": [
+          -1.5478515625,
+          -2.5304609662542226,
+          -0.5591143455168083
+        ],
+        "speed": [
+          -0.6449772092843803,
+          -1.3119541757713107,
+          0.06761339375745512
+        ],
+        "circle": [
+          0.8479981341816305,
+          0.044696045384111587,
+          1.6533993312863229
+        ],
+        "low": [
+          5.361632209254271,
+          -4.528164534467517,
+          17.125615491025417
+        ]
+      }
+    },
+    "thermal-vs-extra": {
+      "normal": {
+        "finish": [
+          -0.1025390625,
+          -0.9872658122838716,
+          0.7103134727560211
+        ],
+        "reserve": [
+          -0.1123046875,
+          -1.2506416001667842,
+          0.9162860044798534
+        ],
+        "field": [
+          0.244140625,
+          -0.5647412783969893,
+          1.093373719944484
+        ],
+        "no_field": [
+          -0.0927734375,
+          -0.2723741909222821,
+          0.07393426973236703
+        ],
+        "timeout": [
+          -0.048828125,
+          -0.13158204188740902,
+          0.009511530776531463
+        ],
+        "override": [
+          -0.234375,
+          -1.0291609694880968,
+          0.6224231515928549
+        ],
+        "speed": [
+          0.3399183219119489,
+          -0.010301744117414885,
+          0.7127512865817882
+        ],
+        "circle": [
+          -0.6198156767314538,
+          -1.1297043224515901,
+          -0.02156272837557396
+        ],
+        "low": [
+          -0.4048750815858688,
+          -4.078091863778648,
+          3.2461500626491273
+        ]
+      },
+      "stress": {
+        "finish": [
+          -0.6201171875,
+          -1.5120019933375772,
+          0.3544527608084685
+        ],
+        "reserve": [
+          -0.5859375,
+          -1.6076802190241928,
+          0.5632397733012652
+        ],
+        "field": [
+          0.80078125,
+          -0.1898100701475776,
+          1.7360404363480793
+        ],
+        "no_field": [
+          -0.1708984375,
+          -0.8233531868989773,
+          0.47373110462444845
+        ],
+        "timeout": [
+          -0.009765625,
+          -0.04495560661227827,
+          0.0
+        ],
+        "override": [
+          0.5322265625,
+          -0.569146997468828,
+          1.6515549450025964
+        ],
+        "speed": [
+          0.5855332189759495,
+          -0.21518441547402647,
+          1.384484329458458
+        ],
+        "circle": [
+          -0.7504738380603811,
+          -1.724327548812689,
+          0.17860327669440917
+        ],
+        "low": [
+          -4.069757619771452,
+          -15.114555694857238,
+          7.429892970853271
+        ]
+      }
+    },
+    "both": {
+      "normal": {
+        "finish": [
+          0.2099609375,
+          -0.5098294770971792,
+          0.9180059439723558
+        ],
+        "reserve": [
+          0.5810546875,
+          -0.27353250185405364,
+          1.4397479119596943
+        ],
+        "field": [
+          -0.185546875,
+          -0.8883658211491181,
+          0.5399983606563641
+        ],
+        "no_field": [
+          -0.029296875,
+          -0.21924979619263282,
+          0.1517299164853349
+        ],
+        "timeout": [
+          0.0048828125,
+          -0.060319319934186204,
+          0.06854976708097885
+        ],
+        "override": [
+          -0.6201171875,
+          -1.5257063334712564,
+          0.3094291251273207
+        ],
+        "speed": [
+          -1.5861953480746114,
+          -2.0193564117579554,
+          -1.0666307438737546
+        ],
+        "circle": [
+          2.180999396362901,
+          1.5384570081497189,
+          2.879711162163647
+        ],
+        "low": [
+          13.262859583373729,
+          7.29711314641709,
+          19.433523272216586
+        ]
+      },
+      "stress": {
+        "finish": [
+          2.2900390625,
+          1.112604163780318,
+          3.499415874587875
+        ],
+        "reserve": [
+          2.4267578125,
+          1.1125780869387563,
+          3.8212373574795953
+        ],
+        "field": [
+          -1.8359375,
+          -3.1033742678041922,
+          -0.5503186617268249
+        ],
+        "no_field": [
+          -0.4638671875,
+          -1.0804712851522464,
+          0.16811548878683122
+        ],
+        "timeout": [
+          0.009765625,
+          -0.019381139461450255,
+          0.043936197181678446
+        ],
+        "override": [
+          -1.8603515625,
+          -3.059129650474079,
+          -0.638378267296319
+        ],
+        "speed": [
+          -1.1590216896413756,
+          -2.148329836062425,
+          -0.2692211404232812
+        ],
+        "circle": [
+          1.3368256902183142,
+          -0.0035791673927334073,
+          2.636489702109189
+        ],
+        "low": [
+          18.530144149390157,
+          4.653966734453022,
+          32.05201817514583
+        ]
+      }
+    },
+    "both-vs-extra": {
+      "normal": {
+        "finish": [
+          0.1318359375,
+          -0.6891357529386488,
+          0.9265500029956153
+        ],
+        "reserve": [
+          0.2490234375,
+          -0.6846681545047976,
+          1.162258203529551
+        ],
+        "field": [
+          -0.0439453125,
+          -0.8991444664865367,
+          0.8308093938523818
+        ],
+        "no_field": [
+          -0.0537109375,
+          -0.25799095930197957,
+          0.17543859649122806
+        ],
+        "timeout": [
+          -0.0341796875,
+          -0.10411902892152883,
+          0.033586735895326465
+        ],
+        "override": [
+          -0.2587890625,
+          -1.3034165218556455,
+          0.7685912358579223
+        ],
+        "speed": [
+          -0.2739390473296016,
+          -0.8126057248683699,
+          0.2894026717808822
+        ],
+        "circle": [
+          0.18288858454618181,
+          -0.4730759312311272,
+          1.0249858798389238
+        ],
+        "low": [
+          4.924913074418329,
+          -0.34256117700497757,
+          10.505207313121376
+        ]
+      },
+      "stress": {
+        "finish": [
+          -0.0146484375,
+          -0.8079845402204134,
+          0.7889083111849854
+        ],
+        "reserve": [
+          0.3369140625,
+          -0.4066028839584071,
+          1.0540528494471784
+        ],
+        "field": [
+          0.498046875,
+          -0.3446017692495426,
+          1.358310112942133
+        ],
+        "no_field": [
+          -0.48828125,
+          -1.1969433480424847,
+          0.16947200134486268
+        ],
+        "timeout": [
+          0.0048828125,
+          -0.019395708913957085,
+          0.03344078608153528
+        ],
+        "override": [
+          0.2197265625,
+          -0.9122092892990117,
+          1.3140604769661282
+        ],
+        "speed": [
+          -0.08803804162174725,
+          -0.7274346501017461,
+          0.5115995029739522
+        ],
+        "circle": [
+          0.0949930310185825,
+          -0.881678038672037,
+          1.0123600502066448
+        ],
+        "low": [
+          4.502215153487792,
+          -3.5303778035687423,
+          12.701752152147076
+        ]
+      }
+    },
+    "both-vs-thermal": {
+      "normal": {
+        "finish": [
+          0.234375,
+          -0.36883318735552195,
+          0.8641416539386346
+        ],
+        "reserve": [
+          0.361328125,
+          -0.528770816721433,
+          1.2709054530441133
+        ],
+        "field": [
+          -0.2880859375,
+          -0.9144147340025697,
+          0.3177988423991975
+        ],
+        "no_field": [
+          0.0390625,
+          -0.16458039802044094,
+          0.2789922883207747
+        ],
+        "timeout": [
+          0.0146484375,
+          -0.02961904668588743,
+          0.06671511491692092
+        ],
+        "override": [
+          -0.0244140625,
+          -0.8884597684518104,
+          0.8548013112656916
+        ],
+        "speed": [
+          -0.6171197803428711,
+          -1.0795389415604153,
+          0.006431026402588058
+        ],
+        "circle": [
+          0.8342937223810812,
+          0.3287892844900074,
+          1.3097600826896314
+        ],
+        "low": [
+          5.181342228201489,
+          1.0435844321944658,
+          9.120093980100927
+        ]
+      },
+      "stress": {
+        "finish": [
+          0.60546875,
+          -0.46963690068974406,
+          1.5900310546410412
+        ],
+        "reserve": [
+          0.9228515625,
+          -0.3021112943540917,
+          2.076228269085412
+        ],
+        "field": [
+          -0.302734375,
+          -1.2916820280286472,
+          0.7047603392918436
+        ],
+        "no_field": [
+          -0.3173828125,
+          -1.0667504253627085,
+          0.4087005824442044
+        ],
+        "timeout": [
+          0.0146484375,
+          0.0,
+          0.04508484636633749
+        ],
+        "override": [
+          -0.3125,
+          -1.6033779146263991,
+          1.0516736143893295
+        ],
+        "speed": [
+          -0.5638805513162621,
+          -1.5455160974315656,
+          0.5036837921029931
+        ],
+        "circle": [
+          0.7139101862795589,
+          -0.7575471829967942,
+          1.944694095493472
+        ],
+        "low": [
+          11.830298109225279,
+          -1.0069569766169186,
+          22.881692673110976
+        ]
+      }
+    },
+    "both-vs-prob": {
+      "normal": {
+        "finish": [
+          0.244140625,
+          -0.4575677599193405,
+          0.9394939413090485
+        ],
+        "reserve": [
+          0.2783203125,
+          -0.48257024446454183,
+          0.998389241658679
+        ],
+        "field": [
+          -0.2880859375,
+          -0.9622165465468572,
+          0.4235358978609377
+        ],
+        "no_field": [
+          0.05859375,
+          -0.11244697507046293,
+          0.2432643103168695
+        ],
+        "timeout": [
+          -0.0146484375,
+          -0.08184457674730619,
+          0.049250471240602514
+        ],
+        "override": [
+          -0.068359375,
+          -0.8089115013379274,
+          0.7252872527300835
+        ],
+        "speed": [
+          0.03709258917649487,
+          -0.45183310707332064,
+          0.7124216241225427
+        ],
+        "circle": [
+          -0.06415107640046833,
+          -0.824588137723109,
+          0.672504607350676
+        ],
+        "low": [
+          0.6667749406675929,
+          -3.854954800507836,
+          5.148901853660159
+        ]
+      },
+      "stress": {
+        "finish": [
+          -0.46875,
+          -1.2786305782000051,
+          0.26288689861256975
+        ],
+        "reserve": [
+          -0.05859375,
+          -1.0720439372997799,
+          0.848882143946522
+        ],
+        "field": [
+          0.673828125,
+          -0.167516103146891,
+          1.574821551386438
+        ],
+        "no_field": [
+          -0.1904296875,
+          -0.7797278634126447,
+          0.4129583903539848
+        ],
+        "timeout": [
+          -0.0146484375,
+          -0.05822557692185335,
+          0.020855601585680984
+        ],
+        "override": [
+          0.4296875,
+          -0.6691732529845675,
+          1.5679414616944376
+        ],
+        "speed": [
+          -0.358263381083973,
+          -0.8294930345679595,
+          0.08496883716676794
+        ],
+        "circle": [
+          0.3388257642425748,
+          -0.4534014382741092,
+          1.025548294659452
+        ],
+        "low": [
+          2.1833841511514422,
+          -4.945001537644098,
+          9.574614807136438
+        ]
+      }
+    },
+    "prob-vs-blind": {
+      "normal": {
+        "finish": [
+          0.302734375,
+          -0.5037582299356103,
+          1.1119903126990105
+        ],
+        "reserve": [
+          -0.009765625,
+          -0.9058036317362589,
+          0.929733695111573
+        ],
+        "field": [
+          -0.234375,
+          -1.0208774487258439,
+          0.5231707142025803
+        ],
+        "no_field": [
+          -0.078125,
+          -0.28602202346425165,
+          0.11256761276732549
+        ],
+        "timeout": [
+          0.009765625,
+          -0.04852190408290578,
+          0.07505231725674008
+        ],
+        "override": [
+          -0.0732421875,
+          -0.8687387288792877,
+          0.7256129586225009
+        ],
+        "speed": [
+          -0.6587608509699681,
+          -1.0578963543992097,
+          -0.3442707623561799
+        ],
+        "circle": [
+          0.07292348766718373,
+          -0.21088719268339917,
+          0.33564224327296005
+        ],
+        "low": [
+          6.101233283830921,
+          1.6691650315363658,
+          10.50768805711756
+        ]
+      },
+      "stress": {
+        "finish": [
+          0.732421875,
+          -0.13348705088468196,
+          1.5659106744368998
+        ],
+        "reserve": [
+          0.29296875,
+          -0.5980801815880121,
+          1.2237449492134185
+        ],
+        "field": [
+          -0.625,
+          -1.5960481721121513,
+          0.36385893319379803
+        ],
+        "no_field": [
+          -0.1171875,
+          -0.7160340522926084,
+          0.5128266602733157
+        ],
+        "timeout": [
+          0.009765625,
+          -0.024655745489078822,
+          0.05217856943583697
+        ],
+        "override": [
+          -0.146484375,
+          -1.0990662544078023,
+          0.7559107397471632
+        ],
+        "speed": [
+          -0.42461221981022235,
+          -1.2885876433492192,
+          0.3761472202597906
+        ],
+        "circle": [
+          0.38883891270021775,
+          -0.7665817232145051,
+          1.511000508617664
+        ],
+        "low": [
+          5.4575554938093145,
+          -4.311148149466895,
+          15.15073736343314
+        ]
+      }
+    },
+    "single-factor": {
+      "width": {
+        "finish": [
+          -4.70703125,
+          -6.004249019330612,
+          -3.4577801033367797
+        ],
+        "reserve": [
+          -4.4873046875,
+          -5.766443778130809,
+          -3.2165888940257
+        ],
+        "field": [
+          4.794921875,
+          3.531073133292754,
+          6.119825036445874
+        ],
+        "no_field": [
+          -0.078125,
+          -0.28617798011135726,
+          0.12849262266293898
+        ],
+        "timeout": [
+          -0.009765625,
+          -0.07793616817162523,
+          0.04161356712142516
+        ],
+        "override": [
+          3.798828125,
+          2.5773585646780544,
+          5.054807663469483
+        ],
+        "speed": [
+          -2.598890091499472,
+          -2.8578177549078045,
+          -2.3573673483770357
+        ],
+        "circle": [
+          2.6015163254116986,
+          2.19192381783721,
+          3.011193805846567
+        ],
+        "low": [
+          -10.754177014715466,
+          -15.43001367705754,
+          -6.377683870781572
+        ]
+      },
+      "strength": {
+        "finish": [
+          -3.6328125,
+          -4.518647730699671,
+          -2.7783675579455327
+        ],
+        "reserve": [
+          -3.701171875,
+          -4.7540908303642695,
+          -2.6854067038309237
+        ],
+        "field": [
+          3.701171875,
+          2.7809158546813793,
+          4.65798826185168
+        ],
+        "no_field": [
+          -0.0634765625,
+          -0.2537353650907141,
+          0.12965618951354493
+        ],
+        "timeout": [
+          -0.0048828125,
+          -0.08425392135696044,
+          0.053443162556235504
+        ],
+        "override": [
+          3.173828125,
+          2.2399628543499515,
+          4.144821256768592
+        ],
+        "speed": [
+          -2.4840645962115233,
+          -2.722389277756199,
+          -2.2547155059141435
+        ],
+        "circle": [
+          2.469260237144146,
+          2.1564600055748024,
+          2.7825681211794318
+        ],
+        "low": [
+          -15.635550082124535,
+          -18.951895770262762,
+          -12.306780874828236
+        ]
+      },
+      "drag": {
+        "finish": [
+          -3.4228515625,
+          -4.438376347726444,
+          -2.4870451155105964
+        ],
+        "reserve": [
+          -4.19921875,
+          -5.238762095574927,
+          -3.197413516177985
+        ],
+        "field": [
+          3.3935546875,
+          2.43885115097568,
+          4.428214108525447
+        ],
+        "no_field": [
+          0.0439453125,
+          -0.14530762982831924,
+          0.22712012803356404
+        ],
+        "timeout": [
+          -0.0146484375,
+          -0.0731916286122366,
+          0.02040308854988055
+        ],
+        "override": [
+          3.0615234375,
+          2.064429559886308,
+          4.091436931495514
+        ],
+        "speed": [
+          -1.6187719525089157,
+          -1.8513737236575547,
+          -1.3841348823000748
+        ],
+        "circle": [
+          2.173341562715689,
+          1.843750489673163,
+          2.4774732048445047
+        ],
+        "low": [
+          -23.642719600537088,
+          -26.644123599468436,
+          -20.708344597106514
+        ]
+      },
+      "instruments": {
+        "finish": [
+          -3.1298828125,
+          -4.049365988724086,
+          -2.2944509759361247
+        ],
+        "reserve": [
+          -3.9013671875,
+          -4.868739876807395,
+          -2.9297345653847895
+        ],
+        "field": [
+          1.845703125,
+          0.9414905609436028,
+          2.746812429742739
+        ],
+        "no_field": [
+          1.2841796875,
+          0.8490967500467843,
+          1.7810715951987108
+        ],
+        "timeout": [
+          0.0,
+          -0.0802278786197919,
+          0.07328369998162124
+        ],
+        "override": [
+          1.6650390625,
+          0.7089903968063825,
+          2.6664163274740784
+        ],
+        "speed": [
+          -0.6606599171112066,
+          -0.9052049940937044,
+          -0.41731572683905255
+        ],
+        "circle": [
+          0.6804408756910675,
+          0.43074282685563564,
+          0.9386591527847168
+        ],
+        "low": [
+          -12.195414788504852,
+          -15.157552317438089,
+          -9.123067038491598
+        ]
+      },
+      "latency": {
+        "finish": [
+          -0.01953125,
+          -0.5214348025419304,
+          0.4812478361885216
+        ],
+        "reserve": [
+          -0.2587890625,
+          -0.8057352047080226,
+          0.33471993192568744
+        ],
+        "field": [
+          0.1123046875,
+          -0.3726737017591591,
+          0.6055207656844852
+        ],
+        "no_field": [
+          -0.0732421875,
+          -0.20545509599788192,
+          0.043684793598210314
+        ],
+        "timeout": [
+          -0.01953125,
+          -0.0919890835317762,
+          0.019380903583506952
+        ],
+        "override": [
+          -0.0732421875,
+          -0.6311473044680952,
+          0.4942735065784503
+        ],
+        "speed": [
+          0.01718186444723329,
+          -0.08392412413086041,
+          0.11600452202694335
+        ],
+        "circle": [
+          -0.02200943537321428,
+          -0.15118685149154837,
+          0.11449874425764206
+        ],
+        "low": [
+          0.02044480695458429,
+          -1.8511533362283377,
+          1.984463102194894
+        ]
+      }
+    },
+    "guard-off": {
+      "unguarded": {
+        "finish": [
+          1.025390625,
+          0.45557532963763897,
+          1.6139837115876736
+        ],
+        "reserve": [
+          0.2294921875,
+          -0.19005960980763242,
+          0.6792649910007896
+        ],
+        "field": [
+          -26.1962890625,
+          -28.63189809648957,
+          -23.75929543112631
+        ],
+        "no_field": [
+          25.1611328125,
+          22.851638784689932,
+          27.561848498307967
+        ],
+        "timeout": [
+          0.009765625,
+          -0.01959391654788536,
+          0.04955863530143655
+        ],
+        "override": [
+          -65.2490234375,
+          -68.12978604411049,
+          -62.19114536959538
+        ],
+        "speed": [
+          0.010477111856055283,
+          -0.15069885778748665,
+          0.17102147467673565
+        ],
+        "circle": [
+          0.009723043274960277,
+          -0.2083589782481498,
+          0.23238506019234098
+        ],
+        "low": [
+          -0.9892943231603942,
+          -4.045580220945093,
+          1.9463587922700163
+        ]
+      }
+    },
+    "poor-reference": {
+      "poor-reference": {
+        "finish": [
+          -0.2099609375,
+          -1.3252819696056037,
+          0.8371909686541212
+        ],
+        "reserve": [
+          -0.390625,
+          -1.3752497225305216,
+          0.5925614340247793
+        ],
+        "field": [
+          0.751953125,
+          -0.6325577440777881,
+          2.11336120631855
+        ],
+        "no_field": [
+          -0.546875,
+          -1.37808300896681,
+          0.24782976663468909
+        ],
+        "timeout": [
+          0.0048828125,
+          -0.0339760627562659,
+          0.05074279376292619
+        ],
+        "override": [
+          1.3525390625,
+          0.034674030803466836,
+          2.646624975888724
+        ],
+        "speed": [
+          0.03627091030951665,
+          -0.41323876785523805,
+          0.47938489080342456
+        ],
+        "circle": [
+          -0.1249412575596939,
+          -0.6267302223374454,
+          0.3646252555116468
+        ],
+        "low": [
+          -1.7088912883817522,
+          -7.7847436169812445,
+          4.7385484092314245
+        ]
+      }
+    },
+    "drift": {
+      "drift": {
+        "finish": [
+          0.390625,
+          -0.5011993489197277,
+          1.2717865262591042
+        ],
+        "reserve": [
+          0.3173828125,
+          -0.40924588589821176,
+          1.0657776862190707
+        ],
+        "field": [
+          -0.7080078125,
+          -1.7660964532417782,
+          0.36014560033177895
+        ],
+        "no_field": [
+          0.3076171875,
+          -0.3263572867315042,
+          1.0789484742039286
+        ],
+        "timeout": [
+          0.009765625,
+          -0.014838731448473943,
+          0.04207584182493803
+        ],
+        "override": [
+          -0.5908203125,
+          -1.4035087719298247,
+          0.32285311665019595
+        ],
+        "speed": [
+          0.06993164328932037,
+          -0.2645916500968198,
+          0.4214038325280749
+        ],
+        "circle": [
+          0.07290793604183604,
+          -0.34886639755927185,
+          0.4848761052207085
+        ],
+        "low": [
+          1.2948964020687437,
+          -4.449079439822334,
+          7.507728590363096
+        ]
+      }
+    },
+    "ground": {
+      "reference": {
+        "finish": [
+          0.09765625,
+          -0.7144641833090591,
+          0.9138119703863712
+        ],
+        "reserve": [
+          0.1123046875,
+          -0.6636132608442239,
+          0.9180175776768595
+        ],
+        "field": [
+          3.037109375,
+          1.9888576772096958,
+          4.172963554779643
+        ],
+        "no_field": [
+          -3.1298828125,
+          -4.075197737225934,
+          -2.2346032826808475
+        ],
+        "timeout": [
+          -0.0048828125,
+          -0.03791716914443097,
+          0.02878613193166207
+        ],
+        "override": [
+          3.291015625,
+          2.061167133086699,
+          4.478027170318852
+        ],
+        "speed": [
+          0.042839702351326635,
+          -0.4270661685216673,
+          0.4523112422169227
+        ],
+        "circle": [
+          -0.10579022067398576,
+          -0.49660798652602206,
+          0.3200029793790411
+        ],
+        "low": [
+          -1.5477879244149924,
+          -7.849117424737174,
+          4.952364459380115
+        ]
+      }
+    },
+    "combined-stress": {
+      "stress": {
+        "finish": [
+          -53.6328125,
+          -57.47088992694951,
+          -49.38171123833684
+        ],
+        "reserve": [
+          -52.626953125,
+          -56.72448332500759,
+          -48.17332692128696
+        ],
+        "field": [
+          46.7138671875,
+          42.498733828964646,
+          50.55902810447324
+        ],
+        "no_field": [
+          6.9482421875,
+          6.239358753957294,
+          7.6509252054960974
+        ],
+        "timeout": [
+          -0.029296875,
+          -0.11802503824735426,
+          0.015095769010863357
+        ],
+        "override": [
+          42.51953125,
+          38.28267219943136,
+          46.36237323972574
+        ],
+        "speed": [
+          -11.11744639204299,
+          -12.371503276463406,
+          -9.650131006843115
+        ],
+        "circle": [
+          10.828803020647475,
+          8.826720176476321,
+          12.45718351753685
+        ],
+        "low": [
+          -144.64220077644708,
+          -154.59785968792798,
+          -134.10788493239298
+        ]
+      }
+    }
+  },
+  "winner": "blind",
+  "eligible": true
+}
