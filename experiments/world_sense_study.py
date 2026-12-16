@@ -270,7 +270,7 @@ def score(arm, seed, panel, first, volumes):
 
 
 def claim(path):
-    """True for the one worker that gets to make this file. Locks left by a stopped worker must be deleted by hand."""
+    """True for the one worker that gets to make this file. Locks left by a killed worker must be deleted by hand."""
     lock = path.with_suffix(".lock")
     lock.parent.mkdir(parents=True, exist_ok=True)
     if path.exists():
@@ -290,15 +290,19 @@ def work(arms, seeds, panels, first):
             lock = claim(target(arm, s)) if arm != "wide" else None
             if lock:
                 volumes = volumes or library("train")
-                train(arm, s, volumes)
-                lock.unlink()
+                try:
+                    train(arm, s, volumes)
+                finally:
+                    lock.unlink()
             if arm != "wide" and not target(arm, s).exists():
                 continue  # another worker is training it and will score it
             for q in panels:
                 lock = claim(folder(first) / f"{q}--{arm}-{s}.csv")
                 if lock:
-                    score(arm, s, q, first, recorded)
-                    lock.unlink()
+                    try:
+                        score(arm, s, q, first, recorded)
+                    finally:
+                        lock.unlink()
 
 
 if __name__ == "__main__":
