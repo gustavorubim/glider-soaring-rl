@@ -55,7 +55,7 @@ def test_no_map_pilot_matches_promotion_and_is_invariant_to_map_values():
     assert report["promote"] and lock["winner"] == report["winner"] == "blind"
     assert promote(lock["eligible"], report["differences"]["blind"], report["stress_wins"])
     assert digest(fleet.ROOT / "models/world/no-map.pt") == lock["finalists"]["blind-4"]
-    pilot, settings = packaged()
+    pilot, settings = packaged("no-map")
     assert settings == dict(seconds=10, every=24, estimator=None)
     x = torch.zeros(8, cockpit.WIDTH)
     y = x.clone()

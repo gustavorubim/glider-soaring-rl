@@ -28,9 +28,9 @@ Rules for new pilots:
 **New work uses the `world` pilot and simulator.** It finished 74.0% of the locked 2026 test, against 61.5% for a
 tuned conventional pilot. Read the [results](docs/world/README.md) and [model card](models/world/README.md) first.
 
-**The completion baseline is `models/world/no-map.pt`.** It improved stress finishes by two points and lost
-0.90 km/h in shared normal finishes across five seeds ([study](docs/world/frontier/README.md)).
-Keep `models/world/wide.pt` for pace and map experiments, and `pilot.pt` for the 2026 test.
+**Start new experiments from `models/world/wide.pt`.** It is `pilot.pt` with a little more training on wider conditions. Keep
+`pilot.pt` for the 2026 test. `no-map.pt` is the light version without the lift map: its two-point stress gain comes from very
+rough air, and it does worse in large-eddy skies ([study](docs/world/frontier/README.md)).
 The no-map checkpoint has a saved mask. Use `--map none --drop map` for its continuations.
 
 - Simulator: `soaring_rl/world/`. 4,096 gliders at once in numba, on real HRRR days. `cockpit.py` defines what the pilot sees.
@@ -39,14 +39,16 @@ The no-map checkpoint has a saved mask. Use `--map none --drop map` for its cont
 - The simulator changed after the 2026 test: cloud pictures now use the weather and drift at the time of the scan, and the first altitude
   reading carries the altimeter error. Three original pilots moved by -0.9 to +0.4 points, within noise. `world_score.py run` refuses to add flights to the 2026 test
   from a changed simulator.
-- `world_pilot.py` scores the new completion baseline and supports `--pilot wide`. The older `world_tools.py` defaults to `pilot.pt`. The robustness study locks `wide.pt`, `world_train.py`,
-  `world_transfer.py`, `world_holdout.py`, `world_robustness.py` and `soaring_rl/world/` by hash. After editing any of them, its report only rebuilds from commit `442aaed`.
+- `world_pilot.py` scores `wide.pt` and supports `--pilot no-map`. The older `world_tools.py` defaults to `pilot.pt`. The robustness study locks
+  `world_tools.py`, `world_train.py`, `world_transfer.py`, `world_holdout.py`, `world_robustness.py` and `soaring_rl/world/` by hash. After editing any of them, its report only rebuilds from commit `442aaed`.
 - Editing any file in `soaring_rl/world/` recompiles everything and can change the physics. Never edit while runs are queued.
 - The 2026 test days, Kansas, the 2022 days in `data/world/world-2022.npz` and the 2021 dates in `data/world/frontier-2021.npz` are used up. Choose on `split="val"` and lock new days before the next claim.
 - Compare pilots on the same seeds with `world_tools.paired`. Training seeds differ by about a point, and 1,024-flight checks can
   mislead by 3 points, so use at least 4,096.
-- The longer PPO continuation also improved stress finishes. The no-map advantage over the equal-budget
-  control is uncertain. Check paired speed and circling as well as completion on new experiments.
+- The altered (`shift=1`) simulator is mostly a turbulence test: it multiplies gusts by 2.5, which alone costs 23 points. Check that
+  against recordings before training for it, and report results with normal turbulence too (`tune=dict(rough=0.4)`).
+- Longer training with the map finished most often in ordinary turbulence but is 1.3 km/h slower. It needs new days before promotion. Check
+  paired speed and circling as well as completion.
 
 **The rest of this section describes the older pilots.**
 

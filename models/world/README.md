@@ -1,18 +1,19 @@
 # World pilot
 
-Use **`no-map.pt`** for completion-focused research. On the
-[locked six-region study](../../docs/world/frontier/README.md) this seed 4 pilot finished 80.81% of
-normal tasks and 29.22% of stress tasks. The five-seed stress gain averaged 2.00 points.
-The packaged checkpoint flew 1.17 km/h slower and circled 2.56 minutes longer on shared
-normal finishes. It masks all 98 lift-map inputs after normalization, leaving 117 active
-values in the original 215-value interface. It skips the lift estimator entirely.
-
-Keep **`wide.pt`** for speed and map comparisons. It continues the seed 4 pilot for eight PPO updates
+Use **`wide.pt`** for new simulator research. It continues the seed 4 pilot for eight PPO updates
 under a mixture of ordinary and perturbed flight conditions. In the
 [locked 2022 comparison](../../docs/world/robustness/README.md), that checkpoint finished
 82.13% of normal tasks and 26.95% of stress tasks. All five continuations improved stress completion.
 The stress test uses the same altered settings as the training, so it says little about other kinds of bad weather.
 Ground calibration remains an optional simulation setting. All pilots use the shared diversion controller.
+
+Use **`no-map.pt`** when there are no satellite pictures or the second network is too heavy. On the
+[locked six-region study](../../docs/world/frontier/README.md) this seed 4 pilot finished 80.81% of
+normal tasks and 29.22% of stress tasks. Its recipe's two-point stress gain over `wide.pt` comes from very rough air
+and disappears in normal turbulence. In large-eddy skies the recipe finished 1.2 points fewer tasks.
+The packaged checkpoint flew 1.17 km/h slower and circled 2.56 minutes longer on shared
+normal finishes. It masks all 98 lift-map inputs after normalization, leaving 117 active
+values in the original 215-value interface. It skips the lift estimator entirely.
 
 The original `pilot.pt` picks a plan every 10 seconds from 215 values a real cockpit could supply.
 On the locked 2026 test it finished 74.0% of tasks, against 61.5% for a tuned conventional pilot.
@@ -22,8 +23,8 @@ This is simulator research. It does not provide real-flight guidance.
 
 | File | What it is |
 |---|---|
-| `no-map.pt` | Completion baseline. Twenty PPO updates from `wide.pt` with the entire map group disabled. [Weight digest](../../docs/world/frontier/freeze.json) under `blind-4` |
-| `wide.pt` | Faster parent. Same architecture, observation vector, lift map and plan cadence as the original. [Weight digest](../../docs/world/robustness/freeze.json) under `wide-4` |
+| `no-map.pt` | Light version without the lift map. Twenty PPO updates from `wide.pt` with the entire map group disabled. [Weight digest](../../docs/world/frontier/freeze.json) under `blind-4` |
+| `wide.pt` | Recommended checkpoint. Same architecture, observation vector, lift map and plan cadence as the original. [Weight digest](../../docs/world/robustness/freeze.json) under `wide-4` |
 | `pilot.pt` | The pilot: 232,590 weights (909 kB) plus the larger critic used only in training |
 | `lift.pt` | The lift map: 101,930 weights. It is an input to the pilot, but a pilot trained without it finished just as often |
 
@@ -52,8 +53,8 @@ Run these from the repository root with `PYTHONPATH` set to `.;experiments` on W
 
 ```bash
 uv run python experiments/world_pilot.py
-uv run python experiments/world_pilot.py --pilot wide --stress --device cuda
-uv run python experiments/world_media.py flight --pilot models/world/no-map.pt --device cpu --seed 927000001 --split val --out my-flight
+uv run python experiments/world_pilot.py --pilot no-map --stress --device cuda
+uv run python experiments/world_media.py flight --pilot models/world/wide.pt --device cpu --seed 927000001 --split val --out my-flight
 ```
 
 The first two commands score 4,096 validation flights each. Use the same stress and

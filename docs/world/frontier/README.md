@@ -2,13 +2,15 @@
 
 [Experiment design](design.md) · [Frozen inputs](freeze.json) · [Reproduction and metrics](reproduction.md) · [Earlier baseline](../robustness/README.md)
 
-**Promote [no-map.pt](../../../models/world/no-map.pt) for completion-focused simulator experiments.**
-It passed the predefined decision rule, gained stress finishes in four of
-five training seeds and runs without a lift-map network. Keep
-[wide.pt](../../../models/world/wide.pt) for comparisons of speed and
-circling. Continuing PPO with the original map captured much of the
-improvement, so these results do not establish a benefit from removing
-the map itself.
+**Keep [wide.pt](../../../models/world/wide.pt) as the default pilot. Use
+[no-map.pt](../../../models/world/no-map.pt) when the lift map or its imagery is not available.**
+The no-map pilot passed the predefined decision rule and gained two points of
+stress finishes. [Follow-up flights](#6-where-does-the-stress-gain-come-from) showed
+that the gain comes from handling 2.5 times the normal turbulence. With normal
+turbulence it finished no more tasks than its parent, and fewer than an equally
+trained pilot that kept the map. That pilot, extra PPO, finished most often
+outside the rough-air panels but is 1.3 km/h slower than the parent and missed the preset speed
+limit. It needs new days before any promotion.
 
 ## What we trained
 
@@ -88,14 +90,16 @@ The parent already chose to cruise on only 0.21% of the qualifying
 low-altitude, useful-lift decisions. The opportunity to change that
 specific action was small.
 
-The previous 2022 stress comparison had 391 gains and 335 losses. A fresh
-replay on the new simulator reproduced both outcome and elapsed time for
-303 of those 726 pairs. Even using the historical source restored by hash
-only 253 pairs matched both pilots. The exact cause remains unresolved.
-We do not interpret those old mode differences. The
-[historical audit](first-mode.csv) labels the mismatches. Repeating the new
-designated parent on the full validation stress panel reproduced all 4,096
-outcomes, durations and minimum altitudes.
+The previous 2022 stress comparison had 391 gains and 335 losses. A first
+audit with the historical source matched only 253 of those 726 pairs. Repeating
+the same script later matched all 4,096 flights of both pilots, and so did a separate
+checkout of the old simulator. We do not know why the first attempt drifted. It ran
+while training was using the same computer. The [historical audit](first-mode.csv) now covers every
+pair. At the first mode difference the wider pilot entered or kept circling in 233
+gains and 186 losses, and cruised in 147 gains and 138 losses. The other 22 pairs were
+opposite turn directions or had no mode disagreement. Repeating the new designated parent
+on the full validation stress panel also reproduced all 4,096 outcomes, durations
+and minimum altitudes.
 
 For the new seed 4 comparison, both pilots matched the recorded outcomes
 and durations on all 4,096 validation stress tasks. The no-map pilot gained
@@ -115,7 +119,7 @@ flipped the finish outcome in 347 parent and 225 candidate flights.
 The paired completion advantage was +2.91 and +3.05 points respectively.
 This [batch check](batch.json) shows sensitivity at the trajectory level.
 Use a fixed inference batch and log actions for comparisons of individual
-flights. It does not establish the cause of the historical discrepancy.
+flights.
 
 ### Two synchronized demonstration flights
 
@@ -258,6 +262,44 @@ tasks. On stress starts it gained 430 finishes and lost 292 against its
 parent. On common normal finishes that specific checkpoint lost 1.17 km/h
 and spent 2.56 additional minutes circling. Seed 4 was designated before
 training. We did not pick the quickest seed after confirmation.
+
+## 6. Where does the stress gain come from?
+
+Section 3 found that the stress setting's 2.5 times turbulence costs far more than any
+other single change. After the confirmation was opened, we flew all 15 pilots on the same
+2021 tasks with turbulence separated from the rest, and through large-eddy skies.
+Each cell is a five-seed mean of tasks finished.
+
+| Setting | Parent | Extra PPO | No map | No map minus parent | No map minus extra PPO |
+|---|---:|---:|---:|---:|---:|
+| Normal | 80.46% | 81.15% | 80.70% | +0.24 (−0.44 to +0.91) | −0.45 (−1.08 to +0.15) |
+| Normal, 2.5 times turbulence | 57.64% | 60.12% | 60.32% | **+2.68 (+0.93 to +4.51)** | +0.20 (−0.94 to +1.34) |
+| Stress | 26.37% | 27.99% | 28.37% | **+2.00 (+0.57 to +3.51)** | +0.38 (−0.74 to +1.60) |
+| Stress, normal turbulence | 49.21% | 49.79% | 48.94% | −0.27 (−1.08 to +0.53) | **−0.86 (−1.63 to −0.08)** |
+| Large-eddy skies | 59.64% | 60.21% | 58.49% | **−1.16 (−2.11 to −0.21)** | **−1.73 (−2.70 to −0.70)** |
+
+* **The stress gain is a rough-air gain.** It disappears when turbulence returns to normal.
+* **The map helps in ordinary turbulence.** Extra PPO finished more tasks than no map in all
+  five seeds on each of the three panels with normal turbulence.
+* **Extra PPO** beat its parent on normal tasks by 0.69 points (+0.07 to +1.38). On large-eddy skies and
+  on stress with normal turbulence its gains were not clear.
+
+For scale, we also flew the conventional pilot and one earlier pilot that is shown the true lift.
+
+| Setting | Conventional | Parent | Extra PPO | No map | Shown the true lift |
+|---|---:|---:|---:|---:|---:|
+| Normal | 68.12% | 80.46% | 81.15% | 80.70% | 86.33% |
+| Normal, 2.5 times turbulence | 47.17% | 57.64% | 60.12% | 60.32% | 76.34% |
+| Stress | 20.26% | 26.37% | 27.99% | 28.37% | 43.92% |
+| Stress, normal turbulence | 37.04% | 49.21% | 49.79% | 48.94% | 60.23% |
+
+Better information about lift is still worth much more than any recipe here. At 2.5 times, the model's
+vertical gusts have a standard deviation of about 1.4 m/s inside a 2 m/s thermal on a day with a
+convective velocity scale of 2 m/s. That has not been compared with recordings and may be too strong.
+
+These panels reuse days that were already open and test several comparisons, so they are
+strong hints and not a confirmation. The promotion rule was applied as written. The change of default
+is a judgement made afterwards. [Every interval, seed and file hash](followup.json).
 
 ## Next experiments
 

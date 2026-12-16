@@ -2060,7 +2060,7 @@ New branch `codex/world-lift-and-decisions`.
 First ran `python experiments/world_transfer_control.py fly` and
 `python experiments/world_transfer_control.py report` using the unmodified
 previous simulator. Two panels were flown locally, and the remaining saved
-panels became available during the run. The [control report](../docs/world/robustness/control.json)
+panels became available during the run. The [control report](../docs/world/frontier/control.json)
 reproduced the previous +1.19 point wider versus equal-budget stress comparison.
 
 ```bash
@@ -2116,3 +2116,27 @@ python experiments/world_pilot.py --count 32
   seeds 975000000–975000127 included four potential gains that changed
   direction when scored alone. The published GIFs match separate individual
   scores for 975000048 and 975000001.
+
+## 2026-12-16 · Review of the two World follow-ups
+
+[Results](../docs/world/frontier/README.md#6-where-does-the-stress-gain-come-from) ·
+[Intervals and hashes](../docs/world/frontier/followup.json).
+
+```bash
+python experiments/world_frontier_replay.py
+python experiments/world_frontier_followup.py fly
+python experiments/world_frontier_followup.py report
+```
+
+- The validation and confirmation tables of both studies rebuilt exactly from the saved flights.
+- **Historical replay.** The first audit matched 253 of 726 pairs. The same script now matches all 726, as does a separate checkout of the
+  old simulator. The cause of the first failure is unknown. `first-mode.csv` was replaced.
+- **Follow-up flights,** seeds 990000000-990004095 on the opened 2021 days, 53 panels of 4,096. Stress with normal turbulence: no map minus parent
+  -0.27 (-1.08 to +0.53), no map minus extra PPO -0.86 (-1.63 to -0.08). Large-eddy skies: -1.16 (-2.11 to -0.21) and -1.73 (-2.70 to -0.70).
+  Normal with 2.5 times turbulence: +2.68 (+0.93 to +4.51) and +0.20 (-0.94 to +1.34).
+- The no-map gain is a rough-air gain, so `wide.pt` is the default again and `no-map.pt` is the light version. This was decided after the
+  confirmation was opened. The promotion rule and its result are unchanged in `frontier.json`.
+- The conventional pilot finished 68.12% normal and 20.26% stress. The pilot shown the true lift finished 86.33% and 43.92%.
+- The panels first ran from a scratch copy of the script. Re-flying three with the repository version gave identical files.
+- **Effect of the earlier simulator fixes** (scan timing, first altitude reading) on three original pilots, seeds 921000000-921004095, one seed each,
+  intervals by day: -0.88 (-2.16 to +0.47) for seed 4, +0.42 (-0.76 to +1.60) for seed 1 and -0.34 (-1.72 to +0.97) for seed 2.
