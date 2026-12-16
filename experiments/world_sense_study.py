@@ -64,6 +64,7 @@ ARMS = {
 PANELS = {
     **C.PANELS,
     "les": dict(les=1.0),
+    "rough16": dict(tune=dict(rough=1.6)),
     "same-task": dict(same=1.0),
     "other-task": dict(same=0.0),
     "alone": dict(mates=0),
@@ -91,6 +92,8 @@ def world(arm):
     if a.get("mates"):
         kw |= dict(mates=a["mates"], same=0.5)
     if a.get("centring") == "filter":
+        if not FILTER:
+            raise ValueError("Choose the filter from experiment 1 first")
         kw["centring"] = FILTER
     elif a.get("centring") == "learned":
         kw |= dict(centring=C.FROZEN, centre=C.Learned())
@@ -246,7 +249,10 @@ def score(arm, seed, panel, first, volumes):
     if arm == "wide":
         pilot, kw = W.Thinker(load_pilot(parent(seed), "cuda")[0]), world("control")
     else:
-        pilot, kw = W.load(target(arm, seed))[0], world(arm)
+        pilot, run = W.load(target(arm, seed))
+        if ARMS[arm].get("centring") == "filter" and run["filter"] != FILTER:
+            raise ValueError("The filter changed after training")
+        kw = world(arm)
     kw |= PANELS[panel]
     if panel == "alone":
         # Reports never arrive, so the inputs stay at zero.
