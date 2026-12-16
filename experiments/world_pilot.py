@@ -10,7 +10,7 @@ from soaring_rl.world import cockpit, fleet, lift
 from soaring_rl.world.policy import load
 
 
-def packaged(name="no-map", device="cpu"):
+def packaged(name="wide", device="cpu"):
     directory = fleet.ROOT / "models/world"
     model, run = load(directory / f"{name}.pt", device)
     if run["map"] == "none":
@@ -29,7 +29,7 @@ def packaged(name="no-map", device="cpu"):
 @torch.no_grad()
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--pilot", choices=["no-map", "wide", "pilot"], default="no-map")
+    p.add_argument("--pilot", choices=["wide", "no-map", "pilot"], default="wide")
     p.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     p.add_argument("--stress", action="store_true")
     p.add_argument("--count", type=int, default=4096)

@@ -46,6 +46,13 @@ python experiments/world_frontier_batch.py
 python experiments/world_frontier_plot.py
 ```
 
+The turbulence and large-eddy follow-up came after the confirmation was opened:
+
+```bash
+python experiments/world_frontier_followup.py fly
+python experiments/world_frontier_followup.py report
+```
+
 `--workers 2 --worker 0` and `--workers 2 --worker 1` partition the same
 flight list for concurrent evaluation. Each flight is keyed by the task seed.
 The runner checks the saved file, source, model, map and weather digests.
@@ -98,7 +105,7 @@ builds. Do not infer the pilot's exact decisions from an unmatched replay.
 * The separate historical audit used `python experiments/world_frontier_replay.py`.
   It restores the simulator package from Git at `442aaed` under ignored
   results, checks its byte hashes, and uses the original 2022 archive and
-  scored CSVs. Treat `first-mode.csv` as an incomplete diagnostic only.
+  scored CSVs. The published `first-mode.csv` comes from a repeat that matched every flight.
   The new audit compares first different flight modes on validation, not
   first different continuous controls. No outcome in either audit selects
   a pilot.

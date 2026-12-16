@@ -1,6 +1,6 @@
 # Packaged pilots
 
-The [world pilot](world/) is recommended for new work. Use `world/no-map.pt` for completion, `world/wide.pt` as the faster comparison and `world/pilot.pt` for the 2026 test. It sees only what a real cockpit could supply, and it has its own
+The [world pilot](world/) is recommended for new work. Use `world/wide.pt`, `world/no-map.pt` when there is no lift map, and `world/pilot.pt` for the 2026 test. It sees only what a real cockpit could supply, and it has its own
 simulator and tools. Everything below describes older pilots.
 
 The [cockpit pilot](cockpit_pilot/) is recommended for cockpit experiments.
