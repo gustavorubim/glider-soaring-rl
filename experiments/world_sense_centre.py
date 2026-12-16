@@ -34,7 +34,7 @@ SETTINGS = {
     "today": {},
     "true": dict(centring=FROZEN, centre="true"),
     "true-filter": dict(centre="true"),
-    **{f"noise{v}": dict(centring=dict(noise=v)) for v in (0.6, 1.5, 4.0)},
+    **{f"noise{v}": dict(centring=dict(noise=v)) for v in (0.05, 0.1, 0.6, 1.5, 4.0)},
     **{f"lag{v}": dict(centring=dict(lag=v)) for v in (1.5, 3.0)},
     "noise1.5-lag3": dict(centring=dict(noise=1.5, lag=3.0)),
     "miss1": dict(centring=dict(miss=1.0)),
