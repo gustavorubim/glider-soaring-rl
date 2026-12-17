@@ -30,7 +30,7 @@ This is simulator research. It does not provide real-flight guidance.
 |---|---|
 | `core.pt` | Recommended checkpoint. Same network, inputs and plan cadence as `wide.pt`, trained with the centre finder. [Weight digest](../../docs/world/sensing/freeze.json) under `learned-4` |
 | `core-finder.pt` | The centre finder: 289,017 weights. `core.pt` needs it. Estimates lift on 121 circles around the glider every 10 seconds while circling |
-| `no-map.pt` | Light version without the lift map. Twenty PPO updates from `wide.pt` with the entire map group disabled. [Weight digest](../../docs/world/frontier/freeze.json) under `blind-4` |
+| `no-map.pt` | Light version without the lift map. Twenty PPO updates from `wide.pt` with the entire map group disabled. [Locked digest](../../docs/world/frontier/freeze.json) under `blind-4`. The file was [republished](../../docs/world/frontier/published.json) to remove a local folder path, with the same network |
 | `wide.pt` | Previous default. Same architecture, observation vector, lift map and plan cadence as the original. [Weight digest](../../docs/world/robustness/freeze.json) under `wide-4` |
 | `pilot.pt` | The pilot: 232,590 weights (909 kB) plus the larger critic used only in training |
 | `lift.pt` | The lift map: 101,930 weights. It is an input to the pilot, but a pilot trained without it finished just as often |

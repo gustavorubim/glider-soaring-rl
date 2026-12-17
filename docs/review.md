@@ -100,11 +100,11 @@ A hand-coded circle inside a thermal climbs 185 to 300 m in 180 s, so the task i
 - README was 1,435 lines with 23 mermaid blocks, 2 of which failed to render. Now 100 lines, detail
   in `docs/`, all diagrams parse. Fixed.
 - `soaring_dl.egg-info/` was tracked. Fixed.
-- README says MIT but there is no LICENSE file. Open.
+- The README said MIT but there was no LICENSE file. The claim is gone and no licence has been chosen. Open.
 - `CLAUDE.md` and `AGENTS.md` repeat stale facts (state feature list, pitch sign, a known BC to RL
   pitch issue). Left unchanged.
 - `ruff check` reports 115 pre-existing issues, mostly unused imports and import order. Open.
-- Install: `tool.uv.sources` pins the cu124 PyTorch index, which breaks CPU-only installs. Use
+- Install: `tool.uv.sources` pins a CUDA PyTorch index, which breaks CPU-only installs. Use
   `uv pip install --no-sources -e .` (see `docs/development.md`).
 
 ## Recommended order of work

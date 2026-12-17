@@ -3,13 +3,13 @@ name = "soaring-dl"
 version = "0.1.0"
 description = "WeGlide Florida flight analysis: download, thermal detection, visualization, and RL training"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 dependencies = [
     # Existing
     "numpy>=1.24",
     "requests>=2.28",
     # Deep Learning - PyTorch (platform-specific, see [tool.uv.sources])
-    "torch>=2.0",
+    "torch>=2.13",
     # Reinforcement Learning
     "gymnasium>=0.29",
     "stable-baselines3>=2.2",
@@ -73,7 +73,7 @@ addopts = "--ignore=experiments/results"
 
 [tool.ruff]
 line-length = 100
-target-version = "py310"
+target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I"]
@@ -84,25 +84,25 @@ ignore = ["E501", "E401", "E701", "E702"]   # compact one-line statements are th
 "soaring_rl/world/{flight,cockpit,feeds}.py" = ["F821", "F403", "F405"]
 
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.12"
 warn_return_any = true
 warn_unused_configs = true
 ignore_missing_imports = true
 
 # PyTorch platform-specific configuration
 # - macOS: Uses default PyPI PyTorch (includes MPS support for Apple Silicon)
-# - Windows/Linux: Uses CUDA 12.4 from PyTorch index
+# - Windows/Linux: Uses CUDA 13.2 from PyTorch index
 
 [[tool.uv.index]]
-name = "pytorch-cu124"
-url = "https://download.pytorch.org/whl/cu124"
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
 explicit = true
 
 [tool.uv.sources]
 # Use CUDA PyTorch on Windows and Linux, default (MPS-enabled) on macOS
 torch = [
-    { index = "pytorch-cu124", marker = "sys_platform == 'win32'" },
-    { index = "pytorch-cu124", marker = "sys_platform == 'linux'" },
+    { index = "pytorch-cu132", marker = "sys_platform == 'win32'" },
+    { index = "pytorch-cu132", marker = "sys_platform == 'linux'" },
 ]
 
 [tool.setuptools.package-data]
