@@ -2152,6 +2152,11 @@ python experiments/world_sense_centre.py map
 python experiments/world_sense_study.py --arms <arms> --seeds 4 1 2 [3 5]
 python experiments/world_sense_study.py --arms wide control learned both --seeds 4 1 2 3 5 --panels normal rough-normal calm-stress stress les rough16 --first 957000000
 python experiments/world_sense_report.py write
+python experiments/world_sense_sealed.py freeze
+python experiments/world_sense_sealed.py fly
+python experiments/world_sense_sealed.py report
+python experiments/world_sense_context.py fly
+python experiments/world_sense_context.py write
 ```
 
 - 74 PPO runs from the five `wide` pilots (or the pilot shown the true lift, for `info-*`). 10,485,760 decisions each, 5,242,880 for `info-*`.
@@ -2164,5 +2169,8 @@ python experiments/world_sense_report.py write
   jumps, and their combinations changed normal finishes by -5.0 to +0.6 and rough ones by -4.4 to +3.9. The first learned centre (one point) gave +0.8 and +4.8 with the filter.
   The second (121 circles) gave +1.5 and +7.4 with a cost for moving.
 - **Finalist** (957000000-957004095, five seeds): learned centre with the better filter minus learned centre alone -0.24 (-0.97 to +0.45). The simpler pilot went forward.
+- **Sealed test** (17 December, 960000000-960004095, 2022 days in six new states, five seeds, locked in `77002d8`): learned centre minus `wide` +6.93 (+6.27 to +7.58), minus control
+  +4.49 (+3.85 to +5.10). Normal 77.5% against 75.0%, 1.29 km/h slower (-1.79 to -0.75). **Promoted** as `models/world/core.pt` with `core-finder.pt` (seed 4).
+  The packaged pilot repeated 4,096 of the 957000000 flights exactly. The conventional pilot, flown afterwards on the same tasks, finished 58.4%.
 - **Stopped run.** At 15:52 all workers ran out of memory while other work used the computer. Three part-trained pilots and one panel were restarted from the beginning. No result was lost or mixed.
 - **Added during the study:** the `rough16` panel, the second learned centre and the combination rule. The notes in the design give the times.

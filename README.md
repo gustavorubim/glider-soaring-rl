@@ -11,10 +11,15 @@ pilot with the same inputs. It was ahead in all seven flying conditions and 15% 
 missed our targets of 80% finished and 75% never below 300 m, and it does badly in an
 altered simulator with much rougher air and weaker, narrower thermals. [Results, more flights and limits](docs/world/README.md).
 
-**Use for new experiments** · [wide.pt](models/world/wide.pt), the same pilot with
-[more training on wider conditions](docs/world/robustness/README.md). On new dates in six new states its recipe finished 80.5% of
-normal tasks, against 68.1% for the conventional pilot. [no-map.pt](models/world/no-map.pt) is a lighter version
-that needs no satellite pictures. It finishes about as many normal tasks and does better in very rough air, but worse in
+**Use for new experiments** · [core.pt](models/world/core.pt), which adds a small network that
+[finds the centre of the thermal](docs/world/sensing/README.md) from the glider's own instruments. On sealed 2022 days in six new states its recipe finished
+77.5% of normal tasks, against 75.0% for the previous default, [wide.pt](models/world/wide.pt), and 58.4% for the conventional pilot. In 2.5 times the turbulence it
+finished 60.0%, against 49.3% and 39.1%. It flies 1.3 km/h slower than `wide.pt` in normal air.
+
+![Tasks finished on the sealed 2022 days](docs/world/sensing/sealed.png)
+
+[no-map.pt](models/world/no-map.pt) is a lighter version
+that needs no satellite pictures. It finishes about as many normal tasks as `wide.pt` and does better in very rough air, but worse in
 detailed flow simulations. [Study, limits and side-by-side replays](docs/world/frontier/README.md).
 
 The 2026 results and flights here refer to the original pilot and simulator.
@@ -23,7 +28,7 @@ The 2026 results and flights here refer to the original pilot and simulator.
 
 | Pilot | What it sees | Status |
 |---|---|---|
-| [`world`](models/world/) | Instruments, own climbs and forecast, with an optional lift map from delayed imagery. One plan every 10 seconds | **`wide.pt` for new work** · `no-map.pt` without imagery · `pilot.pt` for the original comparison |
+| [`world`](models/world/) | Instruments, own climbs and forecast, with an optional lift map from delayed imagery. One plan every 10 seconds | **`core.pt` for new work** · `wide.pt` as the training start · `no-map.pt` without imagery · `pilot.pt` for the original comparison |
 | [`autonomous`](models/autonomous_pilot/) | Simulated instruments plus a 7 × 7 cloud map drawn from the true lift, at 1 Hz | Default of the older evaluators |
 | [`cockpit`](models/cockpit_pilot/) | The same, plus a SAC adjustment every four seconds | Older cockpit experiments |
 

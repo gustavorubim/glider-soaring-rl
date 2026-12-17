@@ -1,12 +1,36 @@
 # What should the pilot know about the air around it?
 
-[Design, written before the flights](design.md) · [All results](results.json) · [Choice of finalist](choice.json) · [Earlier study](../frontier/README.md)
+[Design, written before the flights](design.md) · [All results](results.json) · [Choice of finalist](choice.json) · [Sealed test](sealed.json) · [Earlier study](../frontier/README.md)
 
 **A small network that finds the thermal's centre is the one change that clearly helps.** It reads the glider's own position,
 variometer and bank, and tells the autopilot where to circle. Over four kinds of weather the pilot finished 3.9 points more tasks than an
 equally trained control, and flew 1.6 km/h faster. Memory networks, reports from other gliders and bigger speed bonuses did not help.
 
-<!-- SEALED -->
+## The sealed test
+
+**It passed on weather no pilot had flown, and [`core.pt`](../../../models/world/README.md) is now the recommended pilot.** We locked the weights, code and
+[rule](freeze.json), then flew 93 forecast days from 2022 in six new states once. Flyable tasks came from 85 of them.
+
+![Tasks finished on the sealed days](sealed.png)
+
+| Panel | Conventional pilot | `wide`, previous default | Control | Learned centre | Against control | Against `wide` |
+|---|---:|---:|---:|---:|---:|---:|
+| Normal | 58.4% | 75.0% | 75.4% | **77.5%** | +2.1 (+1.2 to +3.1) | +2.5 (+1.5 to +3.6) |
+| 2.5 times turbulence | 39.1% | 49.3% | 53.5% | **60.0%** | +6.5 (+4.9 to +8.1) | +10.8 (+9.5 to +12.0) |
+| Altered, normal turbulence | 31.0% | 42.5% | 43.8% | **47.1%** | +3.3 (+2.4 to +4.1) | +4.6 (+3.7 to +5.4) |
+| Altered (stress) | 15.3% | 20.8% | 24.6% | **30.6%** | +6.0 (+5.1 to +7.0) | +9.9 (+8.4 to +11.4) |
+| Large-eddy skies | 37.6% | 52.0% | 52.5% | **54.0%** | +1.5 (+0.5 to +2.5) | +2.0 (+0.9 to +3.0) |
+| 1.6 times turbulence | 52.6% | 68.7% | 69.7% | **73.0%** | +3.3 (+2.3 to +4.4) | +4.3 (+3.3 to +5.5) |
+
+* **The score rose 6.9 points over `wide`** (6.3 to 7.6), and by 6.3 to 7.7 in each of the five seeds. It rose 4.5 points (3.9 to 5.1) over the control, so the learned centre
+  itself gives about two thirds of the gain and the extra training the rest.
+* **It is 1.3 km/h slower than `wide`** on normal tasks both finish (0.8 to 1.8). The locked limit was 2. It is 1.6 km/h faster than the control.
+* **It misses landing fields no more often:** no change in normal air, and 0.6 to 0.9 points fewer misses on the other three main panels.
+* **The gain is largest in weak and windy weather.** In normal air it is positive in all seven conditions, and clear in weak lift (+4.6), wind (+3.2), fading days (+2.4) and
+  blue days (+2.0). With cumulus, high cloud and streets the intervals include zero. At 1.6 times turbulence it is clear in all but streets, which had only 56 tasks.
+* **It falls just short of the [original targets](../../roadmap.md):** 77.5% finished (target 80%) and 70.4% never below 300 m (target 75%).
+
+The conventional pilot and the breakdown by condition were [added after the locked comparison](sealed-context.json). These days are now used up.
 
 ![Change in score from each experiment](scores.png)
 
@@ -100,7 +124,7 @@ where the lift is. The memory networks were tested for a match between flying an
 
 ## Limits
 
-* Everything above was chosen on 2025 validation days that earlier studies also used.
+* The five sections above were measured on 2025 validation days that earlier studies also used. Only the learned centre has a sealed test.
 * The learned centre was tuned with one pilot. Its training skies have the simulator's own thermals, with no large-eddy skies.
 * The gust model is probably too smooth in normal air, and too rough inside thermals at 2.5 times. This rests on a few published measurements
   ([Greiner and Würz 2022](https://link.springer.com/article/10.1007/s00348-022-03506-6), [Luce and Yabuki 2025](https://amt.copernicus.org/articles/18/1193/2025/)), not on our own recordings.
@@ -118,6 +142,8 @@ python experiments/world_sense_weather.py         # the 93 sealed days
 python experiments/world_sense_sealed.py freeze
 python experiments/world_sense_sealed.py fly
 python experiments/world_sense_sealed.py report
+python experiments/world_sense_context.py fly     # conventional pilot, conditions and chart
+python experiments/world_sense_context.py write
 ```
 
 This study added options to `soaring_rl/world/`. All are off by default, and flights without them match the old simulator within rounding. The sources of earlier studies are
