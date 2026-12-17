@@ -20,7 +20,7 @@ P = dict(parallel=True, cache=True, fastmath=True, error_model="numpy")
 # Up to 12 min delivery lag + 5 min scan interval + 10 min between images.
 SCANS = 6
 _TRUE = (
-    "t x y h v psi phi dx dy wst top gnd cbase u0 v0 u1 v1 u2 v2 u3 v3 gw gu gv gu0 w_air "
+    "t x y h v psi phi dx dy wst top gnd cbase u0 v0 u1 v1 u2 v2 u3 v3 gw gu gv gu0 gv0 w_air "
     "te_lag netto_lag low floor circle_s cruise_s climb_gain circles done outcome phi_prev low_s "
     "dist0 height0 overrides "
     + " ".join(f"scan_{k}_{a}" for k in range(SCANS) for a in ("x", "y"))
@@ -313,8 +313,11 @@ def second(s, p, sky, vol, meta, climbs, r, i, cmd):
     s[S_GVY] = vm * math.cos(mid) + vv + 0.12 * gauss(r, i)
     s[S_HDG] = angle(math.atan2(s[S_GVX] - s[S_WE], s[S_GVY] - s[S_WN]))
     s[S_BANK] = phi + 0.03 * gauss(r, i)
-    surge = -((s[S_GU] - s[S_GU0]) * math.sin(mid)) * vm / G * 0.5
-    s[S_GU0] = s[S_GU]
+    # Project the gust *change* onto the mid-step air track. A headwind step
+    # gives a positive transient. Keep the existing half-response and lag.
+    along = (s[S_GU] - s[S_GU0]) * math.sin(mid) + (s[S_GV] - s[S_GV0]) * math.cos(mid)
+    surge = -along * vm / G * 0.5
+    s[S_GU0], s[S_GV0] = s[S_GU], s[S_GV]
     te = w - sk + surge
     s[S_TE_LAG] += (te - s[S_TE_LAG]) / (1.0 + p[P_LAG])
     s[S_TE] = s[S_TE_LAG] + p[P_TE_NOISE] * gauss(r, i)

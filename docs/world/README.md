@@ -4,7 +4,11 @@ A learned pilot that flies cross-country in a simulator built from real forecast
 glider pilot could have: instruments, a notebook of its own climbs, and delayed weather data. It is never
 told where the lift is. [Run it or retrain it](../../models/world/README.md).
 
-The [latest six studies](thermal/README.md) added an optional simulated cloud camera to Core. It improved
+The [visual forecast study](visual/README.md) corrected an east-only gust response in the variometer.
+Predicting lift at arrival raised the main completion score by 1.45 points over corrected Core on new days.
+Use `--pilot predict` for simulated camera flights. Prior scores and animations use their recorded physics.
+
+The [six earlier studies](thermal/README.md) added an optional simulated cloud camera to Core. It improved
 completion mostly in rougher air. The study also found a heading dependence in the simulated variometer.
 
 In the [sensing study](sensing/README.md), a small network that finds the thermal's centre
@@ -15,7 +19,7 @@ The no-map pilot's gain appears only in very rough air.
 
 The [follow-up study](robustness/README.md) separates the effects of further PPO training,
 the shared diversion controller and instrument error. Scores and animations below describe
-the original simulator at `7f37c64`, before the scan timing and launch altimeter corrections.
+the original simulator at `7f37c64`, before the scan timing, launch altimeter and variometer corrections.
 Those corrections moved three original pilots by −0.9, +0.4 and −0.3 points on 4,096 repeated validation flights
 each. Every interval includes zero, so the comparisons below should still hold.
 

@@ -23,13 +23,28 @@ class CameraPilot(Route):
         self.age = None
 
 
+CORE_PROFILES = ("core", "camera", "predict")
+
+
 def packaged(name="core", device="cpu"):
-    """Fly Core and its camera variant with world_sense.fly to run the centre finder."""
+    """Fly Core and its camera variants with world_sense.fly to run the centre finder."""
     directory = fleet.ROOT / "models/world"
-    if name in ("core", "camera"):
-        actor = CameraPilot if name == "camera" else sense.Flyer
+    if name in CORE_PROFILES:
+        base = sense.load(directory / "core.pt", device)[0]
+        if name == "predict":
+            from world_visual_predict import network
+            from world_visual_sensor import Visual
+
+            weights = torch.load(
+                directory / "visual-predictor.pt", map_location="cpu", weights_only=True
+            )
+            model = network()
+            model.load_state_dict(weights["state"])
+            pilot = Visual(base, name, model.to(device).eval(), device)
+        else:
+            pilot = CameraPilot(base, device) if name == "camera" else sense.Flyer(base, device)
         # The finder's settings are locked in docs/world/sensing/freeze.json.
-        return actor(sense.load(directory / "core.pt", device)[0], device), dict(
+        return pilot, dict(
             every=24, estimator=lift.load(directory / "lift.pt", device), centring=dict(miss=1.0),
             centre=Mapped(directory / "core-finder.pt", device, hold=0.5),
         )  # fmt: skip
@@ -50,7 +65,7 @@ def packaged(name="core", device="cpu"):
 @torch.no_grad()
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--pilot", choices=["core", "camera", "wide", "no-map", "pilot"], default="core")
+    p.add_argument("--pilot", choices=[*CORE_PROFILES, "wide", "no-map", "pilot"], default="core")
     p.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     p.add_argument("--stress", action="store_true")
     p.add_argument("--count", type=int, default=4096)
@@ -60,7 +75,7 @@ def main():
     torch.set_num_threads(1)
     pilot, settings = packaged(a.pilot, a.device)
     first = 980000000
-    d = (sense.fly if a.pilot in ("core", "camera") else fly)(
+    d = (sense.fly if a.pilot in CORE_PROFILES else fly)(
         pilot, range(first, first + a.count), n=1536, split="val", shift=float(a.stress), **settings
     )
     print(

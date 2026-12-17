@@ -5,7 +5,17 @@ Use **`core.pt`** for new simulator research. It continues a `wide` pilot for 10
 pilot finished 77.5% of normal tasks and 30.6% of stress tasks. Averaged over five seeds, the recipe finished 2.5 points more normal tasks than `wide` and 10.8 more in 2.5 times turbulence.
 It is 1.3 km/h slower in normal air. The finder reads only the glider's own position, variometer and bank.
 
-For the optional [cloud camera experiment](../../docs/world/thermal/README.md), run
+For the [preferred simulated camera profile](../../docs/world/visual/README.md), run
+`python experiments/world_pilot.py --pilot predict`. It adds [visual-predictor.pt](visual-predictor.pt)
+to Core. The 23-input network has hidden widths 48 and 32 and predicts mean lift and the chance
+of lift above 1 m/s along seven tracks. A fixed rule uses the predictions to adjust cruise heading.
+With no detections Core flies unchanged. The published predictor belongs to Core seed 4, which
+finished 72.56% of normal and 68.60% of 1.6× tasks on the independent 2020 dates.
+The five-seed recipe gained 1.45 points on average against Core on these two panels.
+All scores from this study use the corrected horizontal gust projection. The optical sensor
+is synthetic and has no real-flight validation.
+
+For the earlier [fixed camera rule](../../docs/world/thermal/README.md), run
 `python experiments/world_pilot.py --pilot camera`. It uses these same two Core networks and a fixed
 cruise steering rule. The simulated detector updates every 20 seconds with a 10-second delay and
 5 km range. In large-eddy flows it returns no detections. Core remains the default.

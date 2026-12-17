@@ -1,0 +1,2 @@
+seed,region,day,hour,condition,glider,km,les,elev,outcome,seconds,limit,low,circles,circle_s,cruise_s,low_s,done_km,overrides
+972000137,illinois,20250827,4,blue,ASG 29-18,131.24247076207132,False,216.24180603027344,1,7420.0,9131.652616127883,295.6779084999578,13,3570.0,3850.0,5.0,131.24247076207132,0

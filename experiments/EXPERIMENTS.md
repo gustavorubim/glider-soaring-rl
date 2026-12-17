@@ -2224,3 +2224,36 @@ to shared physics, existing pilot weights or the default. One torch thread per w
   `python experiments/world_pilot.py --pilot camera --count 32 --device cpu`.
 - All 160 batches contained 4,096 starts. Keep `data/world/thermal-2021.npz` and the
   [listed dates](../docs/world/thermal/weather.json) out of future independent tests.
+
+## 2026-12-17 · Visual forecast and variometer
+
+Started at `aa47cb8` on `codex/visual-forecast`. [Design](../docs/world/visual/design.md) ·
+[Commands](../docs/world/visual/reproduction.md) · [Results and replays](../docs/world/visual/README.md).
+
+- Fixed the gust projection in `flight.second` before scoring. Ran
+  `python -m pytest -q tests/test_world_vario.py tests/test_world.py` (47 passed). Compared
+  with 20 archived, hash-checked batches on 961000000–961004095. Core −0.50 points,
+  fixed camera −0.59. Kept the physics correction. Rebuild the previous thermal study at `aa47cb8`.
+- Used the five trained Core parents 4, 1, 2, 3, 5 with the shared centre finder. Ran
+  `python experiments/world_visual_fit.py` on 8,000,000,000 + 10,000,000 × seed (sample RNG
+  350 + seed, torch 1920 + seed). Trained five lift predictors and five optical-feature controls
+  on 81,461 snapshots including 18,155 held out by training date.
+- Ran `python experiments/world_visual_train.py` on 7,000,000,000 + 10,000,000 × seed
+  (torch and NumPy 1810 + seed). Both PPO arms received 32 × 64 × 1,024 decisions per seed.
+  Training used one torch thread per worker. A session interruption stopped training and scoring.
+  Verified the 11 existing checkpoints and 21 completed batches and resumed missing jobs.
+  Two scoring workers reached seed 5 before its weights existed. Repeated those jobs once ready.
+- Ran `world_visual.py core camera predict direct control` in separate worker groups.
+  Direct vision gained 0.14 points over matched PPO with an interval crossing zero and missed
+  the speed and reserve limits against the fixed camera. The predictor won selection.
+  Ran `world_visual_report.py validation`, `freeze`, `verify`, then `world_visual.py core predict
+  --confirm --panels normal rough16 stress les` and `world_visual.py camera --confirm` using
+  five workers. Scored 973000000–973004095 on 85 of 95 new site-days with 409,600 new flight
+  evaluations across both splits. Exclude [these dates](../docs/world/visual/weather.json) and
+  `data/world/visual-2020.npz` from future independent tests. Michigan 20200702 was unavailable.
+- Ran `world_visual_report.py confirmation` and `world_visual_media.py` with `instrument`, `examples`
+  and `compare`. The separate demo pool was 972000000–972000255. Three proposed cases changed
+  in standalone inference. The two published comparisons have verified receipts for all pilots.
+  The lift forecast cleared the locked rule against both references (+1.45 points vs Core,
+  +0.68 vs fixed camera). Shipped the exact seed 4 predictor as optional `--pilot predict`.
+  Verified it with `python experiments/world_pilot.py --pilot predict --device cpu --count 32`.

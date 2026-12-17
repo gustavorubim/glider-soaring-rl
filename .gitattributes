@@ -52,3 +52,7 @@ experiments/world_thermal*.py text eol=lf
 docs/world/thermal/val.json text eol=lf
 docs/world/thermal/weather.json text eol=crlf
 docs/world/thermal/demo/*.csv text eol=lf
+experiments/world_visual*.py text eol=lf
+docs/world/visual/*.json text eol=lf
+docs/world/visual/weather.json text eol=crlf
+docs/world/visual/demo/*.csv text eol=lf
