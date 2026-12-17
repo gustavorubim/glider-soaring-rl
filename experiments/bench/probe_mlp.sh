@@ -1,6 +1,6 @@
 #!/bin/bash
 # concurrency probe for experiments/run.py (MLP PPO, 1 thread, DummyVecEnv)
-cd C:/Users/gusta/GitHub/gliderrl
+cd "$(dirname "$0")/../.." || exit 1
 PY=.venv/Scripts/python.exe
 for N in $@; do
   for i in $(seq 1 $N); do
