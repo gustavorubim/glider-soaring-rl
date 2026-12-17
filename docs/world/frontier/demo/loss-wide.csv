@@ -1,0 +1,2 @@
+seed,region,day,hour,condition,glider,km,les,elev,outcome,seconds,limit,low,circles,circle_s,cruise_s,low_s,done_km,overrides,ret
+975000001,texas,20250731,4,blue,LS8-15,94.07758536280814,False,195.12632751464844,1,3827.0,14370.260846143836,677.0611657279042,9,1500.0,2327.0,0.0,94.07758536280814,0,41.54190784712373

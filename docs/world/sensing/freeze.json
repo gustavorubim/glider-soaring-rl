@@ -1,0 +1,77 @@
+{
+ "finalist": "learned",
+ "rule": {
+  "promote": "finalist against wide, the present default",
+  "score": "mean finish over the four main panels, gain with a 95% interval above zero",
+  "panel_loss": 1.0,
+  "field_misses": 0.25,
+  "speed_loss": 2.0,
+  "centring": "finalist against control, score gain with a 95% interval above zero"
+ },
+ "first": 960000000,
+ "count": 4096,
+ "panels": [
+  "normal",
+  "rough-normal",
+  "calm-stress",
+  "stress",
+  "les",
+  "rough16"
+ ],
+ "seeds": [
+  4,
+  1,
+  2,
+  3,
+  5
+ ],
+ "weather": "d5136faed4b1a2e47024b668f3475a73de34b04e506ad2112b0aef8053da7b74",
+ "pilots": {
+  "wide-4": "3867f88b1135a8b64e2dcc106b68f81457825ac5f929bb8ec9d82d62b6b218c3",
+  "wide-1": "e390dc01e67a390a284d9a380fafaa645a895138a2c7d1c332a5e8ab59c92b18",
+  "wide-2": "4a42803ec81dbfa87289623761f4c13eabfd258e7620c459fe50b8391995c6db",
+  "wide-3": "54087262f041f7a0b4b8bcf494c61411ce256ce6d07cdf1245176c62d73f8557",
+  "wide-5": "729245be3101c492b3552552e16f70805b770bf376ea049e25a577e4405cb953",
+  "control-4": "1a92e93b61466af9b0559335686e37cf2021e05db7d4656bc8242c7b73d3a89d",
+  "control-1": "11b13d1788a588d7087248e6f5b218b1f3e2481b42cea3d125a6b12635a8f02a",
+  "control-2": "22848583c9c69dc928ce661139c943b25d4a0f3c35fe382eefa5df150ca51064",
+  "control-3": "9bf06358c8f642eb9b86e2f30094ed61207db5c4513cc23d2694c47927ea6be2",
+  "control-5": "e2baeefbffa1dbf8e883dab4b4b9ca8a03733fbf18881a70e25941d8d09dc7a9",
+  "learned-4": "8e47812937089c107a35d0edfcb835c3ea2a7c0d6b1794e8ff6f3ef3e5bffc1a",
+  "learned-1": "33e4c2527b23ae4a44c92c0307ad82dfe5e900e601ae7d887dff3f2737423295",
+  "learned-2": "1f3bc7a2981c1f67e0119e2e8732b01628c96de22ddafbab7c95e1b6372fa600",
+  "learned-3": "e5a977fbe3c9e0c679e54299ed6c61bb949067b5432695672bdbd8bad08f1f7f",
+  "learned-5": "8b4f64396c739c9db165022a642363acd6b00cea124ef9a995ba92c58d1c36cc"
+ },
+ "centre": "ce4bc2c268b200616463f98f7963b6953d4ade1df0bd2f616644ac3e3267e99c",
+ "lift": "6217a7eecae5cb82b4620dcc8fe699ba8ac1500958627aa371bf4fccc2cb32cd",
+ "filter": {
+  "jump": 2.0,
+  "lag": 1.5
+ },
+ "code": {
+  "soaring_rl/world/__init__.py": "9c03d13744cabdae0607f3190dd6ffdc57436dc8ba42cefb7eff271dc40edea3",
+  "soaring_rl/world/air.py": "aeca275fc50336054fbe1c47739ce6ad46dded6d9cef3bc8d5d568884f89b1ac",
+  "soaring_rl/world/classic.py": "d357177a495ad5733dd6e4da2d14fbe9becc4ffdf516ab3df37bbbbd61a3174d",
+  "soaring_rl/world/cockpit.py": "b399afa6efa994f997b166230621c7633aa66b79735407626be249ad2fd3da34",
+  "soaring_rl/world/feeds.py": "36ddc6e665265ab1ec659c46aa8a81141a38bf9528749bee00d2a2d5a758be5c",
+  "soaring_rl/world/fleet.py": "673b3aac2ae28b57837df2eb0e14cd25951aa4d87af25d66c0594b0d20644199",
+  "soaring_rl/world/flight.py": "9c5a609c968d6b5db1def29094561a2bb650ee233e1cff837c3ed6a5213217e5",
+  "soaring_rl/world/gliders.py": "7e539d418efdfd64055a8cde32461c61d1f002e947bc723effa0cc7e3351efcf",
+  "soaring_rl/world/hrrr.py": "47b333296854073b909fba9c52d02b5d417cab39c44397a87aa43f2ebd8934df",
+  "soaring_rl/world/les.py": "2387f145d0327d9f2ead001862eaf3f9403c422ed06f4cb003876294bf6a6994",
+  "soaring_rl/world/lift.py": "8a65e80b0ebf28af62c53472d820280c07e928a97d146c41c8a921fc03703ab2",
+  "soaring_rl/world/policy.py": "ee08cbb12662bf38de79185f795c2697fa7407e9648adcda3324cf16780f61de",
+  "experiments/world_sense.py": "ea9adc17295d693f2a70fdc41b718f3a5118bd36794ee8d9267b90b09e88cb2f",
+  "experiments/world_sense_centre.py": "ef4387794f7f76b900333d989ced5969fcb2c91a576c620a157c38e2d86ef3f3",
+  "experiments/world_sense_study.py": "add26e3ed8053458bbbc2647950e452ad8d206164dbc0c0fc5a9e79b5bdc52a8",
+  "experiments/world_sense_report.py": "b48432a0b0e4cd6a3330bf72fbb5d70c036b023e1a2fe7d5fad973f3c933fce7",
+  "experiments/world_sense_sealed.py": "426ea6d9ca4397d8527a1231380d0ea775b0410643e2f86b01a27352beb92957",
+  "experiments/world_sense_weather.py": "ec4cedae8e5ca428fe49dd46d09453dfc1efddefbe9e48574c2c893b9269fe56",
+  "experiments/world_les.py": "a85ed2d4fa704255b4314e91345cd31aa5c20704d8f1a9b288c033ebe5c9a43c",
+  "experiments/world_train.py": "5a02f3dddb6c40d0d6bf1a682180620f936d883b6a5ec68f9a83204849d11448",
+  "experiments/world_transfer.py": "f3910b22a76256f6b83e8a2a1b589e55db2f5e4f26be58bda36ddf7eae135511",
+  "experiments/world_frontier_train.py": "f63692ec76c1d2a000fb9c4b0e75d894c569e5c3a0918469cf0c41d5f086c8fd",
+  "docs/world/sensing/design.md": "183ce848e5c56f65888a0cec65799cca8bb92af7fa4ec22d4eb8e4844166db91"
+ }
+}

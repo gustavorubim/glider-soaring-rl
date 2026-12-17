@@ -97,8 +97,8 @@ def recorded_map(sky, vol, meta, shade, t, x0, y0, dx, dy, wstar, top, img, clou
 
 
 @njit(parallel=True, **OPT)
-def rasters(due, st, pr, sky, W, vol, meta, trail, rng, out, truth, want_truth):
-    """Redraw the maps of the flights listed in `due`."""
+def rasters(due, st, pr, sky, W, vol, meta, trail, rng, out, truth, want_truth, leads):
+    """Redraw the maps of the flights listed in `due`. leads: seconds ahead of now for the two true maps."""
     for m in prange(len(due)):
         i = due[m]
         s, p = st[i], pr[i]
@@ -183,12 +183,39 @@ def rasters(due, st, pr, sky, W, vol, meta, trail, rng, out, truth, want_truth):
             top = s[S_TOP]
             truth[i] = 0.0
             for q in range(2):
-                tt = t + 600.0 * q
-                dx, dy = s[S_DX] + mu * 600.0 * q, s[S_DY] + mv * 600.0 * q
+                lead = leads[q]
+                tt = t + lead
+                dx, dy = s[S_DX] + mu * lead, s[S_DY] + mv * lead
                 # The answer follows the estimated drift, like the pilot's use of the map.
-                cx, cy = x0 + s[S_WE] * 600.0 * q, y0 + s[S_WN] * 600.0 * q
+                cx, cy = x0 + s[S_WE] * lead, y0 + s[S_WN] * lead
                 ww = f.weather(W, day, 1, f.WST, cx, cy, tt + p[P_T_SHIFT]) * p[P_WMUL]
                 if sky[i, air.KIND] > 0.5:
                     recorded_map(sky[i], vol, meta, 0, tt, cx, cy, dx, dy, ww, top, truth[i, q], False)
                 else:
                     splat(sky[i], tt, cx, cy, dx, dy, ww, top, s[S_CBASE], 0.0, truth[i, q], False)
+
+
+@njit(parallel=True, **OPT)
+def cores(due, st, sky, vol, meta, out):
+    """The hidden answer for centring: best circle centre near each glider (east, north, mean lift on the circle)."""
+    for m in prange(len(due)):
+        i = due[m]
+        s = st[i]
+        z = s[S_H] - s[S_GND]
+        bx, by, best = 0.0, 0.0, -99.0
+        for stage in range(2):
+            n, step = (4, 80.0) if stage == 0 else (1, 35.0)
+            ox, oy = bx, by
+            for a in range(-n, n + 1):
+                for b in range(-n, n + 1):
+                    cx, cy = ox + a * step, oy + b * step
+                    w = 0.0
+                    for q in range(6):
+                        g = 1.0471976 * q
+                        w += air.vertical(
+                            sky[i], vol, meta, s[S_X] + cx + 90.0 * math.sin(g), s[S_Y] + cy + 90.0 * math.cos(g), z,
+                            s[S_T], s[S_DX], s[S_DY], s[S_WST], s[S_TOP],
+                        )  # fmt: skip
+                    if w / 6 > best:
+                        bx, by, best = cx, cy, w / 6
+        out[m, 0], out[m, 1], out[m, 2] = s[S_GX] + bx, s[S_GY] + by, best

@@ -63,15 +63,19 @@ equal-budget PPO control on the same 2022 tasks. This could not change the promo
 | Confirmation outcome | Original | Extra PPO | Wider | Wider minus extra PPO (95% interval) |
 |---|---:|---:|---:|---:|
 | Normal completion | 81.37% | 81.31% | 81.65% | +0.33 (−0.43 to +1.12) |
-| Normal with 300 m reserve | 75.39% | 75.69% | 75.96% | +0.28 (−0.58 to +1.08) |
+| Normal with 300 m reserve | 75.39% | 75.68% | 75.96% | +0.28 (−0.58 to +1.08) |
 | Stress completion | 26.60% | 26.27% | 27.46% | **+1.19 (+0.34 to +2.06)** |
-| Stress with 300 m reserve | 22.08% | 22.10% | 23.10% | **+1.00 (+0.16 to +1.84)** |
+| Stress with 300 m reserve | 22.08% | 22.09% | 23.10% | **+1.00 (+0.16 to +1.84)** |
 | Stress field miss | 6.62% | 7.28% | 6.72% | −0.56 (−1.17 to +0.03) |
 
-Wider training beat extra PPO under stress in all five seeds, so the gain comes from the wider
-conditions. In normal weather no difference is clear. [Rebuild the intervals](reproduction.md#how-the-study-ran).
+Wider training beat extra PPO under stress in all five seeds, which points to the wider conditions
+and not the extra updates. In normal weather no difference is clear. [All control intervals](../frontier/control.json).
 
-<!-- other-skies -->
+On alternative stress starts, wider training beat the equal-budget control by
+0.86 points (−0.10 to +1.92). At the stronger shift of 1.5 the difference
+was +0.52 (−0.17 to +1.17). The separate large-eddy panel gave no clear
+advantage either. These comparisons are exploratory and use the original
+2022 weather. Use commit `5d89e89` to regenerate them with the locked simulator.
 
 ### Completion by forecast condition
 

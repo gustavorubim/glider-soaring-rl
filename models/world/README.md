@@ -1,11 +1,24 @@
 # World pilot
 
-Use **`wide.pt`** for new simulator research. It continues the seed 4 pilot for eight PPO updates
+Use **`core.pt`** for new simulator research. It continues a `wide` pilot for 10 million decisions with a second small network,
+`core-finder.pt`, that works out where the thermal's centre is. On [sealed 2022 days in six states](../../docs/world/sensing/README.md#the-sealed-test) this seed 4
+pilot finished 77.5% of normal tasks and 30.6% of stress tasks. Averaged over five seeds, the recipe finished 2.5 points more normal tasks than `wide` and 10.8 more in 2.5 times turbulence.
+It is 1.3 km/h slower in normal air. The finder reads only the glider's own position, variometer and bank.
+
+**`wide.pt`** is the previous default, and still the starting point for training. It continues the seed 4 pilot for eight PPO updates
 under a mixture of ordinary and perturbed flight conditions. In the
 [locked 2022 comparison](../../docs/world/robustness/README.md), that checkpoint finished
 82.13% of normal tasks and 26.95% of stress tasks. All five continuations improved stress completion.
 The stress test uses the same altered settings as the training, so it says little about other kinds of bad weather.
-Ground calibration remains an optional simulation setting. Both pilots use the shared diversion controller.
+Ground calibration remains an optional simulation setting. All pilots use the shared diversion controller.
+
+Use **`no-map.pt`** when there are no satellite pictures or the second network is too heavy. On the
+[locked six-region study](../../docs/world/frontier/README.md) this seed 4 pilot finished 80.81% of
+normal tasks and 29.22% of stress tasks. Its recipe's two-point stress gain over `wide.pt` comes from very rough air
+and disappears in normal turbulence. In large-eddy skies the recipe finished 1.2 points fewer tasks.
+The packaged checkpoint flew 1.17 km/h slower and circled 2.56 minutes longer on shared
+normal finishes. It masks all 98 lift-map inputs after normalization, leaving 117 active
+values in the original 215-value interface. It skips the lift estimator entirely.
 
 The original `pilot.pt` picks a plan every 10 seconds from 215 values a real cockpit could supply.
 On the locked 2026 test it finished 74.0% of tasks, against 61.5% for a tuned conventional pilot.
@@ -15,7 +28,10 @@ This is simulator research. It does not provide real-flight guidance.
 
 | File | What it is |
 |---|---|
-| `wide.pt` | Recommended checkpoint. Same architecture, observation vector, lift map and plan cadence as the original. [Weight digest](../../docs/world/robustness/freeze.json) under `wide-4` |
+| `core.pt` | Recommended checkpoint. Same network, inputs and plan cadence as `wide.pt`, trained with the centre finder. [Weight digest](../../docs/world/sensing/freeze.json) under `learned-4` |
+| `core-finder.pt` | The centre finder: 289,017 weights. `core.pt` needs it. Estimates lift on 121 circles around the glider every 10 seconds while circling |
+| `no-map.pt` | Light version without the lift map. Twenty PPO updates from `wide.pt` with the entire map group disabled. [Weight digest](../../docs/world/frontier/freeze.json) under `blind-4` |
+| `wide.pt` | Previous default. Same architecture, observation vector, lift map and plan cadence as the original. [Weight digest](../../docs/world/robustness/freeze.json) under `wide-4` |
 | `pilot.pt` | The pilot: 232,590 weights (909 kB) plus the larger critic used only in training |
 | `lift.pt` | The lift map: 101,930 weights. It is an input to the pilot, but a pilot trained without it finished just as often |
 
@@ -23,9 +39,10 @@ This is simulator research. It does not provide real-flight guidance.
 A simple autopilot flies the plan once a second.
 
 **It sees:** task and time, airspeed, height, a modelled variometer, estimated wind, the glider's polar, its last climbs, a
-forecast issued before launch, nearby landing fields and the lift map. [Exact list](../../soaring_rl/world/cockpit.py).
+forecast issued before launch, nearby landing fields and optionally the lift map. [Exact list](../../soaring_rl/world/cockpit.py).
 
-**It costs** 0.2 ms per decision on one desktop CPU thread, and 2 to 9 ms per lift map every four minutes. Not tested on a Raspberry Pi.
+**It costs** 0.2 ms per decision on one desktop CPU thread, and 2 to 9 ms per lift map every four minutes.
+`core.pt` adds about 0.9 ms per decision while circling. Not tested on a Raspberry Pi.
 
 ## Set up the weather
 
@@ -43,12 +60,18 @@ uv run python -m soaring_rl.world.hrrr
 Run these from the repository root with `PYTHONPATH` set to `.;experiments` on Windows or `.:experiments` elsewhere.
 
 ```bash
-uv run python experiments/world_tools.py models/world/wide.pt 1024
-uv run python experiments/world_media.py flight --pilot models/world/wide.pt --seed 927000001 --split val --every 24 --out my-flight
+uv run python experiments/world_pilot.py
+uv run python experiments/world_pilot.py --pilot wide
+uv run python experiments/world_pilot.py --pilot no-map --stress --device cuda
+uv run python experiments/world_media.py flight --pilot models/world/wide.pt --device cpu --seed 927000001 --split val --out my-flight
 ```
 
-The first scores 1,024 validation flights by condition. The second draws one as a GIF in `docs/media/world`. The lift map
-needs an NVIDIA card by default.
+The first three commands score 4,096 validation flights each. Use the same stress and
+device options for a direct comparison. Only `world_pilot.py` and the `world_sense*` scripts can fly `core.pt`. `world_media.py` can not draw it yet. The last command draws a GIF in `docs/media/world`.
+The original study used CUDA and a batch of 1,536. Batch size affects individual replays.
+Train with the finder through `world_sense_study.py --arms learned`.
+Continue a no-map pilot with `--map none --drop map`. Start map experiments from `wide.pt`
+because the trained mask is stored with the actor.
 
 ## Train it again
 

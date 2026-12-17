@@ -4,6 +4,12 @@ A learned pilot that flies cross-country in a simulator built from real forecast
 glider pilot could have: instruments, a notebook of its own climbs, and delayed weather data. It is never
 told where the lift is. [Run it or retrain it](../../models/world/README.md).
 
+For the latest results, see the [sensing study](sensing/README.md). A small network that finds the thermal's centre
+raised finishes by 2.5 points in normal air and 10.8 in very rough air on sealed days, and its pilot is now the default.
+
+The [six-region study](frontier/README.md) tests longer training and a pilot without the lift map.
+The no-map pilot's gain appears only in very rough air.
+
 The [follow-up study](robustness/README.md) separates the effects of further PPO training,
 the shared diversion controller and instrument error. Scores and animations below describe
 the original simulator at `9c41168`, before the scan timing and launch altimeter corrections.
@@ -40,9 +46,10 @@ Every pilot flew the same 4,096 tasks over 75 region-days. Brackets show the ran
 | Kansas, never used in training | 70.9% | **85.0%** | 90.8% |
 | Duo Discus, a glider never used in training | 63.2% | **74.1%** | 79.8% |
 | Air from a detailed flow simulation instead of fitted thermals | 43.5% | **56.6%** | 70.0% |
-| Altered simulator: narrower, weaker thermals, draggier glider, larger errors | 20.0% | **22.5%** | 40.4% |
+| Altered simulator: 2.5 times the turbulence, narrower, weaker thermals, draggier glider, larger errors | 20.0% | **22.5%** | 40.4% |
 
-**The altered simulator is the weak spot.** Everyone does badly there. The learned pilot is ahead overall but behind on
+**The altered simulator is the weak spot.** Everyone does badly there, mostly because of the turbulence
+([later test](frontier/README.md#3-which-changes-make-the-simulator-difficult)). The learned pilot is ahead overall but behind on
 windy, cloud street and high cloud days, where the differences are within chance.
 
 ### Against the roadmap's targets
