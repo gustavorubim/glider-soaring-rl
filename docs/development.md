@@ -6,13 +6,15 @@ uv run pytest            # run the test suite
 uv run ruff check .      # lint
 ```
 
-On a machine without NVIDIA GPUs, `uv sync` still resolves torch from the CUDA 12.4
-index configured in `pyproject.toml`. For a CPU-only setup:
+You need Python 3.12 or newer. On Windows and Linux, `uv sync` installs torch from the CUDA 13.2 index
+set in `pyproject.toml`, even without an NVIDIA GPU. For a CPU-only setup:
 
 ```bash
 uv venv --python 3.12 && source .venv/bin/activate
 uv pip install --no-sources -e . pytest pytest-cov ruff
 ```
+
+If the repository is in a OneDrive folder and `uv` fails with a hardlink error, set `UV_LINK_MODE=copy` first.
 
 ## Testing Strategy
 

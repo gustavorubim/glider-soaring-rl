@@ -1,5 +1,6 @@
 """Test lab protocol, hypothetical approaches and pilot-facing probability estimates."""
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -54,7 +55,13 @@ def test_no_map_pilot_matches_promotion_and_is_invariant_to_map_values():
     report = json.loads((LOCK.parent / "frontier.json").read_text())
     assert report["promote"] and lock["winner"] == report["winner"] == "blind"
     assert promote(lock["eligible"], report["differences"]["blind"], report["stress_wins"])
-    assert digest(fleet.ROOT / "models/world/no-map.pt") == lock["finalists"]["blind-4"]
+    # The published file differs from the locked one only in a training note: see published.json.
+    path, note = fleet.ROOT / "models/world/no-map.pt", json.loads((LOCK.parent / "published.json").read_text())
+    assert note["original"] == lock["finalists"]["blind-4"] and note["published"] == digest(path)
+    saved, h = torch.load(path, map_location="cpu", weights_only=True), hashlib.sha256()
+    for k, v in sorted(saved["weights"].items()):
+        h.update(f"{k}{tuple(v.shape)}{v.dtype}".encode() + v.numpy().tobytes())
+    assert h.hexdigest() == note["weights"] and saved["run"]["start"] == "models/world/wide.pt"
     pilot, settings = packaged("no-map")
     assert settings == dict(seconds=10, every=24, estimator=None)
     x = torch.zeros(8, cockpit.WIDTH)

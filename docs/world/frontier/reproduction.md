@@ -20,6 +20,9 @@ checkpoints from this study live under `experiments/results/world/frontier`
 and `experiments/results/world/pilots/frontier-*`. Keep the raw data out of Git.
 Do not reuse stale collections or partial runs with a new design.
 
+`models/world/no-map.pt` is the locked `blind-4` pilot with one training note changed, a folder path from the
+training computer. [published.json](published.json) lists both file digests and the digest of the unchanged network.
+
 ## Sequence
 
 These commands document the run. Keep the checked-in freeze immutable.

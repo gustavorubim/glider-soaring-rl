@@ -2174,3 +2174,20 @@ python experiments/world_sense_context.py write
   The packaged pilot repeated 4,096 of the 957000000 flights exactly. The conventional pilot, flown afterwards on the same tasks, finished 58.4%.
 - **Stopped run.** At 15:52 all workers ran out of memory while other work used the computer. Three part-trained pilots and one panel were restarted from the beginning. No result was lost or mixed.
 - **Added during the study:** the `rough16` panel, the second learned centre and the combination rule. The notes in the design give the times.
+
+## 2026-12-17 · Package updates and privacy cleanup
+
+- Raised the minimum Python to 3.12 and updated Torch 2.6.0+cu124 to 2.16.0+cu132, Stable-Baselines3 2.9.0a2 to 2.9.2, filelock to 4.6.1 and every
+  locked Pillow to 13.0.0. Numba 0.68.1 and NumPy 2.5.5 are unchanged. The old lock still covered Python 3.10, which the fixed Pillow does not support.
+- Same 4,096 validation flights per cell (980000000-980004095, batches of 1,536, GPU) on the old and new packages. Finish change, with 95% limits by flight:
+
+  | Pilot | Normal | Stress |
+  |---|---:|---:|
+  | `core` | -0.07 ± 0.58 | -0.42 ± 0.92 |
+  | `wide` | -0.10 ± 0.64 | +0.07 ± 0.99 |
+  | `no-map` | identical | identical |
+
+  Single `core` and `wide` flights can end differently because of rounding in the lift map. To repeat an earlier study exactly, use its own commit and lockfile.
+- A 3,145,728-decision training run from `wide.pt` took 128 to 131 s on both. It finished 74.0% on the old packages and 73.1% on the new (one seed, within noise).
+- Republished `models/world/no-map.pt` without a folder path from the training computer. The network is unchanged
+  ([digests](../docs/world/frontier/published.json)). `tests/test_public_files.py` now fails if a tracked file shows someone's home folder.

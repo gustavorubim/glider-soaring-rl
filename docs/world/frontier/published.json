@@ -1,0 +1,7 @@
+{
+  "why": "A folder path from the training computer was removed from run.start. The network and every other setting are unchanged.",
+  "date": "2026-12-17",
+  "original": "5065cc14024c3f55235c5af9742fd74fbbd429a04bc4415074510aa80f32a48d",
+  "published": "c65cc0caa22c87ea66a7ebad57feb7eb952a1315f72afc86cdf682f7c895f498",
+  "weights": "15ef41fde07cc240592ed24edd3d892e0e6d195122a79179eb66cfa6355239a2"
+}
