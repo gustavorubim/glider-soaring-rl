@@ -19,6 +19,8 @@ import world_sense_report as R  # noqa: E402
 import world_sense_study as Study  # noqa: E402
 import world_sense_weather as Weather  # noqa: E402
 from test_world import lone, weather  # noqa: E402
+from world_pilot import packaged  # noqa: E402
+from world_transfer import digest  # noqa: E402
 
 from soaring_rl.world import fleet, policy  # noqa: E402
 from soaring_rl.world import flight as f  # noqa: E402
@@ -194,3 +196,20 @@ def test_arms_name_their_differences():
     assert Study.ARMS["control"] == {}
     assert math.isclose(Study.STEPS, 10_485_760)
     assert all(Study.ARMS[k].get("parent") == "upper" for k in Study.ARMS if k.startswith("info"))
+
+
+def test_promoted_pilot_is_the_sealed_one():
+    docs = ROOT / "docs/world/sensing"
+    lock, sealed = (json.loads((docs / f"{k}.json").read_text()) for k in ("freeze", "sealed"))
+    against = sealed["against"]["wide"]
+    assert sealed["promote"] and not sealed["broken"] and sealed["centring_confirmed"]
+    assert against["score"][1] > 0 and against["panels"]["normal"]["speed"][0] >= -lock["rule"]["speed_loss"]
+    assert digest(ROOT / "models/world/core.pt") == lock["pilots"]["learned-4"]
+    assert digest(ROOT / "models/world/core-finder.pt") == lock["centre"]
+
+
+def test_packaged_pilot_flies_with_its_finder(synthetic):
+    pilot, settings = packaged("core")
+    d = W.fly(pilot, range(6), **settings)
+    assert len(d) == 6 and d.km.notna().all()
+    assert settings["centre"].ctx is not None  # the finder has been reading the flights

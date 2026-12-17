@@ -7,6 +7,7 @@ Current pipeline first; the pages marked *original* describe the first BC then r
 | [World pilot results](world/README.md) | The honest-input pilot: locked 2026 test, flights, atmosphere model, what mattered in training and limits |
 | [World pilot in harder weather](world/robustness/README.md) | Training on wider conditions, altimeter error and field diversions, confirmed on 2022 days |
 | [Lift and flight decisions](world/frontier/README.md) | Longer training, a pilot without the lift map, probability forecasts, thermal reward, turbulence, field approaches and six-region confirmation |
+| [What should the pilot know about the air around it?](world/sensing/README.md) | **Latest.** Learned thermal centring, the value of lift information, other gliders, pace and memory, confirmed on sealed 2022 days |
 | [Can thermals be predicted?](world/predictability.md) · [Input checks](world/behaviour.md) · [Calibration](world/calibration.md) · [Simulator audit](world/audit.md) | The studies behind that page |
 | [Roadmap](roadmap.md) | The goal, every known gap, and the plan for inputs, simulator, data, reward and training |
 | [Task feasibility audit](feasibility/README.md) | Weather selection, paired route experiments, altitude exits and contest GPS endpoints |

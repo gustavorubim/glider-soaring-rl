@@ -28,7 +28,9 @@ Rules for new pilots:
 **New work uses the `world` pilot and simulator.** It finished 74.0% of the locked 2026 test, against 61.5% for a
 tuned conventional pilot. Read the [results](docs/world/README.md) and [model card](models/world/README.md) first.
 
-**Start new experiments from `models/world/wide.pt`.** It is `pilot.pt` with a little more training on wider conditions. Keep
+**The recommended pilot is `models/world/core.pt` with `core-finder.pt`,** a small network that finds the thermal's centre. On sealed 2022 days it beat `wide.pt` by
+2.5 points in normal air and 10.8 in very rough air, at 1.3 km/h less speed ([study](docs/world/sensing/README.md)). Compare new pilots against it.
+Start training from `wide.pt`, which is `pilot.pt` with a little more training on wider conditions, and turn the finder on (`world_sense_study.py --arms learned`). Keep
 `pilot.pt` for the 2026 test. `no-map.pt` is the light version without the lift map: its two-point stress gain comes from very
 rough air, and it does worse in large-eddy skies ([study](docs/world/frontier/README.md)).
 The no-map checkpoint has a saved mask. Use `--map none --drop map` for its continuations.
@@ -39,10 +41,14 @@ The no-map checkpoint has a saved mask. Use `--map none --drop map` for its cont
 - The simulator changed after the 2026 test: cloud pictures now use the weather and drift at the time of the scan, and the first altitude
   reading carries the altimeter error. Three original pilots moved by -0.9 to +0.4 points, within noise. `world_score.py run` refuses to add flights to the 2026 test
   from a changed simulator.
-- `world_pilot.py` scores `wide.pt` and supports `--pilot no-map`. The older `world_tools.py` defaults to `pilot.pt`. The robustness study locks
+- `core.pt` uses the `world_sense.py` format: load it with `world_sense.load` and fly it with `world_sense.fly`. `world_tools.py`, `world_train.py` and `world_media.py` can not use it.
+- **Tested and closed** (same study, one budget each): memory networks, climbs reported by three other gliders, and bigger speed bonuses gave no clear gain. True lift within 5 km is worth
+  15 points and loses half its value in five minutes, so look for fresh, nearby sensing before better satellite maps.
+- `world_pilot.py` scores `core.pt` by default and supports `--pilot wide` and `--pilot no-map`. The older `world_tools.py` defaults to `pilot.pt`. The robustness study locks
   `world_tools.py`, `world_train.py`, `world_transfer.py`, `world_holdout.py`, `world_robustness.py` and `soaring_rl/world/` by hash. After editing any of them, its report only rebuilds from commit `442aaed`.
+  The frontier report rebuilds from `5066204`. The sensing test locks `soaring_rl/world/`, its `world_sense*.py` scripts and `design.md` at `77002d8`.
 - Editing any file in `soaring_rl/world/` recompiles everything and can change the physics. Never edit while runs are queued.
-- The 2026 test days, Kansas, the 2022 days in `data/world/world-2022.npz` and the 2021 dates in `data/world/frontier-2021.npz` are used up. Choose on `split="val"` and lock new days before the next claim.
+- The 2026 test days, Kansas, the 2022 days in `data/world/world-2022.npz` and `data/world/sensing-2022.npz`, and the 2021 dates in `data/world/frontier-2021.npz` are used up. Choose on `split="val"` and lock new days before the next claim.
 - Compare pilots on the same seeds with `world_tools.paired`. Training seeds differ by about a point, and 1,024-flight checks can
   mislead by 3 points, so use at least 4,096.
 - The altered (`shift=1`) simulator is mostly a turbulence test: it multiplies gusts by 2.5, which alone costs 23 points. Check that
