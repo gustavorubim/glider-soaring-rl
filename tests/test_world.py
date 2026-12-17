@@ -81,6 +81,40 @@ def test_rewards_must_be_explicit():
         fleet.Fleet(2, reward={"finish": 1.0})
 
 
+@pytest.mark.parametrize(
+    "factor,affected",
+    [
+        ("width", set()),
+        ("strength", {"wmul"}),
+        ("drag", {"drag"}),
+        ("instruments", {"alt_bias", "te_noise", "ias_bias", "lag"}),
+        ("latency", {"delay"}),
+    ],
+)
+def test_one_factor_keeps_task_and_unrelated_errors(factor, affected):
+    _, p, k, waypoints, name = fleet.scenario(102)
+    _, p2, k2, other, info = fleet.scenario(102, factor=factor)
+    assert {key for key, i in Q.items() if p[i] != p2[i]} == affected
+    assert set(np.flatnonzero(k != k2)) == ({air.RADIUS} if factor == "width" else set())
+    assert name == info
+    np.testing.assert_array_equal(waypoints, other)
+    with pytest.raises(ValueError, match="normal procedural"):
+        fleet.scenario(102, shift=1.0, factor=factor)
+
+
+def test_independent_altimeter_drift():
+    a = make(3, drift_sd=12.0, calibrate_sd=8.0)
+    b = make(3, calibrate_sd=8.0)
+    c = make(3, drift_sd=12.0)
+    np.testing.assert_array_equal(a.pr[:, Q["alt_drift"]], c.pr[:, Q["alt_drift"]])
+    np.testing.assert_array_equal(a.st, b.st)
+    for flt in (a, b):
+        flt.st[:, S["t"]] += 3600
+        flt.step(np.zeros(3, dtype=int), np.zeros((3, 5)))
+    difference = (a.st[:, S["gh"]] - a.st[:, S["h"]]) - (b.st[:, S["gh"]] - b.st[:, S["h"]])
+    np.testing.assert_allclose(difference, a.pr[:, Q["alt_drift"]] * (3610 / 3600), atol=1e-8)
+
+
 def test_inputs_ignore_hidden_truth():
     flt = cruise(make(estimator=lambda g, due: 0.1 * g.maps[due, :2]), 40)
     before = flt.observe().copy()

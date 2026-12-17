@@ -1,0 +1,342 @@
+{
+  "scores": {
+    "normal-4": {
+      "finish": 55.95703125,
+      "reserve": 48.193359375,
+      "field": 41.5283203125,
+      "no_field": 2.4658203125,
+      "timeout": 0.048828125,
+      "override": 42.6025390625,
+      "n": 4096,
+      "days": 65,
+      "field_count": 1701,
+      "no_field_count": 101,
+      "finished_count": 2292,
+      "reserve_count": 1974
+    },
+    "stress-4": {
+      "finish": 47.55859375,
+      "reserve": 41.943359375,
+      "field": 48.8037109375,
+      "no_field": 3.61328125,
+      "timeout": 0.0244140625,
+      "override": 47.8759765625,
+      "n": 4096,
+      "days": 65,
+      "field_count": 1999,
+      "no_field_count": 148,
+      "finished_count": 1948,
+      "reserve_count": 1718
+    },
+    "normal-1": {
+      "finish": 57.080078125,
+      "reserve": 49.0966796875,
+      "field": 40.4296875,
+      "no_field": 2.490234375,
+      "timeout": 0.0,
+      "override": 42.724609375,
+      "n": 4096,
+      "days": 65,
+      "field_count": 1656,
+      "no_field_count": 102,
+      "finished_count": 2338,
+      "reserve_count": 2011
+    },
+    "stress-1": {
+      "finish": 48.486328125,
+      "reserve": 42.7001953125,
+      "field": 47.802734375,
+      "no_field": 3.662109375,
+      "timeout": 0.048828125,
+      "override": 47.4609375,
+      "n": 4096,
+      "days": 65,
+      "field_count": 1958,
+      "no_field_count": 150,
+      "finished_count": 1986,
+      "reserve_count": 1749
+    },
+    "normal-2": {
+      "finish": 54.931640625,
+      "reserve": 46.58203125,
+      "field": 42.28515625,
+      "no_field": 2.783203125,
+      "timeout": 0.0,
+      "override": 44.091796875,
+      "n": 4096,
+      "days": 65,
+      "field_count": 1732,
+      "no_field_count": 114,
+      "finished_count": 2250,
+      "reserve_count": 1908
+    },
+    "stress-2": {
+      "finish": 46.8994140625,
+      "reserve": 40.771484375,
+      "field": 49.3408203125,
+      "no_field": 3.7109375,
+      "timeout": 0.048828125,
+      "override": 48.33984375,
+      "n": 4096,
+      "days": 65,
+      "field_count": 2021,
+      "no_field_count": 152,
+      "finished_count": 1921,
+      "reserve_count": 1670
+    },
+    "normal-3": {
+      "finish": 54.39453125,
+      "reserve": 46.5087890625,
+      "field": 43.26171875,
+      "no_field": 2.34375,
+      "timeout": 0.0,
+      "override": 44.482421875,
+      "n": 4096,
+      "days": 65,
+      "field_count": 1772,
+      "no_field_count": 96,
+      "finished_count": 2228,
+      "reserve_count": 1905
+    },
+    "stress-3": {
+      "finish": 47.8515625,
+      "reserve": 41.89453125,
+      "field": 48.2666015625,
+      "no_field": 3.857421875,
+      "timeout": 0.0244140625,
+      "override": 48.583984375,
+      "n": 4096,
+      "days": 65,
+      "field_count": 1977,
+      "no_field_count": 158,
+      "finished_count": 1960,
+      "reserve_count": 1716
+    },
+    "normal-5": {
+      "finish": 56.3720703125,
+      "reserve": 49.0478515625,
+      "field": 41.4794921875,
+      "no_field": 2.1484375,
+      "timeout": 0.0,
+      "override": 42.7490234375,
+      "n": 4096,
+      "days": 65,
+      "field_count": 1699,
+      "no_field_count": 88,
+      "finished_count": 2309,
+      "reserve_count": 2009
+    },
+    "stress-5": {
+      "finish": 47.16796875,
+      "reserve": 41.9921875,
+      "field": 49.3896484375,
+      "no_field": 3.3935546875,
+      "timeout": 0.048828125,
+      "override": 48.291015625,
+      "n": 4096,
+      "days": 65,
+      "field_count": 2023,
+      "no_field_count": 139,
+      "finished_count": 1932,
+      "reserve_count": 1720
+    }
+  },
+  "rough_minus_smooth": {
+    "normal": {
+      "finish": [
+        -22.7294921875,
+        -25.21103881047206,
+        -20.34228150896988
+      ],
+      "reserve": [
+        -25.263671875,
+        -27.642061449144705,
+        -22.844246463244726
+      ],
+      "field": [
+        20.7666015625,
+        18.495890670113432,
+        23.083827929038925
+      ],
+      "no_field": [
+        1.9873046875,
+        1.5481549391180538,
+        2.5007086194637367
+      ],
+      "timeout": [
+        -0.0244140625,
+        -0.07455497363382106,
+        0.0
+      ],
+      "override": [
+        20.6005859375,
+        18.43294825337955,
+        22.736478066049195
+      ],
+      "speed": [
+        -6.332597270610012,
+        -7.02227169995747,
+        -5.477059364945154
+      ],
+      "circle": [
+        6.698502250981312,
+        5.440658947872552,
+        7.662063428702573
+      ],
+      "low": [
+        -89.94837674920896,
+        -95.79737306928963,
+        -83.4118422561154
+      ]
+    },
+    "stress": {
+      "finish": [
+        -22.7490234375,
+        -25.002512104685927,
+        -20.524615765710678
+      ],
+      "reserve": [
+        -21.337890625,
+        -23.766697386273453,
+        -19.026062128147785
+      ],
+      "field": [
+        19.0234375,
+        16.93437534990665,
+        21.27626425104206
+      ],
+      "no_field": [
+        3.759765625,
+        3.071756933933935,
+        4.431825032043963
+      ],
+      "timeout": [
+        -0.0341796875,
+        -0.08384104193968349,
+        0.004825206990380406
+      ],
+      "override": [
+        17.138671875,
+        15.083908421522377,
+        19.184904397893106
+      ],
+      "speed": [
+        -5.876190639299216,
+        -6.6420398087853485,
+        -4.913991420267816
+      ],
+      "circle": [
+        5.689287224572415,
+        4.405893327575055,
+        6.709994014379553
+      ],
+      "low": [
+        -84.28452348007143,
+        -95.67636437521004,
+        -73.98413602667391
+      ]
+    }
+  },
+  "receipts": {
+    "normal-4": {
+      "settings": {
+        "shift": 0.0,
+        "tune": {
+          "rough": 2.5
+        }
+      },
+      "changed": "d8491b62544c120a611b1672ece369d8f28f4113f253c5e654912081bd9c6d2b",
+      "original": "5b94538b4aebb944d2078425c72a949eceda25c3365a5ef6748df0f7b157c937"
+    },
+    "stress-4": {
+      "settings": {
+        "shift": 1.0,
+        "tune": {
+          "rough": 0.4
+        }
+      },
+      "changed": "176f9cdd535a5719f5e3676f16f212113b78a5b234b1ebb5465b534202bc7413",
+      "original": "4c1dcb705e4fb4137cba92a19f1f699ae98e98dadbe9e521772ea6f4914194bb"
+    },
+    "normal-1": {
+      "settings": {
+        "shift": 0.0,
+        "tune": {
+          "rough": 2.5
+        }
+      },
+      "changed": "4399f34acd68fcc1ed34440873c34fc71484e23de4c4906c3353b87b125cee66",
+      "original": "ae02bc6cf66e8c02f7890c42d03af6cabdb5dd665fd7ab1864cd684676183f1e"
+    },
+    "stress-1": {
+      "settings": {
+        "shift": 1.0,
+        "tune": {
+          "rough": 0.4
+        }
+      },
+      "changed": "795994799b5fb3a5199af39d89dae35dbe8759abe6b045107b6a67f037e23be5",
+      "original": "7120afddc53136f9f5301ca3ece6c6fd98d47aa676e08ea9b2b3af79b4afd2b6"
+    },
+    "normal-2": {
+      "settings": {
+        "shift": 0.0,
+        "tune": {
+          "rough": 2.5
+        }
+      },
+      "changed": "91c461dc539eabdd565507001e7c72175a07683f37532c3784ab8d34ec848a7f",
+      "original": "a4b1dc61446b9662619112048bbda57ac31a98156ed62f4fd6656dd8b05b893c"
+    },
+    "stress-2": {
+      "settings": {
+        "shift": 1.0,
+        "tune": {
+          "rough": 0.4
+        }
+      },
+      "changed": "90eacdb21d7035fea847df7b0af63f70d6fd89c47a6a1a43a39a0401489a7f7d",
+      "original": "6f3b43f5f7223e1b481b5646b6807cef449f7465d4fa522de3f1c40fa5a76a31"
+    },
+    "normal-3": {
+      "settings": {
+        "shift": 0.0,
+        "tune": {
+          "rough": 2.5
+        }
+      },
+      "changed": "cebd36831daa9075f727a0d3c9f3cdb62f20f1f2a77f689cc90654f41ac2ee8e",
+      "original": "99c749f66a91497ea93dcad2d25af3519224e3d009cc8f053d4cf7f692e14544"
+    },
+    "stress-3": {
+      "settings": {
+        "shift": 1.0,
+        "tune": {
+          "rough": 0.4
+        }
+      },
+      "changed": "9d56d3631a478d45c45286ee9ca48a403c58b674dc23a02893cc044b94b36c27",
+      "original": "2f3ae61db90ebffbe0a42e9312edfb84d5657c7ae4aba6a4203cfabdb5b36210"
+    },
+    "normal-5": {
+      "settings": {
+        "shift": 0.0,
+        "tune": {
+          "rough": 2.5
+        }
+      },
+      "changed": "b9a91eda7cae3ccc82452c7ca5f8b4daf1df48f38700fe22a13da94211efa8d3",
+      "original": "1459d8aebe27e0d90e5df61ce6013500adeca94e398da8baf4948f36e21512d4"
+    },
+    "stress-5": {
+      "settings": {
+        "shift": 1.0,
+        "tune": {
+          "rough": 0.4
+        }
+      },
+      "changed": "ebf54acb8a6c80873e98bbabf30465506e5e88387eebe8758dac79367ae641b6",
+      "original": "141d1b9a7bc8b1875eb3831c0ae6ec690358dd2ddb13331e831461011c1e8e0e"
+    }
+  }
+}

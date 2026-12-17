@@ -28,7 +28,8 @@ _TRUE = (
 _INSTR = (
     "gx gy gh ias tas gvx gvy hdg bank te netto we wn p00 p01 p11 net10 net30 te30 "
     "mode mode_t mode_h turn_avg ew er ex ey q00 q11 q22 q33 q02 q03 q23 since last_climb best_climb "
-    "wp idx age_map n_climb agl_gnd mode_x mode_y drift_x drift_y mc_set spd_set hdg_set reach spare"
+    "wp idx age_map n_climb agl_gnd mode_x mode_y drift_x drift_y mc_set spd_set hdg_set reach spare "
+    "miss_var jump_var netto_old"
 )
 _STATE = (_TRUE + " " + _INSTR).split()
 S = {k: i for i, k in enumerate(_STATE)}
@@ -39,8 +40,9 @@ globals().update({"S_" + k.upper(): v for k, v in S.items()})
 # Per-flight constants: hidden first, then what the pilot knows.
 PARAMS = (
     "day row zmul wmul t_shift u_err v_err drag area mass cd0 k vne clmax lag te_noise ias_bias alt_bias "
-    "field_seed field_prob rough limit t0 delay sat_drop "
-    "d_mass d_cd0 d_k n_wp goal km margin v_top roll cadence"
+    "field_seed field_prob rough limit t0 delay sat_drop alt_drift "
+    "d_mass d_cd0 d_k n_wp goal km margin v_top roll cadence "
+    "kf_noise kf_lag kf_miss kf_jump"
 ).split()
 Q = {k: i for i, k in enumerate(PARAMS)}
 NP = len(PARAMS)
@@ -176,10 +178,24 @@ def wind_kf(s, r, i):
 
 
 @njit(**J)
-def core_kf(s, gain_noise=0.2):
-    """Thermal strength, radius and centre from recent netto readings (an ArduSoar-style filter)."""
+def core_kf(s, p):
+    """Thermal strength, radius and centre from recent netto readings (an ArduSoar-style filter).
+
+    Options, all off at zero: kf_noise replaces the fixed noise variance of 0.2, kf_lag (s) pairs a reading with where
+    the glider was when it met that air, and kf_miss and kf_jump raise the noise with the filter's own recent
+    errors and with second-to-second changes of the reading.
+    """
     w, rad, cx, cy = s[S_EW], s[S_ER], s[S_EX], s[S_EY]
     dx, dy = s[S_GX] - cx, s[S_GY] - cy
+    lag = p[P_KF_LAG]
+    if lag > 0.0:
+        v = max(s[S_TAS], 12.0)
+        half = 0.5 * lag * G * math.tan(min(max(s[S_BANK], -1.2), 1.2)) / v
+        back = v * lag * (math.sin(half) / half if abs(half) > 1e-3 else 1.0)
+        dx -= back * math.sin(s[S_HDG] - half)
+        dy -= back * math.cos(s[S_HDG] - half)
+    noise = p[P_KF_NOISE] if p[P_KF_NOISE] > 0.0 else 0.2
+    noise = max(noise, p[P_KF_MISS] * s[S_MISS_VAR] + p[P_KF_JUMP] * s[S_JUMP_VAR])
     r2 = rad * rad
     e = math.exp(-(dx * dx + dy * dy) / r2)
     h0, h1 = e, w * e * 2 * (dx * dx + dy * dy) / (r2 * rad)
@@ -187,7 +203,9 @@ def core_kf(s, gain_noise=0.2):
     q0, q1 = s[S_Q00] + 0.0005, s[S_Q11] + 0.6
     a, b, c = s[S_Q22] + 40.0, s[S_Q33] + 40.0, s[S_Q23]
     s0, s1, s2, s3 = q0 * h0, q1 * h1, a * h2 + c * h3, c * h2 + b * h3
-    v = h0 * s0 + h1 * s1 + h2 * s2 + h3 * s3 + gain_noise
+    v = h0 * s0 + h1 * s1 + h2 * s2 + h3 * s3 + noise
+    miss = s[S_NETTO] - w * e
+    s[S_MISS_VAR] += (min(max(miss * miss - (v - noise), 0.0), 25.0) - s[S_MISS_VAR]) / 20.0
     y = min(max(s[S_NETTO] - w * e, -3.0), 3.0)
     k0, k1, k2, k3 = s0 / v, s1 / v, s2 / v, s3 / v
     s[S_EW] = min(max(w + k0 * y, 0.2), 9.0)
@@ -287,7 +305,8 @@ def second(s, p, sky, vol, meta, climbs, r, i, cmd):
     # Instruments.
     s[S_GX] = s[S_X] + 2.0 * gauss(r, i)
     s[S_GY] = s[S_Y] + 2.0 * gauss(r, i)
-    s[S_GH] = s[S_H] + p[P_ALT_BIAS] + 1.0 * gauss(r, i)
+    bias = p[P_ALT_BIAS] + p[P_ALT_DRIFT] * ((s[S_T] - p[P_T0]) / 3600.0)
+    s[S_GH] = s[S_H] + bias + gauss(r, i)
     s[S_IAS] = v2 * sigma * p[P_IAS_BIAS] + 0.3 * gauss(r, i)
     s[S_TAS] = s[S_IAS] / math.sqrt(density(s[S_GH]) / 1.225)
     s[S_GVX] = vm * math.sin(mid) + u + 0.12 * gauss(r, i)
@@ -302,6 +321,9 @@ def second(s, p, sky, vol, meta, climbs, r, i, cmd):
     da, db = coefficients(p[P_AREA], p[P_D_MASS], p[P_D_CD0], p[P_D_K], density(s[S_GH]))
     # Netto adds back the sink the declared polar expects, so polar errors leak into it.
     s[S_NETTO] = s[S_TE] + sink(da, db, max(s[S_TAS], 12.0), 1.0 / math.cos(min(abs(s[S_BANK]), 1.2)))
+    jump = s[S_NETTO] - s[S_NETTO_OLD]
+    s[S_JUMP_VAR] += (0.5 * min(jump * jump, 25.0) - s[S_JUMP_VAR]) / 30.0
+    s[S_NETTO_OLD] = s[S_NETTO]
     wind_kf(s, r, i)
     s[S_NET10] += (s[S_NETTO] - s[S_NET10]) / 8.0
     s[S_NET30] += (s[S_NETTO] - s[S_NET30]) / 30.0
@@ -317,7 +339,7 @@ def second(s, p, sky, vol, meta, climbs, r, i, cmd):
     s[S_EX] += s[S_WE]
     s[S_EY] += s[S_WN]
     if s[S_MODE] == LEFT or s[S_MODE] == RIGHT:
-        core_kf(s)
+        core_kf(s, p)
         s[S_CIRCLE_S] += 1.0
         s[S_TURN_AVG] += (s[S_TE] - s[S_TURN_AVG]) / 22.0
     else:
@@ -426,8 +448,11 @@ def potential(s, p, wx, wy, reward):
 
 
 @njit(**P)
-def advance(st, pr, sky, W, vol, meta, climbs, wx, wy, act, kind, reward, rew, rng, seconds):
-    """Fly every live glider for `seconds` with its current plan. Adds to `rew` and sets outcomes."""
+def advance(st, pr, sky, W, vol, meta, climbs, wx, wy, act, kind, reward, rew, rng, seconds, log):
+    """Fly every live glider for `seconds` with its current plan. Adds to `rew` and sets outcomes.
+
+    log: (n, seconds, 4) record of air-frame position east and north, netto and bank, or (n, 0, 4) to skip it.
+    """
     for i in prange(len(st)):
         s, p = st[i], pr[i]
         if s[S_DONE] > 0.5:
@@ -471,6 +496,9 @@ def advance(st, pr, sky, W, vol, meta, climbs, wx, wy, act, kind, reward, rew, r
                 target = math.atan2(wx[i, k] - s[S_GX], wy[i, k] - s[S_GY])
             autopilot(s, p, plan, target, cmd)
             second(s, p, sky[i], vol, meta, climbs[i], rng, i, cmd)
+            if q < log.shape[1]:
+                log[i, q, 0], log[i, q, 1] = s[S_GX] - s[S_DRIFT_X], s[S_GY] - s[S_DRIFT_Y]
+                log[i, q, 2], log[i, q, 3] = s[S_NETTO], s[S_BANK]
             agl = s[S_H] - s[S_GND]
             s[S_LOW] = min(s[S_LOW], agl)
             if agl < RESERVE:

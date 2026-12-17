@@ -2048,3 +2048,129 @@ python experiments/world_transfer_plot.py
   then rendered with `world_media.py flight --seed 970000000 --split val --shift 1`,
   passing the appropriate `--pilot`, `--out`, `--scored` and optionally
   `--sensor ground`. [Demo manifest](../docs/world/robustness/demo/cases.json).
+
+## 2026-12-16 · Lift, thermal decisions and transfer to new regions
+
+The previous work and the user's controls reached GitHub main at `5d89e89`.
+New branch `codex/world-lift-and-decisions`.
+[Results and synchronized flights](../docs/world/frontier/README.md) ·
+[Design](../docs/world/frontier/design.md) ·
+[Reproduction](../docs/world/frontier/reproduction.md).
+
+First ran `python experiments/world_transfer_control.py fly` and
+`python experiments/world_transfer_control.py report` using the unmodified
+previous simulator. Two panels were flown locally, and the remaining saved
+panels became available during the run. The [control report](../docs/world/frontier/control.json)
+reproduced the previous +1.19 point wider versus equal-budget stress comparison.
+
+```bash
+python experiments/world_frontier_weather.py
+python experiments/world_frontier_map.py fit
+python experiments/world_frontier_train.py
+python experiments/world_frontier_flights.py val --group policies --wait
+python experiments/world_frontier_flights.py val --group diag
+python experiments/world_frontier_divergence.py
+python experiments/world_frontier_replay.py
+python experiments/world_frontier_rough.py
+python experiments/world_frontier_report.py val
+python experiments/world_frontier_flights.py freeze
+python experiments/world_frontier_flights.py frontier --workers 2 --worker 0
+python experiments/world_frontier_flights.py frontier --workers 2 --worker 1
+python experiments/world_frontier_map.py confirm
+python experiments/world_frontier_media.py modes
+python experiments/world_frontier_media.py demo
+python experiments/world_frontier_batch.py
+python experiments/world_frontier_report.py frontier
+python experiments/world_frontier_plot.py
+python experiments/world_pilot.py --count 32
+```
+
+- RTX 4070, one Torch thread per process. Five map fits with seeds 81–85 on
+  49,152 frames from seed 610000000, then 4,096 frames per check from seeds
+  620000000 and 630000000. Maps improved probability calibration but the
+  top-ranked cells had slightly less lift on both splits.
+- PPO seeds 32–36 paired with five original wider pilots. Each of five arms
+  ran 2,621,440 decisions with 2,048 aircraft, 64-step horizon, 20 updates,
+  learning rate 0.00008, entropy 0.002, 15% LES and the wider training mixture.
+  Extra PPO, probability and combined arms missed the normal speed gate.
+  The thermal reward alone lost 0.62 stress finish points to extra PPO.
+  No map ranked first among eligible arms.
+- 105 validation panels on 980000000–980004095 and 40 confirmation panels
+  on 990000000–990004095. Each used 4,096 common starts. The separate
+  turbulence follow-up repeated ten validation panels after the first
+  factor results. Raising roughness cost about 23 finish points in both
+  settings. A ground reference reduced distance misses under drift but
+  the new field continuation check exposed large differences in scoring.
+- Locked 96 previously unused 2021 HRRR dates in six new states. The
+  launch filter admitted 83 region-days. No map gained 2.00 stress finish
+  points on average (+0.57 to +3.51), with gains in four of five seeds.
+  It lost 0.90 km/h and circled 2.17 min longer on common normal finishes. Its difference
+  from extra PPO on stress completion was uncertain. Promoted the designated
+  `frontier-blind-35-last.pt` as `models/world/no-map.pt`, preserving
+  `wide.pt` and `pilot.pt`. These dates are now used.
+- The historical 726-pair decision audit failed to reproduce most trajectories
+  under either current or archived sources and was excluded. The new mode
+  audit matched both finalists in all 4,096 stress outcomes and durations
+  at batch size 1,536. With 768, individual results changed. The seed 4
+  advantage moved from +2.91 to +3.05 points. Independent demonstration
+  seeds 975000000–975000127 included four potential gains that changed
+  direction when scored alone. The published GIFs match separate individual
+  scores for 975000048 and 975000001.
+
+## 2026-12-16 · Review of the two World follow-ups
+
+[Results](../docs/world/frontier/README.md#6-where-does-the-stress-gain-come-from) ·
+[Intervals and hashes](../docs/world/frontier/followup.json).
+
+```bash
+python experiments/world_frontier_replay.py
+python experiments/world_frontier_followup.py fly
+python experiments/world_frontier_followup.py report
+```
+
+- The validation and confirmation tables of both studies rebuilt exactly from the saved flights.
+- **Historical replay.** The first audit matched 253 of 726 pairs. The same script now matches all 726, as does a separate checkout of the
+  old simulator. The cause of the first failure is unknown. `first-mode.csv` was replaced.
+- **Follow-up flights,** seeds 990000000-990004095 on the opened 2021 days, 53 panels of 4,096. Stress with normal turbulence: no map minus parent
+  -0.27 (-1.08 to +0.53), no map minus extra PPO -0.86 (-1.63 to -0.08). Large-eddy skies: -1.16 (-2.11 to -0.21) and -1.73 (-2.70 to -0.70).
+  Normal with 2.5 times turbulence: +2.68 (+0.93 to +4.51) and +0.20 (-0.94 to +1.34).
+- The no-map gain is a rough-air gain, so `wide.pt` is the default again and `no-map.pt` is the light version. This was decided after the
+  confirmation was opened. The promotion rule and its result are unchanged in `frontier.json`.
+- The conventional pilot finished 68.12% normal and 20.26% stress. The pilot shown the true lift finished 86.33% and 43.92%.
+- The panels first ran from a scratch copy of the script. Re-flying three with the repository version gave identical files.
+- **Effect of the earlier simulator fixes** (scan timing, first altitude reading) on three original pilots, seeds 921000000-921004095, one seed each,
+  intervals by day: -0.88 (-2.16 to +0.47) for seed 4, +0.42 (-0.76 to +1.60) for seed 1 and -0.34 (-1.72 to +0.97) for seed 2.
+
+## 2026-12-16 · Centring, lift information, other gliders, pace and memory
+
+[Results](../docs/world/sensing/README.md) · [Design](../docs/world/sensing/design.md) · [All numbers](../docs/world/sensing/results.json).
+
+```bash
+python experiments/world_sense_centre.py tune --names <settings>
+python experiments/world_sense_centre.py fit
+python experiments/world_sense_centre.py map
+python experiments/world_sense_study.py --arms <arms> --seeds 4 1 2 [3 5]
+python experiments/world_sense_study.py --arms wide control learned both --seeds 4 1 2 3 5 --panels normal rough-normal calm-stress stress les rough16 --first 957000000
+python experiments/world_sense_report.py write
+python experiments/world_sense_sealed.py freeze
+python experiments/world_sense_sealed.py fly
+python experiments/world_sense_sealed.py report
+python experiments/world_sense_context.py fly
+python experiments/world_sense_context.py write
+```
+
+- 74 PPO runs from the five `wide` pilots (or the pilot shown the true lift, for `info-*`). 10,485,760 decisions each, 5,242,880 for `info-*`.
+  Training streams start at 1,000,000,000 + 50,000,000 x (70 + seed). Screening flights 955000000-955004095 (centring settings) and 956000000-956004095 (trained pilots).
+- **Passed:** learned centre +3.88 score points (+3.20 to +4.56, five seeds), better filter +1.17 (+0.53 to +1.82, five seeds).
+- **Failed, three seeds each:** other gliders +0.13, speed bonus 12 / 20 / 32 +0.50 / -0.30 / -0.59 (none clearly faster), window 0.00, transformer +0.19, GRU +0.19,
+  Transformer-XL -0.41.
+- **Information only:** true lift within about 1 / 5 / 10 km +11.5 / +14.6 / +14.8, whole square +15.0, with ten minutes ahead +15.3, 5 / 10 / 20 minutes old +7.7 / +3.0 / -0.3.
+- **Centring settings** (seed 4, not retrained, normal and 2.5 times turbulence): true centre +2.8 and +18.8. Fixed noise 0.05 to 4, delay 1.5 and 3 s, noise from errors or
+  jumps, and their combinations changed normal finishes by -5.0 to +0.6 and rough ones by -4.4 to +3.9. The first learned centre (one point) gave +0.8 and +4.8 with the filter.
+  The second (121 circles) gave +1.5 and +7.4 with a cost for moving.
+- **Finalist** (957000000-957004095, five seeds): learned centre with the better filter minus learned centre alone -0.24 (-0.97 to +0.45). The simpler pilot went forward.
+- **Sealed test** (17 December, 960000000-960004095, 2022 days in six new states, five seeds, locked in `77002d8`): learned centre minus `wide` +6.93 (+6.27 to +7.58), minus control
+  +4.49 (+3.85 to +5.10). Normal 77.5% against 75.0%, 1.29 km/h slower (-1.79 to -0.75). **Promoted** as `models/world/core.pt` with `core-finder.pt` (seed 4).
+  The packaged pilot repeated 4,096 of the 957000000 flights exactly. The conventional pilot, flown afterwards on the same tasks, finished 58.4%.
+- **Stopped run.** At 15:52 all workers ran out of memory while other work used the computer. Three part-trained pilots and one panel were restarted from the beginning. No result was lost or mixed.
+- **Added during the study:** the `rough16` panel, the second learned centre and the combination rule. The notes in the design give the times.

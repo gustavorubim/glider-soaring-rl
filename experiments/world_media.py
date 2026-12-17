@@ -175,7 +175,7 @@ def record(pilot, seed, **kw):
             st, climbs, rng, rew = flt.st.copy(), flt.climbs.copy(), flt.rng.copy(), np.zeros(1)
             f.advance(
                 st, flt.pr, flt.sky, flt.book.W, flt.vol, flt.meta, climbs, flt.wx, flt.wy,
-                act, kind, flt.reward, rew, rng, k,
+                act, kind, flt.reward, rew, rng, k, flt.log,
             )  # fmt: skip
             if st[0, S["done"]] > 0.5:
                 break

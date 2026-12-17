@@ -22,7 +22,7 @@ not fully met. The sections after this one are the original plan.
 |---|---|
 | E1 reward fault | No measurable harm found |
 | E2 weather inputs | Forecast and lift map add about a point at most. Terrain and sun were not tested apart from the lift map |
-| E3 memory | Notes of past climbs add no clear gain. A recurrent network was too slow to finish, so this is open |
+| E3 memory | No gain. Notes of past climbs, a recurrent network and three transformers [all failed](world/sensing/README.md#5-memory) at one budget (16 December) |
 | E4 decision rate | 10 s. Deciding every 20 s loses 6 points and every 5 s gains nothing |
 | E5 reward | The long-horizon reward that favours finishing and reserve, by 2 to 4 points |
 | E6 extra predictions | No help |
@@ -31,12 +31,24 @@ not fully met. The sections after this one are the original plan.
 | E9 PPO or SAC | PPO. SAC was unstable and probably under-tuned |
 | E10 transfer | Good to a new region and glider. Poor to an altered simulator |
 
+**Update, 17 December.** A small network that finds the thermal's centre [passed a sealed test](world/sensing/README.md): 77.5% finished against 75.0% for the previous
+default and 58.4% for the conventional pilot, and 10.8 points more than the previous default in very rough air. Both first targets are closer but still missed (77.5% of 80%, and 70.4% of 75% above 300 m).
+
 **What I would do next**, in order:
 
+1. **Check the gust model against recordings.** Published measurements put real turbulence between our normal and rough settings, and the size of the new gain depends on it.
+2. **Finish the centring.** Circling around the true centre gains 18.8 points in very rough air with an unchanged pilot, and the network gains 7.4 of them. Train it on large-eddy skies too.
+3. **Sense lift nearby.** True lift within 5 km is worth 15 points, and half of that is gone after five minutes. Test a simulated camera that sees nearby clouds, with honest errors.
+4. **Replay real flights** through the pilot's inputs, and fix the climbs that last too long.
+5. **Lock a new test** before choosing another pilot. The sealed 2022 days are used up.
+
+**The list from 15 December**, for reference:
+
 1. **Find better information about lift.** Being shown the true lift adds 5 points, and this is the only change that clearly did. Candidates are
-   other gliders' climbs (FLARM or Open Glider Network) and a camera looking at the clouds.
+   other gliders' climbs (FLARM or Open Glider Network) and a camera looking at the clouds. *Three other gliders' climbs did not help.*
 2. **Train across a wider range of skies,** to fix the altered simulator. This was the weakest result. *A short version is done:
-   it [gained about a point](world/robustness/README.md) on the altered simulator, and the 2022 days that confirmed it are now used up.*
+   it [gained about a point](world/robustness/README.md) on the altered simulator, and the 2022 days that confirmed it are now used up.
+   Most of that simulator's difficulty is [turbulence](world/frontier/README.md), so check the gust model against recordings first.*
 3. **Replay real flights** through the pilot's inputs, and fix the climbs that last too long.
 4. **Lock a new test** before choosing another pilot.
 

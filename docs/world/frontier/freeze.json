@@ -1,0 +1,103 @@
+{
+  "files": {
+    "soaring_rl/world/__init__.py": "27f892036f1b5f30e7650c4084c1e13bb83d86a4bee93059ddb4a904bb299bc3",
+    "soaring_rl/world/air.py": "721bd01770297cc89d6fdfe51c0bf2205119196f3d8665208c08d816efebdc29",
+    "soaring_rl/world/classic.py": "83d5ec4a8ac36fc4b8a8db4730feedc8a7e2bf721ca036f2ff9efc9653670cc5",
+    "soaring_rl/world/cockpit.py": "04867ee24dbfa04863f7779b6b147cc6243c1955c629f10f65ca65ae529ac6b7",
+    "soaring_rl/world/feeds.py": "b11b5005f31070e8775304d161986e3035c9cabc16742da10f54f260cb707e89",
+    "soaring_rl/world/fleet.py": "01aeed1b85adfc04198c3edc531be212bb02f6509dac161d4866b24dd8a8b4e2",
+    "soaring_rl/world/flight.py": "eb44b74b98206147eb2e9a9e130115ea79e3880b7a7fe8183d1c9cb3c68cef04",
+    "soaring_rl/world/gliders.py": "78b3e3a38df4595ca4a50c86520c85676ef3cf848375ffead7593eab3af0c8cc",
+    "soaring_rl/world/hrrr.py": "a05a98f63ffaffd7e361b0d763e33471db124515e0566cc7edeb2dde5588230c",
+    "soaring_rl/world/les.py": "483b722d35fd0fd7f0c8905edaffcdb411d27d3a904f2ab89ed3957c84e45e2e",
+    "soaring_rl/world/lift.py": "d9834764af517de6d87c72be1c5724b471de7e99ce588bec43300a122a2d35e7",
+    "soaring_rl/world/policy.py": "9e4222417b0eee3cd61d3ea16a8e5bbc14b0e0f14383dfd365fcd4068a42be7a",
+    "experiments/world_frontier_flights.py": "b20174f7a736a2e476786b913b1ef8dc2b60f3ed8ab8431da873d33d2a1471b3",
+    "experiments/world_frontier_map.py": "9b04e58319b10a161f64b762d695762c6ff0ef9ea55a5808196c8e4d169a60d4",
+    "experiments/world_frontier_train.py": "f63692ec76c1d2a000fb9c4b0e75d894c569e5c3a0918469cf0c41d5f086c8fd",
+    "experiments/world_frontier_weather.py": "b9df888801ea133521c34ac93d1d1dd8ceabedabbc888273eea361b136dc5630",
+    "experiments/world_tools.py": "e333c70e50dd56def4e512c069592d8b5eb8e3f723c64a4bd42799be27b96964",
+    "experiments/world_train.py": "2e845c3cf3c32d246c8fb35ac96d424ed45059013e4e93e320c346da06b619a4",
+    "experiments/world_lift.py": "1ca694759831f6cebb1aa0b4cd5b5ee277cf53b2519913eaefb28dddffbd3dd0",
+    "experiments/world_les.py": "a3ec8d3e754ca84526da7e65d70b13faf17c4c6b6d65edb564c0a8bdcee3e849",
+    "experiments/world_transfer.py": "f3910b22a76256f6b83e8a2a1b589e55db2f5e4f26be58bda36ddf7eae135511",
+    "docs/world/robustness/freeze.json": "e137cc01de5329503e43e2ec93744a0e48d7cf2a141d234da5b1a8c0bffbbf88",
+    "models/world/lift.pt": "6217a7eecae5cb82b4620dcc8fe699ba8ac1500958627aa371bf4fccc2cb32cd",
+    "docs/world/frontier/design.md": "f89e19ab2c02496657f8c08f91496b44b438639d849f40dab844dbaee9c921b0"
+  },
+  "count": 4096,
+  "first": {
+    "val": 980000000,
+    "frontier": 990000000
+  },
+  "settings": {
+    "normal": {},
+    "stress": {
+      "shift": 1.0
+    },
+    "width": {
+      "factor": "width"
+    },
+    "strength": {
+      "factor": "strength"
+    },
+    "drag": {
+      "factor": "drag"
+    },
+    "instruments": {
+      "factor": "instruments"
+    },
+    "latency": {
+      "factor": "latency"
+    },
+    "unguarded": {
+      "shift": 1.0,
+      "guard": 0.0
+    },
+    "drift": {
+      "shift": 1.0,
+      "drift_sd": 12.0
+    },
+    "reference": {
+      "shift": 1.0,
+      "drift_sd": 12.0,
+      "calibrate_sd": 8.0
+    },
+    "poor-reference": {
+      "shift": 1.0,
+      "drift_sd": 12.0,
+      "calibrate_sd": 25.0
+    }
+  },
+  "every": 24,
+  "seconds": 10,
+  "winner": "blind",
+  "eligible": true,
+  "weather": "5045bd60328239a54e17145a760148af3b32da29ddc8feda36cd3c3b782eb1ad",
+  "finalists": {
+    "wide-4": "3867f88b1135a8b64e2dcc106b68f81457825ac5f929bb8ec9d82d62b6b218c3",
+    "extra-4": "ed2785431a94ed3634c5e53d1308bb95bb7f686f59bd0d105662531c3570a54c",
+    "blind-4": "5065cc14024c3f55235c5af9742fd74fbbd429a04bc4415074510aa80f32a48d",
+    "wide-1": "e390dc01e67a390a284d9a380fafaa645a895138a2c7d1c332a5e8ab59c92b18",
+    "extra-1": "8070f7126a2d0d174bcb318c66924fe016badbd2159e21e32e35a6a2f8f83559",
+    "blind-1": "90f8f9288ca1a1c64f893ac198a98e975d9327e76e31570868189277a59276d7",
+    "wide-2": "4a42803ec81dbfa87289623761f4c13eabfd258e7620c459fe50b8391995c6db",
+    "extra-2": "f8eb15a7677908d0ca90676699dc0a4bb5ecc6cfb35d10f690c8fe67f70c15e8",
+    "blind-2": "7f59f99afb805a5498c5f4ade1c5e8f370e6b0d704389be239bd92f558249ee5",
+    "wide-3": "54087262f041f7a0b4b8bcf494c61411ce256ce6d07cdf1245176c62d73f8557",
+    "extra-3": "b3b9aedef9ebcb35d0e6f68c218bfd412c8aefce449ede2d5cc0439456d47e1e",
+    "blind-3": "d45bdcc92f4b9b6426d79a3622173e78649fb97bc11639c815ed959d69eb1855",
+    "wide-5": "729245be3101c492b3552552e16f70805b770bf376ea049e25a577e4405cb953",
+    "extra-5": "9585f5948310122deff932069dca0a13b14a9c80a9319c5cad2358619237ae30",
+    "blind-5": "4d0e526c783f6085b85ae0024fadfcdba9f388b2b9f1d172faa8c3829c5374ac"
+  },
+  "maps": {
+    "4": "06c726900ead9db57e4507bad50f56ff0e5da600ff1abe7be59614e27225001b",
+    "1": "1c4ccb36b12e27b5eaf231bcc0246eb5ea2c251f9fef648a05ae9642f5783b3e",
+    "2": "3b9cd8a8c17a5b04ac1242b7b3f29e04f1f96ecfdaf1c083fc11b75274bc5d7e",
+    "3": "2fa312aed6babf164f3899a375df255d6e61dae578d53ce6e43fb686549dce17",
+    "5": "8770d5dea7bb85d5413fa8c3144577096efad9b5adb32b4c1a4729780cf8fe92"
+  },
+  "val": "af5fcdb6216e6e5587c673a37152873b333f40d7f765e652e7bfff45dcd26925",
+  "report": "9f5d1839e5e0b815e1a671ca35e001a3dd603079526e74463eb57636a2730bd2"
+}
