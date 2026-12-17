@@ -288,6 +288,7 @@ INK, GRAY, GRID, TEAL, ORANGE = "#142e44", "#52677a", "#dee7ec", "#00756d", "#b6
 LABELS = {
     "filter": "Better filter",
     "learned": "Learned centre",
+    "both": "Learned centre and filter",
     "mates": "Hears three gliders",
     "pace12": "Finish bonus 12",
     "pace20": "Finish bonus 20",
@@ -297,7 +298,7 @@ LABELS = {
     "former": "Transformer",
     "gru": "Recurrent (GRU)*",
     "xl": "Transformer-XL*",
-    "info-2km": "True within 2 km",
+    "info-2km": "True within about 1 km",
     "info-5km": "True within 5 km",
     "info-10km": "True within 10 km",
     "info-now": "Whole square now",
@@ -309,8 +310,13 @@ LABELS = {
 SETTING_LABELS = {
     "true": "True centre, no filter",
     "true-filter": "True centre and filter",
-    "learned": "Learned centre, no filter",
-    "learned-filter": "Learned centre and filter",
+    "learned": "Network 1, no filter",
+    "learned-filter": "Network 1 and filter",
+    "map": "Network 2, no filter",
+    "map-filter": "Network 2 and filter",
+    "map-miss1": "Network 2, error noise",
+    "map20-miss1": "Network 2, hold 0.2",
+    "map50-miss1": "Network 2, hold 0.5*",
 }
 
 
@@ -411,7 +417,7 @@ def plot_information(r, docs):
         7.2, left=0.08, right=0.97, wspace=0.18,
     )  # fmt: skip
     sides = (
-        ("Finish by radius of true lift", [(2, "info-2km"), (5, "info-5km"), (10, "info-10km")], "Radius, km"),
+        ("Finish by radius of true lift", [(1, "info-2km"), (5, "info-5km"), (10, "info-10km")], "Radius, km"),
         ("Finish by age of true lift", [(0, "info-now"), (5, "info-5min"), (10, "info-10min"), (20, "info-20min")], "Age, minutes"),
     )
     looks = (("normal", "Normal", TEAL, "o"), ("rough-normal", "2.5 times turbulence", ORANGE, "s"))
@@ -491,7 +497,7 @@ def plot_centring(r, docs):
     fig, axes = canvas(
         "Can the autopilot circle closer to the core?",
         "Change in finishes against today's filter, with the same unchanged pilot. Whiskers show 95% paired intervals.",
-        "The true centre is a bound that no real cockpit could have. Today's filter uses a fixed noise of 0.2 and no delay correction.",
+        "The true centre is a guide that no real cockpit could have. One pilot (seed 4), not retrained. * Chosen for retraining.",
         3.2 + 0.36 * max(len(s[0]) for s in sides), len(sides), left=0.19, right=0.914, wspace=0.86,
     )  # fmt: skip
     for ax, (rows, color, title) in zip(axes, sides, strict=True):

@@ -2140,3 +2140,29 @@ python experiments/world_frontier_followup.py report
 - The panels first ran from a scratch copy of the script. Re-flying three with the repository version gave identical files.
 - **Effect of the earlier simulator fixes** (scan timing, first altitude reading) on three original pilots, seeds 921000000-921004095, one seed each,
   intervals by day: -0.88 (-2.16 to +0.47) for seed 4, +0.42 (-0.76 to +1.60) for seed 1 and -0.34 (-1.72 to +0.97) for seed 2.
+
+## 2026-12-16 · Centring, lift information, other gliders, pace and memory
+
+[Results](../docs/world/sensing/README.md) · [Design](../docs/world/sensing/design.md) · [All numbers](../docs/world/sensing/results.json).
+
+```bash
+python experiments/world_sense_centre.py tune --names <settings>
+python experiments/world_sense_centre.py fit
+python experiments/world_sense_centre.py map
+python experiments/world_sense_study.py --arms <arms> --seeds 4 1 2 [3 5]
+python experiments/world_sense_study.py --arms wide control learned both --seeds 4 1 2 3 5 --panels normal rough-normal calm-stress stress les rough16 --first 957000000
+python experiments/world_sense_report.py write
+```
+
+- 74 PPO runs from the five `wide` pilots (or the pilot shown the true lift, for `info-*`). 10,485,760 decisions each, 5,242,880 for `info-*`.
+  Training streams start at 1,000,000,000 + 50,000,000 x (70 + seed). Screening flights 955000000-955004095 (centring settings) and 956000000-956004095 (trained pilots).
+- **Passed:** learned centre +3.88 score points (+3.20 to +4.56, five seeds), better filter +1.17 (+0.53 to +1.82, five seeds).
+- **Failed, three seeds each:** other gliders +0.13, speed bonus 12 / 20 / 32 +0.50 / -0.30 / -0.59 (none clearly faster), window 0.00, transformer +0.19, GRU +0.19,
+  Transformer-XL -0.41.
+- **Information only:** true lift within about 1 / 5 / 10 km +11.5 / +14.6 / +14.8, whole square +15.0, with ten minutes ahead +15.3, 5 / 10 / 20 minutes old +7.7 / +3.0 / -0.3.
+- **Centring settings** (seed 4, not retrained, normal and 2.5 times turbulence): true centre +2.8 and +18.8. Fixed noise 0.05 to 4, delay 1.5 and 3 s, noise from errors or
+  jumps, and their combinations changed normal finishes by -5.0 to +0.6 and rough ones by -4.4 to +3.9. The first learned centre (one point) gave +0.8 and +4.8 with the filter.
+  The second (121 circles) gave +1.5 and +7.4 with a cost for moving.
+- **Finalist** (957000000-957004095, five seeds): learned centre with the better filter minus learned centre alone -0.24 (-0.97 to +0.45). The simpler pilot went forward.
+- **Stopped run.** At 15:52 all workers ran out of memory while other work used the computer. Three part-trained pilots and one panel were restarted from the beginning. No result was lost or mixed.
+- **Added during the study:** the `rough16` panel, the second learned centre and the combination rule. The notes in the design give the times.
