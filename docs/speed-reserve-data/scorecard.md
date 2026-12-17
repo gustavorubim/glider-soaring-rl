@@ -88,7 +88,7 @@ The whole-route follow-up was outside the original candidate selection.
 
 ## Fresh nominal tasks
 
-Each row uses seeds 880000–880029. The second simulator is PR 14 at ed8c29a.
+Each row uses seeds 880000–880029. The second simulator is PR 14 at 4d8b682.
 
 | Policy | Finished | Landouts | Timeouts | Finishes always ≥300 m | Flights below 300 m | Mean seconds below 300 m per launch | Time below 300 m | Deadline fraction including failures |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|

@@ -63,7 +63,7 @@ Across five seeds the selected group finished 32/60 versus 31/60 with extra trai
 
 ## Reproduce
 
-Run from the root in the repository environment. Use a fresh ignored results folder for changed designs. Resuming assumes the same code, seeds and settings. The source helper verifies cached Route traces or rebuilds missing ones from the committed energy study course lists. The generic experiment factory gained an optional wrapper, so older manifests tied to its exact file hash should be reproduced at fda9c0b.
+Run from the root in the repository environment. Use a fresh ignored results folder for changed designs. Resuming assumes the same code, seeds and settings. The source helper verifies cached Route traces or rebuilds missing ones from the committed energy study course lists. The generic experiment factory gained an optional wrapper, so older manifests tied to its exact file hash should be reproduced at 91bd2e7.
 
 ```powershell
 $env:OMP_NUM_THREADS='1'

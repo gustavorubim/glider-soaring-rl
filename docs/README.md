@@ -34,6 +34,7 @@ Current pipeline first; the pages marked *original* describe the first BC then r
 | [long-course-study.md](long-course-study.md) | PR 11: long-course curriculum experiment (no promotion) |
 | [PR 14 scorecard](flight-review-data/scorecard.md) | Matched simulator and policy comparisons, flight videos and per-seed outcomes |
 | [benchmark.md](benchmark.md) | Training throughput on the workstation: fastest setup for each pipeline |
+| [Commit IDs before 17 December 2026](history/commit-ids.md) | Old and new IDs after the history was rewritten to remove private details |
 | [history/](history/) | Planning notes from earlier phases |
 
 `media/phase1/` holds the baseline and champion GIFs, `media/phase2/` the general agent on large and random tasks, and `media/phase3/` the final agent's condition sweep, made by `experiments/sweep_gifs.py`. See also [../AGENTS.md](../AGENTS.md) for a one-page guide to the repo and [../experiments/README.md](../experiments/README.md) for the experiment scripts.

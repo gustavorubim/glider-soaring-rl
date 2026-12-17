@@ -1,6 +1,6 @@
 # World pilot robustness study
 
-The starting point is merge 9c41168. The original five World pilots and the
+The starting point is merge 7f37c64. The original five World pilots and the
 privileged reference come from the [previous freeze](../frozen.json).
 Seed 4 stays the designated pilot throughout. All conclusions concern simulation.
 

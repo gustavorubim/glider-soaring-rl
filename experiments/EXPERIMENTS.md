@@ -559,7 +559,7 @@ held-out sweep (227 against 171 of 510) and on validation.
 
 ## PR 14. Lift-limited turns, airspeed and finite deadlines
 
-The reference is main at `b036790` and its published capped agent,
+The reference is main at `ba01557` and its published capped agent,
 `models/cloud_map_agent_cap`. The comparison uses deterministic CPU inference on the same
 Mac and the same task seeds. The archived checkpoint in each fine-tune is fixed in advance
 at 250,000 steps. The last PPO rollout can extend to 253,952 steps. The comparisons use
@@ -579,7 +579,7 @@ physics, terminal deadlines and discounted potential shaping (`--pbrs`). Every t
 policy flies on the revised simulator on the first ten standard test seeds of all 17
 buckets (120 core and 50 stress per training seed). The two training seeds share test tasks.
 
-From the revised checkout, set `base` to a clean checkout of `b036790` and `out` to an
+From the revised checkout, set `base` to a clean checkout of `ba01557` and `out` to an
 absolute empty results directory. These commands reproduce the matched training settings.
 
 ```bash
@@ -698,7 +698,7 @@ matching their scored rows.
 
 ## Frozen-policy generalization review, December 12, 2026
 
-On commit `52083fc`, the fine-tuned checkpoint (`cloud_map_agent_ft`, o22 seed 0 at 500k)
+On commit `99ceb15`, the fine-tuned checkpoint (`cloud_map_agent_ft`, o22 seed 0 at 500k)
 finished 20/30 fresh boss tasks. The default scripted pilot finished 3/30 on the same seeds.
 The agent alone finished 18, the script alone finished one, and both finished two. The
 agent landed out seven times and timed out three times, using the terminal state and the
@@ -773,7 +773,7 @@ selection blocks from the original studies remain distinct.
 
 ### Full release rerun on merged main
 
-The frozen profiles flew 9,352 episodes on revision `9ee85f6c874a35d688707877a151b8360408ea67`.
+The frozen profiles flew 9,352 episodes on revision `a668eb784a85185131d6c76e603ed1f79a7a5484`.
 The completion pilot finished 227/360 core tasks with 205 reserve finishes and 95/210 shifted tasks
 with 88 reserve finishes. The clearance-trained pilot finished 220/360 and
 92/210. Flight-level rows, case selection, paired results and exact
@@ -810,7 +810,7 @@ more frequently in stronger winds to keep neighbouring frames close in ground co
 
 ## Generalist pilot review, 13 December 2026
 
-Local diagnostic on `codex/generalist-pilot-review` from `c93394c`. Windows, Python 3.12.8,
+Local diagnostic on `codex/generalist-pilot-review` from `bf6bf60`. Windows, Python 3.12.8,
 Torch 2.6.0+cu124, Stable-Baselines3 2.9.0a2, Gymnasium 1.4.0, NumPy 2.5.5 and Numba 0.68.1.
 Deterministic CPU inference with one Torch thread. Both frozen packaged pilots used route
 guidance. No training, checkpoint selection or release scoring.
@@ -841,7 +841,7 @@ measurement definitions, individual cases and limits of this small sample.
 
 ## Paired flight behavior and roll control
 
-13 December 2026 on `codex/flight-behavior-smooth-control`, based on `51d95e9`. Frozen
+13 December 2026 on `codex/flight-behavior-smooth-control`, based on `0e29c9a`. Frozen
 Completion and Cruise with route guidance. Original, 50% previous bank target and a
 two-second hold of both commands. [Report, replays and scores](../docs/roll-study/README.md).
 No training, selection of weights or change to either default pilot.
@@ -880,7 +880,7 @@ were added for sensitivity analysis. Paired bootstrap seed 94031.
 
 ## Adaptive bank response · 2026-12-13
 
-Branch `codex/phase-aware-bank` from 94323d6. See the [report, scorecard and replays](../docs/phase-bank/README.md)
+Branch `codex/phase-aware-bank` from ea84684. See the [report, scorecard and replays](../docs/phase-bank/README.md)
 and [frozen input manifest](../docs/phase-bank/manifest.json). Both pilots used their existing
 networks and guidance. One Torch thread per CPU worker. Commands shown with the project interpreter.
 
@@ -915,7 +915,7 @@ cleared both panels' completion and reserve thresholds. Keep original Completion
 
 ## Adaptive PPO and thermal centering · 2026-12-13
 
-Branch `codex/train-adaptive-flight` from 00802c6. Full [report](../docs/train-flight/README.md),
+Branch `codex/train-adaptive-flight` from 1aee40b. Full [report](../docs/train-flight/README.md),
 [training records](../docs/train-flight/training.json), [main manifest](../docs/train-flight/manifest.json)
 and [confirmation manifest](../docs/train-flight/confirmation.json). Run from a clean checkout using the project interpreter.
 
@@ -939,7 +939,7 @@ uv run python experiments/flight_confirm_score.py
 ```
 
 Completion parent, standard and adaptive training seeds 87110000, 87120000 and 87130000,
-131072 steps each. No checkpoint selection. Training code snapshot 4dba3db. Corrected
+131072 steps each. No checkpoint selection. Training code snapshot cb72ca5. Corrected
 the unused PPO episode counter using the six saved, unsaturated episode buffers.
 First course bases 88110000 and 89110000 with 10000 between families. Matched drills used
 90110000–90110039 for the privileged reference, 91110000–91110023 for task context and
@@ -963,7 +963,7 @@ on seed 94150018. Raw files and checkpoints stay under ignored experiment result
 
 ## Energy-aware departure and cross-country planning · 2026-12-13
 
-Branch `codex/energy-departure-planning` from 2f8307e. [Study report and replays](../docs/energy/README.md),
+Branch `codex/energy-departure-planning` from 684131b. [Study report and replays](../docs/energy/README.md),
 [course manifest](../docs/energy/manifest.json), [route-only extension](../docs/energy/extension/manifest.json)
 and [follow-up experiment design](../docs/energy/flight-computer.md). Commands use the project environment.
 
@@ -990,7 +990,7 @@ starts 10000 later. Exact accepted task seeds in the manifests. Drills 98110000�
 repeated across matched scenarios. Regression test 99110000. Paired bootstrap seeds
 94032 and 94034 with 20000 draws. The five-way screen used the same frozen Completion
 weights and 1 Hz Hybrid controller. Reused 118 baseline records and reproduced two exactly.
-The first logger at 88af9d9 lost mode labels at terminal auto-reset. Captured metadata before
+The first logger at 0852f6e lost mode labels at terminal auto-reset. Captured metadata before
 reset and replayed all 1200 sets of network requests through the physics, audit and controllers.
 All populated original arrays matched. Regression test added.
 
@@ -1006,8 +1006,8 @@ the flight-computer and pilot-response studies.
 
 ## 2026-12-13 · Flight computer and simulated response
 
-Local main fast-forwarded through fda9c0b, preserving all five earlier studies. Research
-branch codex/flight-computer-trials, implementation 0c4c3b5. [Results](../docs/flight-computer/README.md)
+Local main fast-forwarded through 91bd2e7, preserving all five earlier studies. Research
+branch codex/flight-computer-trials, implementation 1fd082e. [Results](../docs/flight-computer/README.md)
 and [methods and full commands](../docs/flight-computer/methods.md). No aircraft or live equipment.
 From the root run Python on each script under experiments in this order, with one numerical
 thread per worker. The actual evaluation pools used 7 workers for hardware and 14 for screen,
@@ -1107,7 +1107,7 @@ verified all flight sets without changing any scores. All 148 tests passed.
 
 ## 2026-12-13 · Thermal acquisition, centering and departure
 
-Continued the frozen autonomous pilot at 6e44aa2 with three training seeds (141110000,
+Continued the frozen autonomous pilot at f1fbe4e with three training seeds (141110000,
 141120000, 141130000) per recipe, 262,144 steps each. One Torch thread per worker.
 Practice, acquisition, centering, departure and combined ran on the same curriculum.
 Validation used 142110000 and 143110000 as bases, then the locked checkpoint set flew
@@ -1144,7 +1144,7 @@ completion smoke flights ran to landout. All 156 tests passed.
 
 ## 2026-12-13 · Curriculum, weak lift and altitude buffer
 
-From db73ea4, fine-tuned the existing autonomous checkpoint for 262,144 steps per run
+From 16320b4, fine-tuned the existing autonomous checkpoint for 262,144 steps per run
 on training seeds 151110000, 151120000 and 151130000. One Torch thread per worker.
 Practice, mixed, staged, weak-turn cost, altitude buffer and both reward terms
 shared the same actor, critic initialization and observations. Normal launches
@@ -1174,7 +1174,7 @@ All 163 tests passed. [Results, caveats and synchronized comparisons](../docs/re
 
 ## Counterfactual thermal decisions
 
-On codex/counterfactual-thermal-flights from a5860e6, protocol d85852f.
+On codex/counterfactual-thermal-flights from 8a959ca, protocol 2592301.
 Training seeds 165110000, 165120000 and 165130000. Balanced sampler bases
 161110000 (teaching), 163110000 (diagnostic), 166110000 (validation) and
 168110000 (test), adding 1000000 for shifted. Bootstrap seed 156110000.
@@ -1366,8 +1366,8 @@ only. Raw tracks and simulation caches remain ignored. 210 tests passed.
 
 ## Six-phase day and controller study
 
-On `codex/soaring-day-pipeline`, from `133a4c9`. Study code frozen at
-`0c60692`. [Report, paired scores and visual comparisons](../docs/day-study/README.md).
+On `codex/soaring-day-pipeline`, from `7def0bf`. Study code frozen at
+`2c27d29`. [Report, paired scores and visual comparisons](../docs/day-study/README.md).
 No release policy, historical test or guidance was changed.
 
 PowerShell from the project root in the synced development environment.
@@ -1536,7 +1536,7 @@ but its 12 reserve finishes on 24 legacy tasks fell short of cockpit's
 
 ## 2026-12-14 · Regional preflight and recurrent PPO
 
-Branch `codex/forecast-recurrent-ppo`, parent `62133d1`.
+Branch `codex/forecast-recurrent-ppo`, parent `07169d2`.
 [Protocol](../docs/horizon/protocol.md) · [Forecast and policy results](../docs/horizon/README.md)
 · [Offline repeat](README.md#regional-preflight-and-recurrent-training).
 Stage commands below used the project virtual environment with the project and
@@ -1595,7 +1595,7 @@ the predeclared planner checks. No packaged policy or default changed.
 
 ## Horizon v2, feasibility, strategic control and checkpoint selection
 
-Branch `codex/horizon-v2-strategic-soaring` from `f9d17d2`.
+Branch `codex/horizon-v2-strategic-soaring` from `d6342c6`.
 [Frozen rules](../docs/venture/protocol.md) · [Results](../docs/venture/README.md)
 · [Offline repeat](README.md#horizon-v2-and-strategic-control)
 
@@ -1661,7 +1661,7 @@ for unprivileged pilots. No packaged model or default changed.
 
 ## Strategic transfer, predictive thermal selection and risk-aware planning
 
-Branch `codex/strategic-transfer-thermal-risk` from `e79933d`.
+Branch `codex/strategic-transfer-thermal-risk` from `b420161`.
 [Protocol](../docs/stride/protocol.md) · [Results](../docs/stride/README.md)
 · [Offline repeat](README.md#strategic-transfer-and-preflight-risk)
 
@@ -1730,7 +1730,7 @@ probes did not change the experiment rules, packaged agents or defaults.
 
 ## 2026-12-14 · Direct PPO, instrument realism, network size and simulator sensitivity
 
-Branch `codex/flight-instruments-ppo-scale` from 6596429. The
+Branch `codex/flight-instruments-ppo-scale` from 2c3602f. The
 [pretraining protocol](../docs/altair/protocol.md) fixes the comparisons
 and promotion criteria. Use the repository virtual environment, the
 repository root and experiments on PYTHONPATH, and one Torch, OpenMP,
@@ -1827,7 +1827,7 @@ The suite passed 284 tests and Ruff passed.
 
 ## 2026-12-14 · Preflight and in-flight pilot selection
 
-Branch `codex/forecast-and-inflight-selection` from 43c28de.
+Branch `codex/forecast-and-inflight-selection` from 9a92205.
 [Report and fixed rules](../docs/relay/README.md). Use the local virtual
 environment, repository and experiments on PYTHONPATH, one thread per
 worker. The training output folder must be fresh.
@@ -1996,7 +1996,7 @@ this length. The interval resamples days, not training seeds.
 
 ## 2026-12-15 · World training under wider conditions
 
-Branch `codex/world-robustness`, starting at `9c41168`.
+Branch `codex/world-robustness`, starting at `7f37c64`.
 [Report and flight replays](../docs/world/robustness/README.md) ·
 [Decision rules](../docs/world/robustness/design.md) ·
 [Locked inputs](../docs/world/robustness/freeze.json).
@@ -2051,7 +2051,7 @@ python experiments/world_transfer_plot.py
 
 ## 2026-12-16 · Lift, thermal decisions and transfer to new regions
 
-The previous work and the user's controls reached GitHub main at `5d89e89`.
+The previous work and the user's controls reached GitHub main at `7eb9e2a`.
 New branch `codex/world-lift-and-decisions`.
 [Results and synchronized flights](../docs/world/frontier/README.md) ·
 [Design](../docs/world/frontier/design.md) ·
@@ -2169,7 +2169,7 @@ python experiments/world_sense_context.py write
   jumps, and their combinations changed normal finishes by -5.0 to +0.6 and rough ones by -4.4 to +3.9. The first learned centre (one point) gave +0.8 and +4.8 with the filter.
   The second (121 circles) gave +1.5 and +7.4 with a cost for moving.
 - **Finalist** (957000000-957004095, five seeds): learned centre with the better filter minus learned centre alone -0.24 (-0.97 to +0.45). The simpler pilot went forward.
-- **Sealed test** (17 December, 960000000-960004095, 2022 days in six new states, five seeds, locked in `77002d8`): learned centre minus `wide` +6.93 (+6.27 to +7.58), minus control
+- **Sealed test** (17 December, 960000000-960004095, 2022 days in six new states, five seeds, locked in `af45e7a`): learned centre minus `wide` +6.93 (+6.27 to +7.58), minus control
   +4.49 (+3.85 to +5.10). Normal 77.5% against 75.0%, 1.29 km/h slower (-1.79 to -0.75). **Promoted** as `models/world/core.pt` with `core-finder.pt` (seed 4).
   The packaged pilot repeated 4,096 of the 957000000 flights exactly. The conventional pilot, flown afterwards on the same tasks, finished 58.4%.
 - **Stopped run.** At 15:52 all workers ran out of memory while other work used the computer. Three part-trained pilots and one panel were restarted from the beginning. No result was lost or mixed.
@@ -2191,3 +2191,5 @@ python experiments/world_sense_context.py write
 - A 3,145,728-decision training run from `wide.pt` took 128 to 131 s on both. It finished 74.0% on the old packages and 73.1% on the new (one seed, within noise).
 - Republished `models/world/no-map.pt` without a folder path from the training computer. The network is unchanged
   ([digests](../docs/world/frontier/published.json)). `tests/test_public_files.py` now fails if a tracked file shows someone's home folder.
+- Rewrote the Git history to remove the same folder path and a personal email address from old commits. The final files did not change. Every commit ID did:
+  [old and new IDs](../docs/history/commit-ids.md).

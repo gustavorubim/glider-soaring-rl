@@ -12,7 +12,7 @@ The no-map pilot's gain appears only in very rough air.
 
 The [follow-up study](robustness/README.md) separates the effects of further PPO training,
 the shared diversion controller and instrument error. Scores and animations below describe
-the original simulator at `9c41168`, before the scan timing and launch altimeter corrections.
+the original simulator at `7f37c64`, before the scan timing and launch altimeter corrections.
 Those corrections moved three original pilots by −0.9, +0.4 and −0.3 points on 4,096 repeated validation flights
 each. Every interval includes zero, so the comparisons below should still hold.
 

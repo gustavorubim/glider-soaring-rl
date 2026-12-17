@@ -144,7 +144,7 @@ uv run python experiments/flight_confirm.py
 uv run python experiments/flight_confirm_score.py
 ```
 
-The [training record](training.json) and [evaluation manifest](manifest.json) identify the exact checkpoints and input hashes. Commit `4dba3db` records the source used to train them. The initial episode-count field read an unused PPO counter. I corrected the counts from each checkpoint’s completed-episode buffer (36–46 entries, below the 100-entry capacity) and updated the trainer to count completed environments directly. This only changed reporting. The original checkpoint hashes remain in the manifest. A fresh training run creates new archive hashes.
+The [training record](training.json) and [evaluation manifest](manifest.json) identify the exact checkpoints and input hashes. Commit `cb72ca5` records the source used to train them. The initial episode-count field read an unused PPO counter. I corrected the counts from each checkpoint’s completed-episode buffer (36–46 entries, below the 100-entry capacity) and updated the trainer to count completed environments directly. This only changed reporting. The original checkpoint hashes remain in the manifest. A fresh training run creates new archive hashes.
 
 - The [first panel](flights.csv) has [per-run results](summary.csv), [family results](families.csv) and [matched estimates](effects.csv).
 - The [physics](physics.csv), [decision context](context.csv) and [tracker](tracking.csv) tables contain individual encounters.

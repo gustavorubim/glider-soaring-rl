@@ -75,7 +75,7 @@ On alternative stress starts, wider training beat the equal-budget control by
 0.86 points (−0.10 to +1.92). At the stronger shift of 1.5 the difference
 was +0.52 (−0.17 to +1.17). The separate large-eddy panel gave no clear
 advantage either. These comparisons are exploratory and use the original
-2022 weather. Use commit `5d89e89` to regenerate them with the locked simulator.
+2022 weather. Use commit `7eb9e2a` to regenerate them with the locked simulator.
 
 ### Completion by forecast condition
 

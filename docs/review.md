@@ -1,6 +1,6 @@
 # Repository and training pipeline review (December 2026)
 
-Scope: the whole repo on `main` (3dc5d01), with emphasis on the RL environment, the reward, the
+Scope: the whole repo on `main` (10c52d9), with emphasis on the RL environment, the reward, the
 PPO setup and the evaluation path. Findings are ordered by how much they hurt learning.
 "Fixed" means fixed on branch `revive-2026-12`; everything else is open.
 

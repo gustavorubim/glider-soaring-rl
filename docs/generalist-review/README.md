@@ -1,6 +1,6 @@
 # A cross-country pilot that knows when to leave lift
 
-Implementation review • 13 December 2026 • `c93394c` • `codex/generalist-pilot-review`
+Implementation review • 13 December 2026 • `bf6bf60` • `codex/generalist-pilot-review`
 
 **Keep the current route controller and both checkpoints as controls. Start with a flight-behavior study before spending another training run.** The strongest new lead is rapid back-and-forth roll input. The most important strategic gap is choosing the *next* useful place to climb while the finish is still out of reach.
 
@@ -10,7 +10,7 @@ A good pilot should pass weak lift when there are better reachable options, stay
 
 ## What the flights say
 
-I reanalyzed the [9,352 published records](../benchmark/latest/flights.csv.gz), representing four profiles on 2,338 starts each. These are the release Mac runs. The Windows replays below use distinct development seeds. The environment, training runner and benchmark runner match the release's scored revision `9ee85f6` in Git.
+I reanalyzed the [9,352 published records](../benchmark/latest/flights.csv.gz), representing four profiles on 2,338 starts each. These are the release Mac runs. The Windows replays below use distinct development seeds. The environment, training runner and benchmark runner match the release's scored revision `a668eb7` in Git.
 
 | Release sample | Completion | Cruise | What to investigate |
 |---|---:|---:|---|

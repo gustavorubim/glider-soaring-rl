@@ -106,7 +106,7 @@ builds. Do not infer the pilot's exact decisions from an unmatched replay.
   roughness 2.5 with 1. For the stress sky it compares 2.5 with 1 after
   reversing the simulator's roughness multiplier. All other draws stay fixed.
 * The separate historical audit used `python experiments/world_frontier_replay.py`.
-  It restores the simulator package from Git at `442aaed` under ignored
+  It restores the simulator package from Git at `14feda6` under ignored
   results, checks its byte hashes, and uses the original 2022 archive and
   scored CSVs. The published `first-mode.csv` comes from a repeat that matched every flight.
   The new audit compares first different flight modes on validation, not

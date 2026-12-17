@@ -45,8 +45,9 @@ The no-map checkpoint has a saved mask. Use `--map none --drop map` for its cont
 - **Tested and closed** (same study, one budget each): memory networks, climbs reported by three other gliders, and bigger speed bonuses gave no clear gain. True lift within 5 km is worth
   15 points and loses half its value in five minutes, so look for fresh, nearby sensing before better satellite maps.
 - `world_pilot.py` scores `core.pt` by default and supports `--pilot wide` and `--pilot no-map`. The older `world_tools.py` defaults to `pilot.pt`. The robustness study locks
-  `world_tools.py`, `world_train.py`, `world_transfer.py`, `world_holdout.py`, `world_robustness.py` and `soaring_rl/world/` by hash. After editing any of them, its report only rebuilds from commit `442aaed`.
-  The frontier report rebuilds from `5066204`. The sensing test locks `soaring_rl/world/`, its `world_sense*.py` scripts and `design.md` at `77002d8`.
+  `world_tools.py`, `world_train.py`, `world_transfer.py`, `world_holdout.py`, `world_robustness.py` and `soaring_rl/world/` by hash. After editing any of them, its report only rebuilds from commit `14feda6`.
+  The frontier report rebuilds from `fc80b8c`. The sensing test locks `soaring_rl/world/`, its `world_sense*.py` scripts and `design.md` at `af45e7a`.
+  Commit IDs changed on 17 December 2026. [Look up an old one](docs/history/commit-ids.md), and never push a branch from a clone made before then.
 - Editing any file in `soaring_rl/world/` recompiles everything and can change the physics. Never edit while runs are queued.
 - The 2026 test days, Kansas, the 2022 days in `data/world/world-2022.npz` and `data/world/sensing-2022.npz`, and the 2021 dates in `data/world/frontier-2021.npz` are used up. Choose on `split="val"` and lock new days before the next claim.
 - Compare pilots on the same seeds with `world_tools.paired`. Training seeds differ by about a point, and 1,024-flight checks can

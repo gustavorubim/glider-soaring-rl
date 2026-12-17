@@ -3,7 +3,7 @@
 The four packaged profiles flew **9,352 simulated flights** on macOS arm64 with one CPU thread
 per worker. Each profile launched on the same 2,338 scenarios, including paired control variants.
 The checkpoint weights and guidance settings were fixed before this rerun.
-[Scored simulator revision](https://github.com/gustavorubim/glider-soaring-rl/commit/9ee85f6c874a35d688707877a151b8360408ea67) · [Input hashes and numerical runtime](manifest.json)
+[Scored simulator revision](https://github.com/gustavorubim/glider-soaring-rl/commit/a668eb784a85185131d6c76e603ed1f79a7a5484) · [Input hashes and numerical runtime](manifest.json)
 
 ## Why the previous release scored higher
 
@@ -54,7 +54,7 @@ To reproduce the old side, use the scored environment and an independent clean c
 
 ```bash
 git clone . experiments/results/pr18-replay
-git -C experiments/results/pr18-replay checkout --detach e21ef35b4d95e1c6990a2289270b2e1506bc69f5
+git -C experiments/results/pr18-replay checkout --detach f355d93a17fe4b746d575c426229b8572acd8fa2
 .venv-score/bin/python docs/benchmark/replay_previous.py --checkout experiments/results/pr18-replay --out experiments/results/pr18.csv
 ```
 

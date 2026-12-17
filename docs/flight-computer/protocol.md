@@ -1,6 +1,6 @@
 # Flight computer screening protocol
 
-The comparison pilot is Completion with the Hybrid controller and whole-route planner at fda9c0b. All runs are offline. Policies have an eight-second input history. No study changes the packaged profiles.
+The comparison pilot is Completion with the Hybrid controller and whole-route planner at 91bd2e7. All runs are offline. Policies have an eight-second input history. No study changes the packaged profiles.
 
 * A and D use 36 paired launches (three per family in each panel, seed bases 112110000 and 113110000). Compare the six input conditions and four cruise interventions. Advance a cruise intervention only if neither endpoint falls and mean paired time improves in each panel. Rank qualifiers by all-start deadline fraction.
 * B uses archived extension traces. C tests 240 encounters in triplicate. D also tests 648 fixed legs with paired climb, length, wind, drag, height and bias. Drills alone cannot qualify a change.

@@ -2,7 +2,7 @@
 
 ## Training plan
 
-Start every run from the autonomous PPO checkpoint at db73ea4. Use the original 63
+Start every run from the autonomous PPO checkpoint at 16320b4. Use the original 63
 active observations, eight-frame stack, full actor and critic weights, a fresh optimizer,
 shifted skies and the existing aircraft. Bank and target speed always come from PPO.
 Three seeds (151110000, 151120000, 151130000) each receive 32 complete PPO updates

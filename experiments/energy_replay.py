@@ -11,7 +11,7 @@ from energy_study import OUT, REPORT, Combined, file_for, protocol
 
 VERIFIED = OUT / "verified"
 LOGGER = "experiments/roll_study.py"
-# Original simulation snapshot 88af9d9 and the terminal metadata capture correction.
+# Original simulation snapshot 0852f6e and the terminal metadata capture correction.
 BEFORE = "0a3dc8aa81feafdb85efb17a51e8b5d8fbfe8cbd8d05b0d33c12453b973a4c9c"
 AFTER = "7630c9c73921d0cd259e64846da67116bc95be9f557f2621a4d8097918f50edb"
 

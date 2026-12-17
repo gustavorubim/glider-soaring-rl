@@ -52,7 +52,7 @@ All five versions use the same packaged Completion network and the [Hybrid](../t
 
 | Version | Change from Hybrid |
 |---|---|
-| Hybrid | Unmodified controller from 2f8307e |
+| Hybrid | Unmodified controller from 684131b |
 | Departure | Break out of an established turn if its recent climb rate has fallen and the next stretch appears affordable |
 | Route plan | Price the remaining course in the estimated wind and start a glide when the full route fits the available energy |
 | Combined | Route plan first, departure rule when a full glide is still out of reach |
@@ -91,7 +91,7 @@ Course intervals use 20,000 paired bootstrap draws within panel and family. Each
 
 The study contains 1,608 scored course records (about 2,439 simulated hours), including 118 reused development records, plus 336 isolated drills. Replays do not add observations. The individual tables are available for [development](development/flights.csv), [confirmation](confirmation/flights.csv) and [extra validation](extension/flights.csv). See also the [confirmation comparisons](confirmation/paired.csv) and [weather families](confirmation/families.csv).
 
-On a clean checkout run `uv sync --dev`, then the commands below. Use `--rebuild` on the study command to disable reuse of an earlier Hybrid archive. The first study run used the logger from commit `88af9d9`. Reproduction from clean directories on the corrected revision captures metadata immediately and still verifies the replays. Use the generated report tables for inspection without the large ignored simulation archives.
+On a clean checkout run `uv sync --dev`, then the commands below. Use `--rebuild` on the study command to disable reuse of an earlier Hybrid archive. The first study run used the logger from commit `0852f6e`. Reproduction from clean directories on the corrected revision captures metadata immediately and still verifies the replays. Use the generated report tables for inspection without the large ignored simulation archives.
 
 ```powershell
 $env:OMP_NUM_THREADS="1"

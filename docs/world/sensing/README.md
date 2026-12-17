@@ -147,4 +147,4 @@ python experiments/world_sense_context.py write
 ```
 
 This study added options to `soaring_rl/world/`. All are off by default, and flights without them match the old simulator within rounding. The sources of earlier studies are
-locked by hash, so rebuild the robustness report from commit `442aaed` and the frontier report from commit `5066204`.
+locked by hash, so rebuild the robustness report from commit `14feda6` and the frontier report from commit `fc80b8c`.

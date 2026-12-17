@@ -15,7 +15,7 @@ def run():
     for name, sha in lock["files"].items():
         if not name.startswith("soaring_rl/world/"):
             continue
-        data = subprocess.check_output(["git", "show", "442aaed:" + name], cwd=root)
+        data = subprocess.check_output(["git", "show", "14feda6:" + name], cwd=root)
         if hashlib.sha256(data).hexdigest() != sha:
             data = data.replace(b"\n", b"\r\n")
         if hashlib.sha256(data).hexdigest() != sha:

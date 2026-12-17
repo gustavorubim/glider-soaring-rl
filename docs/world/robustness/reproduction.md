@@ -84,7 +84,7 @@ python experiments/world_transfer_control.py report
   field ranked first by estimated arrival height. This diagnostic changes
   neither the scoring rule nor the promotion criteria.
 
-## Simulator changes relative to 9c41168
+## Simulator changes relative to 7f37c64
 
 The old delayed cloud images used current conditions and extrapolated
 backwards with the latest wind. Each new image uses the weather at acquisition

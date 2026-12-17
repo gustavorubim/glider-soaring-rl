@@ -5,7 +5,7 @@ Usage: world_score.py freeze <chosen.pt> <other seed.pt>...   copy the chosen pi
        world_score.py run [panel ...]        fly every frozen pilot and the comparison pilots
        world_score.py report                 write docs/world/benchmark.json and benchmark.png from saved flights
 
-The published 2026 flights used the simulator at 9c41168. `run` refuses to add flights from any other version.
+The published 2026 flights used the simulator at 7f37c64. `run` refuses to add flights from any other version.
 """
 
 import hashlib
@@ -35,7 +35,7 @@ PANELS = {
 }
 
 
-# The simulator at 9c41168. frozen.json for the 2026 test predates this check and is itself locked by a later study.
+# The simulator at 7f37c64. frozen.json for the 2026 test predates this check and is itself locked by a later study.
 SIMULATOR_2026 = "b9d6905edd1c88fc20ec71a822ac09d4d89a9cd887afe3946bb8c146a2212f3a"
 
 

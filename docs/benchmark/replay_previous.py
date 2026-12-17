@@ -11,7 +11,7 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 from types import SimpleNamespace
 
-REVISION = "e21ef35b4d95e1c6990a2289270b2e1506bc69f5"
+REVISION = "f355d93a17fe4b746d575c426229b8572acd8fa2"
 ROOT = Path(__file__).resolve().parents[2]
 
 
