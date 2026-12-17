@@ -1,0 +1,254 @@
+{
+ "finalist": "camera",
+ "against_core": {
+  "panels": {
+   "normal": {
+    "finish": [
+     0.1708984375,
+     -0.35186241683502784,
+     0.7296558075965671
+    ],
+    "reserve": [
+     0.48828125,
+     -0.18678325455303227,
+     1.1266275505504932
+    ],
+    "field": [
+     -0.1171875,
+     -0.6945395256809996,
+     0.4317991530745328
+    ],
+    "no_field": [
+     -0.048828125,
+     -0.20006740740158227,
+     0.08776630069740259
+    ],
+    "timeout": [
+     -0.0048828125,
+     -0.03637545257405587,
+     0.029880930573365116
+    ],
+    "speed": [
+     0.18638882769677861,
+     0.09332178862955182,
+     0.2932588337972758
+    ],
+    "circle": [
+     -0.2924942796733469,
+     -0.45715610466913115,
+     -0.14502474784058322
+    ],
+    "speed_by_seed": [
+     0.1466081719585768,
+     0.2012491485461186,
+     0.20460148390479485,
+     0.20082134454621423,
+     0.17866398952818768
+    ],
+    "common": 15967,
+    "gains": 733,
+    "losses": 698
+   },
+   "rough16": {
+    "finish": [
+     0.8837890625,
+     0.08888179826116514,
+     1.6581646443187756
+    ],
+    "reserve": [
+     1.0400390625,
+     0.23036219364982444,
+     1.8581646457084884
+    ],
+    "field": [
+     -0.8154296875,
+     -1.5743025426432782,
+     -0.035680954517095194
+    ],
+    "no_field": [
+     -0.0537109375,
+     -0.2137811977895243,
+     0.0924020351244061
+    ],
+    "timeout": [
+     -0.0146484375,
+     -0.05308816586823103,
+     0.014104318616116334
+    ],
+    "speed": [
+     0.1725132338826677,
+     0.042153442661599046,
+     0.30302655854296295
+    ],
+    "circle": [
+     -0.22500466122741428,
+     -0.4161600272444423,
+     -0.04066653443463951
+    ],
+    "speed_by_seed": [
+     0.16832358895571817,
+     0.09401376083242587,
+     0.2538255777705394,
+     0.16361736980647829,
+     0.18278587204817648
+    ],
+    "common": 14870,
+    "gains": 1036,
+    "losses": 855
+   },
+   "stress": {
+    "finish": [
+     0.849609375,
+     0.04313509734027968,
+     1.7432582767581564
+    ],
+    "reserve": [
+     0.7861328125,
+     0.0791797023999407,
+     1.5290846307260715
+    ],
+    "field": [
+     -0.87890625,
+     -1.703043494396011,
+     -0.1486389883711758
+    ],
+    "no_field": [
+     0.0244140625,
+     -0.42083653275842126,
+     0.48459588335779596
+    ],
+    "timeout": [
+     0.0048828125,
+     -0.03358321311693247,
+     0.04811831082363626
+    ],
+    "speed": [
+     0.16510219253930497,
+     -0.07879930084205346,
+     0.38617499353362555
+    ],
+    "circle": [
+     -0.23167389091160207,
+     -0.5001395453082377,
+     0.05024045373254871
+    ],
+    "speed_by_seed": [
+     -0.04870122092884353,
+     0.3548125435822347,
+     0.1581250275384583,
+     0.2183120510842711,
+     0.1429625614204045
+    ],
+    "common": 5905,
+    "gains": 1202,
+    "losses": 1028
+   },
+   "les": {
+    "finish": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "reserve": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "field": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "no_field": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "timeout": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "speed": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "circle": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "speed_by_seed": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "common": 12170,
+    "gains": 0,
+    "losses": 0
+   }
+  },
+  "score": [
+   0.52734375,
+   0.09921654613000248,
+   0.9754714950679378
+  ],
+  "by_seed": [
+   0.4638671875,
+   0.68359375,
+   0.25634765625,
+   0.3662109375,
+   0.86669921875
+  ],
+  "rank": 0.6205381638483893,
+  "failures": []
+ },
+ "against_extra": null,
+ "promote": true,
+ "failures": [],
+ "receipts": {
+  "thermal/normal--core-4.csv": "e7d3a5c8509ee8b429700616d2d51f740a2630de289277e20fc84b7982796f53",
+  "thermal/normal--core-1.csv": "f96735ee65688a2f2932ccecf8cace1f439cffa2a0b0910d46f9b9b2e98486bd",
+  "thermal/normal--core-2.csv": "3b072bb64f89e9944c104c6e1f6f6c089c3237de65faa50399678cf23cc1f2f3",
+  "thermal/normal--core-3.csv": "b663fd5e4f84dbfd05923e6459711fa4b90aaf3cc8262966a07d08c51dd30631",
+  "thermal/normal--core-5.csv": "66475eacd9b4da635dd3ca927345b6e999d5de4dc219e43a915d3fa378e9564c",
+  "thermal/rough16--core-4.csv": "8ca64011bbfec820fa06a80e6e8ac8da6e29bd976bdd312d4abc4c088a3ba7c8",
+  "thermal/rough16--core-1.csv": "15f731db3b9c032cd8e1a634d2b292bf1c3fb287af93a1d895abff70129c8719",
+  "thermal/rough16--core-2.csv": "ac151eddfba3c9ba18ace56e0ce35a8d762e3e391d84020c3841b6472659de52",
+  "thermal/rough16--core-3.csv": "7bac56ed2623a8a734bf84b39ba7df92f9d931c4738c5e0cf1adb3331d9bfc57",
+  "thermal/rough16--core-5.csv": "003f4ee01e46b88b8c2cf0c9280827b7e92372c26e0f2f5271e969835930ab2b",
+  "thermal/stress--core-4.csv": "d99d88f1b1370a221ff12ecf59dca064b7765f28d3015a1b3ed061dbc9390a00",
+  "thermal/stress--core-1.csv": "267a1c59ee1c4147959d7ad93363b30ba639f6c11d9d256496fa27d4cc6f750a",
+  "thermal/stress--core-2.csv": "4580f10ba2594fc278eeba69f63c7008f85f4b6a4002ce188424d2637ef6db39",
+  "thermal/stress--core-3.csv": "0714bbfc96efebc2ba767670944fd770540d88fae0b74cb2672cb8adbfffefa4",
+  "thermal/stress--core-5.csv": "669e83699a5c0d55e2868c4ab9569379ca01cd96e8fcc944bac1aa9a8bd944f4",
+  "thermal/les--core-4.csv": "b9432c36edd1a5e9bd9b767ae12e9ea2d9b1d5ab0b0b1bcc7708b58e1e8856e8",
+  "thermal/les--core-1.csv": "d6b5351133d12674c454c7ee4f28c86405e8ab26f90afe2f062770cf0bed8370",
+  "thermal/les--core-2.csv": "97987f875dff0b4aa9227261b6f01113f8384e4f4637fcd52bf6304683c2f182",
+  "thermal/les--core-3.csv": "23a6bc807cd69d818ed1fea7b50743e508249740d79d7a1414e99866d912852a",
+  "thermal/les--core-5.csv": "343283956b12561fb4ef37b81d281084f8d0a4fbac22f7a203c5fe36430b872f",
+  "thermal/normal--camera-4.csv": "21451693a5d5edc7a3fcbf289d2ad7abd123f31d2c30c11f0cecc3af43ce29de",
+  "thermal/normal--camera-1.csv": "44b532c968e92ac63655c8d7420aef78414cf487ec4192a6220d1aa2b24b2c32",
+  "thermal/normal--camera-2.csv": "51c9fb70a385d57da4f458e02b71b4b77c721e6c602d2f3c9c9c1a4494fa0588",
+  "thermal/normal--camera-3.csv": "f1f3c7f3bc3f32e8f1393b675a7689daa3ca710857056f20a065b6a7db9afbb4",
+  "thermal/normal--camera-5.csv": "86b07b5795902a270bfcccfd80c0e5316ec4c8b25df5933ce691971bb96dd04e",
+  "thermal/rough16--camera-4.csv": "5de974a7d1088db7d5729abfc855a087cdc86383599483f1a66bb85ef274ca4d",
+  "thermal/rough16--camera-1.csv": "147b19f51809a3599852dc0414947a71869b894f2ee4f89cfbce3ddd7f44bbbc",
+  "thermal/rough16--camera-2.csv": "779fc032a2955dafd98d494b4d62bd37d5dd4ee7906e02b6739c574857b6c8b9",
+  "thermal/rough16--camera-3.csv": "001587d6458c8b972c66a6f3925a5563b8ca139ac37a8516a43d85a71041ac58",
+  "thermal/rough16--camera-5.csv": "f02fe487d552fb61c6d172e6342b001693e7461ef984b387da4c1af6c66f96e4",
+  "thermal/stress--camera-4.csv": "7b608c0fc470fc9a2a84b611721f282dc92acdc7b7885969053eabfcd19857fc",
+  "thermal/stress--camera-1.csv": "e23750ef4d6b9b6e2885460b8ec68b44bef1fef324b7394eb5fa08db0d39d258",
+  "thermal/stress--camera-2.csv": "79579cf57a87088650f6e92b40822a002c2293e2080cc73780d25ea326dd4c6e",
+  "thermal/stress--camera-3.csv": "7c56f427b157cc4513b398017f032eb74927edf71fbb4006e56b0ff22baf8f21",
+  "thermal/stress--camera-5.csv": "8153f919426f02aefb8bfd07f0ebb352078634f490a29b7faa6558f078990a07",
+  "thermal/les--camera-4.csv": "b9432c36edd1a5e9bd9b767ae12e9ea2d9b1d5ab0b0b1bcc7708b58e1e8856e8",
+  "thermal/les--camera-1.csv": "d6b5351133d12674c454c7ee4f28c86405e8ab26f90afe2f062770cf0bed8370",
+  "thermal/les--camera-2.csv": "97987f875dff0b4aa9227261b6f01113f8384e4f4637fcd52bf6304683c2f182",
+  "thermal/les--camera-3.csv": "23a6bc807cd69d818ed1fea7b50743e508249740d79d7a1414e99866d912852a",
+  "thermal/les--camera-5.csv": "343283956b12561fb4ef37b81d281084f8d0a4fbac22f7a203c5fe36430b872f"
+ }
+}

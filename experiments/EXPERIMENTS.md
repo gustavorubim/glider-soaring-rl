@@ -2193,3 +2193,34 @@ python experiments/world_sense_context.py write
   ([digests](../docs/world/frontier/published.json)). `tests/test_public_files.py` now fails if a tracked file shows someone's home folder.
 - Rewrote the Git history to remove the same folder path and a personal email address from old commits. The final files did not change. Every commit ID did:
   [old and new IDs](../docs/history/commit-ids.md).
+
+## 2026-12-17 · Six thermal studies against Core
+
+[Design](../docs/world/thermal/design.md) · [Commands and inputs](../docs/world/thermal/reproduction.md) ·
+[Results, decisions and paired flights](../docs/world/thermal/README.md). Started at `8d3a326`. No changes
+to shared physics, existing pilot weights or the default. One torch thread per worker.
+
+- Used Core parents 4, 1, 2, 3 and 5. Training streams began at 5,000,000,000 + 10,000,000 × seed.
+  Collected 120,000 geometry examples, including 35,370 from training large-eddy skies, and 67,200
+  teaching states. Forked 33,600 climbs into six matched four-minute actions. Fitted geometry,
+  departure and prediction networks for each seed. Used 500 + seed for departure training.
+- PPO streams began at 6,000,000,000 + 10,000,000 × seed with torch seed 810 + seed.
+  Five students and five controls each received 16 × 64 × 1,024 decisions with matched reward
+  and optimizer settings. Other comparisons kept the Core policy frozen.
+- Calibration used 128 Florida starts from 964,000,000 + 1,000,000 × seed for each of three gust
+  settings. Five-second logs did not identify a better gust scale. The heading probe showed
+  an east-only gust response in the variometer. Investigate on a separate physics branch.
+- Ran `python experiments/world_thermal.py` with the arms and panels in the reproduction guide.
+  Validation starts 961000000–961004095, independent illustrations 962000000–962000255,
+  confirmation 963000000–963004095. Used three workers for sensitivity and four for confirmation.
+  Ran `world_thermal_report.py` in order with `validation`, `freeze`, `verify`, `confirmation`,
+  then `world_thermal_media.py examples` and `world_thermal_media.py plot`. One demo changed
+  outcome at standalone batch size and was skipped. The published examples have standalone receipts.
+- Rejected adaptive geometry (flat), early departure (lost reserve), predictions with PPO
+  (−0.26 points vs equal-budget PPO), and the forecast planner (uncertain). Exact lift routes
+  were diagnostic only. The 5 km, 20 s detector beat shorter range and slower updates on validation.
+  Promoted `--pilot camera` as optional after +0.53 points (+0.10 to +0.98) across normal and
+  1.6×, all five seeds positive. Verified the packaged profile with
+  `python experiments/world_pilot.py --pilot camera --count 32 --device cpu`.
+- All 160 batches contained 4,096 starts. Keep `data/world/thermal-2021.npz` and the
+  [listed dates](../docs/world/thermal/weather.json) out of future independent tests.

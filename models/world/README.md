@@ -5,6 +5,11 @@ Use **`core.pt`** for new simulator research. It continues a `wide` pilot for 10
 pilot finished 77.5% of normal tasks and 30.6% of stress tasks. Averaged over five seeds, the recipe finished 2.5 points more normal tasks than `wide` and 10.8 more in 2.5 times turbulence.
 It is 1.3 km/h slower in normal air. The finder reads only the glider's own position, variometer and bank.
 
+For the optional [cloud camera experiment](../../docs/world/thermal/README.md), run
+`python experiments/world_pilot.py --pilot camera`. It uses these same two Core networks and a fixed
+cruise steering rule. The simulated detector updates every 20 seconds with a 10-second delay and
+5 km range. In large-eddy flows it returns no detections. Core remains the default.
+
 **`wide.pt`** is the previous default, and still the starting point for training. It continues the seed 4 pilot for eight PPO updates
 under a mixture of ordinary and perturbed flight conditions. In the
 [locked 2022 comparison](../../docs/world/robustness/README.md), that checkpoint finished

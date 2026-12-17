@@ -148,13 +148,13 @@ def volumes(split="train", only=None):
 TRACK = "t x y h psi phi v te gnd top mode dx dy wst idx".split()
 
 
-def record(pilot, seed, **kw):
+def record(pilot, seed, *, fleet_factory=fleet.Fleet, **kw):
     """Fly one seed and log it every second.
 
     Each 10 s decision is replayed on copies of the state and random stream for 1 to 9 seconds, so
     the flight itself is untouched.
     """
-    flt = fleet.Fleet(1, queue=[seed], reward=dict(fleet.REWARD), **kw)
+    flt = fleet_factory(1, queue=[seed], reward=dict(fleet.REWARD), **kw)
     cols = [S[k] for k in TRACK]
     rows, plans, maps = [flt.st[0, cols].copy()], [], []
     name, pr, sky = flt.names[0], flt.pr[0].copy(), flt.sky[0].copy()

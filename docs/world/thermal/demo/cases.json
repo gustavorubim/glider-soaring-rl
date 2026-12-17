@@ -1,0 +1,112 @@
+{
+ "arm": "camera",
+ "panel": "rough16",
+ "seed": 4,
+ "pool": [
+  962000000,
+  962000256
+ ],
+ "skipped": [
+  962000004
+ ],
+ "gain": {
+  "core": {
+   "scored": "554b06764057a99c5dcb32e3692972d374c2f792d5d59d1921d15085b8cdd70a",
+   "result": {
+    "seed": 962000245,
+    "region": "texas",
+    "day": "20250622",
+    "hour": 3,
+    "condition": "streets",
+    "glider": "ASK-21",
+    "km": 110.81864267790178,
+    "les": false,
+    "elev": 195.12632751464844,
+    "outcome": 2,
+    "seconds": 7293.0,
+    "limit": 19428.151040477678,
+    "low": 198.64577571058734,
+    "circles": 16,
+    "circle_s": 3045.0,
+    "cruise_s": 4248.0,
+    "low_s": 258.0,
+    "done_km": 55.39631221667834,
+    "overrides": 8
+   }
+  },
+  "camera": {
+   "scored": "c88b10553192e32a6a6bc322e3d50b213a971140c0e5c7a39111ce1953cd0838",
+   "result": {
+    "seed": 962000245,
+    "region": "texas",
+    "day": "20250622",
+    "hour": 3,
+    "condition": "streets",
+    "glider": "ASK-21",
+    "km": 110.81864267790178,
+    "les": false,
+    "elev": 195.12632751464844,
+    "outcome": 1,
+    "seconds": 8530.0,
+    "limit": 19428.151040477678,
+    "low": 370.1037405173838,
+    "circles": 21,
+    "circle_s": 3180.0,
+    "cruise_s": 5350.0,
+    "low_s": 0.0,
+    "done_km": 110.81864267790178,
+    "overrides": 0
+   }
+  }
+ },
+ "loss": {
+  "core": {
+   "scored": "95eb401a66e4b5b12ef381b010d6a611f36be843344568ea1f27ab623fdc1cb1",
+   "result": {
+    "seed": 962000239,
+    "region": "texas",
+    "day": "20250418",
+    "hour": 4,
+    "condition": "fading",
+    "glider": "LS4",
+    "km": 71.6233422378186,
+    "les": false,
+    "elev": 195.12632751464844,
+    "outcome": 1,
+    "seconds": 5161.0,
+    "limit": 11652.11786529689,
+    "low": 242.82814797556458,
+    "circles": 9,
+    "circle_s": 1780.0,
+    "cruise_s": 3381.0,
+    "low_s": 87.0,
+    "done_km": 71.6233422378186,
+    "overrides": 0
+   }
+  },
+  "camera": {
+   "scored": "f5de8e9448a06017f0d10e9b6a1e5460acbf66572159149b699f364e878247b4",
+   "result": {
+    "seed": 962000239,
+    "region": "texas",
+    "day": "20250418",
+    "hour": 4,
+    "condition": "fading",
+    "glider": "LS4",
+    "km": 71.6233422378186,
+    "les": false,
+    "elev": 195.12632751464844,
+    "outcome": 2,
+    "seconds": 3733.0,
+    "limit": 11652.11786529689,
+    "low": 198.62410400741965,
+    "circles": 7,
+    "circle_s": 1400.0,
+    "cruise_s": 2333.0,
+    "low_s": 79.0,
+    "done_km": 62.813448794403065,
+    "overrides": 1
+   }
+  }
+ }
+}

@@ -4,7 +4,10 @@ A learned pilot that flies cross-country in a simulator built from real forecast
 glider pilot could have: instruments, a notebook of its own climbs, and delayed weather data. It is never
 told where the lift is. [Run it or retrain it](../../models/world/README.md).
 
-For the latest results, see the [sensing study](sensing/README.md). A small network that finds the thermal's centre
+The [latest six studies](thermal/README.md) added an optional simulated cloud camera to Core. It improved
+completion mostly in rougher air. The study also found a heading dependence in the simulated variometer.
+
+In the [sensing study](sensing/README.md), a small network that finds the thermal's centre
 raised finishes by 2.5 points in normal air and 10.8 in very rough air on sealed days, and its pilot is now the default.
 
 The [six-region study](frontier/README.md) tests longer training and a pilot without the lift map.

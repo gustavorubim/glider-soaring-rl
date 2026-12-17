@@ -1,0 +1,2 @@
+seed,region,day,hour,condition,glider,km,les,elev,outcome,seconds,limit,low,circles,circle_s,cruise_s,low_s,done_km,overrides
+962000245,texas,20250622,3,streets,ASK-21,110.81864267790178,False,195.12632751464844,1,8530.0,19428.151040477678,370.1037405173838,21,3180.0,5350.0,0.0,110.81864267790178,0

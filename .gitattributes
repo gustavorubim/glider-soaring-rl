@@ -48,3 +48,7 @@ docs/world/frontier/design.md text eol=lf
 docs/world/frontier/val.json text eol=crlf
 docs/world/frontier/demo/*.csv text eol=crlf
 docs/world/robustness/freeze.json text eol=crlf
+experiments/world_thermal*.py text eol=lf
+docs/world/thermal/val.json text eol=lf
+docs/world/thermal/weather.json text eol=crlf
+docs/world/thermal/demo/*.csv text eol=lf

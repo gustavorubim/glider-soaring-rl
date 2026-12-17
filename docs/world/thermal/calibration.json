@@ -1,0 +1,388 @@
+{
+ "logs": {
+  "2024": {
+   "n": 268,
+   "climb_rate": 1.305,
+   "climb_seconds": 170.0,
+   "climb_gain": 208.0,
+   "climb_radius": 146.654,
+   "glide_sink": 0.691,
+   "glide_airspeed": 37.661,
+   "flight_circling": 0.392,
+   "climb_ws": 2.277,
+   "climb_zi": 1556.021,
+   "circle": {
+    "diff_sd": 1.7703939016232293,
+    "p90_abs_change": 2.8000000000000003,
+    "lag1": 0.41673362989059426
+   },
+   "glide": {
+    "diff_sd": 1.6395022129552186,
+    "p90_abs_change": 2.6,
+    "lag1": 0.6155247088344308
+   }
+  },
+  "2026": {
+   "n": 217,
+   "climb_rate": 1.069,
+   "climb_seconds": 200.0,
+   "climb_gain": 205.4,
+   "climb_radius": 136.263,
+   "glide_sink": 0.791,
+   "glide_airspeed": 36.108,
+   "flight_circling": 0.502,
+   "climb_ws": 2.262,
+   "climb_zi": 1285.68,
+   "circle": {
+    "diff_sd": 1.6614762910176357,
+    "p90_abs_change": 2.6000000000000005,
+    "lag1": 0.43616833872359895
+   },
+   "glide": {
+    "diff_sd": 1.4810703591800698,
+    "p90_abs_change": 2.4,
+    "lag1": 0.6204578711160114
+   }
+  }
+ },
+ "simulation": {
+  "1-1.0": {
+   "n": 123,
+   "climb_rate": 1.219,
+   "climb_seconds": 215.0,
+   "climb_gain": 279.277,
+   "climb_radius": 114.618,
+   "glide_sink": 0.985,
+   "glide_airspeed": 36.048,
+   "flight_circling": 0.489,
+   "climb_ws": 2.341,
+   "climb_zi": 1659.23,
+   "circle": {
+    "diff_sd": 1.6739706752514296,
+    "p90_abs_change": 2.626997939915827,
+    "lag1": 0.36480615165411945
+   },
+   "glide": {
+    "diff_sd": 1.7623219717174212,
+    "p90_abs_change": 2.9019613716249975,
+    "lag1": 0.6049533049094361
+   }
+  },
+  "1-1.6": {
+   "n": 119,
+   "climb_rate": 1.184,
+   "climb_seconds": 215.0,
+   "climb_gain": 269.689,
+   "climb_radius": 123.458,
+   "glide_sink": 0.995,
+   "glide_airspeed": 36.148,
+   "flight_circling": 0.496,
+   "climb_ws": 2.358,
+   "climb_zi": 1659.361,
+   "circle": {
+    "diff_sd": 2.0411598366157713,
+    "p90_abs_change": 3.2836065770486385,
+    "lag1": 0.3162210515274313
+   },
+   "glide": {
+    "diff_sd": 2.1063815210716577,
+    "p90_abs_change": 3.381505336866722,
+    "lag1": 0.558393896284257
+   }
+  },
+  "1-2.5": {
+   "n": 109,
+   "climb_rate": 1.194,
+   "climb_seconds": 210.0,
+   "climb_gain": 265.15,
+   "climb_radius": 132.317,
+   "glide_sink": 1.05,
+   "glide_airspeed": 35.761,
+   "flight_circling": 0.519,
+   "climb_ws": 2.332,
+   "climb_zi": 1657.655,
+   "circle": {
+    "diff_sd": 2.6556031401012383,
+    "p90_abs_change": 4.313012317371761,
+    "lag1": 0.31742587698349284
+   },
+   "glide": {
+    "diff_sd": 2.554122710146066,
+    "p90_abs_change": 4.2694421174261326,
+    "lag1": 0.45481539856337294
+   }
+  },
+  "2-1.0": {
+   "n": 119,
+   "climb_rate": 1.121,
+   "climb_seconds": 230.0,
+   "climb_gain": 273.574,
+   "climb_radius": 115.088,
+   "glide_sink": 0.984,
+   "glide_airspeed": 35.142,
+   "flight_circling": 0.504,
+   "climb_ws": 2.341,
+   "climb_zi": 1668.434,
+   "circle": {
+    "diff_sd": 1.5730545850682045,
+    "p90_abs_change": 2.3584241607713348,
+    "lag1": 0.34089027954027395
+   },
+   "glide": {
+    "diff_sd": 1.694456080825352,
+    "p90_abs_change": 2.7803868699678516,
+    "lag1": 0.6034598777509526
+   }
+  },
+  "2-1.6": {
+   "n": 119,
+   "climb_rate": 1.097,
+   "climb_seconds": 245.0,
+   "climb_gain": 277.443,
+   "climb_radius": 115.432,
+   "glide_sink": 1.011,
+   "glide_airspeed": 34.506,
+   "flight_circling": 0.512,
+   "climb_ws": 2.324,
+   "climb_zi": 1664.192,
+   "circle": {
+    "diff_sd": 1.9511593043023834,
+    "p90_abs_change": 3.1759031167761806,
+    "lag1": 0.3049162063915166
+   },
+   "glide": {
+    "diff_sd": 1.988553870686296,
+    "p90_abs_change": 3.249431755281057,
+    "lag1": 0.5407819581729412
+   }
+  },
+  "2-2.5": {
+   "n": 111,
+   "climb_rate": 1.126,
+   "climb_seconds": 227.5,
+   "climb_gain": 253.31,
+   "climb_radius": 127.549,
+   "glide_sink": 1.036,
+   "glide_airspeed": 35.114,
+   "flight_circling": 0.517,
+   "climb_ws": 2.328,
+   "climb_zi": 1683.365,
+   "circle": {
+    "diff_sd": 2.560299606064902,
+    "p90_abs_change": 4.176035609129867,
+    "lag1": 0.2999583393807854
+   },
+   "glide": {
+    "diff_sd": 2.490002744617969,
+    "p90_abs_change": 3.9882091403877395,
+    "lag1": 0.4618563466417752
+   }
+  },
+  "3-1.0": {
+   "n": 124,
+   "climb_rate": 1.186,
+   "climb_seconds": 225.0,
+   "climb_gain": 288.617,
+   "climb_radius": 112.923,
+   "glide_sink": 1.005,
+   "glide_airspeed": 34.79,
+   "flight_circling": 0.498,
+   "climb_ws": 2.332,
+   "climb_zi": 1668.61,
+   "circle": {
+    "diff_sd": 1.6120945928433452,
+    "p90_abs_change": 2.442513200251365,
+    "lag1": 0.370568868846303
+   },
+   "glide": {
+    "diff_sd": 1.7255627452907665,
+    "p90_abs_change": 2.8351324977502372,
+    "lag1": 0.5964768929569573
+   }
+  },
+  "3-1.6": {
+   "n": 119,
+   "climb_rate": 1.164,
+   "climb_seconds": 230.0,
+   "climb_gain": 282.369,
+   "climb_radius": 117.061,
+   "glide_sink": 1.02,
+   "glide_airspeed": 34.543,
+   "flight_circling": 0.513,
+   "climb_ws": 2.285,
+   "climb_zi": 1673.826,
+   "circle": {
+    "diff_sd": 1.9948278037893843,
+    "p90_abs_change": 3.17852197073375,
+    "lag1": 0.3113207254894622
+   },
+   "glide": {
+    "diff_sd": 1.963608525603788,
+    "p90_abs_change": 3.255762519374503,
+    "lag1": 0.5402086483461257
+   }
+  },
+  "3-2.5": {
+   "n": 116,
+   "climb_rate": 1.126,
+   "climb_seconds": 215.0,
+   "climb_gain": 254.888,
+   "climb_radius": 125.588,
+   "glide_sink": 1.02,
+   "glide_airspeed": 34.195,
+   "flight_circling": 0.532,
+   "climb_ws": 2.266,
+   "climb_zi": 1649.58,
+   "circle": {
+    "diff_sd": 2.593731908765338,
+    "p90_abs_change": 4.244092711415437,
+    "lag1": 0.3130564418172088
+   },
+   "glide": {
+    "diff_sd": 2.458099625986435,
+    "p90_abs_change": 4.16934685446185,
+    "lag1": 0.45540656340011465
+   }
+  },
+  "4-1.0": {
+   "n": 123,
+   "climb_rate": 1.199,
+   "climb_seconds": 225.0,
+   "climb_gain": 288.726,
+   "climb_radius": 110.933,
+   "glide_sink": 1.027,
+   "glide_airspeed": 34.226,
+   "flight_circling": 0.491,
+   "climb_ws": 2.389,
+   "climb_zi": 1690.078,
+   "circle": {
+    "diff_sd": 1.6221311630837467,
+    "p90_abs_change": 2.375407966755959,
+    "lag1": 0.3652672851444222
+   },
+   "glide": {
+    "diff_sd": 1.690853998004941,
+    "p90_abs_change": 2.7667745018763252,
+    "lag1": 0.6190578393192878
+   }
+  },
+  "4-1.6": {
+   "n": 120,
+   "climb_rate": 1.123,
+   "climb_seconds": 220.0,
+   "climb_gain": 265.113,
+   "climb_radius": 114.8,
+   "glide_sink": 1.015,
+   "glide_airspeed": 34.07,
+   "flight_circling": 0.508,
+   "climb_ws": 2.345,
+   "climb_zi": 1689.3,
+   "circle": {
+    "diff_sd": 1.9889846110072955,
+    "p90_abs_change": 3.0756645435541485,
+    "lag1": 0.3294543135319454
+   },
+   "glide": {
+    "diff_sd": 1.9070979731499365,
+    "p90_abs_change": 3.168651110304043,
+    "lag1": 0.5576719404670634
+   }
+  },
+  "4-2.5": {
+   "n": 110,
+   "climb_rate": 1.091,
+   "climb_seconds": 215.0,
+   "climb_gain": 251.703,
+   "climb_radius": 128.804,
+   "glide_sink": 1.048,
+   "glide_airspeed": 34.185,
+   "flight_circling": 0.529,
+   "climb_ws": 2.317,
+   "climb_zi": 1668.126,
+   "circle": {
+    "diff_sd": 2.6024336317820866,
+    "p90_abs_change": 4.261953639820456,
+    "lag1": 0.33072120580323233
+   },
+   "glide": {
+    "diff_sd": 2.451233018878065,
+    "p90_abs_change": 4.023929209477467,
+    "lag1": 0.4579582064823184
+   }
+  },
+  "5-1.0": {
+   "n": 123,
+   "climb_rate": 1.167,
+   "climb_seconds": 220.0,
+   "climb_gain": 273.285,
+   "climb_radius": 124.005,
+   "glide_sink": 0.996,
+   "glide_airspeed": 36.598,
+   "flight_circling": 0.512,
+   "climb_ws": 2.273,
+   "climb_zi": 1659.12,
+   "circle": {
+    "diff_sd": 1.6963359006859278,
+    "p90_abs_change": 2.568107809876347,
+    "lag1": 0.3615731505566713
+   },
+   "glide": {
+    "diff_sd": 1.8432625726109542,
+    "p90_abs_change": 3.040294371332568,
+    "lag1": 0.5897971809032415
+   }
+  },
+  "5-1.6": {
+   "n": 120,
+   "climb_rate": 1.174,
+   "climb_seconds": 215.0,
+   "climb_gain": 270.639,
+   "climb_radius": 126.136,
+   "glide_sink": 0.992,
+   "glide_airspeed": 36.027,
+   "flight_circling": 0.505,
+   "climb_ws": 2.305,
+   "climb_zi": 1661.687,
+   "circle": {
+    "diff_sd": 2.0663467825605126,
+    "p90_abs_change": 3.231906686230409,
+    "lag1": 0.34344075782364214
+   },
+   "glide": {
+    "diff_sd": 2.077465725387844,
+    "p90_abs_change": 3.4908434801379107,
+    "lag1": 0.5473471811868029
+   }
+  },
+  "5-2.5": {
+   "n": 116,
+   "climb_rate": 1.128,
+   "climb_seconds": 210.0,
+   "climb_gain": 237.911,
+   "climb_radius": 135.948,
+   "glide_sink": 1.019,
+   "glide_airspeed": 36.312,
+   "flight_circling": 0.522,
+   "climb_ws": 2.286,
+   "climb_zi": 1658.686,
+   "circle": {
+    "diff_sd": 2.71957933452478,
+    "p90_abs_change": 4.460823070725075,
+    "lag1": 0.29140339284641203
+   },
+   "glide": {
+    "diff_sd": 2.6258907231066586,
+    "p90_abs_change": 4.3594578501724754,
+    "lag1": 0.4575099263367132
+   }
+  }
+ },
+ "pre_filter_surge": {
+  "0": 0.0,
+  "45": 0.7645,
+  "90": 1.5291,
+  "135": 0.7645,
+  "180": 0.0,
+  "270": 1.5291
+ }
+}

@@ -18,6 +18,10 @@ finished 60.0%, against 49.3% and 39.1%. It flies 1.3 km/h slower than `wide.pt`
 
 ![Tasks finished on the sealed 2022 days](docs/world/sensing/sealed.png)
 
+**Optional simulator profile** · The [cloud camera study](docs/world/thermal/README.md) compared six approaches with Core.
+Using the same weights, `--pilot camera` gained 0.53 percentage points across normal and moderately rough air on fresh days.
+The camera is synthetic. Core remains the default.
+
 [no-map.pt](models/world/no-map.pt) is a lighter version
 that needs no satellite pictures. It finishes about as many normal tasks as `wide.pt` and does better in very rough air, but worse in
 detailed flow simulations. [Study, limits and side-by-side replays](docs/world/frontier/README.md).
