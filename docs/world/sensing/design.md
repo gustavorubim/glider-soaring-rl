@@ -78,7 +78,7 @@ Every arm reads the same record: position, variometer and bank each second, plus
 
 Train one pilot with every passing change that a real cockpit could have, five seeds, and score it on fresh validation tasks.
 
-Added at 20:10 on 16 December, after three seeds of `filter` and five of `learned` had passed and before the combination was trained:
+Added at 20:05 on 16 December, after three seeds of `filter` and five of `learned` had passed and before the combination was trained:
 
 * `both` runs the learned centre on top of the chosen filter. The two repair the same fault, so their gains may not add up.
 * `wide`, `control`, `learned` and `both` fly the six panels on new validation tasks (957000000), five seeds each.
