@@ -1,0 +1,2561 @@
+{
+ "receipts": {
+  "trust/normal--core-4.csv": "863c0d8043742ec866ea444523f58684a24c003d80140576905bd4b24c9965e4",
+  "trust/normal--core-1.csv": "7f112e249b2e483a882a03eb30d6f4157ade468db7c37e51d464c30d16c5e3ad",
+  "trust/normal--core-2.csv": "0803556af1df817ab8a045d7596a553df8e2a59ef5777924df2a76a628c0545a",
+  "trust/normal--core-3.csv": "01bd7cf23ad36b3063fd07ae758844f4bb1652e48203cc9645da499e050b2dad",
+  "trust/normal--core-5.csv": "64143410c43634a8d74f6650f0b9d69396078e6857e99e4b35e1903c5991f9c8",
+  "trust/rough16--core-4.csv": "f0bac3fc461e8676cb883d069f9f80e693d2f6d1a4268d4545db3d7eb4c915d1",
+  "trust/rough16--core-1.csv": "949ea04826c81cd9ba3e9e36f3ad266eb5585720eeb0deb9bb8af8d3dbe3c6b2",
+  "trust/rough16--core-2.csv": "5a7dcdb10dc631393791cceb4be6dc6a7fa9c8da025429724f40171f460a2742",
+  "trust/rough16--core-3.csv": "3d281999af227769d839efad513d578e1105af17e451c527137a24d23f3399e1",
+  "trust/rough16--core-5.csv": "08a91bfcc4494a044813b18280d02030af9769b7c9e886177659a2848fd0b509",
+  "trust/stress--core-4.csv": "2ea3ed43f6bd9cc5c8766bd7038b2d05935eb7a7206c1ad5d5953821ce92d877",
+  "trust/stress--core-1.csv": "ec55d4018ee7b9de58427b0ca37a8129650ad6462e57d6699e5c0d0c6cc2162f",
+  "trust/stress--core-2.csv": "c0987d0a73ad0c577bc84271254f082aea4b70dc82b932f47a98442f53bac507",
+  "trust/stress--core-3.csv": "a42c46bbed911975cb89c5552457a9b28964687aeba99272167538d45b4727c9",
+  "trust/stress--core-5.csv": "f21f905ca51fe45ea87527cb7b3f4ddb2e7a367644093f6ddfcaff2fbd20ed3d",
+  "trust/normal--predict-4.csv": "6a00799e6e0969ff77e711b38bb1467e01806df00273f0b238bd937b0a050190",
+  "trust/normal--predict-1.csv": "b1c46d45ad07c80131ec844af5c9b57120ad00967d79f88a063366b0cd1c7f02",
+  "trust/normal--predict-2.csv": "8bb4836f6e35c450a583d91ba74de740b1159654054ef937bddbee747a93b062",
+  "trust/normal--predict-3.csv": "6bb946ffbc765e1685cd505ac19283a1533beb9d7feb4993834be7114df8e79e",
+  "trust/normal--predict-5.csv": "83f5fe48dcad7d35e506bab62096b33721a99e883d340de33e3d060322c6e5fb",
+  "trust/rough16--predict-4.csv": "76dc042badb29cebea1c457a7723a29467a8dcf1cde78112966ee033ada59e46",
+  "trust/rough16--predict-1.csv": "ae29ba4cca731ccdb8df152ec41eda98e37078959617ad3ce1779eb08ff34761",
+  "trust/rough16--predict-2.csv": "2dc76d2735a1d10d993e533c9e4f0b674b1b160066dd3cb20a6176dd37a09811",
+  "trust/rough16--predict-3.csv": "6d9e62a71051aa221648ba7d43d114c3a0d2c52cb152da06fd46766f76b4561e",
+  "trust/rough16--predict-5.csv": "edecab12e49fe36be6c2bb39df2336dfc89280f4efdfca03d461b7b26c93da2b",
+  "trust/mixed--predict-4.csv": "1fd897b2e67133a6c78b819a0f206905c0bce02b4d725dc17f195e01c3488e7d",
+  "trust/mixed--predict-1.csv": "1eadd3381ed90b925345bfd3cdf38874c2a3cf25173945b03971ce3c0eba2185",
+  "trust/mixed--predict-2.csv": "153c8708f2deab9254a7c93297fc6a3c03b1b9d715f80b1d49cdd288884fd7e4",
+  "trust/mixed--predict-3.csv": "082d9f0185673392c9af1ff2aca9ab237d64ddd72e64aab97206065f8c9fdcbb",
+  "trust/mixed--predict-5.csv": "4f6ec21314225265f1f6424a3299b82429d750d068d7f305af9cf476fe89b4f9",
+  "trust/mixed16--predict-4.csv": "bfe8eb2f08e3015ea1d862e943f445359366de190cf8b8edcc3776881228766e",
+  "trust/mixed16--predict-1.csv": "a9924b5fddb2082785556c09d9b887c93cddf565115cb290598a2e0a4e3f6ced",
+  "trust/mixed16--predict-2.csv": "01adef30b0b775eac678f4d9a2995dc9e302a665452d7fa57caa4266406862fc",
+  "trust/mixed16--predict-3.csv": "1a55785728f0f6d7d586452a8abb8bf091093c36c510541e860563de726b75c4",
+  "trust/mixed16--predict-5.csv": "fd6642f67a66cbc558dcc5cbd33473242e61ff3b63ac8cfc051353dc5194474f",
+  "trust/false--predict-4.csv": "6d29ebb36356e1dca0ecc7392b04b36edbec4ad6c42f88c4accee6cd395ef266",
+  "trust/false--predict-1.csv": "223655f2b426360e6c9dbf92833364bb2ecb33fa979ad84e80bdf91325efe2a5",
+  "trust/false--predict-2.csv": "4621d2eec7362e93d6d2c1d251d90fb4bbe3574e02c182e7d9d01ceb19959d18",
+  "trust/false--predict-3.csv": "15d85831e75244f3467965ee3ff6c0dcebed4956e12a24613c3cdbd9a9147bbb",
+  "trust/false--predict-5.csv": "297682b81c133644b690a9a323261fa25ff153915048ce11f459bde89bdbf697",
+  "trust/stress--predict-4.csv": "bf898fd591aac8385350f30380e20031dcd17a182213f86803505114aae9f2fb",
+  "trust/stress--predict-1.csv": "217b29b4889c51b93d4f780df5c595f02de299860f4cc6c7bd27833ff11e4282",
+  "trust/stress--predict-2.csv": "dfe84cab9b4abe4af45dca58d4e963d17bdc380330f4de15933bcce0b76cd3a3",
+  "trust/stress--predict-3.csv": "4f5260e081fcf7eb522455599ef0bfc9e4f9942525ade5867e0245a12ec0fcda",
+  "trust/stress--predict-5.csv": "e1283c81190190a8009a8dbdb0266313817b92552ae6b2f1d03f7cbd4a3dcc37",
+  "trust/normal--confidence-4.csv": "eaa9a3c4b4faf55edbcadc21aba74e491cfd3edd5e80cc188915b1438603f814",
+  "trust/normal--confidence-1.csv": "61e2cfcb64aaa2790840ee89d75e888f0d98bc92bb7ccc008228607c141dc2f8",
+  "trust/normal--confidence-2.csv": "241a28ea8b1c63ee24197f2068731d422214d2a8c547ffcc089e6e6cc3f59ad0",
+  "trust/normal--confidence-3.csv": "6a0abb488c874c2926444613272ca44544202b87f1eb7199751cbf22cffa33d4",
+  "trust/normal--confidence-5.csv": "bbd99a7ea379a3efca9bceff5e9ad0bb376caff14d83c03f3a04c382ff03ea33",
+  "trust/rough16--confidence-4.csv": "d899d68bbcca6bf82f6157543d834b71863b7538bc8d4d9f6d8bba1beeb50bfd",
+  "trust/rough16--confidence-1.csv": "3c42fa7b269334458dfae978ef59a6f078f97ed929316cc92ec2161df7ed2f71",
+  "trust/rough16--confidence-2.csv": "15df9a4fd651aa4f7d3fd1f27a7c23878b6f04e3887fda7af4977d5f1fed27f8",
+  "trust/rough16--confidence-3.csv": "257bd05bc621ca1f1e1d526ac870aeb4a33300dded522c839bfe4a643bc72d32",
+  "trust/rough16--confidence-5.csv": "0324a4b3e921c74acdc4dacaa4ba8938c7a574170fed1ee0654ce24fd5c1e05d",
+  "trust/mixed--confidence-4.csv": "230380bbddb4ea893670fa36b94dbf5b67e8015372cfd96a8c30673a8208c5c4",
+  "trust/mixed--confidence-1.csv": "56aec9286d8d0a949305c6e6571bd66e8017f7d0ea694faf2331be1b34a605fd",
+  "trust/mixed--confidence-2.csv": "53a9b0a9455c7418d5f4840f29a19d8b3729537999081cced00572a245518b93",
+  "trust/mixed--confidence-3.csv": "ae98f80584e5567c2e8fa63ad272d8c0a3b0e9465996eede80d54bd3716890c3",
+  "trust/mixed--confidence-5.csv": "6411c009940fcbd8447d01123f697825c7abd1a17a2e7d1acc6afeec3678d448",
+  "trust/mixed16--confidence-4.csv": "b586cc6df07b7c1c0a0f93fcda5d6cb6af7dac00f7775459e2cf73e8a820fc5f",
+  "trust/mixed16--confidence-1.csv": "ed924b1c7b4e7459f6a29d8900e42c45f48c506b108631415f63abf7d3dfd187",
+  "trust/mixed16--confidence-2.csv": "0dd9a2a7d9662682612ca3bc6a9e2f77a297fc02f554760951cf00c9bc0d4a2f",
+  "trust/mixed16--confidence-3.csv": "4741a433961cbd949ea06d6949d7253875032c14084f9ae2427500dc7ee7c4ad",
+  "trust/mixed16--confidence-5.csv": "d7f1b70ac212a23ba80a02ecf882abbda0fbbb6c299b2965f30c7d532d3f666b",
+  "trust/normal--online-4.csv": "5d2968fe2e945e294a32c6bbeae2e2b006c5afb908b372ea995879dfa3bc07e6",
+  "trust/normal--online-1.csv": "7e28c0fac8adc7b494f4c3073a5a378d47b6d4d76e9f124c9b9ad6eb26821adf",
+  "trust/normal--online-2.csv": "572bd3bfcb9474cb046da50d792df930031e0b85e1f456fd8e83c33be4174d2c",
+  "trust/normal--online-3.csv": "c645b9caa7ffa5d2fdd2e4e99620f650cd9c7b374bc35b6c1adcab2798fa0ad3",
+  "trust/normal--online-5.csv": "a5fa214ee9f24d652e625c65f2c5465e2d0f12d6bb196abd5d181d3654314620",
+  "trust/rough16--online-4.csv": "559686357d91150ce5805662068e4f6aa6aa6f4dae6d3ba534a0fd1345bf832b",
+  "trust/rough16--online-1.csv": "bbaf92bcd53e1910c404d524ab48a061dd593d46937dbae9034b96f0b58d237d",
+  "trust/rough16--online-2.csv": "df501ca2329988c3edf91ab7c95b4ab9be9b0ee1b911af8fba54884ecfe83ca2",
+  "trust/rough16--online-3.csv": "8ab7ee21cbf5271636d37ea5f4989df93b7fdd82611fef24c061ea7cc992af09",
+  "trust/rough16--online-5.csv": "0c233205a8b37301ee9f72573a07586f4d65725a9e3d7e752993c56ec3570c55",
+  "trust/mixed--online-4.csv": "d9b82c033d0eb1c33d7b751c09c7cfc9d04326ad537260d7d354006778a62db5",
+  "trust/mixed--online-1.csv": "35a3def9283039cc31e5e91b3c2196d0fa00c24a8075bfb3cfada3ce4ab3035f",
+  "trust/mixed--online-2.csv": "ccaf42526205ac4c4d424df2683a1a0ced4f5ee302006b9d6b5f4c8c840dcf0f",
+  "trust/mixed--online-3.csv": "6a20ca32ea649ce39b9ab9fabdbffd90b78601de3b591ee0b144580102c21c86",
+  "trust/mixed--online-5.csv": "0aff3fece71021414227e444658e0e1c86ac4e4b41a26f02fbc793c6d841eb96",
+  "trust/mixed16--online-4.csv": "66de0930535e23fe435d649f9e64b01c00174dc41c8f8531d6bb2a8d4d2c66a7",
+  "trust/mixed16--online-1.csv": "795fd9add4bb1a3670397ab0db4bb104c45b53acea1e8059ce61b29046f66984",
+  "trust/mixed16--online-2.csv": "8d06bb2f71890336c055e8674ee3c53cdacb295f226d6ade42b46b6e44126b02",
+  "trust/mixed16--online-3.csv": "6ab7926e3e6d1d157305c58613ec40ac133bb49970152780f30bd3f31a7c7d77",
+  "trust/mixed16--online-5.csv": "b8621d72560752b2c442ba63411784e2799e2e9ea868a8443b169cc1d464b95d",
+  "trust/normal--risk-4.csv": "ef54efe8090bf140163d0168b89ad34b2ac2503698ae73733b498014a48ec63b",
+  "trust/normal--risk-1.csv": "b37681e32e8e10a2a4d6872b6c77c4ecaa6d101537c827b3a407569d0f298f60",
+  "trust/normal--risk-2.csv": "0865032601b4607398249efa53253ee7b5af09005f0511710f1dc2f80076fa85",
+  "trust/normal--risk-3.csv": "b0926f2307aca10fff4de0ddcca35018fd2d8bba2096e0ba671b11582eca23d2",
+  "trust/normal--risk-5.csv": "2e37e09ae8781e09f171c5726dc88562457b3e34e78e3021e01aa19b7da70012",
+  "trust/rough16--risk-4.csv": "b80f4388dbccee82d4188e262125a92c05802f0d162f1f772f4cce25044e7006",
+  "trust/rough16--risk-1.csv": "ec28683acdc86f429107bb8b6f3cd060b268e2b3a975a97505318af53138a87b",
+  "trust/rough16--risk-2.csv": "2c6d92d3989536c36d4d053fd9b5d6df79e1ea3f93ac82c61957886f9a9354c3",
+  "trust/rough16--risk-3.csv": "b128704d63537900ef9d68477340ae595930a78b181434f5e68413b8a5c594e6",
+  "trust/rough16--risk-5.csv": "be8b7b00b8770c9322629c961589557d2237470ca27fc0225ccfe8c0b39ccc49",
+  "trust/mixed--risk-4.csv": "64f1e905c10652d921df38a16b856bbc3153a99b1f26fe16e54dfe3d2c2e83ec",
+  "trust/mixed--risk-1.csv": "184d4a3c587d18e32f01519a033c0b856decd5057e1c6fff21b924f2c68cf5db",
+  "trust/mixed--risk-2.csv": "afa023b17780fce7b7503fd3bfabab0a4abf156a7ed16dc9512f624992cab0d4",
+  "trust/mixed--risk-3.csv": "42a9a3255fd31d2261710e1c86f9284af5db7d8f4bbc332558f6a6812546d8a2",
+  "trust/mixed--risk-5.csv": "27d0651b6d86b9bacbdf22480e11ea18262ebeb9a23c513f7d6874b5763ec4b3",
+  "trust/mixed16--risk-4.csv": "d58ac1e7f475266148dba2bf43c3de8f2947c5aa39f59e6b482f953edfaf6bcd",
+  "trust/mixed16--risk-1.csv": "aa505f5cabbf9d24cb526495434526f929f54bcbb709b3a1f46c412ad1fbcc2a",
+  "trust/mixed16--risk-2.csv": "de8955934c48b90905784481ee488d3849bb5e54f66675f04eb07a4a569271e1",
+  "trust/mixed16--risk-3.csv": "799382e6c87547ab943199389a13de8abb1e440475181f768fc8beb8cd14ae6b",
+  "trust/mixed16--risk-5.csv": "4e19dbed34f1d4894b1d8653b5175ed3ace9d564611830da2b87ece8e5757e4e",
+  "trust/false--risk-4.csv": "5f2afeb0f840db483a8e58b5978fefab241b0cb18e00b05b23fe0e0de6f213fc",
+  "trust/false--risk-1.csv": "75dc4321f5c91968990f29440f49179a8aab4d0a234fc03efbd25aec2e495ccb",
+  "trust/false--risk-2.csv": "37787ac394398273a8ce641b4582c6fc645051de60212ead792e5f03dbaf9224",
+  "trust/false--risk-3.csv": "bab2a9aca2d8f9a981d9cab9114979a1eaf6330eb546f25fb89b136417d41ad8",
+  "trust/false--risk-5.csv": "11a6aa98d4f43d0c4232020fb81b02b3181a462316324915a3718ec075abbfc9",
+  "trust/stress--risk-4.csv": "c82a115728eb4f7f9cdabc313504dcdd9a4913bbfe2b56ab0461fb573d513627",
+  "trust/stress--risk-1.csv": "761d2c15705babed253ed4b89043d9e0f31a121b0b7a4b892a8ce8e901dc8026",
+  "trust/stress--risk-2.csv": "c77b2e4db5048eaaf911539a4902ffb41e2d6257ba63eec6cd5672143915fdb9",
+  "trust/stress--risk-3.csv": "a90534fba431b743f56154557bd2a4799dcf923ce1c7b6ccd7680b2cbdf12e05",
+  "trust/stress--risk-5.csv": "575334ec33d28aa2b4c0fd290685bf2a0bf83e2a5ddeb2618ad196fec93abfa6"
+ },
+ "archived": {},
+ "counts": {
+  "normal--confidence-4": {
+   "proposals": 237864,
+   "changed": 211004,
+   "different": 24741,
+   "matches": 0
+  },
+  "normal--confidence-1": {
+   "proposals": 257490,
+   "changed": 252300,
+   "different": 4830,
+   "matches": 0
+  },
+  "normal--confidence-2": {
+   "proposals": 263015,
+   "changed": 231342,
+   "different": 29133,
+   "matches": 0
+  },
+  "normal--confidence-3": {
+   "proposals": 242131,
+   "changed": 230657,
+   "different": 10485,
+   "matches": 0
+  },
+  "normal--confidence-5": {
+   "proposals": 249558,
+   "changed": 229616,
+   "different": 18570,
+   "matches": 0
+  },
+  "rough16--confidence-4": {
+   "proposals": 235339,
+   "changed": 208575,
+   "different": 24603,
+   "matches": 0
+  },
+  "rough16--confidence-1": {
+   "proposals": 249997,
+   "changed": 244851,
+   "different": 4777,
+   "matches": 0
+  },
+  "rough16--confidence-2": {
+   "proposals": 259766,
+   "changed": 229116,
+   "different": 28140,
+   "matches": 0
+  },
+  "rough16--confidence-3": {
+   "proposals": 240467,
+   "changed": 229105,
+   "different": 10462,
+   "matches": 0
+  },
+  "rough16--confidence-5": {
+   "proposals": 242832,
+   "changed": 225019,
+   "different": 16578,
+   "matches": 0
+  },
+  "mixed--confidence-4": {
+   "proposals": 140310,
+   "changed": 96502,
+   "different": 38824,
+   "matches": 0
+  },
+  "mixed--confidence-1": {
+   "proposals": 165901,
+   "changed": 112421,
+   "different": 47581,
+   "matches": 0
+  },
+  "mixed--confidence-2": {
+   "proposals": 168565,
+   "changed": 93223,
+   "different": 67614,
+   "matches": 0
+  },
+  "mixed--confidence-3": {
+   "proposals": 154666,
+   "changed": 60742,
+   "different": 83764,
+   "matches": 0
+  },
+  "mixed--confidence-5": {
+   "proposals": 123148,
+   "changed": 83245,
+   "different": 34119,
+   "matches": 0
+  },
+  "mixed16--confidence-4": {
+   "proposals": 138592,
+   "changed": 95503,
+   "different": 38321,
+   "matches": 0
+  },
+  "mixed16--confidence-1": {
+   "proposals": 162313,
+   "changed": 110105,
+   "different": 46553,
+   "matches": 0
+  },
+  "mixed16--confidence-2": {
+   "proposals": 170462,
+   "changed": 95369,
+   "different": 67371,
+   "matches": 0
+  },
+  "mixed16--confidence-3": {
+   "proposals": 153004,
+   "changed": 60313,
+   "different": 82869,
+   "matches": 0
+  },
+  "mixed16--confidence-5": {
+   "proposals": 124022,
+   "changed": 86141,
+   "different": 32468,
+   "matches": 0
+  },
+  "normal--online-4": {
+   "proposals": 237893,
+   "changed": 215625,
+   "different": 196117,
+   "matches": 239961
+  },
+  "normal--online-1": {
+   "proposals": 256942,
+   "changed": 243971,
+   "different": 199125,
+   "matches": 253535
+  },
+  "normal--online-2": {
+   "proposals": 259050,
+   "changed": 232135,
+   "different": 219993,
+   "matches": 251131
+  },
+  "normal--online-3": {
+   "proposals": 241734,
+   "changed": 229764,
+   "different": 178574,
+   "matches": 238973
+  },
+  "normal--online-5": {
+   "proposals": 248986,
+   "changed": 226462,
+   "different": 203105,
+   "matches": 254796
+  },
+  "rough16--online-4": {
+   "proposals": 236488,
+   "changed": 215127,
+   "different": 194768,
+   "matches": 230484
+  },
+  "rough16--online-1": {
+   "proposals": 250755,
+   "changed": 237788,
+   "different": 193562,
+   "matches": 239518
+  },
+  "rough16--online-2": {
+   "proposals": 259784,
+   "changed": 233448,
+   "different": 219218,
+   "matches": 243482
+  },
+  "rough16--online-3": {
+   "proposals": 238027,
+   "changed": 226042,
+   "different": 175809,
+   "matches": 228523
+  },
+  "rough16--online-5": {
+   "proposals": 242480,
+   "changed": 220451,
+   "different": 197182,
+   "matches": 239591
+  },
+  "mixed--online-4": {
+   "proposals": 139278,
+   "changed": 134859,
+   "different": 50843,
+   "matches": 205411
+  },
+  "mixed--online-1": {
+   "proposals": 167102,
+   "changed": 165155,
+   "different": 59654,
+   "matches": 215949
+  },
+  "mixed--online-2": {
+   "proposals": 170951,
+   "changed": 162344,
+   "different": 88295,
+   "matches": 216846
+  },
+  "mixed--online-3": {
+   "proposals": 154592,
+   "changed": 152638,
+   "different": 51080,
+   "matches": 204178
+  },
+  "mixed--online-5": {
+   "proposals": 122404,
+   "changed": 114536,
+   "different": 56401,
+   "matches": 213824
+  },
+  "mixed16--online-4": {
+   "proposals": 136904,
+   "changed": 132203,
+   "different": 51926,
+   "matches": 193985
+  },
+  "mixed16--online-1": {
+   "proposals": 163651,
+   "changed": 161487,
+   "different": 59857,
+   "matches": 202582
+  },
+  "mixed16--online-2": {
+   "proposals": 171561,
+   "changed": 164111,
+   "different": 89115,
+   "matches": 206918
+  },
+  "mixed16--online-3": {
+   "proposals": 152121,
+   "changed": 150321,
+   "different": 51343,
+   "matches": 193176
+  },
+  "mixed16--online-5": {
+   "proposals": 125272,
+   "changed": 117532,
+   "different": 58957,
+   "matches": 204590
+  },
+  "normal--risk-4": {
+   "proposals": 239863,
+   "changed": 238997,
+   "different": 109961,
+   "matches": 0
+  },
+  "normal--risk-1": {
+   "proposals": 253205,
+   "changed": 252602,
+   "different": 105887,
+   "matches": 0
+  },
+  "normal--risk-2": {
+   "proposals": 262316,
+   "changed": 261315,
+   "different": 129512,
+   "matches": 0
+  },
+  "normal--risk-3": {
+   "proposals": 243157,
+   "changed": 242454,
+   "different": 100978,
+   "matches": 0
+  },
+  "normal--risk-5": {
+   "proposals": 248308,
+   "changed": 247226,
+   "different": 118500,
+   "matches": 0
+  },
+  "rough16--risk-4": {
+   "proposals": 236328,
+   "changed": 235509,
+   "different": 109666,
+   "matches": 0
+  },
+  "rough16--risk-1": {
+   "proposals": 251183,
+   "changed": 250637,
+   "different": 107226,
+   "matches": 0
+  },
+  "rough16--risk-2": {
+   "proposals": 263023,
+   "changed": 261995,
+   "different": 130227,
+   "matches": 0
+  },
+  "rough16--risk-3": {
+   "proposals": 240258,
+   "changed": 239624,
+   "different": 100672,
+   "matches": 0
+  },
+  "rough16--risk-5": {
+   "proposals": 244164,
+   "changed": 243068,
+   "different": 117297,
+   "matches": 0
+  },
+  "mixed--risk-4": {
+   "proposals": 140169,
+   "changed": 139462,
+   "different": 28532,
+   "matches": 0
+  },
+  "mixed--risk-1": {
+   "proposals": 166113,
+   "changed": 166519,
+   "different": 29964,
+   "matches": 0
+  },
+  "mixed--risk-2": {
+   "proposals": 168644,
+   "changed": 168056,
+   "different": 42412,
+   "matches": 0
+  },
+  "mixed--risk-3": {
+   "proposals": 152991,
+   "changed": 152567,
+   "different": 34977,
+   "matches": 0
+  },
+  "mixed--risk-5": {
+   "proposals": 122847,
+   "changed": 122082,
+   "different": 21589,
+   "matches": 0
+  },
+  "mixed16--risk-4": {
+   "proposals": 138899,
+   "changed": 138225,
+   "different": 30305,
+   "matches": 0
+  },
+  "mixed16--risk-1": {
+   "proposals": 162542,
+   "changed": 162865,
+   "different": 32378,
+   "matches": 0
+  },
+  "mixed16--risk-2": {
+   "proposals": 170768,
+   "changed": 170231,
+   "different": 45051,
+   "matches": 0
+  },
+  "mixed16--risk-3": {
+   "proposals": 151074,
+   "changed": 150693,
+   "different": 35467,
+   "matches": 0
+  },
+  "mixed16--risk-5": {
+   "proposals": 122735,
+   "changed": 121868,
+   "different": 22356,
+   "matches": 0
+  },
+  "false--risk-4": {
+   "proposals": 240153,
+   "changed": 239386,
+   "different": 112059,
+   "matches": 0
+  },
+  "false--risk-1": {
+   "proposals": 256469,
+   "changed": 255997,
+   "different": 110068,
+   "matches": 0
+  },
+  "false--risk-2": {
+   "proposals": 262103,
+   "changed": 261097,
+   "different": 131276,
+   "matches": 0
+  },
+  "false--risk-3": {
+   "proposals": 241448,
+   "changed": 240700,
+   "different": 101183,
+   "matches": 0
+  },
+  "false--risk-5": {
+   "proposals": 248932,
+   "changed": 247755,
+   "different": 120938,
+   "matches": 0
+  },
+  "stress--risk-4": {
+   "proposals": 93312,
+   "changed": 92728,
+   "different": 27715,
+   "matches": 0
+  },
+  "stress--risk-1": {
+   "proposals": 107750,
+   "changed": 108046,
+   "different": 30835,
+   "matches": 0
+  },
+  "stress--risk-2": {
+   "proposals": 111117,
+   "changed": 110632,
+   "different": 36956,
+   "matches": 0
+  },
+  "stress--risk-3": {
+   "proposals": 101613,
+   "changed": 101444,
+   "different": 29768,
+   "matches": 0
+  },
+  "stress--risk-5": {
+   "proposals": 82982,
+   "changed": 82713,
+   "different": 20709,
+   "matches": 0
+  }
+ },
+ "changes": {
+  "predict-core": {
+   "panels": {
+    "normal": {
+     "finish": [
+      1.240234375,
+      0.4452290539367805,
+      2.1072375129551006
+     ],
+     "reserve": [
+      1.279296875,
+      0.5592631929172039,
+      2.035760504784059
+     ],
+     "field": [
+      -1.220703125,
+      -2.060514962049928,
+      -0.45518838781728654
+     ],
+     "no_field": [
+      -0.029296875,
+      -0.1818319977894446,
+      0.11766937215853633
+     ],
+     "timeout": [
+      0.009765625,
+      -0.031907469718219526,
+      0.05066798250471441
+     ],
+     "speed": [
+      0.5808103148362576,
+      0.35516109409159713,
+      0.8369099883813516
+     ],
+     "circle": [
+      -0.8990206026729378,
+      -1.2753643122109022,
+      -0.5401660632139285
+     ],
+     "speed_by_seed": [
+      0.4699344915404644,
+      0.5049954714889431,
+      0.7344518638066123,
+      0.6851085754227743,
+      0.5095611719224928
+     ],
+     "common": 15667,
+     "gains": 903,
+     "losses": 649
+    },
+    "rough16": {
+     "finish": [
+      1.5673828125,
+      0.6662422745117037,
+      2.4780522926749144
+     ],
+     "reserve": [
+      1.5625,
+      0.6153433301572615,
+      2.5356991282244374
+     ],
+     "field": [
+      -1.50390625,
+      -2.422231854785891,
+      -0.5828183808178867
+     ],
+     "no_field": [
+      -0.05859375,
+      -0.25685147345410503,
+      0.14124003488869152
+     ],
+     "timeout": [
+      -0.0048828125,
+      -0.040070875912546204,
+      0.028742687122162006
+     ],
+     "speed": [
+      0.5348580772274701,
+      0.3175278696234186,
+      0.7697857314786251
+     ],
+     "circle": [
+      -0.8433959903482737,
+      -1.183364623429818,
+      -0.5432001638624882
+     ],
+     "speed_by_seed": [
+      0.3794072996109966,
+      0.43883769508832976,
+      0.7113177564171579,
+      0.6051585646840845,
+      0.539569070336782
+     ],
+     "common": 14425,
+     "gains": 1223,
+     "losses": 902
+    },
+    "mixed": {
+     "finish": [
+      0.01953125,
+      -0.5881639009838138,
+      0.6416754465114808
+     ],
+     "reserve": [
+      -0.302734375,
+      -0.8540208013141095,
+      0.24608809068542514
+     ],
+     "field": [
+      0.009765625,
+      -0.6325144425823612,
+      0.617820334069985
+     ],
+     "no_field": [
+      -0.0244140625,
+      -0.1836181237529857,
+      0.12363557494792697
+     ],
+     "timeout": [
+      -0.0048828125,
+      -0.04509216048156539,
+      0.035055219695439704
+     ],
+     "speed": [
+      -0.05904805765607035,
+      -0.1716612893616362,
+      0.059468517193692304
+     ],
+     "circle": [
+      0.0955930309062117,
+      -0.09041251035952518,
+      0.2581344464606995
+     ],
+     "speed_by_seed": [
+      -0.08977168102478371,
+      -0.17308818753356475,
+      0.06764785012764149,
+      0.010136862507811555,
+      -0.11016513235745644
+     ],
+     "common": 15614,
+     "gains": 706,
+     "losses": 702
+    },
+    "mixed16": {
+     "finish": [
+      0.0830078125,
+      -0.783098540924032,
+      1.0062750536740304
+     ],
+     "reserve": [
+      -0.2001953125,
+      -0.9813933425235893,
+      0.6043750496444562
+     ],
+     "field": [
+      -0.078125,
+      -0.9370506560704314,
+      0.7610923683883772
+     ],
+     "no_field": [
+      -0.0146484375,
+      -0.21978021978021978,
+      0.18129704690214246
+     ],
+     "timeout": [
+      0.009765625,
+      -0.03893915154778157,
+      0.06776144760275375
+     ],
+     "speed": [
+      -0.023296346396198035,
+      -0.13795569281936695,
+      0.0965242520785085
+     ],
+     "circle": [
+      0.018812711545527373,
+      -0.1584591840108149,
+      0.19844441305286287
+     ],
+     "speed_by_seed": [
+      -0.02918669988855724,
+      -0.1159371511294967,
+      -0.03696151843265603,
+      0.0581303398701263,
+      0.007473297599593429
+     ],
+     "common": 14387,
+     "gains": 957,
+     "losses": 940
+    },
+    "false": {
+     "finish": [
+      0.1708984375,
+      -0.5274644682337457,
+      0.8879367255888572
+     ],
+     "reserve": [
+      -0.2734375,
+      -0.827935405659753,
+      0.29175945780945234
+     ],
+     "field": [
+      -0.1025390625,
+      -0.8274530063895486,
+      0.5998716813742291
+     ],
+     "no_field": [
+      -0.068359375,
+      -0.2330956796894216,
+      0.08118621585870389
+     ],
+     "timeout": [
+      0.0,
+      -0.038705311005222294,
+      0.04552901570089063
+     ],
+     "speed": [
+      -0.03602531958475753,
+      -0.17566033584759552,
+      0.09675810976687313
+     ],
+     "circle": [
+      -0.04002103723999982,
+      -0.21622156933967365,
+      0.1304534030226485
+     ],
+     "speed_by_seed": [
+      -0.08641126902976715,
+      -0.10076063466210099,
+      0.0761417603959676,
+      -0.1168908199442317,
+      0.047794365316344144
+     ],
+     "common": 15513,
+     "gains": 838,
+     "losses": 803
+    },
+    "stress": {
+     "finish": [
+      0.048828125,
+      -0.7608595031597358,
+      0.8590812561466284
+     ],
+     "reserve": [
+      0.0390625,
+      -0.8032039434988738,
+      0.8289400206646353
+     ],
+     "field": [
+      0.029296875,
+      -0.8053319262174985,
+      0.9137057936289078
+     ],
+     "no_field": [
+      -0.068359375,
+      -0.5076141787937762,
+      0.3431527075553331
+     ],
+     "timeout": [
+      -0.009765625,
+      -0.07374864642843806,
+      0.04095979327513216
+     ],
+     "speed": [
+      0.014151580187908097,
+      -0.23388269599034422,
+      0.2662121851446675
+     ],
+     "circle": [
+      0.012486730124118672,
+      -0.31952228448182834,
+      0.3389439787260209
+     ],
+     "speed_by_seed": [
+      -0.1859693097078906,
+      -0.14875005536735755,
+      0.15110295758064105,
+      0.1557682443240399,
+      0.09860606411010749
+     ],
+     "common": 4951,
+     "gains": 1081,
+     "losses": 1071
+    }
+   },
+   "score": [
+    0.7275390625,
+    0.238210515360896,
+    1.1966768031440802
+   ],
+   "by_seed": [
+    0.299072265625,
+    0.994873046875,
+    0.445556640625,
+    1.0986328125,
+    0.799560546875
+   ],
+   "failures": [],
+   "standard": {
+    "score": [
+     1.40380859375,
+     0.78216641446475,
+     2.041073404352763
+    ],
+    "by_seed": [
+     0.87890625,
+     1.708984375,
+     1.15966796875,
+     1.64794921875,
+     1.62353515625
+    ]
+   },
+   "degraded": {
+    "score": [
+     0.05126953125,
+     -0.43754405007244057,
+     0.5432368012435842
+    ],
+    "by_seed": [
+     -0.28076171875,
+     0.28076171875,
+     -0.2685546875,
+     0.54931640625,
+     -0.0244140625
+    ]
+   },
+   "primary": {
+    "score": [
+     0.7275390625,
+     0.238210515360896,
+     1.1966768031440802
+    ],
+    "by_seed": [
+     0.299072265625,
+     0.994873046875,
+     0.445556640625,
+     1.0986328125,
+     0.799560546875
+    ]
+   }
+  },
+  "confidence-core": {
+   "panels": {
+    "normal": {
+     "finish": [
+      1.5576171875,
+      0.6830107822371781,
+      2.527698987526954
+     ],
+     "reserve": [
+      1.3037109375,
+      0.5405311015322657,
+      2.159081202458891
+     ],
+     "field": [
+      -1.50390625,
+      -2.455739787525723,
+      -0.6663083145588143
+     ],
+     "no_field": [
+      -0.05859375,
+      -0.24507686996453204,
+      0.12253353122035147
+     ],
+     "timeout": [
+      0.0048828125,
+      -0.030904338396420473,
+      0.047215468814428854
+     ],
+     "speed": [
+      0.5794234621087193,
+      0.3633025775911931,
+      0.8196604205742614
+     ],
+     "circle": [
+      -0.877403300505678,
+      -1.2376184113447959,
+      -0.5444875499381909
+     ],
+     "speed_by_seed": [
+      0.5171830811512268,
+      0.5522683131179046,
+      0.66613766580218,
+      0.6644688754535447,
+      0.4970593750187374
+     ],
+     "common": 15725,
+     "gains": 910,
+     "losses": 591
+    },
+    "rough16": {
+     "finish": [
+      1.650390625,
+      0.743210138711296,
+      2.6100736624450764
+     ],
+     "reserve": [
+      1.6796875,
+      0.6579833962096324,
+      2.7041415934071096
+     ],
+     "field": [
+      -1.5576171875,
+      -2.5304998322085086,
+      -0.6370999212268164
+     ],
+     "no_field": [
+      -0.0927734375,
+      -0.28059209142193126,
+      0.09692429663359906
+     ],
+     "timeout": [
+      0.0,
+      -0.0467423553731447,
+      0.05481395477384424
+     ],
+     "speed": [
+      0.49738798427574926,
+      0.291498963370222,
+      0.713158703543569
+     ],
+     "circle": [
+      -0.7888688409645758,
+      -1.0999865148554182,
+      -0.4821061475694584
+     ],
+     "speed_by_seed": [
+      0.3534176992430492,
+      0.4436831358393078,
+      0.630733951665547,
+      0.5703208084165612,
+      0.48878432621427703
+     ],
+     "common": 14461,
+     "gains": 1204,
+     "losses": 866
+    },
+    "mixed": {
+     "finish": [
+      0.01953125,
+      -0.49593747618242084,
+      0.545500431240635
+     ],
+     "reserve": [
+      -0.126953125,
+      -0.6305301797855921,
+      0.39620321532568575
+     ],
+     "field": [
+      -0.01953125,
+      -0.5459389267518031,
+      0.493563344895557
+     ],
+     "no_field": [
+      0.0048828125,
+      -0.12372489696299879,
+      0.14134836228525402
+     ],
+     "timeout": [
+      -0.0048828125,
+      -0.03751478866159998,
+      0.021721335281475247
+     ],
+     "speed": [
+      -0.040180773471664474,
+      -0.13771432384467497,
+      0.06044680320987436
+     ],
+     "circle": [
+      0.04676123263129038,
+      -0.13066951516949799,
+      0.20449464021475444
+     ],
+     "speed_by_seed": [
+      -0.13707473711958348,
+      0.012675656737938256,
+      0.06379848437293752,
+      -0.07956611443066779,
+      -0.0607371569189466
+     ],
+     "common": 15667,
+     "gains": 653,
+     "losses": 649
+    },
+    "mixed16": {
+     "finish": [
+      0.3564453125,
+      -0.4280554288759828,
+      1.1242096515665014
+     ],
+     "reserve": [
+      0.2392578125,
+      -0.44545579715046923,
+      0.9818561451531252
+     ],
+     "field": [
+      -0.2734375,
+      -1.0334537262972574,
+      0.5194326850838845
+     ],
+     "no_field": [
+      -0.1025390625,
+      -0.3034173801270925,
+      0.07445711063038529
+     ],
+     "timeout": [
+      0.01953125,
+      -0.02043057904519499,
+      0.07938709094951656
+     ],
+     "speed": [
+      -0.01625353117342723,
+      -0.14188275273631118,
+      0.11405182312953478
+     ],
+     "circle": [
+      -0.016123992624677987,
+      -0.19654707312000752,
+      0.15882182631949968
+     ],
+     "speed_by_seed": [
+      0.05880454362919494,
+      -0.150632353557953,
+      -0.021325521069691857,
+      0.1223823081867621,
+      -0.0904966330554482
+     ],
+     "common": 14455,
+     "gains": 945,
+     "losses": 872
+    }
+   },
+   "score": [
+    0.89599609375,
+    0.4808969127245509,
+    1.3279871028253651
+   ],
+   "by_seed": [
+    0.482177734375,
+    1.153564453125,
+    0.98876953125,
+    0.84228515625,
+    1.01318359375
+   ],
+   "failures": [],
+   "standard": {
+    "score": [
+     1.60400390625,
+     0.9278544593467686,
+     2.341096260397666
+    ],
+    "by_seed": [
+     0.8056640625,
+     2.2216796875,
+     1.3916015625,
+     1.5625,
+     2.03857421875
+    ]
+   },
+   "degraded": {
+    "score": [
+     0.18798828125,
+     -0.2143245997744593,
+     0.5924224730940251
+    ],
+    "by_seed": [
+     0.15869140625,
+     0.08544921875,
+     0.5859375,
+     0.1220703125,
+     -0.01220703125
+    ]
+   },
+   "primary": {
+    "score": [
+     0.89599609375,
+     0.4808969127245509,
+     1.3279871028253651
+    ],
+    "by_seed": [
+     0.482177734375,
+     1.153564453125,
+     0.98876953125,
+     0.84228515625,
+     1.01318359375
+    ]
+   }
+  },
+  "confidence-predict": {
+   "panels": {
+    "normal": {
+     "finish": [
+      0.3173828125,
+      -0.1376064368950198,
+      0.8040526139116512
+     ],
+     "reserve": [
+      0.0244140625,
+      -0.5607963035332522,
+      0.5857826016601723
+     ],
+     "field": [
+      -0.283203125,
+      -0.7526230622251613,
+      0.1619111967366524
+     ],
+     "no_field": [
+      -0.029296875,
+      -0.12932170623933775,
+      0.07752881501777589
+     ],
+     "timeout": [
+      -0.0048828125,
+      -0.04206605687678335,
+      0.031374192852409506
+     ],
+     "speed": [
+      0.0029681876327195774,
+      -0.07618386534804349,
+      0.07857517016734855
+     ],
+     "circle": [
+      0.020748548498053396,
+      -0.11280179193596164,
+      0.15073174075427687
+     ],
+     "speed_by_seed": [
+      0.0633412501907131,
+      0.0469089807349829,
+      -0.048183148053138454,
+      -0.0331513980198132,
+      -0.014074746689146532
+     ],
+     "common": 16040,
+     "gains": 595,
+     "losses": 530
+    },
+    "rough16": {
+     "finish": [
+      0.0830078125,
+      -0.4561424690793419,
+      0.6039327643735805
+     ],
+     "reserve": [
+      0.1171875,
+      -0.4721135885915732,
+      0.6679784393895437
+     ],
+     "field": [
+      -0.0537109375,
+      -0.5752918008245976,
+      0.49171281347925105
+     ],
+     "no_field": [
+      -0.0341796875,
+      -0.21641863047063856,
+      0.14120485885928494
+     ],
+     "timeout": [
+      0.0048828125,
+      -0.03997832859612217,
+      0.05778192397344409
+     ],
+     "speed": [
+      -0.04375801696452281,
+      -0.1414601218020145,
+      0.05091002165422866
+     ],
+     "circle": [
+      0.08353360081491541,
+      -0.06876769324392912,
+      0.2390494174208956
+     ],
+     "speed_by_seed": [
+      -0.02951308322904931,
+      0.03618767578936776,
+      -0.05645516998434773,
+      -0.09872296852959679,
+      -0.070286538868988
+     ],
+     "common": 14898,
+     "gains": 767,
+     "losses": 750
+    },
+    "mixed": {
+     "finish": [
+      0.0,
+      -0.5170726007478188,
+      0.5375136736440754
+     ],
+     "reserve": [
+      0.17578125,
+      -0.3821436502431677,
+      0.7692511949017526
+     ],
+     "field": [
+      -0.029296875,
+      -0.582621474941273,
+      0.4997664246780856
+     ],
+     "no_field": [
+      0.029296875,
+      -0.10880367335924458,
+      0.17809913559493298
+     ],
+     "timeout": [
+      0.0,
+      -0.045004518072289154,
+      0.05102694924123498
+     ],
+     "speed": [
+      0.034210748098318505,
+      -0.06322195472520761,
+      0.13410406641206227
+     ],
+     "circle": [
+      -0.0680663815581957,
+      -0.18967863605634946,
+      0.06837777497750189
+     ],
+     "speed_by_seed": [
+      -0.014529326004882865,
+      0.19158011728438298,
+      0.02032485851092855,
+      -0.04786418312518843,
+      0.02154227382635176
+     ],
+     "common": 15673,
+     "gains": 647,
+     "losses": 647
+    },
+    "mixed16": {
+     "finish": [
+      0.2734375,
+      -0.597575143680377,
+      1.1452361517869516
+     ],
+     "reserve": [
+      0.439453125,
+      -0.22201509598818153,
+      1.0843099974531392
+     ],
+     "field": [
+      -0.1953125,
+      -1.13960119288839,
+      0.7288805146778785
+     ],
+     "no_field": [
+      -0.087890625,
+      -0.2704833005748444,
+      0.08417164011475657
+     ],
+     "timeout": [
+      0.009765625,
+      -0.058817779702882704,
+      0.07313140967015669
+     ],
+     "speed": [
+      0.016133276591734025,
+      -0.08181278646423228,
+      0.12457566291177304
+     ],
+     "circle": [
+      -0.04474314577209372,
+      -0.20662446505854765,
+      0.10349853964134739
+     ],
+     "speed_by_seed": [
+      0.06139454844025593,
+      0.006532543365976472,
+      -0.014103589220668676,
+      0.10346826502573295,
+      -0.0766253846526264
+     ],
+     "common": 14503,
+     "gains": 897,
+     "losses": 841
+    }
+   },
+   "score": [
+    0.16845703125,
+    -0.19362123131777578,
+    0.5013669257571697
+   ],
+   "by_seed": [
+    0.18310546875,
+    0.15869140625,
+    0.543212890625,
+    -0.25634765625,
+    0.213623046875
+   ],
+   "failures": [],
+   "standard": {
+    "score": [
+     0.2001953125,
+     -0.20312842528315675,
+     0.6024001754002756
+    ],
+    "by_seed": [
+     -0.0732421875,
+     0.5126953125,
+     0.23193359375,
+     -0.08544921875,
+     0.4150390625
+    ]
+   },
+   "degraded": {
+    "score": [
+     0.13671875,
+     -0.40978701562207503,
+     0.6794081056929092
+    ],
+    "by_seed": [
+     0.439453125,
+     -0.1953125,
+     0.8544921875,
+     -0.42724609375,
+     0.01220703125
+    ]
+   },
+   "primary": {
+    "score": [
+     0.16845703125,
+     -0.19362123131777578,
+     0.5013669257571697
+    ],
+    "by_seed": [
+     0.18310546875,
+     0.15869140625,
+     0.543212890625,
+     -0.25634765625,
+     0.213623046875
+    ]
+   }
+  },
+  "online-core": {
+   "panels": {
+    "normal": {
+     "finish": [
+      1.0791015625,
+      0.36435251033939364,
+      1.8785167370794396
+     ],
+     "reserve": [
+      1.0595703125,
+      0.37771708762865724,
+      1.7627709187185365
+     ],
+     "field": [
+      -1.0400390625,
+      -1.8711025534492252,
+      -0.32076004490865156
+     ],
+     "no_field": [
+      -0.0390625,
+      -0.19702227853418686,
+      0.11098177414775297
+     ],
+     "timeout": [
+      0.0,
+      -0.03264932360204239,
+      0.030045443917379077
+     ],
+     "speed": [
+      0.4117601502309963,
+      0.21720490230652084,
+      0.632209911384543
+     ],
+     "circle": [
+      -0.6150248721340658,
+      -0.8850354332121774,
+      -0.35388087150327846
+     ],
+     "speed_by_seed": [
+      0.2634449093661756,
+      0.3174539126653595,
+      0.49717899417815087,
+      0.644169253457375,
+      0.33655368148791853
+     ],
+     "common": 15653,
+     "gains": 884,
+     "losses": 663
+    },
+    "rough16": {
+     "finish": [
+      1.26953125,
+      0.40184897413245635,
+      2.1537697791007364
+     ],
+     "reserve": [
+      1.2646484375,
+      0.4319008218894456,
+      2.1206307990583024
+     ],
+     "field": [
+      -1.171875,
+      -2.0223966742089146,
+      -0.293014101840662
+     ],
+     "no_field": [
+      -0.1025390625,
+      -0.30778474053764415,
+      0.11889052197802208
+     ],
+     "timeout": [
+      0.0048828125,
+      -0.030461128256154726,
+      0.04874670481639684
+     ],
+     "speed": [
+      0.38066866807420235,
+      0.22031276512730374,
+      0.5625739689944194
+     ],
+     "circle": [
+      -0.5981226813853244,
+      -0.8560678160784366,
+      -0.3559099106725062
+     ],
+     "speed_by_seed": [
+      0.3203149439550883,
+      0.2793541075404613,
+      0.4395560108530907,
+      0.46814910520406455,
+      0.3959691728183066
+     ],
+     "common": 14416,
+     "gains": 1171,
+     "losses": 911
+    },
+    "mixed": {
+     "finish": [
+      0.0927734375,
+      -0.5414420795838004,
+      0.7507678586519686
+     ],
+     "reserve": [
+      -0.263671875,
+      -0.8604113118268938,
+      0.3239119612983412
+     ],
+     "field": [
+      -0.078125,
+      -0.7610476673482283,
+      0.5640959272948547
+     ],
+     "no_field": [
+      -0.0341796875,
+      -0.16315150481765833,
+      0.09169942270865224
+     ],
+     "timeout": [
+      0.01953125,
+      -0.02322907363066526,
+      0.07014071992644776
+     ],
+     "speed": [
+      -0.02027231597407687,
+      -0.15307127777041277,
+      0.1000558406562435
+     ],
+     "circle": [
+      0.057655646207856126,
+      -0.11686226177632882,
+      0.2564951952590201
+     ],
+     "speed_by_seed": [
+      -0.015848195026222294,
+      -0.18768559191038905,
+      0.05125529336589852,
+      -0.058620374013276154,
+      0.10953728771360385
+     ],
+     "common": 15613,
+     "gains": 722,
+     "losses": 703
+    },
+    "mixed16": {
+     "finish": [
+      0.1806640625,
+      -0.5883934277960302,
+      1.0353825046588838
+     ],
+     "reserve": [
+      0.0,
+      -0.6822422599121628,
+      0.7116048736077596
+     ],
+     "field": [
+      -0.166015625,
+      -0.9494452100588082,
+      0.545348676141048
+     ],
+     "no_field": [
+      -0.0146484375,
+      -0.21642764073644213,
+      0.19427035970986933
+     ],
+     "timeout": [
+      0.0,
+      -0.040527362555594755,
+      0.039313248169336734
+     ],
+     "speed": [
+      0.02242466445443913,
+      -0.08891597179259723,
+      0.14539576320813022
+     ],
+     "circle": [
+      -0.03684530353423278,
+      -0.21451141927144826,
+      0.14104403204043323
+     ],
+     "speed_by_seed": [
+      -0.034494216557279654,
+      0.029709738417944304,
+      -0.024353036372461043,
+      0.1805045375264252,
+      -0.03924370074243316
+     ],
+     "common": 14429,
+     "gains": 935,
+     "losses": 898
+    }
+   },
+   "score": [
+    0.655517578125,
+    0.16010052343487685,
+    1.1501013809963516
+   ],
+   "by_seed": [
+    0.006103515625,
+    1.031494140625,
+    0.4638671875,
+    0.87890625,
+    0.897216796875
+   ],
+   "failures": [],
+   "standard": {
+    "score": [
+     1.17431640625,
+     0.5433960043827728,
+     1.8194039904885253
+    ],
+    "by_seed": [
+     0.3662109375,
+     1.5625,
+     1.025390625,
+     1.3427734375,
+     1.57470703125
+    ]
+   },
+   "degraded": {
+    "score": [
+     0.13671875,
+     -0.3222029348075118,
+     0.6138551493710692
+    ],
+    "by_seed": [
+     -0.35400390625,
+     0.50048828125,
+     -0.09765625,
+     0.4150390625,
+     0.2197265625
+    ]
+   },
+   "primary": {
+    "score": [
+     0.655517578125,
+     0.16010052343487685,
+     1.1501013809963516
+    ],
+    "by_seed": [
+     0.006103515625,
+     1.031494140625,
+     0.4638671875,
+     0.87890625,
+     0.897216796875
+    ]
+   }
+  },
+  "online-predict": {
+   "panels": {
+    "normal": {
+     "finish": [
+      -0.1611328125,
+      -0.6868899169394426,
+      0.35531242863113993
+     ],
+     "reserve": [
+      -0.2197265625,
+      -0.7868874203086899,
+      0.31344114076303486
+     ],
+     "field": [
+      0.1806640625,
+      -0.3534396230464449,
+      0.7076465578004125
+     ],
+     "no_field": [
+      -0.009765625,
+      -0.1769096167620153,
+      0.13481063337916882
+     ],
+     "timeout": [
+      -0.009765625,
+      -0.05166656987591425,
+      0.03471382793343803
+     ],
+     "speed": [
+      -0.14164245418101723,
+      -0.2581251460127858,
+      -0.017938350105363047
+     ],
+     "circle": [
+      0.23645539482405517,
+      0.05359180640888472,
+      0.42431873527551944
+     ],
+     "speed_by_seed": [
+      -0.15815414893611676,
+      -0.1572548607879725,
+      -0.18748973044575631,
+      -0.046668089105686324,
+      -0.15864544162955496
+     ],
+     "common": 15834,
+     "gains": 703,
+     "losses": 736
+    },
+    "rough16": {
+     "finish": [
+      -0.2978515625,
+      -0.9192855374354457,
+      0.2767015820034816
+     ],
+     "reserve": [
+      -0.2978515625,
+      -0.8744180699584561,
+      0.27015479195814657
+     ],
+     "field": [
+      0.33203125,
+      -0.2876874359139651,
+      0.9866991601239313
+     ],
+     "no_field": [
+      -0.0439453125,
+      -0.24541649077289523,
+      0.17391935382091253
+     ],
+     "timeout": [
+      0.009765625,
+      -0.024615552207604065,
+      0.053089604259922984
+     ],
+     "speed": [
+      -0.17780666733282413,
+      -0.30755285209979283,
+      -0.04092064742949436
+     ],
+     "circle": [
+      0.2891672314502784,
+      0.04598521955546078,
+      0.5322755946044766
+     ],
+     "speed_by_seed": [
+      -0.16340190314045114,
+      -0.16438633338158767,
+      -0.2827865424530061,
+      -0.15165817679116828,
+      -0.12680038089790796
+     ],
+     "common": 14674,
+     "gains": 913,
+     "losses": 974
+    },
+    "mixed": {
+     "finish": [
+      0.0732421875,
+      -0.43093173527581075,
+      0.5463931317164746
+     ],
+     "reserve": [
+      0.0390625,
+      -0.5339235747849513,
+      0.6436346756976855
+     ],
+     "field": [
+      -0.087890625,
+      -0.5672476511366036,
+      0.41735292037769717
+     ],
+     "no_field": [
+      -0.009765625,
+      -0.15108221116471862,
+      0.1305880358381644
+     ],
+     "timeout": [
+      0.0244140625,
+      -0.019543551400837383,
+      0.07836058439523994
+     ],
+     "speed": [
+      0.05612118525541643,
+      -0.047128317462976084,
+      0.16819146102287816
+     ],
+     "circle": [
+      -0.05624596209018494,
+      -0.22826250662168784,
+      0.1121820732914209
+     ],
+     "speed_by_seed": [
+      0.0899827616760507,
+      -0.021622683585225008,
+      -0.017090491535161834,
+      -8.568796270076876e-05,
+      0.22942202768411876
+     ],
+     "common": 15686,
+     "gains": 649,
+     "losses": 634
+    },
+    "mixed16": {
+     "finish": [
+      0.09765625,
+      -0.44840113769902523,
+      0.6472316615255999
+     ],
+     "reserve": [
+      0.2001953125,
+      -0.393942495580162,
+      0.8123253061341971
+     ],
+     "field": [
+      -0.087890625,
+      -0.6201569466942173,
+      0.42072779392465715
+     ],
+     "no_field": [
+      0.0,
+      -0.1987158099220737,
+      0.20326407422371187
+     ],
+     "timeout": [
+      -0.009765625,
+      -0.07904426666001534,
+      0.04740976119516098
+     ],
+     "speed": [
+      0.06131152969717274,
+      -0.05138647962423736,
+      0.17058309486696557
+     ],
+     "circle": [
+      -0.09167915623290321,
+      -0.25794560933972355,
+      0.07746415564480987
+     ],
+     "speed_by_seed": [
+      0.06497792176457239,
+      0.15869009449954716,
+      0.009284147087534837,
+      0.12151272263454851,
+      -0.04790723750033946
+     ],
+     "common": 14475,
+     "gains": 889,
+     "losses": 869
+    }
+   },
+   "score": [
+    -0.072021484375,
+    -0.36493342474880586,
+    0.2052822030302167
+   ],
+   "by_seed": [
+    -0.29296875,
+    0.03662109375,
+    0.018310546875,
+    -0.2197265625,
+    0.09765625
+   ],
+   "failures": [],
+   "standard": {
+    "score": [
+     -0.2294921875,
+     -0.6087714821489576,
+     0.15319306956795078
+    ],
+    "by_seed": [
+     -0.5126953125,
+     -0.146484375,
+     -0.13427734375,
+     -0.30517578125,
+     -0.048828125
+    ]
+   },
+   "degraded": {
+    "score": [
+     0.08544921875,
+     -0.32276231291960933,
+     0.4591126800610198
+    ],
+    "by_seed": [
+     -0.0732421875,
+     0.2197265625,
+     0.1708984375,
+     -0.13427734375,
+     0.244140625
+    ]
+   },
+   "primary": {
+    "score": [
+     -0.072021484375,
+     -0.36493342474880586,
+     0.2052822030302167
+    ],
+    "by_seed": [
+     -0.29296875,
+     0.03662109375,
+     0.018310546875,
+     -0.2197265625,
+     0.09765625
+    ]
+   }
+  },
+  "risk-core": {
+   "panels": {
+    "normal": {
+     "finish": [
+      1.298828125,
+      0.49921912280547315,
+      2.2057259732270347
+     ],
+     "reserve": [
+      1.4697265625,
+      0.6089661089400605,
+      2.3780726392322915
+     ],
+     "field": [
+      -1.2255859375,
+      -2.0849903357789796,
+      -0.4635552028493629
+     ],
+     "no_field": [
+      -0.068359375,
+      -0.22880238911292541,
+      0.09276846890912516
+     ],
+     "timeout": [
+      -0.0048828125,
+      -0.046901262618295664,
+      0.03736659039361307
+     ],
+     "speed": [
+      0.5600518800405745,
+      0.3308166423860343,
+      0.8122834836866191
+     ],
+     "circle": [
+      -0.8786226734403447,
+      -1.2312172818906788,
+      -0.5464425712382558
+     ],
+     "speed_by_seed": [
+      0.47587513277976834,
+      0.3945140298535096,
+      0.7228968669127535,
+      0.6786019921159451,
+      0.5283713785408931
+     ],
+     "common": 15659,
+     "gains": 923,
+     "losses": 657
+    },
+    "rough16": {
+     "finish": [
+      1.416015625,
+      0.5155647905867395,
+      2.3201559369072053
+     ],
+     "reserve": [
+      1.4990234375,
+      0.6602075591175813,
+      2.3262774276829847
+     ],
+     "field": [
+      -1.3720703125,
+      -2.2535980062375742,
+      -0.49758375970424223
+     ],
+     "no_field": [
+      -0.0439453125,
+      -0.2570685894350372,
+      0.17314524650356017
+     ],
+     "timeout": [
+      0.0,
+      -0.04658798065039821,
+      0.04844406875348872
+     ],
+     "speed": [
+      0.5213200421367948,
+      0.2884928662516742,
+      0.750595393756707
+     ],
+     "circle": [
+      -0.8062180934946529,
+      -1.1310611136619477,
+      -0.4855534226880192
+     ],
+     "speed_by_seed": [
+      0.5305914025797823,
+      0.2673286726080335,
+      0.5459623085836007,
+      0.6610659487553078,
+      0.6016518781572504
+     ],
+     "common": 14425,
+     "gains": 1192,
+     "losses": 902
+    },
+    "mixed": {
+     "finish": [
+      -0.0634765625,
+      -0.7394813293812934,
+      0.6503748388387498
+     ],
+     "reserve": [
+      -0.5078125,
+      -1.0630315067679703,
+      0.04066667298973778
+     ],
+     "field": [
+      0.078125,
+      -0.6080310393298931,
+      0.7193868661286011
+     ],
+     "no_field": [
+      -0.029296875,
+      -0.1655977563096472,
+      0.11408588474465459
+     ],
+     "timeout": [
+      0.0146484375,
+      -0.027804166573529736,
+      0.0664006928162199
+     ],
+     "speed": [
+      -0.05175119808219216,
+      -0.14767253892429041,
+      0.045483273606213695
+     ],
+     "circle": [
+      0.11784482502746707,
+      -0.04763530751684669,
+      0.25997736421611556
+     ],
+     "speed_by_seed": [
+      -0.023742084278140937,
+      -0.14011599034731698,
+      -0.03337732398790735,
+      -0.058783056072107105,
+      -0.0027375357254887387
+     ],
+     "common": 15590,
+     "gains": 713,
+     "losses": 726
+    },
+    "mixed16": {
+     "finish": [
+      -0.1025390625,
+      -0.7506579108827821,
+      0.5516566942205929
+     ],
+     "reserve": [
+      -0.1953125,
+      -0.7554586876514897,
+      0.38407073465878894
+     ],
+     "field": [
+      0.17578125,
+      -0.4970596203514729,
+      0.8071982001677082
+     ],
+     "no_field": [
+      -0.068359375,
+      -0.2790447148919315,
+      0.14023787936053245
+     ],
+     "timeout": [
+      -0.0048828125,
+      -0.049727432190877524,
+      0.03403221396818358
+     ],
+     "speed": [
+      -0.001326898621226391,
+      -0.13092757050432238,
+      0.14682826250903214
+     ],
+     "circle": [
+      -0.005990989048653755,
+      -0.19832257041431237,
+      0.17231325069408587
+     ],
+     "speed_by_seed": [
+      -0.010642242574155717,
+      -0.11168202502541301,
+      0.010472099265898796,
+      0.20576165363204849,
+      -0.10054397840451045
+     ],
+     "common": 14334,
+     "gains": 972,
+     "losses": 993
+    },
+    "false": {
+     "finish": [
+      -0.0634765625,
+      -0.840695436653951,
+      0.743540603569697
+     ],
+     "reserve": [
+      -0.3662109375,
+      -0.954749505858482,
+      0.26766350520010423
+     ],
+     "field": [
+      0.05859375,
+      -0.7485647550318631,
+      0.8244739994964323
+     ],
+     "no_field": [
+      0.0,
+      -0.18181939750540982,
+      0.1697224997511054
+     ],
+     "timeout": [
+      0.0048828125,
+      -0.0429807129432788,
+      0.052722714499896774
+     ],
+     "speed": [
+      -0.038021396338261376,
+      -0.16951033933377244,
+      0.100838668660157
+     ],
+     "circle": [
+      -0.022648672968298096,
+      -0.20687079890500737,
+      0.15242696856807889
+     ],
+     "speed_by_seed": [
+      -0.027850642916676778,
+      -0.189776548537221,
+      0.02753522184259757,
+      0.07535836650869743,
+      -0.07537337858870478
+     ],
+     "common": 15496,
+     "gains": 807,
+     "losses": 820
+    },
+    "stress": {
+     "finish": [
+      0.087890625,
+      -0.574279264677128,
+      0.7427892331278434
+     ],
+     "reserve": [
+      0.2197265625,
+      -0.47115363513976677,
+      0.9312667920096948
+     ],
+     "field": [
+      -0.0732421875,
+      -0.8491757732158399,
+      0.6740147783251232
+     ],
+     "no_field": [
+      -0.0048828125,
+      -0.4442807546540207,
+      0.44353875180125585
+     ],
+     "timeout": [
+      -0.009765625,
+      -0.06812984230587181,
+      0.04582812312806997
+     ],
+     "speed": [
+      0.028113866649848364,
+      -0.21532536304957228,
+      0.25608007416117995
+     ],
+     "circle": [
+      0.016897954404946857,
+      -0.2738645344255645,
+      0.3139236319630001
+     ],
+     "speed_by_seed": [
+      -0.11393283460482526,
+      -0.04508039271576536,
+      0.18326352182302397,
+      0.033262554128000416,
+      0.08305648461880823
+     ],
+     "common": 4988,
+     "gains": 1052,
+     "losses": 1034
+    }
+   },
+   "score": [
+    0.63720703125,
+    0.19210785209761752,
+    1.1225596756436278
+   ],
+   "by_seed": [
+    0.13427734375,
+    0.775146484375,
+    0.81787109375,
+    0.433349609375,
+    1.025390625
+   ],
+   "failures": [],
+   "standard": {
+    "score": [
+     1.357421875,
+     0.7312011322396459,
+     2.0274100213902644
+    ],
+    "by_seed": [
+     0.57373046875,
+     1.3916015625,
+     1.59912109375,
+     1.3671875,
+     1.85546875
+    ]
+   },
+   "degraded": {
+    "score": [
+     -0.0830078125,
+     -0.5337885105339184,
+     0.39364980315390385
+    ],
+    "by_seed": [
+     -0.30517578125,
+     0.15869140625,
+     0.03662109375,
+     -0.50048828125,
+     0.1953125
+    ]
+   },
+   "primary": {
+    "score": [
+     0.63720703125,
+     0.19210785209761752,
+     1.1225596756436278
+    ],
+    "by_seed": [
+     0.13427734375,
+     0.775146484375,
+     0.81787109375,
+     0.433349609375,
+     1.025390625
+    ]
+   }
+  },
+  "risk-predict": {
+   "panels": {
+    "normal": {
+     "finish": [
+      0.05859375,
+      -0.4831204958774305,
+      0.6049576231916597
+     ],
+     "reserve": [
+      0.1904296875,
+      -0.4041014496559694,
+      0.8090973317424189
+     ],
+     "field": [
+      -0.0048828125,
+      -0.5058163143671263,
+      0.49783838574924777
+     ],
+     "no_field": [
+      -0.0390625,
+      -0.18089316146038836,
+      0.1119842327337331
+     ],
+     "timeout": [
+      -0.0146484375,
+      -0.051337012254328664,
+      0.024084778420038533
+     ],
+     "speed": [
+      -0.02062553258125675,
+      -0.12372312102166777,
+      0.08141592442255134
+     ],
+     "circle": [
+      0.025232594689479436,
+      -0.12867518977280934,
+      0.17369267943444006
+     ],
+     "speed_by_seed": [
+      0.0008488073026985809,
+      -0.12285977858563152,
+      0.030410823900859047,
+      -0.013849418737468172,
+      0.002321903213258401
+     ],
+     "common": 15906,
+     "gains": 676,
+     "losses": 664
+    },
+    "rough16": {
+     "finish": [
+      -0.1513671875,
+      -0.8084097403843241,
+      0.4832519298665551
+     ],
+     "reserve": [
+      -0.0634765625,
+      -0.6943482926885058,
+      0.5955870865584869
+     ],
+     "field": [
+      0.1318359375,
+      -0.5287254935953127,
+      0.7885358373294019
+     ],
+     "no_field": [
+      0.0146484375,
+      -0.2084884693305746,
+      0.23062833397010246
+     ],
+     "timeout": [
+      0.0048828125,
+      -0.04163799240912254,
+      0.05842751958770538
+     ],
+     "speed": [
+      -0.00475539910843237,
+      -0.1551171778852537,
+      0.14171798530255425
+     ],
+     "circle": [
+      0.0006586268491992397,
+      -0.218927744860706,
+      0.23265885291692043
+     ],
+     "speed_by_seed": [
+      0.17235844983818902,
+      -0.13542604140686101,
+      -0.1474458925236204,
+      0.011167006235093944,
+      0.07556948231503702
+     ],
+     "common": 14743,
+     "gains": 874,
+     "losses": 905
+    },
+    "mixed": {
+     "finish": [
+      -0.0830078125,
+      -0.6018490103215746,
+      0.395371472071786
+     ],
+     "reserve": [
+      -0.205078125,
+      -0.6893502461285277,
+      0.2957398040555935
+     ],
+     "field": [
+      0.068359375,
+      -0.38175687899830657,
+      0.5596754201050932
+     ],
+     "no_field": [
+      -0.0048828125,
+      -0.12617089095968007,
+      0.11526529975506637
+     ],
+     "timeout": [
+      0.01953125,
+      -0.03159975814079518,
+      0.08808743264330511
+     ],
+     "speed": [
+      0.01915040765179666,
+      -0.07148291370476852,
+      0.10289615612439341
+     ],
+     "circle": [
+      0.004344881844495043,
+      -0.14607657560463114,
+      0.1623521871348437
+     ],
+     "speed_by_seed": [
+      0.08396893380651188,
+      0.06108882146474092,
+      -0.08762988667911191,
+      -0.022168013997123297,
+      0.06049218366396623
+     ],
+     "common": 15683,
+     "gains": 620,
+     "losses": 637
+    },
+    "mixed16": {
+     "finish": [
+      -0.185546875,
+      -1.04434661047009,
+      0.5162407453379873
+     ],
+     "reserve": [
+      0.0048828125,
+      -0.7210681626560126,
+      0.6306875837658139
+     ],
+     "field": [
+      0.25390625,
+      -0.4343716138040868,
+      1.0944022049698712
+     ],
+     "no_field": [
+      -0.0537109375,
+      -0.24627196528402578,
+      0.12815881314451905
+     ],
+     "timeout": [
+      -0.0146484375,
+      -0.08014074730979615,
+      0.031041040665399703
+     ],
+     "speed": [
+      0.012289499311723222,
+      -0.08140189329743018,
+      0.11526701444328549
+     ],
+     "circle": [
+      -0.004766913462631567,
+      -0.16761176080829795,
+      0.1412588207383014
+     ],
+     "speed_by_seed": [
+      0.057239439468364565,
+      -0.008854060781028872,
+      0.037094178952752486,
+      0.06840436694182565,
+      -0.09243642802329759
+     ],
+     "common": 14444,
+     "gains": 862,
+     "losses": 900
+    },
+    "false": {
+     "finish": [
+      -0.234375,
+      -0.8058525235442748,
+      0.32945698116940164
+     ],
+     "reserve": [
+      -0.0927734375,
+      -0.683097094954348,
+      0.5084438527732047
+     ],
+     "field": [
+      0.1611328125,
+      -0.4068974762358987,
+      0.7263852884978156
+     ],
+     "no_field": [
+      0.068359375,
+      -0.05538380466007508,
+      0.2105879285260762
+     ],
+     "timeout": [
+      0.0048828125,
+      -0.05355062602201927,
+      0.060823786772610765
+     ],
+     "speed": [
+      0.012380743302590064,
+      -0.09832914375861646,
+      0.13093520979830642
+     ],
+     "circle": [
+      -0.006790322921761243,
+      -0.1828535063459139,
+      0.14619041159277332
+     ],
+     "speed_by_seed": [
+      0.02035402165337162,
+      0.005204540220822721,
+      -0.04861012251181624,
+      0.1588574002251538,
+      -0.07390212307458166
+     ],
+     "common": 15541,
+     "gains": 762,
+     "losses": 810
+    },
+    "stress": {
+     "finish": [
+      0.0390625,
+      -0.7159147647883569,
+      0.7735935958326728
+     ],
+     "reserve": [
+      0.1806640625,
+      -0.47562432965925105,
+      0.8423351494415637
+     ],
+     "field": [
+      -0.1025390625,
+      -0.8289406051016653,
+      0.628143737269228
+     ],
+     "no_field": [
+      0.0634765625,
+      -0.3268945566560786,
+      0.46450146076946564
+     ],
+     "timeout": [
+      0.0,
+      -0.03930528753937636,
+      0.04066037211113278
+     ],
+     "speed": [
+      -0.03387749542898634,
+      -0.20296710833167164,
+      0.13172708629480906
+     ],
+     "circle": [
+      0.04742190592038485,
+      -0.20188511628909545,
+      0.3330095333226729
+     ],
+     "speed_by_seed": [
+      -0.11844553139379346,
+      0.0007141369362400751,
+      -0.04987090045725995,
+      -0.11477301426924252,
+      0.11298783203912455
+     ],
+     "common": 5023,
+     "gains": 1017,
+     "losses": 1009
+    }
+   },
+   "score": [
+    -0.09033203125,
+    -0.5148844166176618,
+    0.2980325096903464
+   ],
+   "by_seed": [
+    -0.164794921875,
+    -0.2197265625,
+    0.372314453125,
+    -0.665283203125,
+    0.225830078125
+   ],
+   "failures": [],
+   "standard": {
+    "score": [
+     -0.04638671875,
+     -0.5089470098316283,
+     0.415754552879456
+    ],
+    "by_seed": [
+     -0.30517578125,
+     -0.3173828125,
+     0.439453125,
+     -0.28076171875,
+     0.23193359375
+    ]
+   },
+   "degraded": {
+    "score": [
+     -0.13427734375,
+     -0.7528024662941488,
+     0.3580494089365711
+    ],
+    "by_seed": [
+     -0.0244140625,
+     -0.1220703125,
+     0.30517578125,
+     -1.0498046875,
+     0.2197265625
+    ]
+   },
+   "primary": {
+    "score": [
+     -0.09033203125,
+     -0.5148844166176618,
+     0.2980325096903464
+    ],
+    "by_seed": [
+     -0.164794921875,
+     -0.2197265625,
+     0.372314453125,
+     -0.665283203125,
+     0.225830078125
+    ]
+   }
+  }
+ },
+ "nominee": "risk",
+ "promote": false,
+ "failures": [
+  "interval vs predict",
+  "seed count vs predict"
+ ]
+}

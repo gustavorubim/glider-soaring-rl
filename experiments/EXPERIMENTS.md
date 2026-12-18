@@ -2281,3 +2281,25 @@ Started at `aa47cb8` on `codex/visual-forecast`. [Design](../docs/world/visual/d
   Predictive 1.67 points and Route PPO 1.71 against their own standard views. Route PPO gained
   0.80 points over Core but only 0.06 over Predictive (−0.30 to +0.39, three seed wins).
   Keep the candidate weights and per-flight outputs under ignored `experiments/results/world/routes`.
+
+## 2026-12-18 · Confidence, online calibration and downside planning
+
+- Branched from `e915695` as `codex/trust-and-planning`. Recorded the [selection rule](../docs/world/trust/design.md)
+  before training. The three independent additions share the same five frozen Core and
+  Predictive parents (4, 1, 2, 3, 5). See [methods and commands](../docs/world/trust/reproduction.md).
+- Ran `world_trust_weather.py` for 96 unused dates. Retire the entire [calendar](../docs/world/trust/weather.json)
+  and `data/world/trust-2019.npz` from future confirmation. Independent flights drew from 79 dates.
+- Ran `world_trust_collect.py` from simulator seed 11,000,000,000 + 10,000,000 × parent and
+  NumPy seed 3020 + parent. Ran `world_trust_fit.py` with torch seed 4040 + parent.
+  Used 247,819 snapshots including 54,278 held out by date. Kept the existing RL weights.
+  Also smoke-tested the three options on training starts from 12,000,000,000.
+- Ran `world_trust.py` on 961000000–961004095 and verified 30 archived controls. Ran
+  `world_trust_report.py validation`, `freeze` and `verify` to lock Risk. Ran `world_trust.py --confirm`
+  on 993000000–993004095 with five workers, then `world_trust_report.py confirmation`.
+  The 60 validation and 115 independent batches total 716,800 new flights.
+- Ran `world_trust_media.py examples` with 992000000–992000255 and `world_trust_media.py comparison`.
+  Skipped 17 pairs whose contrast changed in standalone inference. Verified ten standalone flights.
+- [Decision](../docs/world/trust/README.md) · Keep Core and Predictive. Risk lost 0.09 points
+  against Predictive with two seed wins. Confidence gained 0.17 and Online lost 0.07.
+  All three intervals against Predictive include zero. Keep research weights and raw
+  flights under ignored `experiments/results/world/trust`.

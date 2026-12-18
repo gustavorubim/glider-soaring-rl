@@ -27,6 +27,10 @@ In the [camera reliability and route ranking study](docs/world/routes/README.md)
 1.57 points over Core with the standard simulated camera on 2019 days. Mixed errors erased that gain.
 Learning to rank routes with PPO was inconclusive against Predictive. [Compare the tracks](docs/world/routes/demo/paths.png).
 
+The [follow-up study](docs/world/trust/README.md) tested declining uncertain detours, checking lift
+predictions in flight and planning for weak lift. None clearly improved on Predictive across five
+training seeds. [Compare all five flight paths](docs/world/trust/demo/paths.png).
+
 [no-map.pt](models/world/no-map.pt) is a lighter version
 that needs no satellite pictures. It finishes about as many normal tasks as `wide.pt` and does better in very rough air, but worse in
 detailed flow simulations. [Study, limits and side-by-side replays](docs/world/frontier/README.md).

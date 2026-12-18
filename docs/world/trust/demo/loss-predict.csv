@@ -1,0 +1,2 @@
+seed,region,day,hour,condition,glider,km,les,elev,outcome,seconds,limit,low,circles,circle_s,cruise_s,low_s,done_km,overrides
+992000123,georgia,20250717,3,streets,LS8-15,176.7508611729757,False,106.98066711425781,1,9908.999999999998,16485.81322305437,368.1224599050767,26,4310.0,5599.0,0.0,176.7508611729757,0

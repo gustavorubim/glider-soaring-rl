@@ -60,3 +60,7 @@ experiments/world_routes*.py text eol=lf
 docs/world/routes/*.json text eol=lf
 docs/world/routes/weather.json text eol=crlf
 docs/world/routes/demo/*.csv text eol=lf
+experiments/world_trust*.py text eol=lf
+docs/world/trust/*.json text eol=lf
+docs/world/trust/weather.json text eol=crlf
+docs/world/trust/demo/*.csv text eol=lf

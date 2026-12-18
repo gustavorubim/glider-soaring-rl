@@ -4,6 +4,10 @@ A learned pilot that flies cross-country in a simulator built from real forecast
 glider pilot could have: instruments, a notebook of its own climbs, and delayed weather data. It is never
 told where the lift is. [Run it or retrain it](../../models/world/README.md).
 
+The [detour study](trust/README.md) tested confidence, in-flight calibration and lower-tail
+planning. Confidence finished 78.15% against Predictive's 77.98% on new days. The paired
+interval includes zero. No new pilot was promoted.
+
 The [camera reliability study](routes/README.md) compared Core, Predictive and a learned route
 ranker. Both camera pilots gained with fresh, aligned detections. Neither showed a clear gain
 under mixed errors. Keep Core as default and Predictive as the optional simulated camera pilot.

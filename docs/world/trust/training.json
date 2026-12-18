@@ -1,0 +1,162 @@
+{
+ "4": {
+  "seed": 4,
+  "steps": 524288,
+  "reward": {
+   "glide": 1.0,
+   "route": 1.0,
+   "finish": 20.0,
+   "speed": 6.0,
+   "field": 6.0,
+   "clock": 5.0,
+   "low": 0.003,
+   "reserve": 6.0,
+   "crash": 16.0,
+   "distance": 5.0,
+   "gamma": 0.9995
+  },
+  "snapshots": 45930,
+  "held": 11018,
+  "training_dates": 200,
+  "held_dates": 55,
+  "prior": [
+   0.00383212397527786,
+   0.7084305328788653,
+   0.8
+  ],
+  "proposals": 6774,
+  "accepted": 5451,
+  "original_value": 0.18640128005372394,
+  "gated_value": 0.1902036577525995,
+  "q20_coverage": 0.2109664704509504,
+  "prior_rmse": 1.2065954208374023
+ },
+ "1": {
+  "seed": 1,
+  "steps": 524288,
+  "reward": {
+   "glide": 1.0,
+   "route": 1.0,
+   "finish": 20.0,
+   "speed": 6.0,
+   "field": 6.0,
+   "clock": 5.0,
+   "low": 0.003,
+   "reserve": 6.0,
+   "crash": 16.0,
+   "distance": 5.0,
+   "gamma": 0.9995
+  },
+  "snapshots": 52188,
+  "held": 11240,
+  "training_dates": 198,
+  "held_dates": 52,
+  "prior": [
+   -0.010212828370431129,
+   0.8561329427122851,
+   0.8
+  ],
+  "proposals": 7500,
+  "accepted": 6822,
+  "original_value": 0.1359014730144693,
+  "gated_value": 0.13849334422598633,
+  "q20_coverage": 0.20348246059989833,
+  "prior_rmse": 1.1956547498703003
+ },
+ "2": {
+  "seed": 2,
+  "steps": 524288,
+  "reward": {
+   "glide": 1.0,
+   "route": 1.0,
+   "finish": 20.0,
+   "speed": 6.0,
+   "field": 6.0,
+   "clock": 5.0,
+   "low": 0.003,
+   "reserve": 6.0,
+   "crash": 16.0,
+   "distance": 5.0,
+   "gamma": 0.9995
+  },
+  "snapshots": 51676,
+  "held": 11468,
+  "training_dates": 200,
+  "held_dates": 56,
+  "prior": [
+   -0.001680962949355196,
+   0.6699109997498927,
+   0.8
+  ],
+  "proposals": 7692,
+  "accepted": 6091,
+  "original_value": 0.09982794778451982,
+  "gated_value": 0.0970639589603802,
+  "q20_coverage": 0.19271014998256017,
+  "prior_rmse": 1.1492034196853638
+ },
+ "3": {
+  "seed": 3,
+  "steps": 524288,
+  "reward": {
+   "glide": 1.0,
+   "route": 1.0,
+   "finish": 20.0,
+   "speed": 6.0,
+   "field": 6.0,
+   "clock": 5.0,
+   "low": 0.003,
+   "reserve": 6.0,
+   "crash": 16.0,
+   "distance": 5.0,
+   "gamma": 0.9995
+  },
+  "snapshots": 49616,
+  "held": 9983,
+  "training_dates": 210,
+  "held_dates": 52,
+  "prior": [
+   -0.00924264743785105,
+   0.927279280612071,
+   0.8
+  ],
+  "proposals": 6729,
+  "accepted": 5118,
+  "original_value": 0.1687752072353653,
+  "gated_value": 0.16633622259475594,
+  "q20_coverage": 0.20543495370701623,
+  "prior_rmse": 1.1154766082763672
+ },
+ "5": {
+  "seed": 5,
+  "steps": 524288,
+  "reward": {
+   "glide": 1.0,
+   "route": 1.0,
+   "finish": 20.0,
+   "speed": 6.0,
+   "field": 6.0,
+   "clock": 5.0,
+   "low": 0.003,
+   "reserve": 6.0,
+   "crash": 16.0,
+   "distance": 5.0,
+   "gamma": 0.9995
+  },
+  "snapshots": 48409,
+  "held": 10569,
+  "training_dates": 199,
+  "held_dates": 58,
+  "prior": [
+   0.006165589738808673,
+   0.8142103314028621,
+   0.8
+  ],
+  "proposals": 6413,
+  "accepted": 5638,
+  "original_value": 0.1282880188482847,
+  "gated_value": 0.10945174995459278,
+  "q20_coverage": 0.18980035954205696,
+  "prior_rmse": 1.1833428144454956
+ }
+}
