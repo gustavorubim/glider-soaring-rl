@@ -4,6 +4,7 @@ Current pipeline first; the pages marked *original* describe the first BC then r
 
 | Page | What it covers |
 |---|---|
+| [December 19–23 research plan](world/december/README.md) | Review draft for a four-day autonomous soaring study, including the branch and evaluation protocol |
 | [World pilot results](world/README.md) | The honest-input pilot: locked 2026 test, flights, atmosphere model, what mattered in training and limits |
 | [World pilot in harder weather](world/robustness/README.md) | Training on wider conditions, altimeter error and field diversions, confirmed on 2022 days |
 | [Lift and flight decisions](world/frontier/README.md) | Longer training, a pilot without the lift map, probability forecasts, thermal reward, turbulence, field approaches and six-region confirmation |
