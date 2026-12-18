@@ -1,8 +1,7 @@
 # Parallel research and a separate progress thread
 
-**Proposed operating plan · Awaiting your trigger.** December 19 at 08:00 through
-December 23 at 08:00 Eastern. No experiment, agent team, reporting thread or schedule
-starts from this document. The [research questions](README.md), [weather model](atmosphere.md)
+**Approved on December 18.** December 19 at 08:00 through
+December 23 at 08:00 Eastern. The [research questions](README.md), [weather model](atmosphere.md)
 and [evidence rules](protocol.md) define what the team may do.
 
 ## What runs at the same time
@@ -10,7 +9,7 @@ and [evidence rules](protocol.md) define what the team may do.
 While the computer flies a frozen experiment, two developers can build the next two
 comparisons and an independent reviewer can check the last completed result. This chat
 coordinates the programme. A separate sidebar conversation, **Glider Research Updates**,
-would answer your questions using a published snapshot.
+answers questions using a published snapshot.
 
 ```mermaid
 flowchart LR
@@ -43,7 +42,7 @@ Use short assignments and restore context from the ledger after a restart. Sched
 is a local process, so it need not consume a model slot. For a promotion candidate,
 use one freed developer slot for a second review by someone who did not author the
 candidate. If that is impossible, mark the decision pending independent review.
-The reporting thread is a separate scheduled conversation, with no permanent worker.
+The reporting thread receives scheduled updates and has no permanent worker.
 
 ## First handoffs
 
@@ -91,8 +90,10 @@ cancel the dependent PPO arm and spend that time on the next diagnosed failure.
 
 ## How you follow progress
 
-After your trigger, create **Glider Research Updates** in this project. Give it its own
-four-hour schedule, separate from the coordinator's 30-minute checks. Proposed updates
+**Glider Research Updates** is a separate conversation in this project. The local app
+binds the timer to its creator, so a single 30-minute supervisor sends it a request to
+report on the latest snapshot every four hours. The reporter has no schedule to maintain.
+The coordinator records the last delivered slot to avoid duplicates. Target times
 are at 08:00, 12:00, 16:00, 20:00, 00:00 and 04:00 Eastern. Include one daily review at
 08:00 and the final report at the deadline. You can ask for a fresh summary in between.
 Questions there stay there. Use **this thread** for a pause, a new direction or a change
@@ -126,5 +127,5 @@ the 16-variant ceiling. Stop dispatch at 55% weekly allowance remaining. At 50% 
 or on an unavailable reading, suspend all automatic work, including periodic summaries.
 Use time-limited worker leases and a local deadline independent of model availability.
 Send an exceptional stop notice when possible. Never extend the window automatically.
-After a normal finish, close both schedules and provide the branch list, results and
+After a normal finish, close the supervisor schedule and provide the branch list, results and
 checkpoint recommendations locally. No push, merge into main or deployment.

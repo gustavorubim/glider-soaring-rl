@@ -1,9 +1,9 @@
-# Proposed unattended research protocol
+# Unattended research protocol
 
 [Four-day roadmap](README.md) · [Parent evidence](../trust/README.md) · [Aircraft and models](../../../models/world/README.md)
 
 **Research protocol.** All times are Eastern, UTC−05:00 on these dates.
-The [parallel execution plan](parallel.md) awaits review. No schedule is active.
+The [parallel execution plan](parallel.md) was approved on December 18.
 
 ## Maintaining a fair comparison
 
@@ -136,14 +136,14 @@ flights. A recommendation is a local research result. It does not change the def
 
 ## Unattended operation and stop conditions
 
-After the user's trigger, a local queue would run the simulations. A periodic Codex check in this
-thread would inspect the ledger, evaluate evidence and choose the next permitted branch.
+The local queue runs the simulations. A periodic Codex check in the coordinating
+thread inspects the ledger, evaluates evidence and chooses the next permitted branch.
 Use one owner and a lock against duplicate jobs. Before leaving it alone, test an interrupted
 batch, a stale worker, an unavailable budget reading and the deadline with a short dry run.
 The PC must stay powered and awake, with Codex available for supervision. Do not change
-power settings or install a persistent service as part of this proposal.
+power settings or install a persistent service.
 
-* Check weekly Codex allowance before launching work and at each supervisor check, proposed
+* Check weekly Codex allowance before launching work and at each supervisor check,
   every 30 minutes. Honour the user's 50% remaining floor. Stop dispatch at 55% as a buffer.
   At or below 50%, or if usage cannot be verified, pause the queue and end automated
   research. Use expiring work leases so a missed check cannot leave it launching new jobs.

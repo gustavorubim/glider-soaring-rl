@@ -1,9 +1,10 @@
 # Four days to improve autonomous cross-country soaring
 
-**Research programme · 19–23 December 2026 · Eastern time · Awaiting your trigger**
+**Research programme · 19–23 December 2026 · Eastern time · Approved December 18**
 
-**Proposed operating plan** · [Parallel development, independent review and a separate updates thread](parallel.md).
-The original research programme is approved. Its parallel execution plan is being reviewed.
+**Operating plan** · [Parallel development, independent review and a separate updates thread](parallel.md).
+Preflight began December 18. Local progress is recorded in `experiments/results/dec23/status/latest.md`.
+The research checkout keeps the runbook in `docs/world/december/operations.md`.
 
 The 96-hour window runs from **Saturday, December 19 at 08:00 through Wednesday,
 December 23 at 08:00**. The starting point is `7071c09`. The first priority is a better
@@ -47,7 +48,7 @@ degradation settings. Keep privileged labels, critics and diagnostics outside th
 Test that boundary on every branch. Keep the shared field-diversion logic and count its
 interventions separately.
 
-## Proposed programme
+## Programme
 
 Each day starts at 08:00 Eastern. The windows are ceilings. Once a result settles a
 question, move to the next eligible experiment. Protect the final 24 hours.
@@ -124,7 +125,7 @@ A winner must clear the [locked evidence rules](protocol.md#promotion). Leave th
 and recommended checkpoint locally for review. No automatic merge, push, deployment or
 replacement of Core.
 
-## Decisions this proposal makes
+## Priorities
 
 The default pilot gets first claim on compute. The optional camera is secondary.
 Confirmation time takes precedence over another training run. If the evidence is weak,
