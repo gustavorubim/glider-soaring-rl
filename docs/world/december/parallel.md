@@ -92,9 +92,9 @@ cancel the dependent PPO arm and spend that time on the next diagnosed failure.
 
 **Glider Research Updates** is a separate conversation in this project. The local app
 binds the timer to its creator, so a single 15-minute supervisor sends it a request to
-report on the latest snapshot every four hours. The reporter has no schedule to maintain.
-The coordinator records the last delivered slot to avoid duplicates. Target times
-are at 08:00, 12:00, 16:00, 20:00, 00:00 and 04:00 Eastern. Include one daily review at
+report on the latest snapshot each hour from 07:00 through 22:00 Eastern. The reporter
+has no schedule to maintain. The coordinator records the last delivered slot to avoid
+duplicates. The first daytime bulletin is December 18 at 18:00. Include one daily review at
 08:00 and the final report at the deadline. You can ask for a fresh summary in between.
 Questions there stay there. Use **this thread** for a pause, a new direction or a change
 to the budget. This separation is enforced by task instructions and by keeping the
