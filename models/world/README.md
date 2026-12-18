@@ -12,6 +12,9 @@ of lift above 1 m/s along seven tracks. A fixed rule uses the predictions to adj
 With no detections Core flies unchanged. The published predictor belongs to Core seed 4, which
 finished 72.56% of normal and 68.60% of 1.6× tasks on the independent 2020 dates.
 The five-seed recipe gained 1.45 points on average against Core on these two panels.
+In a [follow-up test on 2019 dates](../../docs/world/routes/README.md), the advantage over
+Core fell from +1.57 points to −0.10 when the simulated camera mixed missing, delayed and
+misplaced detections with outages. Predictive has no guarantee of detecting unreliable cues.
 All scores from this study use the corrected horizontal gust projection. The optical sensor
 is synthetic and has no real-flight validation.
 

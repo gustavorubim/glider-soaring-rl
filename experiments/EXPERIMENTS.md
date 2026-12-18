@@ -2257,3 +2257,27 @@ Started at `aa47cb8` on `codex/visual-forecast`. [Design](../docs/world/visual/d
   The lift forecast cleared the locked rule against both references (+1.45 points vs Core,
   +0.68 vs fixed camera). Shipped the exact seed 4 predictor as optional `--pilot predict`.
   Verified it with `python experiments/world_pilot.py --pilot predict --device cpu --count 32`.
+
+## 2026-12-18 · Camera reliability and learned route ranking
+
+- Started at `991b84b` on `codex/cloud-reliability`. Wrote the [design](../docs/world/routes/design.md)
+  first. Retained the corrected aircraft, guard and five paired Core and Predictive parents
+  (4, 1, 2, 3, 5). See the [commands and methods](../docs/world/routes/reproduction.md).
+- Ran `python experiments/world_routes_weather.py` and reserved 96 distinct 2019 dates.
+  Exclude [these dates](../docs/world/routes/weather.json) and `data/world/routes-2019.npz`
+  from future independent tests. The confirmation tasks sampled 70 of the dates.
+- Ran `world_routes_train.py` with torch and NumPy seeds 2310 + parent seed and simulator
+  starts 9,000,000,000 + 10,000,000 × seed. Used the final update of each run. The audit
+  started at 10,000,000,000 + 10,000,000 × seed. Route PPO selected lower mean lift on
+  all five optical settings across 19,585 eligible snapshots in training weather.
+- Flew `world_routes.py predict` and `world_routes.py rank` on 961000000–961004095.
+  Verified 20 prior normal and 1.6× batches. Added paired camera diagnostics during validation.
+  Ran `world_routes_report.py validation`, `freeze`, `verify`, then `world_routes.py core predict
+  rank --confirm` with five workers on 983000000–983004095 and `world_routes_report.py confirmation`.
+  The 60 new validation and 75 confirmation batches total 552,960 flights.
+- Ran `world_routes_media.py examples` on 982000000–982000255 and `world_routes_media.py comparison`.
+  Eight proposed examples changed in standalone inference and were skipped. Verified six replays.
+- [Decision](../docs/world/routes/README.md) · Retain Core and Predictive. Mixed errors cost
+  Predictive 1.67 points and Route PPO 1.71 against their own standard views. Route PPO gained
+  0.80 points over Core but only 0.06 over Predictive (−0.30 to +0.39, three seed wins).
+  Keep the candidate weights and per-flight outputs under ignored `experiments/results/world/routes`.

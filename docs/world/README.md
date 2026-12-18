@@ -4,6 +4,10 @@ A learned pilot that flies cross-country in a simulator built from real forecast
 glider pilot could have: instruments, a notebook of its own climbs, and delayed weather data. It is never
 told where the lift is. [Run it or retrain it](../../models/world/README.md).
 
+The [camera reliability study](routes/README.md) compared Core, Predictive and a learned route
+ranker. Both camera pilots gained with fresh, aligned detections. Neither showed a clear gain
+under mixed errors. Keep Core as default and Predictive as the optional simulated camera pilot.
+
 The [visual forecast study](visual/README.md) corrected an east-only gust response in the variometer.
 Predicting lift at arrival raised the main completion score by 1.45 points over corrected Core on new days.
 Use `--pilot predict` for simulated camera flights. Prior scores and animations use their recorded physics.

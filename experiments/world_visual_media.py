@@ -73,6 +73,12 @@ def illustrate(case, arm, seed, pair):
         tracks[key] = r
         if key != other:
             scenes.append(Scene(r, NAMES[key], TITLES[r["result"]["condition"]]))
+    paired_gif(scenes, DEMO / f"{case}.gif")
+    return manifest, tracks
+
+
+def paired_gif(scenes, output):
+    """Keep both views on one clock and hold a completed flight at its final frame."""
     ticks = np.linspace(0, max(sc.n for sc in scenes) - 1, 120, dtype=int)
     for scene in scenes:
         scene.focus = None
@@ -84,11 +90,18 @@ def illustrate(case, arm, seed, pair):
         for j, scene in enumerate(scenes):
             canvas.paste(scene.draw(i), (j * WIDTH, 0))
         frames.append(canvas)
-    write(frames, DEMO / f"{case}.gif", [850] + [105] * 118 + [2400])
-    return manifest, tracks
+    write(frames, output, [850] + [105] * 118 + [2400])
 
 
-def paths(tracks):
+def paths(
+    tracks,
+    *,
+    names=NAMES,
+    colors=COLORS,
+    keys=("core", "direct", "predict"),
+    output=DEMO / "paths.png",
+    subtitle=None,
+):
     plt = plot_setup()
     fig, axes = plt.subplots(2, 2, figsize=(12.8, 8.2), width_ratios=[1, 1.6])
     for row, case in enumerate(("gain", "loss")):
@@ -106,15 +119,15 @@ def paths(tracks):
         alt.axhline(300, color=INK, linestyle=":", lw=1)
         alt.set_xlabel("Elapsed time (min)")
         alt.set_ylabel("Height (m)")
-        for key in ("core", "direct", "predict"):
+        for key in keys:
             r = tracks[case][key]
             t = r["track"]
-            c = COLORS[key]
+            c = colors[key]
             xy = np.column_stack((t["x"], t["y"])) / 1000
             mins = (t["t"] - t["t"][0]) / 60
             height = t["h"] - t["gnd"]
             geo.plot(*xy.T, color=c, lw=1.35, alpha=0.88)
-            alt.plot(mins, height, color=c, lw=1.2, alpha=0.9, label=NAMES[key])
+            alt.plot(mins, height, color=c, lw=1.2, alpha=0.9, label=names[key])
             marker = "o" if r["result"]["outcome"] == 1 else "X"
             geo.scatter(*xy[-1], color=c, marker=marker, s=64, edgecolor="white", zorder=3)
             alt.scatter(
@@ -137,7 +150,8 @@ def paths(tracks):
     fig.text(
         0.035,
         0.885,
-        "Separate demonstration starts   /   Core seed 4   /   1.6× gusts   /   One win and one loss for the selected challenger",
+        subtitle
+        or "Separate demonstration starts   /   Core seed 4   /   1.6× gusts   /   One win and one loss for the selected challenger",
         color=MUTED,
     )
     fig.text(
@@ -146,7 +160,7 @@ def paths(tracks):
         "Circles mark finishes. Crosses mark incomplete tasks. The dotted line marks 300 m. The dashed line connects the turnpoints.",
         color=MUTED,
     )
-    fig.savefig(DEMO / "paths.png", dpi=155)
+    fig.savefig(output, dpi=155)
     plt.close(fig)
 
 

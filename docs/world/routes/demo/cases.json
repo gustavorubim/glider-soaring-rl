@@ -1,0 +1,166 @@
+{
+ "panel": "mixed16",
+ "seed": 4,
+ "pool": [
+  982000000,
+  982000256
+ ],
+ "skipped": [
+  982000131,
+  982000064,
+  982000194,
+  982000129,
+  982000033,
+  982000233,
+  982000255,
+  982000034
+ ],
+ "gain": {
+  "core": {
+   "scored": "76ff38aa6184adfc08319b07067703a03eb108e0d50667b246d3fbb7cea70028",
+   "result": {
+    "seed": 982000126,
+    "region": "georgia",
+    "day": "20250907",
+    "hour": 2,
+    "condition": "blue",
+    "glider": "ASK-21",
+    "km": 97.32507170620066,
+    "les": false,
+    "elev": 106.98066711425781,
+    "outcome": 1,
+    "seconds": 4901.0,
+    "limit": 15204.668605711717,
+    "low": 326.94430740355926,
+    "circles": 14,
+    "circle_s": 1900.0,
+    "cruise_s": 3001.0,
+    "low_s": 0.0,
+    "done_km": 97.32507170620066,
+    "overrides": 0
+   }
+  },
+  "predict": {
+   "scored": "a099b2bd83530324839061ed04aa0bdbc7f36d1fc5ee997d8c503b3b5bd5f538",
+   "result": {
+    "seed": 982000126,
+    "region": "georgia",
+    "day": "20250907",
+    "hour": 2,
+    "condition": "blue",
+    "glider": "ASK-21",
+    "km": 97.32507170620066,
+    "les": false,
+    "elev": 106.98066711425781,
+    "outcome": 3,
+    "seconds": 1968.0,
+    "limit": 15204.668605711717,
+    "low": 199.97111801873203,
+    "circles": 8,
+    "circle_s": 830.0,
+    "cruise_s": 1138.0,
+    "low_s": 79.0,
+    "done_km": 32.13811311481467,
+    "overrides": 7
+   }
+  },
+  "rank": {
+   "scored": "062a3646759aa4111dc82b5d81795efe9a56918d0760586fb97f600f6fd28aa1",
+   "result": {
+    "seed": 982000126,
+    "region": "georgia",
+    "day": "20250907",
+    "hour": 2,
+    "condition": "blue",
+    "glider": "ASK-21",
+    "km": 97.32507170620066,
+    "les": false,
+    "elev": 106.98066711425781,
+    "outcome": 1,
+    "seconds": 5062.0,
+    "limit": 15204.668605711717,
+    "low": 326.94430740355926,
+    "circles": 14,
+    "circle_s": 2040.0,
+    "cruise_s": 3022.0,
+    "low_s": 0.0,
+    "done_km": 97.32507170620066,
+    "overrides": 0
+   }
+  }
+ },
+ "loss": {
+  "core": {
+   "scored": "7ca5e294d492b4420512118fb383064440030b216816e54af63b5aaef3501582",
+   "result": {
+    "seed": 982000019,
+    "region": "georgia",
+    "day": "20250513",
+    "hour": 3,
+    "condition": "streets",
+    "glider": "LS8-15",
+    "km": 78.34009342657373,
+    "les": false,
+    "elev": 106.98066711425781,
+    "outcome": 2,
+    "seconds": 3969.0,
+    "limit": 15083.12184665436,
+    "low": 199.7104432565364,
+    "circles": 6,
+    "circle_s": 1890.0,
+    "cruise_s": 2079.0,
+    "low_s": 122.0,
+    "done_km": 62.950138393963506,
+    "overrides": 6
+   }
+  },
+  "predict": {
+   "scored": "1ef41958226010dd794ca661f8cab518028b88470209a465d4c9864a4d3db0c7",
+   "result": {
+    "seed": 982000019,
+    "region": "georgia",
+    "day": "20250513",
+    "hour": 3,
+    "condition": "streets",
+    "glider": "LS8-15",
+    "km": 78.34009342657373,
+    "les": false,
+    "elev": 106.98066711425781,
+    "outcome": 1,
+    "seconds": 5463.0,
+    "limit": 15083.12184665436,
+    "low": 282.0828518809875,
+    "circles": 13,
+    "circle_s": 2853.0,
+    "cruise_s": 2610.0,
+    "low_s": 26.0,
+    "done_km": 78.34009342657373,
+    "overrides": 1
+   }
+  },
+  "rank": {
+   "scored": "cf19451bf126414895770e6640d6a277def625ea9387a19e08c08cff4b370965",
+   "result": {
+    "seed": 982000019,
+    "region": "georgia",
+    "day": "20250513",
+    "hour": 3,
+    "condition": "streets",
+    "glider": "LS8-15",
+    "km": 78.34009342657373,
+    "les": false,
+    "elev": 106.98066711425781,
+    "outcome": 2,
+    "seconds": 2456.0,
+    "limit": 15083.12184665436,
+    "low": 198.90289411514192,
+    "circles": 5,
+    "circle_s": 810.0,
+    "cruise_s": 1646.0,
+    "low_s": 269.0,
+    "done_km": 42.37280359479406,
+    "overrides": 23
+   }
+  }
+ }
+}

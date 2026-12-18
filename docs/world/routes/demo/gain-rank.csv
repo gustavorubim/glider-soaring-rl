@@ -1,0 +1,2 @@
+seed,region,day,hour,condition,glider,km,les,elev,outcome,seconds,limit,low,circles,circle_s,cruise_s,low_s,done_km,overrides
+982000126,georgia,20250907,2,blue,ASK-21,97.32507170620066,False,106.98066711425781,1,5062.0,15204.668605711717,326.94430740355926,14,2040.0,3022.0,0.0,97.32507170620066,0

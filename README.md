@@ -23,6 +23,10 @@ On independent 2020 dates, this [lift forecast](docs/world/visual/README.md) imp
 over Core and 0.68 over the [fixed camera rule](docs/world/thermal/README.md), averaging normal and moderately rough air.
 All three used the corrected variometer. Core remains the default. [Watch two paired flights](docs/world/visual/README.md#what-changed-in-flight).
 
+In the [camera reliability and route ranking study](docs/world/routes/README.md), Predictive gained
+1.57 points over Core with the standard simulated camera on 2019 days. Mixed errors erased that gain.
+Learning to rank routes with PPO was inconclusive against Predictive. [Compare the tracks](docs/world/routes/demo/paths.png).
+
 [no-map.pt](models/world/no-map.pt) is a lighter version
 that needs no satellite pictures. It finishes about as many normal tasks as `wide.pt` and does better in very rough air, but worse in
 detailed flow simulations. [Study, limits and side-by-side replays](docs/world/frontier/README.md).
