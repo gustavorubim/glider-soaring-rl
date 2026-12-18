@@ -144,7 +144,7 @@ The PC must stay powered and awake, with Codex available for supervision. Do not
 power settings or install a persistent service.
 
 * Check weekly Codex allowance before launching work and at each supervisor check,
-  every 30 minutes. Honour the user's 50% remaining floor. Stop dispatch at 55% as a buffer.
+  every 15 minutes. Honour the user's 50% remaining floor. Stop dispatch at 55% as a buffer.
   At or below 50%, or if usage cannot be verified, pause the queue and end automated
   research. Use expiring work leases so a missed check cannot leave it launching new jobs.
   Shared usage can change between readings. A precise account-wide cutoff cannot be guaranteed.

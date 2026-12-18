@@ -1,13 +1,15 @@
 # Four days to improve autonomous cross-country soaring
 
-**Research programme · 19–23 December 2026 · Eastern time · Approved December 18**
+**Research programme · 18–23 December 2026 · Eastern time · Approved December 18**
 
 **Operating plan** · [Parallel development, independent review and a separate updates thread](parallel.md).
 Preflight began December 18. Local progress is recorded in `experiments/results/dec23/status/latest.md`.
 The research checkout keeps the runbook in `docs/world/december/operations.md`.
 
-The 96-hour window runs from **Saturday, December 19 at 08:00 through Wednesday,
-December 23 at 08:00**. The starting point is `7071c09`. The first priority is a better
+Continuous research began **Friday, December 18 at 17:36** at the user's request.
+The deadline remains **Wednesday, December 23 at 08:00**. The day boundaries below
+are milestones. Advance as soon as the evidence permits. The starting point is
+`7071c09`. The first priority is a better
 pilot with cockpit instruments and weather over an intermittent internet connection.
 The simulated forward camera gets a separate comparison. It cannot qualify a new default.
 

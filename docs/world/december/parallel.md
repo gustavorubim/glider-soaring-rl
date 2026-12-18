@@ -1,6 +1,6 @@
 # Parallel research and a separate progress thread
 
-**Approved on December 18.** December 19 at 08:00 through
+**Approved on December 18.** December 18 at 17:36 through
 December 23 at 08:00 Eastern. The [research questions](README.md), [weather model](atmosphere.md)
 and [evidence rules](protocol.md) define what the team may do.
 
@@ -91,7 +91,7 @@ cancel the dependent PPO arm and spend that time on the next diagnosed failure.
 ## How you follow progress
 
 **Glider Research Updates** is a separate conversation in this project. The local app
-binds the timer to its creator, so a single 30-minute supervisor sends it a request to
+binds the timer to its creator, so a single 15-minute supervisor sends it a request to
 report on the latest snapshot every four hours. The reporter has no schedule to maintain.
 The coordinator records the last delivered slot to avoid duplicates. Target times
 are at 08:00, 12:00, 16:00, 20:00, 00:00 and 04:00 Eastern. Include one daily review at
