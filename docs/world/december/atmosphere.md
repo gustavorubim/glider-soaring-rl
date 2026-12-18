@@ -5,7 +5,87 @@ a better pilot with ordinary instruments and internet weather. No camera or othe
 position is required. This question gets the first optional experiment slots. Keep the
 16-variant ceiling, the last 24 hours for confirmation and the [budget limits](protocol.md).
 
-## What the computer should calculate
+## One atmospheric model for the pilot and the agent
+
+Build this as a separate onboard computation with two consumers. The RL agent reads compact
+numbers for reachable tracks. A future flight display draws maps and route profiles from
+the **same forecast, timestamp and uncertainty estimates**. Neither consumer can query
+the simulator's atmosphere. Keep the core model usable without a camera or an internet
+connection for every decision.
+
+The [SkySight forecast parameter guide](https://static.skysight.io/Manual-en.pdf#page=24)
+is a reference for the questions a soaring computer should answer. Develop independent
+calculations from public weather feeds and onboard observations. SkySight's
+[description of its ridge model](https://beta.skysight.io/news/100-metre-wind-and-ridge-forecast/)
+illustrates the separate compute and terrain data required for detailed mountain flows.
+Keep ridge, rotor and wave out of this flatland study.
+
+### Three ranges and three kinds of computation
+
+These are initial engineering budgets to benchmark, with distances measured from the
+aircraft or along its declared route. Clip every request to the actual delivered coverage.
+
+| Area | First calculation | Intended use |
+|---|---|---|
+| Task corridor, initially 50–150 km along course | Sample delivered weather at estimated times of arrival, compare departure times and plausible wind and climb scenarios | Route cross-section, expected speed, arrival distribution and potential distance before the day fades |
+| Next 10–30 km | Recompute thermal potential, wind gradients, predicted cloud base and convergence as new data arrive | Choose the next promising corridor, compare upwind and downwind options |
+| Nearest 0–10 km | Propagate a small ensemble of possible lift fields, update with recent instruments and satellite movement, sample at several heights and arrival times | Compare reachable climbs and decide whether a detour is worthwhile |
+
+[NOAA describes HRRR](https://www.emc.ncep.noaa.gov/emc/pages/numerical_forecast_systems/hrrr.php)
+as a 3 km model with hourly cycles over the contiguous US. The [current World reader](../../../soaring_rl/world/hrrr.py)
+averages into 6 km cells over a 144 km square. The local Florida replay uses native 3 km
+forecast samples. For long legs, request adjacent tiles when available or mark the uncovered
+section unknown. A later cycle is usable only after modeled publication and receipt.
+
+### Candidate layers
+
+| Layer | Independent calculation | Evidence needed before use |
+|---|---|---|
+| Surface heating and thermal potential | Reuse the [World convective velocity scale](../../../soaring_rl/world/fleet.py) from sensible heat flux, air temperature and mixing depth. Estimate achievable climb after the glider's turning sink. | Check observed net climb separately from air motion. The [BLIPMAP parameter notes](https://www.soarcsa.org/uploads/file/ops-and-training/BLIPMAP%20Parameter%20Information.pdf#page=1) explain this distinction. |
+| Thermal depth and usable top | Predict how climb changes with height. Estimate the highest level with sufficient expected net climb for the selected polar. | Check by altitude band. Mark mixing depth as a proxy when vertical evidence is absent. Keep AGL and MSL distinct. |
+| Cumulus likelihood, base and cloud depth | Compare estimated condensation level with mixing depth. Add time-stamped cloud cover, growth and shadow cues where available. | Check against delivered satellite sequences and later observed outcomes. Leave overdevelopment unavailable without sufficient moisture and stability profiles. |
+| Wind, shear and lift organization | Rotate wind into geographic axes, compare layers, estimate drift and compute horizontal convergence from spatial wind gradients. | Test sensitivity to grid spacing and missing levels. Require valid height coordinates. Treat convergence and cloud streets as hypotheses until verified. |
+| Thermal chance and strength at arrival | Forecast an encounter probability, expected net climb conditional on a hit, sink exposure and uncertainty at the glider's projected altitude. | Check calibration, displacement controls and performance with stale or absent observations. |
+| Cross-country speed and remaining distance | Combine the aircraft polar, attainable climbs, wind and the remaining soaring window. Simulate alternative headings, speeds and start times with the same ensemble. | Benchmark against conventional speed-to-fly and direct routing. Keep measured progress separate from potential distance. |
+
+### A local simulation worth testing
+
+Start with the deterministic layers above. Then test a reduced-order simulation over
+the neighbourhood. Initialize approximately 16 plausible fields from the latest available
+forecast, varying boundary-layer depth, cloud-to-lift offset, wind, thermal lifetime and
+sensor uncertainty. Advect, grow and decay the fields. Update their weights when the
+glider measures lift or sink, with weaker influence for distant, old or vertically
+separated observations. Keep the uncertainty wide outside measured areas. Compare
+against simple persistence and interpolation at identical resolution. A cheaper model
+wins a tie.
+
+Run weather ingestion asynchronously. Refresh the local forecast on new observations
+and cache the latest valid result for each 10-second decision. Time the CPU-only path,
+record memory use and 95th-percentile latency, and test a missed update. Target less than
+one second to refresh locally. Reduce the ensemble or resolution if needed. Offline
+large-eddy simulations can supply stress cases, never live future weather for the pilot.
+
+### Future pilot display
+
+1. **Moving map** with a range selector, wind arrows, reachable lift probability and
+   expected net climb. Fade weak evidence, hatch missing areas and show the scan age.
+2. **Route profile** with distance and ETA, forecast usable top, cloud base, projected
+   height and the uncertainty band. Show the heights against a named reference datum.
+3. **Replay** with a time slider for the prediction as it was issued. Reveal subsequently
+   observed climbs in a separate layer only after the forecast has been frozen. Keep
+   observed and unvisited areas visually distinct.
+
+First produce offline plots and a versioned forecast object containing coordinates,
+height reference, issue, receipt and valid times, source resolution, missing masks,
+predictions and uncertainty. A live XCSoar display is a later project.
+
+## Forecast experiments for this window
+
+**Minimum deliverable by December 23** · A reproducible weather-only baseline, an
+advection comparison, an offline forecast map and an aggregate replay scorecard with
+coverage and failure cases. Test the local observation correction next. The ensemble
+and PPO integration depend on forecast skill and available compute. The full task
+planner, extra profile feeds and live display belong to follow-on work.
 
 The [World lift map](../../../soaring_rl/world/lift.py) already estimates usable climb on
 24 × 24 cells at 1 km spacing now and ten minutes ahead. Compare against this model, the

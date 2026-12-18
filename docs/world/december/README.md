@@ -1,6 +1,9 @@
 # Four days to improve autonomous cross-country soaring
 
-**Approved programme · 19–23 December 2026 · Eastern time**
+**Research programme · 19–23 December 2026 · Eastern time · Awaiting your trigger**
+
+**Proposed operating plan** · [Parallel development, independent review and a separate updates thread](parallel.md).
+The original research programme is approved. Its parallel execution plan is being reviewed.
 
 The 96-hour window runs from **Saturday, December 19 at 08:00 through Wednesday,
 December 23 at 08:00**. The starting point is `7071c09`. The first priority is a better

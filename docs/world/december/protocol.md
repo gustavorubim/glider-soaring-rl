@@ -2,7 +2,8 @@
 
 [Four-day roadmap](README.md) · [Parent evidence](../trust/README.md) · [Aircraft and models](../../../models/world/README.md)
 
-**Approved research protocol.** All times are Eastern, UTC−05:00 on these dates.
+**Research protocol.** All times are Eastern, UTC−05:00 on these dates.
+The [parallel execution plan](parallel.md) awaits review. No schedule is active.
 
 ## Maintaining a fair comparison
 
@@ -49,8 +50,9 @@
 | `confirm` | Frozen nominees, control hashes, independent scorecards, replay receipts and recommendations |
 
 Each branch starts from the same verified study base unless its manifest names an accepted
-validation parent. Isolate runs in one dedicated research checkout and retain the user's
-working directory. No edits to a running revision. Serialize branch changes and use parallel
+validation parent. Isolate runs in one dedicated research checkout, with up to two
+temporary developer checkouts on activation. Retain the user's working directory.
+No edits to a running revision. Serialize changes to the runner and use parallel
 workers within one revision. Keep failed results and the reason for every fork. Never reset
 other work, delete branches, push, or merge into main during this window.
 
@@ -134,7 +136,7 @@ flights. A recommendation is a local research result. It does not change the def
 
 ## Unattended operation and stop conditions
 
-Once approved, a local queue would run the simulations. A periodic Codex check in this
+After the user's trigger, a local queue would run the simulations. A periodic Codex check in this
 thread would inspect the ledger, evaluate evidence and choose the next permitted branch.
 Use one owner and a lock against duplicate jobs. Before leaving it alone, test an interrupted
 batch, a stale worker, an unavailable budget reading and the deadline with a short dry run.

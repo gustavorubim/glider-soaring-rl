@@ -7,6 +7,8 @@ in this repository. It replaces the build order in the
 **December 18 programme** · [Four-day research plan for December 19–23](world/december/README.md).
 The proposal prioritizes a pilot that flies on instruments and delayed weather alone.
 The [experiment protocol](world/december/protocol.md) covers evidence, branching and stop conditions.
+The [parallel execution proposal](world/december/parallel.md) separates development, scoring,
+review and progress updates. Execution awaits the user's trigger.
 
 ## Status, 15 December 2026
 
