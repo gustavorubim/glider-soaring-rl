@@ -2,8 +2,7 @@
 
 [Four-day roadmap](README.md) · [Parent evidence](../trust/README.md) · [Aircraft and models](../../../models/world/README.md)
 
-**Review draft.** These are proposed controls to implement and test after approval.
-There is no active scheduler or queue. All times are Eastern, UTC−05:00 on these dates.
+**Approved research protocol.** All times are Eastern, UTC−05:00 on these dates.
 
 ## Maintaining a fair comparison
 
@@ -42,6 +41,7 @@ There is no active scheduler or queue. All times are Eastern, UTC−05:00 on the
 | Proposed branch suffix under `codex/dec23-` | Deliverable before advancing |
 |---|---|
 | `audit` | Reproducibility check, input audit, prospective calendar, task manifest, run ledger and tested stop controls |
+| `atmosphere` | [Weather replay and local thermal prediction](atmosphere.md), then a policy comparison only after a forecast gain |
 | `detours` | Confidence, age-only and random-veto controls with the same steering gain |
 | `centre`, `departure`, `wind` | Separate cockpit experiments ordered by failure evidence |
 | `ppo` | Equal-budget feature and masked continuations, with a separate camera comparison if justified |

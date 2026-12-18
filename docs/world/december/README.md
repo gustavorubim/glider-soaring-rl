@@ -1,8 +1,8 @@
 # Four days to improve autonomous cross-country soaring
 
-**Draft for review · 19–23 December 2026 · Eastern time · No runs scheduled**
+**Approved programme · 19–23 December 2026 · Eastern time**
 
-I propose a 96-hour window from **Saturday, December 19 at 08:00 through Wednesday,
+The 96-hour window runs from **Saturday, December 19 at 08:00 through Wednesday,
 December 23 at 08:00**. The starting point is `7071c09`. The first priority is a better
 pilot with cockpit instruments and weather over an intermittent internet connection.
 The simulated forward camera gets a separate comparison. It cannot qualify a new default.
@@ -13,6 +13,10 @@ reasonably follow. We should also learn which simulated cues are too generous. A
 simulator defect or a convincing explanation of why an intervention failed is a useful result.
 
 [Experiment rules, branches, scoring and shutdown](protocol.md) · [Project roadmap](../../roadmap.md)
+
+**December 18 addition** · [Onboard atmospheric prediction and blind historical replay](atmosphere.md).
+Test whether delivered satellite data and local instruments can improve the existing lift map.
+This takes priority over extra camera variants and optional combinations.
 
 ## Why this order
 
@@ -124,5 +128,4 @@ Confirmation time takes precedence over another training run. If the evidence is
 we keep Core and Predictive. If the budget or deadline intervenes, the last verified
 checkpoint, completed evidence and outstanding work remain available.
 
-The next step after review would be to enable the local research queue and periodic
-supervision. This document alone starts neither.
+The schedule and experiment state are managed separately from this plan.

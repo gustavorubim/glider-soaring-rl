@@ -4,7 +4,7 @@ Written 15 December 2026, after a review of every agent, input, reward, dataset 
 in this repository. It replaces the build order in the
 [pilot realism plan](pilot-realism/README.md), whose input and replay designs we still use.
 
-**December 18 review draft** · [Four-day research plan for December 19–23](world/december/README.md).
+**December 18 programme** · [Four-day research plan for December 19–23](world/december/README.md).
 The proposal prioritizes a pilot that flies on instruments and delayed weather alone.
 The [experiment protocol](world/december/protocol.md) covers evidence, branching and stop conditions.
 
