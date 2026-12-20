@@ -19,7 +19,7 @@ import world_sense_report as R  # noqa: E402
 import world_sense_study as Study  # noqa: E402
 import world_sense_weather as Weather  # noqa: E402
 from test_world import lone, weather  # noqa: E402
-from world_pilot import packaged  # noqa: E402
+from world_pilot import CleanMapped, packaged, verify_core  # noqa: E402
 from world_transfer import digest  # noqa: E402
 
 from soaring_rl.world import fleet, policy  # noqa: E402
@@ -213,3 +213,37 @@ def test_packaged_pilot_flies_with_its_finder(synthetic):
     d = W.fly(pilot, range(6), **settings)
     assert len(d) == 6 and d.km.notna().all()
     assert settings["centre"].ctx is not None  # the finder has been reading the flights
+
+
+def test_core_release_settings_and_history_reset(synthetic):
+    lock = json.loads((ROOT / "models/world/core-lock.json").read_text())
+    pilot, settings = packaged()
+    assert lock["default"] == "core" and type(pilot) is W.Flyer
+    assert W.SECONDS == lock["decision_seconds"] == 10
+    assert settings["every"] == lock["map_every_decisions"] == 24
+    assert settings["centring"] == {"miss": lock["centring_miss"]}
+    finder = settings["centre"]
+    assert isinstance(finder, CleanMapped) and finder.hold == lock["finder_hold"]
+    air = W.Air(2, queue=list(range(4)), seconds=W.SECONDS, reward=dict(fleet.REWARD), **settings)
+    finder.push(air, np.array([], dtype=int))
+    prior = finder.ctx[0][1, -1].clone()
+    air.ended[0] = True
+    air.st[0, f.S_DONE] = 1
+    air.st[0, f.S_OUTCOME] = f.FIELD
+    air.finish()
+    history, valid = finder.ctx
+    assert not valid[0].any()
+    assert valid[1].sum() == 2
+    torch.testing.assert_close(history[1, -2], prior, atol=0, rtol=0)
+    finder.push(air, np.array([], dtype=int))
+    assert valid.shape == finder.ctx[1].shape
+    assert finder.ctx[1].sum(1).tolist() == [1, 3]
+
+
+def test_core_lock_rejects_changed_weights(tmp_path):
+    directory = ROOT / "models/world"
+    verify_core(directory, "predict")
+    (tmp_path / "core-lock.json").write_bytes((directory / "core-lock.json").read_bytes())
+    (tmp_path / "core.pt").write_bytes(b"changed")
+    with pytest.raises(ValueError, match="core.pt"):
+        verify_core(tmp_path, "core")

@@ -22,7 +22,7 @@ SCANS = 6
 _TRUE = (
     "t x y h v psi phi dx dy wst top gnd cbase u0 v0 u1 v1 u2 v2 u3 v3 gw gu gv gu0 gv0 w_air "
     "te_lag netto_lag low floor circle_s cruise_s climb_gain circles done outcome phi_prev low_s "
-    "dist0 height0 overrides "
+    "dist0 height0 overrides score_idx "
     + " ".join(f"scan_{k}_{a}" for k in range(SCANS) for a in ("x", "y"))
 )
 _INSTR = (
@@ -443,7 +443,7 @@ def to_go(s, p, wx, wy, k, mc):
 @njit(**J)
 def potential(s, p, wx, wy, reward):
     """Shaping potential, scaled by the task: route covered plus usable height."""
-    d, need = to_go(s, p, wx, wy, int(s[S_IDX]), 1.0)
+    d, need = to_go(s, p, wx, wy, int(s[S_SCORE_IDX]), 1.0)
     h = s[S_GH] - p[P_GOAL] - 300.0
     # Height counts as the distance it can glide, up to what is needed to get home.
     surplus = min(h - need, 0.0)
@@ -461,7 +461,8 @@ def advance(st, pr, sky, W, vol, meta, climbs, wx, wy, act, kind, reward, rew, r
         if s[S_DONE] > 0.5:
             continue
         refresh(s, p, sky[i], W)
-        s[S_AGL_GND] = s[S_GND]  # terrain heights come from a published map
+        # Look up the public, static elevation grid at the instrument fix.
+        s[S_AGL_GND] = weather(W, int(p[P_DAY]), 0, ELEV, s[S_GX], s[S_GY], 0.0)
         cmd = np.zeros(2)
         best = np.zeros((3, 4))
         a = act[i]
@@ -508,12 +509,16 @@ def advance(st, pr, sky, W, vol, meta, climbs, wx, wy, act, kind, reward, rew, r
                 s[S_LOW_S] += 1.0
                 gain -= reward[6] * (RESERVE - agl) / 100.0
             gain -= reward[5] / p[P_LIMIT]
-            # Turnpoints are 500 m circles. The finish is 3 km around home.
+            # The flight computer sees GPS, while task scoring uses physical position.
+            # A grazing fix need not agree with the scorer. Never feed that back.
             n = int(p[P_N_WP])
-            near = math.hypot(wx[i, k] - s[S_X], wy[i, k] - s[S_Y])
-            if k < n - 1 and near < 500.0:
+            if k < n - 1 and math.hypot(wx[i, k] - s[S_GX], wy[i, k] - s[S_GY]) < 500.0:
                 s[S_IDX] += 1
-            elif k == n - 1 and near < 3000.0:
+            score = int(s[S_SCORE_IDX])
+            near = math.hypot(wx[i, score] - s[S_X], wy[i, score] - s[S_Y])
+            if score < n - 1 and near < 500.0:
+                s[S_SCORE_IDX] += 1
+            elif score == n - 1 and near < 3000.0:
                 s[S_DONE], s[S_OUTCOME] = 1.0, FINISHED
                 left = 1.0 - (s[S_T] - p[P_T0]) / p[P_LIMIT]
                 gain += reward[2] + reward[3] * left
@@ -531,7 +536,7 @@ def advance(st, pr, sky, W, vol, meta, climbs, wx, wy, act, kind, reward, rew, r
                 gain -= reward[4]
                 break
         if s[S_DONE] > 0.5 and s[S_OUTCOME] != FINISHED:
-            d, _ = to_go(s, p, wx[i], wy[i], int(s[S_IDX]), 1.0)
+            d, _ = to_go(s, p, wx[i], wy[i], int(s[S_SCORE_IDX]), 1.0)
             # A failed task may not bank time it did not use.
             gain -= reward[5] * (1.0 - (s[S_T] - p[P_T0]) / p[P_LIMIT])
             gain += reward[9] * max(0.0, 1.0 - d / 1000.0 / p[P_KM])

@@ -1,8 +1,8 @@
 # Parallel research and a separate progress thread
 
-**Approved on December 18.** December 18 at 17:36 through
-December 23 at 08:00 Eastern. The [research questions](README.md), [weather model](atmosphere.md)
-and [evidence rules](protocol.md) define what the team may do.
+**Archived December 20.** The programme ended early. Its schedules and queue
+are closed. See the [final decision](README.md), [weather model](atmosphere.md)
+and [evidence rules](protocol.md).
 
 ## What runs at the same time
 

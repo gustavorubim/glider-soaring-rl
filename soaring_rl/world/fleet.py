@@ -408,7 +408,7 @@ class Fleet:
         return out
 
     def progress(self, i):
-        k, n = int(self.st[i, f.S["idx"]]), int(self.pr[i, f.Q["n_wp"]])
+        k, n = int(self.st[i, f.S["score_idx"]]), int(self.pr[i, f.Q["n_wp"]])
         if self.st[i, f.S["outcome"]] == f.FINISHED:
             return self.pr[i, f.Q["km"]]
         x, y = self.st[i, f.S["x"]], self.st[i, f.S["y"]]

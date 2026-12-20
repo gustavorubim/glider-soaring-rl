@@ -203,6 +203,7 @@ def fly_second(st, pr, sky, W, vol, meta, climbs, wx, wy, act, tick, yaw, spin, 
         near = math.hypot(wx[i, k] - s[S_X], wy[i, k] - s[S_Y])
         if k < n - 1 and near < 500.0:
             s[S_IDX] += 1
+            s[S_SCORE_IDX] = s[S_IDX]  # This historical adapter uses the same leg for both.
         elif k == n - 1 and near < 3000.0:
             s[S_DONE], s[S_OUTCOME] = 1.0, f.FINISHED
             gain += reward[2] + reward[3] * (1.0 - (s[S_T] - p[P_T0]) / p[P_LIMIT])

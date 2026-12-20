@@ -4,6 +4,9 @@ A learned pilot that flies cross-country in a simulator built from real forecast
 glider pilot could have: instruments, a notebook of its own climbs, and delayed weather data. It is never
 told where the lift is. [Run it or retrain it](../../models/world/README.md).
 
+The [December 20 decision](december/README.md) retains Core with corrected navigation
+and finder reset. Results below describe the revisions on which they were measured.
+
 The [detour study](trust/README.md) tested confidence, in-flight calibration and lower-tail
 planning. Confidence finished 78.15% against Predictive's 77.98% on new days. The paired
 interval includes zero. No new pilot was promoted.

@@ -1,5 +1,13 @@
 # World pilot
 
+**December 20, 2026 · Locked default.** The packaged cockpit pilot is Core, training
+seed 4. [Core lock](core-lock.json) records the weights and settings. The loader checks
+the selected files before loading them. Core needs `core.pt`, `core-finder.pt` and
+`lift.pt`. Only the optional Predictive profile also needs `visual-predictor.pt`.
+Use `world_pilot.packaged()` with `world_sense.fly` for the corrected finder reset.
+Navigation uses GPS for the displayed leg and terrain lookup. Physical position
+determines turnpoint credit. [December validation and limits](../../docs/world/december/README.md).
+
 Use **`core.pt`** for new simulator research. It continues a `wide` pilot for 10 million decisions with a second small network,
 `core-finder.pt`, that works out where the thermal's centre is. On [sealed 2022 days in six states](../../docs/world/sensing/README.md#the-sealed-test) this seed 4
 pilot finished 77.5% of normal tasks and 30.6% of stress tasks. Averaged over five seeds, the recipe finished 2.5 points more normal tasks than `wide` and 10.8 more in 2.5 times turbulence.

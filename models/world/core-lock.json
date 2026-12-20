@@ -1,0 +1,14 @@
+{
+  "default": "core",
+  "parent_seed": 4,
+  "decision_seconds": 10,
+  "map_every_decisions": 24,
+  "finder_hold": 0.5,
+  "centring_miss": 1.0,
+  "sha256": {
+    "core.pt": "8e47812937089c107a35d0edfcb835c3ea2a7c0d6b1794e8ff6f3ef3e5bffc1a",
+    "core-finder.pt": "ce4bc2c268b200616463f98f7963b6953d4ade1df0bd2f616644ac3e3267e99c",
+    "lift.pt": "6217a7eecae5cb82b4620dcc8fe699ba8ac1500958627aa371bf4fccc2cb32cd",
+    "visual-predictor.pt": "eab74cd591bc5810aa0a987087144c8f4082b480dd465dd6c7d47d6b4ac3ed27"
+  }
+}

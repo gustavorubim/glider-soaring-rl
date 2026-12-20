@@ -4,6 +4,11 @@ A learned pilot flies a simulated glider cross-country using only what a real pi
 instruments and delayed weather data. It is never told where the lift is. This is simulator research and
 does not provide real-flight guidance.
 
+**Locked cockpit pilot · December 20, 2026.** [Core and its two estimators](models/world/core-lock.json)
+remain the default in [world_pilot.py](experiments/world_pilot.py). The package now separates
+GPS navigation from physical scoring and clears the thermal finder's history on launch.
+[Decision and validation limits](docs/world/december/README.md) · [Offline weather replay](docs/world/december/forecast-replay.html)
+
 ![Learned pilot on a normal cumulus day](docs/media/world/cumulus.gif)
 
 On a locked test of 4,096 tasks over 75 days in 2026, it finished **74.0%**, against **61.5%** for a tuned conventional

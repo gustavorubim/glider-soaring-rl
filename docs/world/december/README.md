@@ -1,17 +1,55 @@
-# Four days to improve autonomous cross-country soaring
+# December 18–20, 2026 · Final decision
 
-**Research programme · 18–23 December 2026 · Eastern time · Approved December 18**
+**Keep Core for simulated cockpit flying.** The programme stopped on December 20
+before independent confirmation. The planned test dates stayed sealed. All 16
+experimental pilot slots were used. No new weights were promoted. Predictive
+remains an optional simulated camera comparison.
 
-**Operating plan** · [Parallel development, independent review and a separate updates thread](parallel.md).
-Preflight began December 18. Local progress is recorded in `experiments/results/dec23/status/latest.md`.
-The research checkout keeps the runbook in `docs/world/december/operations.md`.
+## What shipped
 
-Continuous research began **Friday, December 18 at 17:36** at the user's request.
-The deadline remains **Wednesday, December 23 at 08:00**. The day boundaries below
-are milestones. Advance as soon as the evidence permits. The starting point is
-`7071c09`. The first priority is a better
-pilot with cockpit instruments and weather over an intermittent internet connection.
-The simulated forward camera gets a separate comparison. It cannot qualify a new default.
+The [packaged pilot](../../../models/world/README.md) uses the unchanged seed 4
+Core checkpoint, thermal finder and lift estimator. The [lock](../../../models/world/core-lock.json)
+records the SHA-256 digests and settings. Plans run every ten seconds with
+the existing field guard. [Navigation](navigation.md) uses GPS for waypoint
+and terrain queries, with physical task credit tracked separately. Reusing a
+simulation slot now discards the launch placeholder from the finder's history.
+Earlier scores belong to their original simulator revisions.
+
+## Evidence behind the decision
+
+The main development comparison repeated 4,096 starts over five training seeds
+and two gust settings on 65 region-days. Core finished 78.06% and Sampled Masked
+78.59%. The paired gain of 0.525 percentage points barely cleared the 0.5-point
+screen. The 97.5% interval ran from −0.026 to +1.039 points.
+
+With fresh launch groups the gain was 0.410 points (−0.218 to +1.031).
+On a second task list sharing those dates the margin was +0.36 in normal air
+and −0.30 in stronger gusts. Neither result established a reliable improvement.
+The weather-informed GapFlight variant lost 0.40–0.44 km/h on shared finishes
+against Core and gained only 0.19 completion points (−0.52 to +0.86).
+
+[Results by weather](weather-comparison-20261220.png) · [Batch sensitivity](slotcheck.png) ·
+[Second task list and simulated outages](windowcard.png)
+
+## Offline weather tools
+
+Open the [Florida forecast replay](forecast-replay.html) locally. It shows the
+July 29, 2025 historical example. Postflight observations are separate from forecast
+layers. Unknown cells do not imply an absence of lift.
+
+The [issued grid](skyfields.md), [route calculations](skyroutes.md),
+[cached briefing](fieldpacket.md) and cloud forecast models live in
+`experiments/world_dec23_*.py`. Cloud calibration reduced 24-minute Brier error
+from 0.13392 to 0.12466 on ten reused days with modeled receipt. These offline
+tools do not feed Core. No live in-flight service or flight benefit was verified.
+
+The study archive remains on the local research branches. The release excludes
+dispatchers, temporary workspaces, raw data and experimental checkpoints.
+
+## Original plan (archived)
+
+The following plan and its [parallel execution notes](parallel.md) describe the
+work proposed at `7071c09`. The scheduled December 23 finish was cancelled.
 
 **The question to answer by the 23rd** is whether the agent can finish more tasks with
 height in hand, particularly on weak and windy days, while flying a course a person could

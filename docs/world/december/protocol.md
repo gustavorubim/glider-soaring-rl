@@ -1,5 +1,8 @@
 # Unattended research protocol
 
+**Archived December 20, 2026.** Research ended before nomination and confirmation.
+This document records the original study design. No execution is authorized.
+
 [Four-day roadmap](README.md) · [Parent evidence](../trust/README.md) · [Aircraft and models](../../../models/world/README.md)
 
 **Research protocol.** All times are Eastern, UTC−05:00 on these dates.

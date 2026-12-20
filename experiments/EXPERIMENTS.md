@@ -2303,3 +2303,17 @@ Started at `aa47cb8` on `codex/visual-forecast`. [Design](../docs/world/visual/d
   against Predictive with two seed wins. Confidence gained 0.17 and Online lost 0.07.
   All three intervals against Predictive include zero. Keep research weights and raw
   flights under ignored `experiments/results/world/trust`.
+
+## December 18–20, 2026 · Closed with Core
+
+- [Decision and paired validation](../docs/world/december/README.md). Starting revision
+  `7071c09`, parents 4, 1, 2, 3, 5, 4,096 development starts and two gust levels.
+  Sampled Masked gained 0.525 completion points on the original schedule and 0.410
+  with fresh launch groups. Neither 97.5% interval excluded zero. No independent
+  weather was opened and no candidate was promoted.
+- Retain Core seed 4 and the optional Predictive comparison. Keep the GPS correction
+  from `d7fea06` and package the reset correction from `293b2c6`. Offline forecast
+  modules and tests come from the local study history at `1f95314`. The five-minute
+  forecast did not improve flight outcomes reliably. No runtime feed was added.
+- Release checks use `python -m pytest -q tests` and `ruff check .`. Research stopped
+  before confirmation. The study scheduler and raw working outputs stay outside the release.

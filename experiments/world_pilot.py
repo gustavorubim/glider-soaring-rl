@@ -1,6 +1,7 @@
 """Score a packaged World pilot on validation flights using its own observation settings."""
 
 import argparse
+import hashlib
 import json
 
 import torch
@@ -26,10 +27,34 @@ class CameraPilot(Route):
 CORE_PROFILES = ("core", "camera", "predict")
 
 
+class CleanMapped(Mapped):
+    """A launch position is not a ten-second instrument sample."""
+
+    def push(self, flt, ended):
+        super().push(flt, ended)
+        if len(ended):
+            # Air.finish has already replaced these rows with the next launch.
+            self.ctx[1][torch.as_tensor(ended, device=self.device), -1] = False
+
+
+def verify_core(directory, name):
+    """Check the selected profile's weights before loading any of them."""
+    lock = json.loads((directory / "core-lock.json").read_text(encoding="utf-8"))
+    files = ["core.pt", "core-finder.pt", "lift.pt"]
+    if name == "predict":
+        files.append("visual-predictor.pt")
+    for filename in files:
+        with (directory / filename).open("rb") as stream:
+            actual = hashlib.file_digest(stream, "sha256").hexdigest()
+        if actual != lock["sha256"][filename]:
+            raise ValueError(f"Core checkpoint mismatch: {filename}")
+
+
 def packaged(name="core", device="cpu"):
     """Fly Core and its camera variants with world_sense.fly to run the centre finder."""
     directory = fleet.ROOT / "models/world"
     if name in CORE_PROFILES:
+        verify_core(directory, name)
         base = sense.load(directory / "core.pt", device)[0]
         if name == "predict":
             from world_visual_predict import network
@@ -46,7 +71,7 @@ def packaged(name="core", device="cpu"):
         # The finder's settings are locked in docs/world/sensing/freeze.json.
         return pilot, dict(
             every=24, estimator=lift.load(directory / "lift.pt", device), centring=dict(miss=1.0),
-            centre=Mapped(directory / "core-finder.pt", device, hold=0.5),
+            centre=CleanMapped(directory / "core-finder.pt", device, hold=0.5),
         )  # fmt: skip
     model, run = load(directory / f"{name}.pt", device)
     if run["map"] == "none":

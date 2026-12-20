@@ -1,5 +1,8 @@
 # Can an onboard weather model find useful lift?
 
+**Closed December 20, 2026.** See the [final decision and offline tools](README.md).
+The text below is the original study plan.
+
 Added December 18, before replay, to the [four-day programme](README.md). The priority is
 a better pilot with ordinary instruments and internet weather. No camera or other aircraft's
 position is required. This question gets the first optional experiment slots. Keep the
