@@ -83,3 +83,11 @@ The 2026 results and flights here refer to the original pilot and simulator.
 ## Earlier research
 
 The complete previous README's older pilot comparisons, commands, figures and checkpoint lineage are now in [Older pilot studies](docs/legacy-pilots.md).
+
+<a id="watch-the-pilots-fly"></a>
+<a id="watch-the-completion-pilot-fly"></a>
+
+**Archived autonomous-pilot gallery** (separate simulator and gallery draws; see [the scores and selection method](docs/legacy-pilots.md#watch-the-autonomous-pilot-fly)).
+
+[Sparse density](docs/media/autonomous/density-05.gif) · [Moderate density](docs/media/autonomous/density-1.gif) · [Dense sky](docs/media/autonomous/density-2.gif) · [Realistic sky](docs/media/autonomous/realistic-sky.gif) · [Long circuit](docs/media/autonomous/long-course.gif) · [Surface wind](docs/media/autonomous/wind.gif) · [Multi-turnpoint](docs/media/autonomous/turnpoints.gif) · [Thermal streets](docs/media/autonomous/thermal-streets.gif) · [Measured winds](docs/media/autonomous/measured-wind.gif)
+
